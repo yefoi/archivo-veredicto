@@ -2,84 +2,78 @@
 
 **Directorio público de teorías conspirativas, archivos desclasificados y predicciones virales** — diseñado para separar la evidencia documental del *hype* de internet y combatir el sesgo de supervivencia mediante un *track record* auditable de fuentes.
 
-## Características principales
+## Características principales (v3)
 
-- **Directorio filtrable y buscable** con 18 expedientes curados que cubren los 5 estados del archivo:
-  - *Confirmada documentalmente* (MKUltra, PRISM/NSA, Operación Northwoods, Paperclip, Tuskegee)
-  - *Parcialmente cierta* (AATIP, Proyecto Stargate, Cártel Phoebus, ECHELON)
-  - *Expediente abierto* (Majestic 12 original, USS Nimitz «Tic-Tac», Síndrome de La Habana)
-  - *Predicción en curso con fecha límite* (Hilo 4chan MJ-12/PLF/Trantaloids, Profesor Jiang *Predictive History*, Disclosure UAP)
-  - *Desmentida / Bulo / LARP* (Alien de 4chan 2017, Proyecto Blue Beam, Fin del mundo 2012)
+- **Directorio filtrable y buscable** con 18 expedientes curados (más propuestas comunitarias aprobadas y sobrescrituras editoriales en Supabase) cubriendo los 5 estados del archivo.
 - **Doble puntuación transparente (estilo *Rotten Tomatoes + Metaculus*):**
-  - **Índice de Evidencia Documental (0–100 %):** desglosado públicamente en 5 criterios auditables de 20 puntos.
-  - **Termómetro Comunitario (0–100 %):** votación interactiva guardada en `localStorage`.
-- **Matriz interactiva Evidencia vs. Hype (SVG):** gráfico de dispersión en 4 cuadrantes con tooltips dinámicos y acceso directo a cada expediente.
-- **Ranking de Fuentes y «Profetas» (*Track Record*):** mide la tasa histórica verificada de aciertos frente a fallos de cada tipo de fuente (archivos FOIA, prensa, hilos de 4chan, analistas virales, profecías).
-- **Cinta de última hora (*Classified Wire Ticker*) y Spotlight con cuenta atrás en vivo** (días, horas, minutos y segundos) para las predicciones activas con botón de **Expediente aleatorio**.
-- **Reto viral «¿Real o Humo?»:** 6 rondas rápidas con sellos animados, racha de aciertos, resultado copiable estilo *Wordle* (`🟩🟩🟥🟩🟩🟩`) y diploma PNG descargable.
-- **Voto rápido en 1 clic desde cada tarjeta** + enlace directo a X y WhatsApp.
-- **Generador de Tarjetas Virales PNG en 2 formatos:** Horizontal `1200×630` (X / Reddit) y Vertical `1080×1920` (TikTok / Instagram Stories / Reels) usando `<canvas>`.
-- **Notas de la Comunidad con fuente obligatoria** y **formulario para proponer nuevos expedientes** (persistidos localmente).
-- **Calculadora interactiva de Metodología** para puntuar cualquier rumor nuevo con la rúbrica de 100 puntos.
-- **Estética editorial de alto contraste en dos temas:** *Modo Papel* (claro) y *Modo Microfilm* (oscuro), 100 % Vanilla HTML, CSS y ES Modules sin dependencias de compilación.
+  - **Índice de Evidencia Documental (0–100 %):** 5 criterios públicos de 20 puntos.
+  - **Termómetro Comunitario (0–100 %):** votos compartidos en Supabase con protección anti-granjas (`ip_hash`) y actualización optimista sincronizada con la Matriz SVG.
+- **SEO + Open Graph dinámico por expediente:**
+  - Rutas limpias `/expediente/EXP-013` con `<title>`, meta tags OG/Twitter dinámicos y JSON-LD `schema.org/ClaimReview`.
+  - Tarjetas PNG dinámicas `1200×630` generadas en servidor (`/api/og?id=EXP-013`) sin dependencias npm.
+  - `/sitemap.xml` dinámico y `/robots.txt`.
+- **Reto Diario determinista «¿Real o Humo?» (tipo Wordle):** misma tanda de 6 rondas cada día UTC para todos los jugadores, racha diaria, comparativa mundial en Supabase (`/api/quiz`) y diploma PNG.
+- **Verificador IA en vivo (`/api/verify`):**
+  - Consultas en paralelo a **Wayback Machine** (con botón de congelación activa), **Wikipedia ES/EN**, **Polymarket**, **Google Fact Check** y **TypeSafe AI Jev**.
+  - Caché de 12 h, feed público de **Últimas auditorías en vivo**, detección automática de fechas límite futuras y descarga de tarjetas virales PNG (`16:9` y `9:16`).
+- **Comunidad con guardrails y utilidad:**
+  - **Notas comunitarias** con URL obligatoria, filtro de Jev y voto de utilidad («¿Aporta contexto? Útil / No útil») destacando automáticamente la nota mejor valorada.
+  - **Propuestas de nuevos expedientes (`+ Proponer`)** con selector de fuente y cola de moderación en Supabase.
+  - **El Parte Semanal** (newsletter real en Supabase + sincronización opcional con Resend).
+- **Operación y analítica:**
+  - **Panel editorial protegido (`/admin`)** para aprobar propuestas, moderar notas, revisar logs Jev, gestionar alertas de caducidad y actualizar veredictos sin redeploy.
+  - **Vercel Cron diario (`/api/cron`)** que revisa expedientes `en_curso` vencidos o próximos a vencer (≤ 7 días).
+  - **Ranking de Fuentes** con exportación PNG por fuente y **Vercel Web Analytics**.
 
 ## Estructura del proyecto
 
 ```text
 archivo-veredicto/
-├── index.html                  # Aplicación principal (SEO + estructura semántica)
+├── index.html                  # Aplicación principal + Vercel Analytics + WebSite JSON-LD
+├── admin.html                  # Consola editorial protegida (/admin)
+├── robots.txt                  # Reglas de rastreo + Sitemap
 ├── package.json                # Node 20+ ESM sin dependencias npm externas
-├── api/                        # Vercel Serverless Functions
+├── api/                        # 11 Vercel Serverless Functions (≤ 12 límite Hobby)
 │   ├── _lib/
-│   │   ├── http.js             # Helpers HTTP, CORS y validación anti-SSRF
-│   │   ├── sources.js          # Conectores: Google Fact Check, Wayback, Wikipedia y Polymarket
-│   │   ├── jev.js              # Integración TypeSafe AI Jev (/v1/systemone) + fallback
-│   │   └── supabase.js         # Cliente PostgREST ligero para Supabase
-│   ├── health.js               # GET  /api/health (estado de motores)
-│   ├── verify.js               # POST /api/verify (auditoría multi-fuente + Jev)
-│   ├── votes.js                # GET/POST /api/votes (votos compartidos)
-│   └── notes.js                # GET/POST /api/notes (notas filtradas por Jev)
+│   │   ├── http.js             # CORS estricto, hashing IP, timing-safe y extracción de fechas
+│   │   ├── rateLimit.js        # Rate limiting de doble capa (memoria + Supabase)
+│   │   ├── sources.js          # Google Fact Check, Wayback (+Save), Wikipedia y Polymarket
+│   │   ├── jev.js              # TypeSafe AI Jev (/v1/systemone) + guardrails notas/propuestas
+│   │   ├── supabase.js         # Cliente PostgREST ligero (soporta sb_secret_ y service_role)
+│   │   └── ogPng.js            # Generador nativo de PNG 1200x630 y SVG sin dependencias
+│   ├── health.js               # GET /api/health
+│   ├── verify.js               # GET/POST /api/verify (auditoría, caché 12h, feed, Wayback Save)
+│   ├── votes.js                # GET/POST /api/votes (votos compartidos + control ip_hash)
+│   ├── notes.js                # GET/POST /api/notes (notas Jev + voto de utilidad)
+│   ├── submissions.js          # GET/POST /api/submissions (propuestas + overrides públicos)
+│   ├── newsletter.js           # POST /api/newsletter (Supabase + Resend opcional)
+│   ├── quiz.js                 # GET/POST /api/quiz (estadísticas reto diario)
+│   ├── dossier.js              # SSR /expediente/:id (OG + ClaimReview) y /sitemap.xml
+│   ├── og.js                   # GET /api/og?id=... (PNG dinámico 1200x630)
+│   ├── admin.js                # GET/POST /api/admin (moderación protegida por ADMIN_SECRET)
+│   └── cron.js                 # GET/POST /api/cron (revisión diaria de caducidades)
 ├── supabase/
-│   └── schema.sql              # Tablas PostgreSQL + políticas RLS para Supabase
+│   └── schema.sql              # Esquema completo de 10 tablas + índices + RLS
 ├── styles/                     # Sistema visual claro/oscuro de alto contraste
-├── data/                       # Catálogo semilla (18 expedientes + 6 fuentes)
-├── js/                         # Controlador, matriz SVG, reto viral, verificador y tarjetas PNG
-├── vercel.json                 # Cabeceras de seguridad, no-store en /api y URLs limpias
-└── .env.example                # Plantilla de variables de entorno para Vercel
+├── data/                       # Catálogo curado (18 expedientes + 6 fuentes)
+├── js/                         # Controlador, matriz SVG, reto diario, verificador, tarjetas y admin
+├── vercel.json                 # Rewrites SEO, Cron diario, includeFiles y cabeceras de seguridad
+└── .env.example                # Plantilla completa de variables de entorno
 ```
 
-## Cómo ejecutar en local
-
-```bash
-# Modo completo (frontend + Vercel Serverless Functions):
-npx vercel dev
-
-# O solo frontend estático:
-python3 -m http.server 8080
-```
-
-## Despliegue en Vercel y variables de entorno
-
-Sin añadir ninguna clave, **`/api/verify`** ya consulta en vivo **Wayback Machine**, **Wikipedia (ES/EN)** y **Polymarket**. Añade estas variables opcionales en **Vercel → Settings → Environment Variables** para activar el resto de motores:
+## Variables de entorno en Vercel
 
 | Variable | Obligatoria | Qué activa |
 | :--- | :--- | :--- |
-| `TYPESAFE_API_KEY` | Opcional | **TypeSafe AI Jev** (`POST /v1/systemone`): guardrails de difamación/spam y puntuación calibrada en ~0,4 s. |
-| `TYPESAFE_MODEL` | Opcional | Modelo Jev a usar (por defecto `jev-latest`). |
+| `SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_URL` | Recomendada | Base de datos compartida (ejecuta [`supabase/schema.sql`](supabase/schema.sql)). |
+| `SUPABASE_SECRET_KEY` / `SUPABASE_SERVICE_ROLE_KEY` | Recomendada | Persistencia completa en las 10 tablas de Supabase. |
+| `ADMIN_SECRET` | Recomendada | Protege `/admin` y `/api/admin` con token Bearer. |
+| `CRON_SECRET` | Recomendada | Autentica las ejecuciones automáticas del cron diario `/api/cron`. |
+| `TYPESAFE_API_KEY` | Opcional | **TypeSafe AI Jev**: guardrails legales y puntuación calibrada. |
+| `TYPESAFE_MODEL` | Opcional | Modelo Jev (por defecto `jev-latest`). |
 | `GOOGLE_FACT_CHECK_API_KEY` | Opcional | **Google Fact Check Tools API** (*ClaimReview*: Maldita, Newtral, Chequeado, Snopes, AFP). |
-| `SUPABASE_URL` | Opcional | Base de datos compartida (ejecuta [`supabase/schema.sql`](supabase/schema.sql) en tu proyecto). |
-| `SUPABASE_SERVICE_ROLE_KEY` | Opcional | Permite a `/api/votes`, `/api/notes` y `/api/verify` guardar votos, notas y logs en Supabase. |
-
-1. Entra en [vercel.com/new](https://vercel.com/new) e importa **`yefoi/archivo-veredicto`**.
-2. **Framework Preset:** `Other` · **Build Command:** *(vacío)* · **Output Directory:** *(vacío)*.
-3. Pulsa **Deploy**. Cada `git push` a `main` redesplegará automáticamente la web y las funciones `/api/*`.
-
-## Despliegue en GitHub Pages
-
-El repositorio incluye el workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Para activarlo en GitHub:
-1. Ve a **Settings → Pages**.
-2. En **Build and deployment → Source**, selecciona **GitHub Actions**.
-3. Cada `push` a `main` publicará automáticamente la web.
+| `ALLOWED_ORIGINS` | Opcional | Dominios extra permitidos en CORS (separados por comas). |
+| `RESEND_API_KEY` + `RESEND_AUDIENCE_ID` | Opcional | Sincronización automática de suscriptores de *El Parte Semanal* con Resend. |
 
 ## Política editorial
 
