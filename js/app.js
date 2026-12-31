@@ -55,7 +55,7 @@ import {
   initVerifierPanel
 } from './verifier.js';
 
-const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015'];
+const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028'];
 
 const state = {
   view: 'directorio',

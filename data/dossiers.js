@@ -807,5 +807,495 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-019',
+    title: 'COINTELPRO (FBI, 1956–1971)',
+    subtitle: 'Operación secreta del FBI para vigilar, infiltrar y desacreditar organizaciones civiles y políticas internas.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 1956,
+    originSourceId: 'foia-senado',
+    originPlace: 'Estados Unidos (FBI)',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 20,
+      falsifiability: 19,
+      empiricalConsistency: 20,
+      sourceTrackRecord: 18
+    },
+    communityYes: 1390,
+    communityNo: 145,
+    summary:
+      'Durante quince años, el FBI operó una serie de programas encubiertos e ilegales contra grupos de derechos civiles, movimientos antibelicistas y organizaciones políticas. Su existencia salió a la luz en 1971 tras la sustracción de archivos en una oficina del FBI en Media (Pensilvania) y fue confirmada íntegramente por el Comité Church del Senado.',
+    whatWasTrue: [
+      'Miles de memorandos originales desclasificados en el FBI Vault documentan escuchas sin orden judicial, cartas anónimas falsificadas e infiltración sistemática.',
+      'El propio Senado de EE. UU. concluyó en 1976 que el programa vulneró sistemáticamente derechos constitucionales.'
+    ],
+    whatWasFalse: [
+      'No todas las crisis internas o divisiones de movimientos sociales de los años 60 se debieron exclusivamente a infiltrados, aunque la injerencia fue real y probada.'
+    ],
+    timeline: [
+      { year: '1956', label: 'Inicio formal del primer programa COINTELPRO bajo dirección de J. Edgar Hoover.', type: 'origen' },
+      { year: 'Mar 1971', label: 'Activistas obtienen documentos en Media (Pensilvania) y los envían a la prensa.', type: 'evidencia' },
+      { year: '1975–1976', label: 'El Comité Church del Senado confirma el programa y exige reformas legales.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'FBI Vault — Archivos desclasificados COINTELPRO', url: 'https://vault.fbi.gov/cointel-pro' },
+      { label: 'Wikipedia — COINTELPRO', url: 'https://es.wikipedia.org/wiki/COINTELPRO' }
+    ],
+    books: [
+      { title: 'The Burglary', author: 'Betty Medsger', note: 'Crónica documental sobre cómo se descubrió COINTELPRO en 1971.' }
+    ],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-020',
+    title: 'Operación Gladio (Redes «stay-behind» de la OTAN)',
+    subtitle: 'Estructuras armadas clandestinas en Europa Occidental negadas durante décadas hasta su admisión parlamentaria en 1990.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 1956,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Italia / Europa Occidental',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 19,
+      independentCorroboration: 19,
+      falsifiability: 18,
+      empiricalConsistency: 18,
+      sourceTrackRecord: 17
+    },
+    communityYes: 1120,
+    communityNo: 215,
+    summary:
+      'Concebidas al inicio de la Guerra Fría por servicios occidentales y la OTAN para resistir una eventual invasión soviética, las redes «stay-behind» (Gladio en Italia) mantuvieron arsenales ocultos y personal encubierto durante décadas. En octubre de 1990 el primer ministro italiano Giulio Andreotti confirmó oficialmente su existencia ante el Parlamento y el Parlamento Europeo aprobó una resolución condenatoria.',
+    whatWasTrue: [
+      'La existencia de la red Gladio y redes paralelas en Bélgica, Suiza, Alemania y otros países europeos fue reconocida oficialmente por gobiernos y parlamentos en 1990.',
+      'Investigaciones judiciales italianas documentaron depósitos clandestinos de armas y contactos irregulares.'
+    ],
+    whatWasFalse: [
+      'No existe prueba judicial concluyente de que la OTAN como bloque dirigiera directamente todos los atentados terroristas europeos de los años 70–80, pese a la gravedad de las tramas locales.'
+    ],
+    timeline: [
+      { year: '1956', label: 'Acuerdo secreto entre servicios italianos y aliados occidentales para la red stay-behind.', type: 'origen' },
+      { year: 'Oct 1990', label: 'Giulio Andreotti admite oficialmente la existencia de Gladio ante el Parlamento italiano.', type: 'evidencia' },
+      { year: 'Nov 1990', label: 'El Parlamento Europeo aprueba una resolución exigiendo la disolución de redes clandestinas.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Operación Gladio', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Gladio' },
+      { label: 'Parlamento Europeo — Resolución sobre el asunto Gladio (1990)', url: 'https://www.europarl.europa.eu/' }
+    ],
+    books: [
+      { title: 'NATO’s Secret Armies', author: 'Daniele Ganser', note: 'Investigación académica sobre las redes stay-behind en Europa Occidental.' }
+    ],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-021',
+    title: 'Operación Mockingbird (Influencia de la CIA en prensa)',
+    subtitle: 'Reclutamiento real de periodistas y medios durante la Guerra Fría confirmado en 1976, separado del mito de control total actual.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 1950,
+    originSourceId: 'foia-senado',
+    originPlace: 'Washington D. C. / Prensa internacional',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 18,
+      independentCorroboration: 19,
+      falsifiability: 17,
+      empiricalConsistency: 17,
+      sourceTrackRecord: 17
+    },
+    communityYes: 1260,
+    communityNo: 260,
+    summary:
+      'El informe del Comité Church (1976) y la célebre investigación de Carl Bernstein en Rolling Stone (1977) confirmaron que durante la Guerra Fría la CIA financió medios pantalla en el extranjero y colaboró de forma encubierta con decenas de periodistas estadounidenses para difundir propaganda anticomunista.',
+    whatWasTrue: [
+      'El Senado de EE. UU. confirmó en 1976 que la CIA había mantenido relaciones pagadas o encubiertas con periodistas, editoriales y agencias informativas internacionales.',
+      'En 1977 el director de la CIA Stansfield Turner publicó directivas limitando formalmente el uso de periodistas acreditados.'
+    ],
+    whatWasFalse: [
+      'El nombre «Operation Mockingbird» suele usarse en redes como si existiera un despacho único que dicta cada titular actual en todo el planeta; en documentos desclasificados «Mockingbird» designó originalmente una escucha puntual en 1963, mientras la influencia en prensa abarcó varios programas distintos.'
+    ],
+    timeline: [
+      { year: '1950s', label: 'Expansión de activos informativos y publicaciones financiadas en la Guerra Fría.', type: 'origen' },
+      { year: '1976', label: 'El Comité Church publica el informe sobre la relación entre inteligencia y medios.', type: 'evidencia' },
+      { year: 'Oct 1977', label: 'Carl Bernstein publica «The CIA and the Media» en Rolling Stone.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Operación Mockingbird', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Mockingbird' },
+      { label: 'CIA FOIA Reading Room — Family Jewels & Media Directives', url: 'https://www.cia.gov/readingroom/' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-022',
+    title: 'Financiación encubierta de la industria azucarera (1967)',
+    subtitle: 'Documentos de archivo probaron en 2016 que el lobby del azúcar financió una revisión clave en Harvard para culpar solo a las grasas.',
+    status: 'parcial',
+    category: 'Salud y Ciencia',
+    originYear: 1967,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Boston / Universidad de California (UCSF)',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 18,
+      independentCorroboration: 17,
+      falsifiability: 15,
+      empiricalConsistency: 13,
+      sourceTrackRecord: 14
+    },
+    communityYes: 1410,
+    communityNo: 230,
+    summary:
+      'En 2016 investigadores de UCSF publicaron en JAMA Internal Medicine correspondencia histórica de 1965–1967 que demostró que la Sugar Research Foundation pagó el equivalente actual a ~50.000 dólares a tres científicos de Harvard para redactar una revisión publicada en The New England Journal of Medicine sin declarar el conflicto de interés, minimizando el vínculo entre sacarosa y enfermedad coronaria.',
+    whatWasTrue: [
+      'La financiación no declarada y la correspondencia editorial de 1967 existen y fueron publicadas en JAMA Internal Medicine (2016).',
+      'El caso reforzó las normas modernas de transparencia obligatoria de conflictos de interés en revistas médicas.'
+    ],
+    whatWasFalse: [
+      'No implica que toda la evidencia nutricional sobre grasas saturadas o colesterol fuera inventada ni que el azúcar sea el único factor en la salud cardiovascular.'
+    ],
+    timeline: [
+      { year: '1965–1967', label: 'La Sugar Research Foundation financia el «Project 226» publicado en NEJM sin divulgar el patrocinio.', type: 'origen' },
+      { year: 'Sep 2016', label: 'JAMA Internal Medicine publica el análisis de los documentos históricos recuperados.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'JAMA Internal Medicine — Sugar Industry and Coronary Heart Disease Research (2016)', url: 'https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2548255' },
+      { label: 'Wikipedia — Sugar Research Foundation', url: 'https://en.wikipedia.org/wiki/Sugar_Research_Foundation' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-023',
+    title: 'Área 51 (Groom Lake, Nevada)',
+    subtitle: 'La base que EE. UU. negó durante medio siglo era 100 % real: campo de pruebas de aviones espía, no hangar extraterrestre probado.',
+    status: 'parcial',
+    category: 'OVNI / UAP',
+    originYear: 1955,
+    originSourceId: 'foia-senado',
+    originPlace: 'Groom Lake, Nevada',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 19,
+      independentCorroboration: 18,
+      falsifiability: 13,
+      empiricalConsistency: 10,
+      sourceTrackRecord: 10
+    },
+    communityYes: 1580,
+    communityNo: 420,
+    summary:
+      'Durante décadas, los mapas oficiales ocultaron la base de Groom Lake y el mito popular la convirtió en epicentro de autopsias alienígenas e ingeniería inversa de platillos. En agosto de 2013 una solicitud FOIA desclasificó la historia oficial de la CIA confirmando su ubicación y función: probar aeronaves secretas como el U-2, el A-12 Oxcart y el F-117, cuyos vuelos a gran altitud explicaron más de la mitad de los avistamientos OVNI de los años 50 y 60.',
+    whatWasTrue: [
+      'La instalación ultrasecreta existía realmente y el Gobierno estadounidense mantuvo un silencio oficial estricto hasta 2013.',
+      'Sus vuelos experimentales a altitudes entonces inéditas generaron miles de reportes genuinos de objetos extraños por pilotos comerciales.'
+    ],
+    whatWasFalse: [
+      'No existe documentación primaria ni prueba física verificada de naves extraterrestres o ingeniería inversa alienígena en las instalaciones.'
+    ],
+    timeline: [
+      { year: '1955', label: 'Selección de Groom Lake para probar el avión espía Lockheed U-2.', type: 'origen' },
+      { year: '1989', label: 'Declaraciones televisivas de Bob Lazar disparan el mito alienígena en la cultura pop.', type: 'viral' },
+      { year: 'Ago 2013', label: 'La CIA desclasifica oficialmente la existencia e historia del Área 51 tras petición FOIA.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'National Security Archive — The CIA’s Secret History of Area 51', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB434/' },
+      { label: 'Wikipedia — Área 51', url: 'https://es.wikipedia.org/wiki/%C3%81rea_51' }
+    ],
+    books: [
+      { title: 'Area 51: An Uncensored History of America’s Top Secret Military Base', author: 'Annie Jacobsen', note: 'Historia basada en archivos desclasificados y testimonios de ingenieros del programa.' }
+    ],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-024',
+    title: 'Teoría del Internet Muerto (Dead Internet Theory)',
+    subtitle: 'Falsa como conjura gubernamental que «mató» la web en 2016, pero inquietantemente real en el peso creciente de bots e IA.',
+    status: 'parcial',
+    category: 'Tecnología y Economía',
+    originYear: 2021,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Foro Agora Road / Redes sociales',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 11,
+      independentCorroboration: 14,
+      falsifiability: 11,
+      empiricalConsistency: 10,
+      sourceTrackRecord: 11
+    },
+    communityYes: 1340,
+    communityNo: 410,
+    summary:
+      'Popularizada en 2021 en el foro Agora Road, la hipótesis original sostenía que internet dejó de ser humano en 2016 y pasó a ser simulado por una conspiración coordinada para manipular a la población. Aunque no existe tal comité único que haya apagado a los usuarios reales, informes técnicos de ciberseguridad (Imperva Bad Bot Report 2024–2025) confirman que alrededor de la mitad del tráfico global ya proviene de bots y contenido sintético automatizado.',
+    whatWasTrue: [
+      'Cerca del 50 % del tráfico web mundial es automatizado y las redes sociales afrontan oleadas reales de cuentas bot y contenido generado masivamente por IA.',
+      'El fenómeno del «AI slop» ha degradado de forma medible resultados de búsqueda y feeds algorítmicos.'
+    ],
+    whatWasFalse: [
+      'No existe ninguna fecha secreta de «apagón humano» en 2016 ni una única agencia controlando todos los perfiles de internet: el incentivo principal es económico y publicitario.'
+    ],
+    timeline: [
+      { year: 'Ene 2021', label: 'El usuario IlluminatiPirate publica el hilo fundacional en Agora Road.', type: 'origen' },
+      { year: '2023–2026', label: 'La explosión de IA generativa vuelve viral la teoría como metáfora cultural del estado de la web.', type: 'viral' },
+      { year: '2024–2025', label: 'Informes de Imperva/Thales sitúan el tráfico automatizado en torno al 50 % del total global.', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Teoría del internet muerto', url: 'https://es.wikipedia.org/wiki/Teor%C3%ADa_del_internet_muerto' },
+      { label: 'The Atlantic — Maybe You Missed It, but the Internet "Died" Five Years Ago', url: 'https://www.theatlantic.com/' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-025',
+    title: 'La Señal «Wow!» (Observatorio Big Ear, 1977)',
+    subtitle: 'Una transmisión de radio de 72 segundos en la frecuencia del hidrógeno que nunca se repitió y sigue sin causa cerrada.',
+    status: 'abierto',
+    category: 'OVNI / UAP',
+    originYear: 1977,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Universidad Estatal de Ohio (Big Ear)',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 15,
+      independentCorroboration: 12,
+      falsifiability: 6,
+      empiricalConsistency: 7,
+      sourceTrackRecord: 6
+    },
+    communityYes: 980,
+    communityNo: 520,
+    summary:
+      'El 15 de agosto de 1977 el radiotelescopio Big Ear captó una señal de banda estrecha 30 veces superior al ruido de fondo en 1420 MHz, procedente de la constelación de Sagitario. El astrónomo Jerry Ehman rodeó la secuencia «6EQUJ5» y escribió «Wow!» al margen. Aunque se descartaron satélites y cometas propuestos años después, en 2024 el proyecto Arecibo Wow! planteó un fenómeno astrofísico natural (fogonazo máser de hidrógeno) aún en estudio.',
+    whatWasTrue: [
+      'La impresión original del radiotelescopio existe y la señal fue real, de origen celeste probable y con características muy llamativas en la línea del hidrógeno.'
+    ],
+    whatWasFalse: [
+      'Nunca se repitió en más de 50 campañas de escucha posteriores y no contiene ningún mensaje descifrable ni prueba concluyente de tecnología extraterrestre.'
+    ],
+    timeline: [
+      { year: '15 Ago 1977', label: 'Detección de 72 segundos en Big Ear; Jerry Ehman anota «Wow!» en el listado impreso.', type: 'origen' },
+      { year: '2017–2018', label: 'Se refuta la hipótesis de que procediera de dos cometas periódicos.', type: 'evidencia' },
+      { year: 'Ago 2024', label: 'El proyecto Arecibo Wow! propone una llamarada máser natural de nube fría de hidrógeno.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Señal Wow!', url: 'https://es.wikipedia.org/wiki/Se%C3%B1al_Wow!' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-026',
+    title: 'Incidente del Paso Diátlov (Urales, 1959)',
+    subtitle: 'Nueve montañeros fallecidos en circunstancias enigmáticas: la física moderna apunta a una avalancha de placa, pero el mito persiste.',
+    status: 'abierto',
+    category: 'Salud y Ciencia',
+    originYear: 1959,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Montes Urales, antigua URSS',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 13,
+      independentCorroboration: 11,
+      falsifiability: 7,
+      empiricalConsistency: 6,
+      sourceTrackRecord: 6
+    },
+    communityYes: 840,
+    communityNo: 610,
+    summary:
+      'En febrero de 1959 nueve experimentados excursionistas soviéticos abandonaron su tienda rajándola desde el interior en plena noche a -30 °C y murieron por hipotermia y traumatismos graves. El caso disparó décadas de teorías (armas secretas, infrasonidos, ataques desconocidos). En 2021 un modelo biomecánico de ETH Zúrich publicado en Communications Earth & Environment mostró cómo una pequeña avalancha retardada de placa pudo provocar exactamente esas lesiones.',
+    whatWasTrue: [
+      'El expediente forense soviético de 1959, el corte desde el interior de la tienda y los traumatismos internos sin heridas externas acordes están documentados.',
+      'El modelo físico de avalancha de placa (ETH Zúrich, 2021) ofrece la explicación natural más sólida hasta la fecha.'
+    ],
+    whatWasFalse: [
+      'No existe prueba verificable de «armas de rayos», ataques de críptidos ni encubrimiento paranormal; la traza radiactiva en dos prendas se explicó por trabajo previo de uno de los jóvenes en instalaciones nucleares.'
+    ],
+    timeline: [
+      { year: 'Feb 1959', label: 'Desaparición y hallazgo progresivo de los nueve cuerpos en Kholat Syakhl.', type: 'origen' },
+      { year: 'Jul 2020', label: 'La Fiscalía rusa cierra su revisión atribuyéndolo a avalancha e hipotermia.', type: 'evidencia' },
+      { year: 'Ene 2021', label: 'Estudio en Nature Communications Earth & Environment modela la avalancha retardada de placa.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Nature Communications Earth & Environment — Mecanismo de avalancha en el Paso Diátlov (2021)', url: 'https://www.nature.com/articles/s43247-020-00081-8' },
+      { label: 'Wikipedia — Incidente del paso Diátlov', url: 'https://es.wikipedia.org/wiki/Incidente_del_paso_Di%C3%A1tlov' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-027',
+    title: 'Llegada de la AGI autónoma antes de 2028',
+    subtitle: 'La apuesta más caliente de Silicon Valley y X: ¿inteligencia artificial general real antes de cerrar 2027 o ciclo de hype?',
+    status: 'en_curso',
+    category: 'Tecnología y Economía',
+    originYear: 2024,
+    originSourceId: 'profesor-jiang',
+    originPlace: 'Silicon Valley / X / Mercados de predicción',
+    deadline: '2027-12-31',
+    featured: true,
+    criteria: {
+      primaryDocs: 6,
+      independentCorroboration: 6,
+      falsifiability: 7,
+      empiricalConsistency: 5,
+      sourceTrackRecord: 5
+    },
+    communityYes: 790,
+    communityNo: 640,
+    summary:
+      'Múltiples figuras mediáticas de la industria tecnológica y creadores virales pronostican desde 2024 la llegada de una Inteligencia Artificial General (AGI) capaz de igualar o superar a expertos humanos en prácticamente cualquier tarea cognitiva antes de finalizar 2027. Mientras los avances en modelos de razonamiento son innegables, los mercados de predicción y numerosos investigadores académicos mantienen probabilidades mucho más prudentes debido a la falta de consenso sobre qué constituye realmente la AGI.',
+    whatWasTrue: [
+      'Los avances medibles en programación, matemáticas de competición y razonamiento multimodal entre 2024 y 2026 han superado múltiples benchmarks previstos para la década de 2030.'
+    ],
+    whatWasFalse: [
+      'Muchos anuncios virales confunden mejoras en benchmarks acotados con autonomía científica, aprendizaje continuo y fiabilidad general sin supervisión humana.'
+    ],
+    timeline: [
+      { year: '2024–2025', label: 'Auge de ensayos virales («Situational Awareness», etc.) fijando 2027 como frontera clave.', type: 'origen' },
+      { year: '2026', label: 'Agentes autónomos y modelos avanzados se popularizan, pero persiste debate abierto sobre la definición de AGI.', type: 'viral' },
+      { year: 'Dic 2027', label: 'Fecha de auditoría frente a benchmarks independientes (ARC-AGI y consenso científico).', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Inteligencia artificial general (AGI)', url: 'https://es.wikipedia.org/wiki/Inteligencia_artificial_general' },
+      { label: 'ARC Prize — Benchmark público de razonamiento hacia AGI', url: 'https://arcprize.org/' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-028',
+    title: 'Objeto interestelar artificial («Nave nodriza antes de abril 2027»)',
+    subtitle: 'El ciclo viral de TikTok y 4chan que convierte cada cometa interestelar detectado en una sonda alienígena en frenado.',
+    status: 'en_curso',
+    category: 'OVNI / UAP',
+    originYear: 2025,
+    originSourceId: '4chan-x-pol',
+    originPlace: 'TikTok / X / 4chan /x/',
+    deadline: '2027-03-31',
+    featured: false,
+    criteria: {
+      primaryDocs: 2,
+      independentCorroboration: 1,
+      falsifiability: 5,
+      empiricalConsistency: 2,
+      sourceTrackRecord: 2
+    },
+    communityYes: 480,
+    communityNo: 890,
+    summary:
+      'Siguiendo la estela mediática de 1I/ʻOumuamua (2017), cada nuevo objeto interestelar catalogado por observatorios automatizados (como el sistema ATLAS o el Observatorio Vera C. Rubin) dispara hilos virales asegurando que alterará su órbita de forma artificial o desplegará microsondas antes de primavera de 2027. Este expediente contrasta las efemérides públicas del Minor Planet Center frente al rumor viral.',
+    whatWasTrue: [
+      'Los telescopios modernos detectan realmente visitantes interestelares naturales atravesando el Sistema Solar con trayectorias hiperbólicas.'
+    ],
+    whatWasFalse: [
+      'Ningún observatorio astronómico profesional ha registrado maniobras propulsivas artificiales ni señales de radio estructuradas procedentes de objetos interestelares.'
+    ],
+    timeline: [
+      { year: '2017', label: 'El paso de 1I/ʻOumuamua inaugura el debate público moderno sobre objetos interestelares.', type: 'origen' },
+      { year: '2025–2026', label: 'Hilos virales prometen «frenado orbital anómalo» y ocultación de la NASA.', type: 'viral' },
+      { year: 'Mar 2027', label: 'Cierre de ventana para auditar efemérides oficiales frente a las profecías de redes.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'NASA — Objetos interestelares en el Sistema Solar', url: 'https://science.nasa.gov/' },
+      { label: 'Minor Planet Center (IAU) — Catálogo orbital público', url: 'https://minorplanetcenter.net/' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-029',
+    title: 'John Titor, el «viajero en el tiempo» del año 2036',
+    subtitle: 'El LARP fundacional de internet (2000): predijo guerra civil en EE. UU. en 2008 y guerra nuclear en 2015… todo falló.',
+    status: 'desmentida',
+    category: 'Internet Lore & 4chan',
+    originYear: 2000,
+    originSourceId: '4chan-x-pol',
+    originPlace: 'Foros Time Travel Institute / Art Bell BBS',
+    deadline: '2015-12-31',
+    featured: false,
+    criteria: {
+      primaryDocs: 0,
+      independentCorroboration: 0,
+      falsifiability: 3,
+      empiricalConsistency: 0,
+      sourceTrackRecord: 1
+    },
+    communityYes: 240,
+    communityNo: 1090,
+    summary:
+      'Entre noviembre de 2000 y marzo de 2001 un usuario anónimo llamado John Titor aseguró ser un soldado estadounidense de 2036 enviado al pasado a recuperar un ordenador IBM 5100. Sus manuales técnicos ficticios cautivaron a internet durante dos décadas, pero todas sus predicciones falsables (guerra civil en 2004–2008, fin de los Juegos Olímpicos tras Atenas 2004 y tercera guerra mundial nuclear en 2015) fracasaron por completo.',
+    whatWasTrue: [
+      'El ordenador IBM 5100 poseía realmente funciones de emulación poco conocidas (ya publicadas por ingenieros de IBM antes de 2000) y el relato inspiró obras de culto como Steins;Gate.'
+    ],
+    whatWasFalse: [
+      'Ni hubo guerra civil en 2008, ni desaparecieron los Juegos Olímpicos, ni estalló una guerra nuclear en 2015; investigaciones independientes vincularon la autoría a un proyecto de ficción en Florida.'
+    ],
+    timeline: [
+      { year: 'Nov 2000', label: 'Primeros mensajes de «TimeTravel_0» / John Titor con diagramas de su máquina.', type: 'origen' },
+      { year: '2008', label: 'Falla su predicción de guerra civil estadounidense y cancelación olímpica en Pekín.', type: 'evidencia' },
+      { year: '2015', label: 'Vence sin cumplirse la supuesta guerra nuclear global; consolidado como LARP clásico.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — John Titor', url: 'https://es.wikipedia.org/wiki/John_Titor' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-030',
+    title: 'HAARP como arma climática y generador de terremotos',
+    subtitle: 'La estación de radiofrecuencia en Alaska existe y hace jornadas abiertas, pero no puede mover placas tectónicas ni crear huracanes.',
+    status: 'desmentida',
+    category: 'Salud y Ciencia',
+    originYear: 1993,
+    originSourceId: 'profecias-virales',
+    originPlace: 'Gakona, Alaska (Universidad de Alaska Fairbanks)',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 2,
+      independentCorroboration: 1,
+      falsifiability: 4,
+      empiricalConsistency: 0,
+      sourceTrackRecord: 2
+    },
+    communityYes: 540,
+    communityNo: 860,
+    summary:
+      'Construido en 1993 para estudiar la ionosfera con ondas de radio de alta frecuencia y transferido en 2015 a la Universidad de Alaska Fairbanks, HAARP protagoniza desde los años 90 acusaciones virales tras cada gran terremoto, DANA o huracán. Sin embargo, las ondas de HAARP actúan en la alta ionosfera (80–300 km), no interactúan con la troposfera donde se forma el clima y su energía es insignificante frente a fenómenos meteorológicos o sísmicos.',
+    whatWasTrue: [
+      'La instalación de antenas en Gakona existe realmente, fue financiada inicialmente por la Fuerza Aérea y la Marina de EE. UU. y realiza experimentos de calentamiento localizado de la ionosfera.'
+    ],
+    whatWasFalse: [
+      'Es físicamente imposible que HAARP provoque terremotos, dirija huracanes o controle mentes; además celebra visitas públicas anuales y publica sus campañas de transmisión.'
+    ],
+    timeline: [
+      { year: '1993', label: 'Inicio de construcción de las antenas ionosféricas en Gakona, Alaska.', type: 'origen' },
+      { year: '2015', label: 'Transferencia de la gestión científica a la Universidad de Alaska Fairbanks.', type: 'evidencia' },
+      { year: '2020–2026', label: 'Verificadores internacionales y geofísicos desmienten reiteradamente su vínculo con terremotos y tormentas.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Universidad de Alaska Fairbanks — FAQ oficial de HAARP', url: 'https://haarp.gi.alaska.edu/faq' },
+      { label: 'Wikipedia — HAARP', url: 'https://es.wikipedia.org/wiki/High_Frequency_Active_Auroral_Research_Program' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

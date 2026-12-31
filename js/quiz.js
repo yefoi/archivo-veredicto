@@ -24,10 +24,19 @@ const QUIZ_POOL_IDS = [
   'EXP-007', // Stargate — base real
   'EXP-008', // Phoebus Cartel — base real
   'EXP-009', // ECHELON — base real
+  'EXP-019', // COINTELPRO — real
+  'EXP-020', // Operación Gladio — real
+  'EXP-021', // Operación Mockingbird — real
+  'EXP-022', // Lobby azucarero 1967 — base real
+  'EXP-023', // Área 51 — base real
+  'EXP-024', // Teoría del Internet Muerto — base real parcial
   'EXP-013', // 4chan Trantaloids — humo
   'EXP-016', // Alien 4chan 2017 — humo
   'EXP-017', // Blue Beam — humo
-  'EXP-018'  // Fin del mundo 2012 — humo
+  'EXP-018', // Fin del mundo 2012 — humo
+  'EXP-028', // Objeto interestelar nave nodriza — humo
+  'EXP-029', // John Titor — humo/LARP
+  'EXP-030'  // HAARP arma climática — humo
 ];
 
 const EPOCH_MS = Date.UTC(2026, 11, 1); // 1 dic 2026 -> Edición #001
