@@ -87,7 +87,7 @@
   height: 28px;
   background: #07090b;
   border-bottom: 1px solid #22262c;
-  padding-left: 84px;
+  padding-left: 114px;
 }
 
 [data-theme="terminal"] .wire-bar__tag {
@@ -113,7 +113,7 @@
   top: 0;
   left: 0;
   bottom: 0;
-  width: 84px;
+  width: 114px;
   z-index: 45;
   background: #111418;
   border-bottom: none;
@@ -176,17 +176,17 @@
 [data-theme="terminal"] .nav-tab {
   width: 100%;
   text-align: left;
-  padding: 8px 6px;
-  font-size: 0.68rem;
+  padding: 8px 8px;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: #9ba5b0;
   border: none;
   border-left: 2px solid transparent;
   border-radius: 0;
   background: transparent;
   white-space: normal;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 [data-theme="terminal"] .nav-tab:hover {
@@ -236,8 +236,8 @@
 
 [data-theme="terminal"] main.container {
   max-width: none;
-  width: calc(100% - 84px);
-  margin-left: 84px;
+  width: calc(100% - 114px);
+  margin-left: 114px;
   padding: 0;
 }
 
@@ -692,7 +692,7 @@
 /* Newsletter & Footer aligned with left rail */
 [data-theme="terminal"] .newsletter-band,
 [data-theme="terminal"] .site-footer {
-  margin-left: 84px;
+  margin-left: 114px;
   background: #0a0c0e;
   border-top: 1px solid #22262c;
 }
