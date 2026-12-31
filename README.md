@@ -15,10 +15,13 @@
   - **Termómetro Comunitario (0–100 %):** votación interactiva guardada en `localStorage`.
 - **Matriz interactiva Evidencia vs. Hype (SVG):** gráfico de dispersión en 4 cuadrantes con tooltips dinámicos y acceso directo a cada expediente.
 - **Ranking de Fuentes y «Profetas» (*Track Record*):** mide la tasa histórica verificada de aciertos frente a fallos de cada tipo de fuente (archivos FOIA, prensa, hilos de 4chan, analistas virales, profecías).
-- **Generador de Tarjetas Compartibles PNG (1200×630):** exporta cualquier expediente en formato visual listo para X, Reddit o Telegram usando `<canvas>`.
+- **Cinta de última hora (*Classified Wire Ticker*) y Spotlight con cuenta atrás en vivo** (días, horas, minutos y segundos) para las predicciones activas con botón de **Expediente aleatorio**.
+- **Reto viral «¿Real o Humo?»:** 6 rondas rápidas con sellos animados, racha de aciertos, resultado copiable estilo *Wordle* (`🟩🟩🟥🟩🟩🟩`) y diploma PNG descargable.
+- **Voto rápido en 1 clic desde cada tarjeta** + enlace directo a X y WhatsApp.
+- **Generador de Tarjetas Virales PNG en 2 formatos:** Horizontal `1200×630` (X / Reddit) y Vertical `1080×1920` (TikTok / Instagram Stories / Reels) usando `<canvas>`.
 - **Notas de la Comunidad con fuente obligatoria** y **formulario para proponer nuevos expedientes** (persistidos localmente).
 - **Calculadora interactiva de Metodología** para puntuar cualquier rumor nuevo con la rúbrica de 100 puntos.
-- **Estética editorial en dos temas:** *Modo Papel* (claro) y *Modo Microfilm* (oscuro), 100 % Vanilla HTML, CSS y ES Modules sin dependencias de compilación.
+- **Estética editorial de alto contraste en dos temas:** *Modo Papel* (claro) y *Modo Microfilm* (oscuro), 100 % Vanilla HTML, CSS y ES Modules sin dependencias de compilación.
 
 ## Estructura del proyecto
 

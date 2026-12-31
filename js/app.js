@@ -1,5 +1,5 @@
 /**
- * Archivo Veredicto — Controlador principal de la aplicación
+ * Archivo Veredicto — Controlador principal (versión dinámica & viral)
  */
 
 import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js';
@@ -25,10 +25,13 @@ import {
   saveSubscribedEmail
 } from './storage.js';
 import { renderMatrixChart } from './matrix.js';
-import { drawShareCard, downloadShareCard } from './shareCard.js';
+import { drawShareCard, downloadShareCard, buildSocialShareLinks } from './shareCard.js';
+import { createQuizController } from './quiz.js';
+
+const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015'];
 
 const state = {
-  view: 'directorio', // directorio | matriz | fuentes | metodologia
+  view: 'directorio', // directorio | reto | matriz | fuentes | metodologia
   search: '',
   status: 'all',
   category: 'all',
@@ -36,13 +39,19 @@ const state = {
   votes: getVotes(),
   customNotes: getCustomNotes(),
   customDossiers: getCustomDossiers(),
-  activeDossierId: null
+  activeDossierId: null,
+  shareFormat: 'landscape', // landscape | story
+  spotlightIdx: 0
 };
 
 const els = {
+  wireTrack: document.getElementById('wire-track'),
   ledgerTotal: document.getElementById('ledger-total'),
   ledgerConfirmed: document.getElementById('ledger-confirmed'),
   ledgerPending: document.getElementById('ledger-pending'),
+  spotlightCard: document.getElementById('spotlight-card'),
+  heroQuizBtn: document.getElementById('hero-quiz-btn'),
+  heroRandomBtn: document.getElementById('hero-random-btn'),
   searchInput: document.getElementById('search-input'),
   categorySelect: document.getElementById('category-select'),
   sortSelect: document.getElementById('sort-select'),
@@ -50,12 +59,14 @@ const els = {
   resultsCount: document.getElementById('results-count'),
   resetFiltersBtn: document.getElementById('reset-filters-btn'),
   dossierGrid: document.getElementById('dossier-grid'),
+  quizContainer: document.getElementById('quiz-container'),
   matrixContainer: document.getElementById('matrix-container'),
   gapsHighlights: document.getElementById('gaps-highlights'),
   sourcesList: document.getElementById('sources-list'),
   navTabs: document.querySelectorAll('.nav-tab'),
   views: {
     directorio: document.getElementById('view-directorio'),
+    reto: document.getElementById('view-reto'),
     matriz: document.getElementById('view-matriz'),
     fuentes: document.getElementById('view-fuentes'),
     metodologia: document.getElementById('view-metodologia')
@@ -75,6 +86,9 @@ const els = {
   calcTotal: document.getElementById('calc-total'),
   calcVerdict: document.getElementById('calc-verdict')
 };
+
+let quizController = null;
+let countdownTimer = null;
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -132,9 +146,175 @@ function applyTheme(theme) {
 }
 
 function initTheme() {
-  const saved = getSavedTheme();
-  const initial = saved || 'light';
-  applyTheme(initial);
+  applyTheme(getSavedTheme() || 'light');
+}
+
+/* --------------------------------------------------------------------------
+   Kinetic Classified Wire Ticker
+   -------------------------------------------------------------------------- */
+
+function renderWireTicker() {
+  if (!els.wireTrack) return;
+  const featured = getAllDossiers().slice(0, 10);
+  const buildChunk = () =>
+    featured
+      .map((d) => {
+        const ev = computeEvidenceScore(d.criteria);
+        const comm = computeCommunityScore(d, state.votes[d.id]).percent;
+        const st = STATUS_META[d.status].shortLabel.toUpperCase();
+        return `
+          <button type="button" class="wire-item" data-wire-id="${escapeHtml(d.id)}">
+            <span class="wire-item__code">${escapeHtml(d.id)}</span>
+            <span>${escapeHtml(d.title)}</span>
+            <span>[${st} · EV ${ev}% / HYPE ${comm}%]</span>
+            <span class="wire-item__sep">///</span>
+          </button>
+        `;
+      })
+      .join('');
+
+  // Duplicate twice for seamless infinite CSS loop
+  els.wireTrack.innerHTML = buildChunk() + buildChunk();
+  els.wireTrack.querySelectorAll('[data-wire-id]').forEach((btn) => {
+    btn.addEventListener('click', () => openDossierDrawer(btn.dataset.wireId));
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Viral Spotlight Card + Live Ticking Countdown in Hero
+   -------------------------------------------------------------------------- */
+
+function updateCountdownParts(deadlineIso) {
+  const numD = document.getElementById('cd-days');
+  const numH = document.getElementById('cd-hours');
+  const numM = document.getElementById('cd-mins');
+  const numS = document.getElementById('cd-secs');
+  if (!numD || !deadlineIso) return;
+
+  const target = new Date(`${deadlineIso}T23:59:59Z`).getTime();
+  const diff = Math.max(0, target - Date.now());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+
+  numD.textContent = String(days).padStart(2, '0');
+  numH.textContent = String(hours).padStart(2, '0');
+  numM.textContent = String(mins).padStart(2, '0');
+  numS.textContent = String(secs).padStart(2, '0');
+}
+
+function renderSpotlight() {
+  if (!els.spotlightCard) return;
+  const spotId = SPOTLIGHT_IDS[state.spotlightIdx % SPOTLIGHT_IDS.length];
+  const d = getDossierById(spotId) || getAllDossiers()[0];
+  if (!d) return;
+
+  const ev = computeEvidenceScore(d.criteria);
+  const userVote = state.votes[d.id] || null;
+  const comm = computeCommunityScore(d, userVote);
+  const gap = computeGap(ev, comm.percent);
+  const status = STATUS_META[d.status];
+  const social = buildSocialShareLinks(d, userVote);
+
+  els.spotlightCard.innerHTML = `
+    <div class="spotlight__top">
+      <span class="spotlight__kicker">EXPEDIENTE VIRAL EN SEGUIMIENTO · ${escapeHtml(d.id)}</span>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="stamp stamp--${escapeHtml(d.status)}">${escapeHtml(status.shortLabel)}</span>
+        <button type="button" class="btn btn--subtle btn--sm" id="spot-next-btn" title="Ver otra predicción activa">
+          Otro ↻
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="spotlight__title">${escapeHtml(d.title)}</h2>
+      <p class="spotlight__sub">${escapeHtml(d.subtitle)}</p>
+    </div>
+
+    ${
+      d.deadline
+        ? `
+      <div class="countdown" aria-label="Cuenta atrás hasta fecha de revisión">
+        <div class="countdown__unit">
+          <span class="countdown__num" id="cd-days">--</span>
+          <span class="countdown__lbl">Días</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__num" id="cd-hours">--</span>
+          <span class="countdown__lbl">Horas</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__num" id="cd-mins">--</span>
+          <span class="countdown__lbl">Min</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__num" id="cd-secs">--</span>
+          <span class="countdown__lbl">Seg</span>
+        </div>
+      </div>
+    `
+        : ''
+    }
+
+    <div class="duel-strip">
+      <div>
+        <div class="duel-side__label">Evidencia real</div>
+        <div class="duel-side__val duel-side__val--ev">${ev}%</div>
+      </div>
+      <span class="duel-vs">${gap > 0 ? `+${gap} HYPE` : `${gap} PTS`}</span>
+      <div style="text-align: right;">
+        <div class="duel-side__label">Comunidad (${comm.total})</div>
+        <div class="duel-side__val duel-side__val--hype">${comm.percent}%</div>
+      </div>
+    </div>
+
+    <div class="spotlight__actions">
+      <button type="button" class="qv-btn ${userVote === 'yes' ? 'is-voted-yes' : ''}" data-spot-vote="yes" style="flex: 1;">
+        ✓ Ocurrirá (${comm.yes})
+      </button>
+      <button type="button" class="qv-btn ${userVote === 'no' ? 'is-voted-no' : ''}" data-spot-vote="no" style="flex: 1;">
+        ✕ Humo (${comm.no})
+      </button>
+      <button type="button" class="btn btn--primary btn--sm" id="spot-open-btn">
+        Abrir ficha →
+      </button>
+      <a class="btn btn--sm" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" title="Compartir en X">
+        X ↗
+      </a>
+    </div>
+  `;
+
+  clearInterval(countdownTimer);
+  if (d.deadline) {
+    updateCountdownParts(d.deadline);
+    countdownTimer = setInterval(() => updateCountdownParts(d.deadline), 1000);
+  }
+
+  document.getElementById('spot-next-btn').addEventListener('click', () => {
+    state.spotlightIdx = (state.spotlightIdx + 1) % SPOTLIGHT_IDS.length;
+    renderSpotlight();
+  });
+
+  document.getElementById('spot-open-btn').addEventListener('click', () => openDossierDrawer(d.id));
+
+  els.spotlightCard.querySelectorAll('[data-spot-vote]').forEach((btn) => {
+    btn.addEventListener('click', () => castVote(d.id, btn.dataset.spotVote));
+  });
+}
+
+function castVote(dossierId, stance) {
+  state.votes = setVote(dossierId, stance);
+  renderSpotlight();
+  renderDirectory();
+  renderWireTicker();
+  if (state.view === 'matriz') renderMatrixView();
+  if (state.activeDossierId === dossierId) {
+    const d = getDossierById(dossierId);
+    if (d) renderDrawerContent(d);
+  }
+  showToast(state.votes[dossierId] ? 'Voto registrado en el termómetro comunitario' : 'Voto retirado');
 }
 
 /* --------------------------------------------------------------------------
@@ -238,7 +418,7 @@ function getFilteredDossiers() {
 }
 
 /* --------------------------------------------------------------------------
-   View 1: Directory Cards
+   View 1: Directory Cards with 1-Click Quick Vote & Share
    -------------------------------------------------------------------------- */
 
 function renderDirectory() {
@@ -262,19 +442,22 @@ function renderDirectory() {
   }
 
   els.dossierGrid.innerHTML = list
-    .map((d) => {
+    .map((d, idx) => {
       const ev = computeEvidenceScore(d.criteria);
-      const comm = computeCommunityScore(d, state.votes[d.id]);
+      const userVote = state.votes[d.id] || null;
+      const comm = computeCommunityScore(d, userVote);
       const gap = computeGap(ev, comm.percent);
       const status = STATUS_META[d.status] || STATUS_META.abierto;
       const deadline = formatDeadlineInfo(d.deadline);
       const gapClass = gap >= 25 ? 'gap-tag gap-tag--high' : 'gap-tag';
       const gapLabel = gap > 0 ? `+${gap} pts hype` : `${gap} pts brecha`;
+      const delay = Math.min(idx * 25, 240);
 
       return `
         <article
           class="dossier-card"
           data-id="${escapeHtml(d.id)}"
+          style="animation-delay: ${delay}ms;"
           tabindex="0"
           role="button"
           aria-label="Abrir expediente ${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
@@ -293,7 +476,7 @@ function renderDirectory() {
             <div>
               <div class="meter__row">
                 <span class="meter__label">Índice de evidencia</span>
-                <span class="meter__value">${ev}%</span>
+                <span class="meter__value" style="color: var(--meter-evidence);">${ev}%</span>
               </div>
               <div class="meter__track">
                 <div class="meter__fill meter__fill--evidence" style="width: ${ev}%"></div>
@@ -303,12 +486,39 @@ function renderDirectory() {
             <div>
               <div class="meter__row">
                 <span class="meter__label">Termómetro comunidad (${comm.total})</span>
-                <span class="meter__value">${comm.percent}%</span>
+                <span class="meter__value" style="color: var(--meter-community);">${comm.percent}%</span>
               </div>
               <div class="meter__track">
                 <div class="meter__fill meter__fill--community" style="width: ${comm.percent}%"></div>
               </div>
             </div>
+          </div>
+
+          <div class="quick-vote">
+            <button
+              type="button"
+              class="qv-btn ${userVote === 'yes' ? 'is-voted-yes' : ''}"
+              data-qv-id="${escapeHtml(d.id)}"
+              data-qv-stance="yes"
+            >
+              ✓ ${d.status === 'en_curso' ? 'Ocurrirá' : 'Creo'} (${comm.yes})
+            </button>
+            <button
+              type="button"
+              class="qv-btn ${userVote === 'no' ? 'is-voted-no' : ''}"
+              data-qv-id="${escapeHtml(d.id)}"
+              data-qv-stance="no"
+            >
+              ✕ Humo (${comm.no})
+            </button>
+            <button
+              type="button"
+              class="qv-share"
+              data-qs-id="${escapeHtml(d.id)}"
+              title="Abrir tarjeta viral para compartir"
+            >
+              Tarjeta ↗
+            </button>
           </div>
 
           <div class="dossier-card__footer">
@@ -328,10 +538,24 @@ function renderDirectory() {
     const id = card.dataset.id;
     card.addEventListener('click', () => openDossierDrawer(id));
     card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         openDossierDrawer(id);
       }
+    });
+  });
+
+  els.dossierGrid.querySelectorAll('[data-qv-id]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      castVote(btn.dataset.qvId, btn.dataset.qvStance);
+    });
+  });
+
+  els.dossierGrid.querySelectorAll('[data-qs-id]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDossierDrawer(btn.dataset.qsId, { scrollToShare: true });
     });
   });
 }
@@ -505,13 +729,7 @@ function initMethodologyCalculator() {
           <span>${escapeHtml(c.label)}</span>
           <span class="criteria-item__pts" id="calc-val-${c.key}">${values[c.key]} / ${c.max}</span>
         </div>
-        <input
-          type="range"
-          min="0"
-          max="${c.max}"
-          value="${values[c.key]}"
-          data-criteria="${c.key}"
-        />
+        <input type="range" min="0" max="${c.max}" value="${values[c.key]}" data-criteria="${c.key}" />
         <span style="font-weight: 400; font-size: 0.78rem; color: var(--ink-muted);">${escapeHtml(c.help)}</span>
       </label>
     `
@@ -531,10 +749,10 @@ function initMethodologyCalculator() {
 }
 
 /* --------------------------------------------------------------------------
-   Dossier Detail Drawer + Voting + Notes + Share Card Export
+   Dossier Detail Drawer + Dual-Format Viral Share Kit
    -------------------------------------------------------------------------- */
 
-function openDossierDrawer(dossierId) {
+function openDossierDrawer(dossierId, opts = {}) {
   const dossier = getDossierById(dossierId);
   if (!dossier) return;
   state.activeDossierId = dossierId;
@@ -547,6 +765,15 @@ function openDossierDrawer(dossierId) {
   els.drawerBackdrop.classList.add('is-open');
   els.drawerBackdrop.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+
+  if (opts.scrollToShare) {
+    requestAnimationFrame(() => {
+      const shareSection = document.getElementById('drawer-share-section');
+      if (shareSection) shareSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  } else {
+    els.drawerContent.scrollTop = 0;
+  }
 }
 
 function closeDossierDrawer() {
@@ -568,16 +795,17 @@ function renderDrawerContent(dossier) {
   const deadline = formatDeadlineInfo(dossier.deadline);
   const quadrant = getQuadrantLabel(ev, comm.percent);
   const allNotes = [...(state.customNotes[dossier.id] || []), ...(dossier.communityNotes || [])];
+  const social = buildSocialShareLinks(dossier, userVote);
 
   els.drawerContent.innerHTML = `
     <div class="drawer__header">
       <div style="display: flex; align-items: center; gap: 10px;">
         <span class="dossier-code">${escapeHtml(dossier.id)}</span>
-        <span class="stamp stamp--${escapeHtml(dossier.status)}">${escapeHtml(status.label)}</span>
+        <span class="stamp stamp--${escapeHtml(dossier.status)} stamp--slam">${escapeHtml(status.label)}</span>
       </div>
       <div style="display: flex; gap: 8px;">
-        <button type="button" class="btn btn--subtle" id="copy-link-btn">Copiar enlace</button>
-        <button type="button" class="btn" id="close-drawer-btn" aria-label="Cerrar expediente">Cerrar ✕</button>
+        <button type="button" class="btn btn--subtle btn--sm" id="copy-link-btn">Copiar enlace</button>
+        <button type="button" class="btn btn--sm" id="close-drawer-btn" aria-label="Cerrar expediente">Cerrar ✕</button>
       </div>
     </div>
 
@@ -634,7 +862,7 @@ function renderDrawerContent(dossier) {
       <!-- Summary -->
       <div class="detail-block">
         <h3 class="detail-block__title">Resumen del expediente</h3>
-        <p style="margin: 0; font-size: 0.94rem; color: var(--ink-primary);">${escapeHtml(dossier.summary)}</p>
+        <p style="margin: 0; font-size: 0.94rem;">${escapeHtml(dossier.summary)}</p>
       </div>
 
       <!-- What was true vs false -->
@@ -710,6 +938,44 @@ function renderDrawerContent(dossier) {
         </ol>
       </div>
 
+      <!-- Viral Share Kit (Horizontal X/Reddit + Vertical 9:16 Stories/TikTok) -->
+      <div class="detail-block" id="drawer-share-section">
+        <h3 class="detail-block__title">Kit viral para compartir (X, Reddit, TikTok & Stories)</h3>
+        <div class="share-format-tabs">
+          <button
+            type="button"
+            class="status-pill"
+            data-share-fmt="landscape"
+            aria-pressed="${state.shareFormat === 'landscape'}"
+          >
+            Horizontal 16:9 (X / Reddit)
+          </button>
+          <button
+            type="button"
+            class="status-pill"
+            data-share-fmt="story"
+            aria-pressed="${state.shareFormat === 'story'}"
+          >
+            Vertical 9:16 (Stories / TikTok / Reels)
+          </button>
+        </div>
+
+        <div class="share-canvas-wrap">
+          <canvas id="share-card-canvas" class="share-canvas-preview" aria-label="Vista previa de tarjeta viral"></canvas>
+        </div>
+
+        <div class="share-actions-row">
+          <button type="button" class="btn btn--accent" id="download-card-btn">Descargar PNG</button>
+          <a class="btn" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+            Publicar en X ↗
+          </a>
+          <a class="btn" href="${social.waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+            WhatsApp ↗
+          </a>
+          <button type="button" class="btn btn--subtle" id="copy-summary-btn">Copiar texto viral</button>
+        </div>
+      </div>
+
       <!-- Primary Sources & Books -->
       <div class="detail-block">
         <h3 class="detail-block__title">Fuentes y lecturas de referencia</h3>
@@ -741,13 +1007,6 @@ function renderDrawerContent(dossier) {
         `
             : ''
         }
-      </div>
-
-      <!-- Shareable Verdict Card -->
-      <div class="detail-block">
-        <h3 class="detail-block__title">Tarjeta compartible (formato redes 1200×630)</h3>
-        <canvas id="share-card-canvas" class="share-canvas-preview" aria-label="Vista previa de tarjeta compartible"></canvas>
-        <button type="button" class="btn btn--primary" id="download-card-btn">Descargar tarjeta PNG</button>
       </div>
 
       <!-- Structured Community Notes -->
@@ -814,13 +1073,11 @@ function renderDrawerContent(dossier) {
     </div>
   `;
 
-  // Render canvas card
   const canvas = document.getElementById('share-card-canvas');
   if (canvas) {
-    drawShareCard(canvas, dossier, userVote);
+    drawShareCard(canvas, dossier, userVote, state.shareFormat);
   }
 
-  // Bind actions
   document.getElementById('close-drawer-btn').addEventListener('click', closeDossierDrawer);
 
   document.getElementById('copy-link-btn').addEventListener('click', async () => {
@@ -833,22 +1090,34 @@ function renderDrawerContent(dossier) {
     }
   });
 
+  document.getElementById('copy-summary-btn').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(social.copyText);
+      showToast('Texto viral copiado al portapapeles');
+    } catch {
+      showToast('Copiado listo');
+    }
+  });
+
+  els.drawerContent.querySelectorAll('[data-share-fmt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.shareFormat = btn.dataset.shareFmt;
+      els.drawerContent.querySelectorAll('[data-share-fmt]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.shareFmt === state.shareFormat));
+      });
+      if (canvas) drawShareCard(canvas, dossier, userVote, state.shareFormat);
+    });
+  });
+
   document.getElementById('download-card-btn').addEventListener('click', () => {
     if (canvas) {
-      downloadShareCard(canvas, dossier.id);
-      showToast(`Tarjeta ${dossier.id} descargada`);
+      downloadShareCard(canvas, `${dossier.id.toLowerCase()}-${state.shareFormat}-archivo-veredicto`);
+      showToast(`Tarjeta ${state.shareFormat === 'story' ? '9:16' : '16:9'} descargada`);
     }
   });
 
   els.drawerContent.querySelectorAll('[data-vote]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const stance = btn.dataset.vote;
-      state.votes = setVote(dossier.id, stance);
-      renderDrawerContent(dossier);
-      renderDirectory();
-      if (state.view === 'matriz') renderMatrixView();
-      showToast(state.votes[dossier.id] ? 'Tu voto quedó registrado en el termómetro' : 'Voto retirado');
-    });
+    btn.addEventListener('click', () => castVote(dossier.id, btn.dataset.vote));
   });
 
   const noteForm = document.getElementById('note-form');
@@ -946,6 +1215,7 @@ function handleProposeSubmit(e) {
   els.proposeForm.reset();
   closeProposeModal();
   renderLedger();
+  renderWireTicker();
   renderStatusPills();
   renderDirectory();
   if (state.view === 'matriz') renderMatrixView();
@@ -968,6 +1238,14 @@ function switchView(viewName) {
 
   if (viewName === 'matriz') renderMatrixView();
   if (viewName === 'fuentes') renderSourcesView();
+  if (viewName === 'reto' && quizController) quizController.render();
+}
+
+function openRandomDossier() {
+  const all = getAllDossiers();
+  const pool = all.filter((d) => d.id !== state.activeDossierId);
+  const pick = pool[Math.floor(Math.random() * pool.length)] || all[0];
+  if (pick) openDossierDrawer(pick.id);
 }
 
 function initNewsletter() {
@@ -991,6 +1269,17 @@ function bindEvents() {
   els.navTabs.forEach((tab) => {
     tab.addEventListener('click', () => switchView(tab.dataset.view));
   });
+
+  if (els.heroQuizBtn) {
+    els.heroQuizBtn.addEventListener('click', () => {
+      switchView('reto');
+      document.getElementById('view-reto').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  if (els.heroRandomBtn) {
+    els.heroRandomBtn.addEventListener('click', openRandomDossier);
+  }
 
   els.searchInput.addEventListener('input', (e) => {
     state.search = e.target.value;
@@ -1040,14 +1329,19 @@ function init() {
   initTheme();
   populateCategoryFilter();
   renderLedger();
+  renderWireTicker();
+  renderSpotlight();
   renderStatusPills();
   renderDirectory();
   renderSourcesView();
   initMethodologyCalculator();
   initNewsletter();
+  quizController = createQuizController(els.quizContainer, {
+    onOpenDossier: (id) => openDossierDrawer(id),
+    onToast: showToast
+  });
   bindEvents();
 
-  // Support direct hash navigation (#EXP-013)
   const hashId = window.location.hash.replace('#', '').trim();
   if (hashId && getDossierById(hashId)) {
     openDossierDrawer(hashId);

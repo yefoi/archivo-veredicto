@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archivo Veredicto — Directorio de teorías conspirativas, archivos desclasificados y predicciones virales</title>
+  <title>Archivo Veredicto — ¿Qué conspiraciones tenían razón y cuáles eran humo?</title>
   <meta
     name="description"
-    content="Explora qué teorías de la conspiración acabaron confirmándose documentalmente, cuáles fueron bulos y qué porcentaje real de acierto tienen los hilos virales y profetas de internet."
+    content="Directorio interactivo de teorías conspirativas, archivos desclasificados y predicciones virales. Pon a prueba tu radar en el reto ¿Real o Humo?, vota expedientes y descarga tarjetas virales."
   />
-  <meta property="og:title" content="Archivo Veredicto — Directorio de teorías, archivos y predicciones" />
+  <meta property="og:title" content="Archivo Veredicto — Evidencia documental vs. Hype viral" />
   <meta
     property="og:description"
-    content="Índice de Evidencia documental frente al Termómetro Comunitario: el archivo público para separar hechos desclasificados del hype viral."
+    content="Separamos hechos desclasificados del humo de internet. Incluye reto ¿Real o Humo?, matriz Evidencia vs. Hype y ranking de aciertos de fuentes."
   />
   <meta property="og:type" content="website" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f5f1e8'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23181613' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23181613'%3EAV%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121110'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23d9381e' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23faf7f0'%3EAV%3C/text%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles/tokens.css" />
@@ -31,15 +31,16 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Editorial Masthead -->
-    <header class="masthead">
-      <div class="masthead__top">
-        <div class="container masthead__top-inner">
-          <span>HEMEROTECA VERIFICABLE DE TEORÍAS, DESCLASIFICACIONES Y PREDICCIONES VIRALES</span>
-          <span>METODOLOGÍA ABIERTA · SIN APUESTAS REALES · TOMAR CON PINZAS Y FUENTES</span>
-        </div>
+    <!-- Kinetic Classified Wire Ticker -->
+    <div class="wire-bar" role="region" aria-label="Cinta en vivo de expedientes">
+      <span class="wire-bar__tag">EN SEGUIMIENTO</span>
+      <div class="wire-viewport">
+        <div class="wire-track" id="wire-track"></div>
       </div>
+    </div>
 
+    <!-- Sticky Masthead -->
+    <header class="masthead">
       <div class="container masthead__main">
         <a href="#top" class="brand" aria-label="Inicio de Archivo Veredicto">
           <span class="brand__seal" aria-hidden="true">AV</span>
@@ -53,6 +54,9 @@
           <button type="button" class="nav-tab" role="tab" data-view="directorio" aria-selected="true" id="tab-directorio">
             Directorio
           </button>
+          <button type="button" class="nav-tab nav-tab--quiz" role="tab" data-view="reto" aria-selected="false" id="tab-reto">
+            Reto: ¿Real o Humo?
+          </button>
           <button type="button" class="nav-tab" role="tab" data-view="matriz" aria-selected="false" id="tab-matriz">
             Matriz Evidencia vs. Hype
           </button>
@@ -65,39 +69,51 @@
         </nav>
 
         <div class="masthead__actions">
-          <button type="button" class="btn btn--subtle" id="theme-toggle">Modo Microfilm</button>
-          <button type="button" class="btn btn--primary" id="open-propose-btn">+ Proponer expediente</button>
+          <button type="button" class="btn btn--subtle btn--sm" id="theme-toggle">Modo Microfilm</button>
+          <button type="button" class="btn btn--primary btn--sm" id="open-propose-btn">+ Proponer</button>
         </div>
       </div>
     </header>
 
-    <!-- Editorial Lead -->
+    <!-- Dynamic Hero + Live Viral Spotlight -->
     <section class="hero" id="top">
       <div class="container hero__grid">
-        <div>
-          <p class="hero__eyebrow">Registro público de aciertos, bulos y cuentas atrás</p>
-          <h1 class="hero__title">¿Qué conspiraciones tenían razón y cuáles eran puro humo?</h1>
-          <p class="hero__lead">
-            Cada expediente separa el <strong>Índice de Evidencia Documental</strong> (fuentes primarias y archivos
-            desclasificados) del <strong>Termómetro Comunitario</strong>, y lleva la cuenta real de aciertos y fallos
-            de hilos virales, archivos estatales y «profetas» de internet.
-          </p>
+        <div class="hero__copy">
+          <div>
+            <p class="hero__eyebrow">Hemeroteca pública de aciertos, bulos y cuentas atrás</p>
+            <h1 class="hero__title">¿Qué conspiraciones tenían razón y cuáles eran puro humo?</h1>
+            <p class="hero__lead">
+              Compara el <strong>Índice de Evidencia Documental</strong> frente al <strong>Termómetro Comunitario</strong>,
+              vota en un clic, exporta tarjetas listas para X o Stories y comprueba si superas nuestro reto de 6 rondas.
+            </p>
+            <div class="hero__cta-row">
+              <button type="button" class="btn btn--accent" id="hero-quiz-btn">
+                Jugar reto «¿Real o Humo?» →
+              </button>
+              <button type="button" class="btn" id="hero-random-btn">
+                Expediente aleatorio ↻
+              </button>
+            </div>
+          </div>
+
+          <div class="ledger" aria-label="Resumen del archivo">
+            <div>
+              <span class="ledger__value" id="ledger-total">0</span>
+              <span class="ledger__label">Expedientes auditados</span>
+            </div>
+            <div>
+              <span class="ledger__value" id="ledger-confirmed" style="color: var(--status-confirmada);">0</span>
+              <span class="ledger__label">Confirmados con documentos</span>
+            </div>
+            <div>
+              <span class="ledger__value" id="ledger-pending" style="color: var(--status-en-curso);">0</span>
+              <span class="ledger__label">Cuentas atrás activas</span>
+            </div>
+          </div>
         </div>
 
-        <div class="ledger" aria-label="Resumen del archivo">
-          <div class="ledger__item">
-            <span class="ledger__value" id="ledger-total">0</span>
-            <span class="ledger__label">Expedientes auditados</span>
-          </div>
-          <div class="ledger__item">
-            <span class="ledger__value" id="ledger-confirmed">0</span>
-            <span class="ledger__label">Confirmados con documentos</span>
-          </div>
-          <div class="ledger__item">
-            <span class="ledger__value" id="ledger-pending">0</span>
-            <span class="ledger__label">Predicciones con fecha activa</span>
-          </div>
-        </div>
+        <!-- Live Viral Spotlight with Real-Time Countdown -->
+        <aside class="spotlight" id="spotlight-card" aria-label="Expediente viral destacado"></aside>
       </div>
     </section>
 
@@ -112,7 +128,7 @@
                 type="search"
                 id="search-input"
                 class="search-field__input"
-                placeholder="Buscar por título, código (EXP-013), 4chan, MKUltra, MJ-12, Jiang..."
+                placeholder="Buscar: EXP-013, 4chan, Trantaloids, MKUltra, MJ-12, Jiang..."
                 aria-label="Buscar expedientes"
               />
             </div>
@@ -134,13 +150,27 @@
 
         <div class="results-bar">
           <span id="results-count">Cargando expedientes...</span>
-          <button type="button" class="btn btn--subtle" id="reset-filters-btn" hidden>Limpiar filtros</button>
+          <button type="button" class="btn btn--subtle btn--sm" id="reset-filters-btn" hidden>Limpiar filtros</button>
         </div>
 
         <div class="dossier-grid" id="dossier-grid"></div>
       </section>
 
-      <!-- VIEW 2: Interactive Evidence vs Hype Matrix -->
+      <!-- VIEW 2: Viral Quiz «¿Real o Humo?» -->
+      <section class="view-section" id="view-reto" aria-labelledby="tab-reto" hidden>
+        <div class="section-header" style="max-width: 780px; margin: 0 auto 22px;">
+          <div>
+            <h2 class="section-header__title">Reto rápido: ¿Real o Humo?</h2>
+            <p class="section-header__desc">
+              6 expedientes al azar mezclando programas desclasificados reales con bulos históricos y LARPs de 4chan.
+              Al terminar obtienes tu rango, tu cuadrícula tipo Wordle y un diploma PNG para compartir.
+            </p>
+          </div>
+        </div>
+        <div id="quiz-container"></div>
+      </section>
+
+      <!-- VIEW 3: Interactive Evidence vs Hype Matrix -->
       <section class="view-section" id="view-matriz" aria-labelledby="tab-matriz" hidden>
         <div class="section-header">
           <div>
@@ -164,7 +194,7 @@
         <div class="gaps-grid" id="gaps-highlights"></div>
       </section>
 
-      <!-- VIEW 3: Sources & Prophets Track Record -->
+      <!-- VIEW 4: Sources & Prophets Track Record -->
       <section class="view-section" id="view-fuentes" aria-labelledby="tab-fuentes" hidden>
         <div class="section-header">
           <div>
@@ -180,14 +210,14 @@
         <div class="sources-list" id="sources-list"></div>
       </section>
 
-      <!-- VIEW 4: Methodology & Editorial Policy -->
+      <!-- VIEW 5: Methodology & Editorial Policy -->
       <section class="view-section" id="view-metodologia" aria-labelledby="tab-metodologia" hidden>
         <div class="section-header">
           <div>
             <h2 class="section-header__title">Metodología del Índice y Política Editorial</h2>
             <p class="section-header__desc">
-              Nadie debería fiarse de una nota opaca. El Índice de Evidencia (0–100 %) suma cinco criterios públicos de
-              20 puntos cada uno, completamente separados del voto comunitario.
+              El Índice de Evidencia (0–100 %) suma cinco criterios públicos de 20 puntos cada uno, completamente
+              separados del voto comunitario.
             </p>
           </div>
         </div>
@@ -195,8 +225,8 @@
         <div class="methodology-grid">
           <article class="method-card">
             <h3>Prueba la calculadora de evidencia</h3>
-            <p>Evalúa cualquier hilo viral o teoría que hayas leído hoy para ver qué puntuación obtendría en el archivo:</p>
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 18px; padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--rule-default); border-radius: var(--radius-sm);">
+            <p>Evalúa cualquier hilo viral o teoría que hayas leído hoy para ver qué puntuación obtendría:</p>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 18px; padding: 12px 14px; background: var(--bg-surface); border: 1.5px solid var(--rule-strong); border-radius: var(--radius-xs);">
               <span style="font-family: var(--font-mono); font-size: 1.7rem; font-weight: 700;" id="calc-total">42%</span>
               <span class="stamp stamp--abierto" id="calc-verdict">Expediente abierto</span>
             </div>
@@ -260,7 +290,7 @@
     <div class="modal-dialog">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
         <h2 id="propose-modal-title" style="font-family: var(--font-serif); margin: 0;">Proponer nuevo expediente</h2>
-        <button type="button" class="btn btn--subtle" id="close-propose-btn" aria-label="Cerrar formulario">✕</button>
+        <button type="button" class="btn btn--subtle btn--sm" id="close-propose-btn" aria-label="Cerrar formulario">✕</button>
       </div>
       <p style="font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 18px;">
         Registra una teoría histórica o una predicción viral con fecha límite para añadirla a tu directorio local.

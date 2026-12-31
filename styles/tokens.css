@@ -1,113 +1,117 @@
 /* ==========================================================================
-   Archivo Veredicto — Design Tokens & Editorial Theme System
-   Warm archival paper (light) & archival microfilm (dark)
+   Archivo Veredicto — High-Contrast Kinetic Archival Design System
+   Bold zine-editorial paper (light) & tactical microfilm (dark)
+   Zero purple-on-dark, zero neon glows, crisp print-ink shadows.
    ========================================================================== */
 
 :root {
-  /* Surfaces — Warm archival paper */
-  --bg-page: #f5f1e8;
-  --bg-surface: #fbf9f4;
+  /* Surfaces — Crisp Warm Archival Paper */
+  --bg-page: #f3eee2;
+  --bg-surface: #faf7f0;
   --bg-surface-elevated: #ffffff;
-  --bg-surface-muted: #ece6da;
-  --bg-inset: #eee8dc;
+  --bg-surface-muted: #e8e1d2;
+  --bg-ink-bar: #121110;
 
-  /* Ink / Typography */
-  --ink-primary: #181613;
-  --ink-secondary: #4a453e;
-  --ink-muted: #6f685e;
-  --ink-faint: #928a7e;
-  --ink-inverse: #faf8f3;
+  /* Ink */
+  --ink-primary: #121110;
+  --ink-secondary: #3f3b35;
+  --ink-muted: #696257;
+  --ink-faint: #8e8679;
+  --ink-inverse: #faf7f0;
 
-  /* Hairlines & rules */
-  --rule-subtle: rgba(24, 22, 19, 0.1);
-  --rule-default: rgba(24, 22, 19, 0.16);
-  --rule-strong: rgba(24, 22, 19, 0.34);
+  /* Structural Rules */
+  --rule-subtle: rgba(18, 17, 16, 0.11);
+  --rule-default: rgba(18, 17, 16, 0.22);
+  --rule-strong: #121110;
 
-  /* Brand Accent — Archival ink rust / vermilion & deep charcoal */
-  --accent: #9c3823;
-  --accent-hover: #7f2b19;
-  --accent-soft: rgba(156, 56, 35, 0.1);
+  /* Signal Accent — Editorial Vermilion */
+  --accent: #d9381e;
+  --accent-hover: #b82c15;
+  --accent-soft: rgba(217, 56, 30, 0.12);
 
-  /* Verdict Semantic Palette (restrained print-ink tones) */
-  --status-confirmada: #1a6642;
-  --status-confirmada-bg: #e4f1ea;
-  --status-parcial: #965712;
-  --status-parcial-bg: #f9eedc;
-  --status-abierto: #295578;
-  --status-abierto-bg: #e6eff6;
-  --status-en-curso: #b34227;
-  --status-en-curso-bg: #f9e9e4;
-  --status-desmentida: #8f262a;
-  --status-desmentida-bg: #f6e4e5;
+  /* High-Punch Print Verdict Palette */
+  --status-confirmada: #0f7a4a;
+  --status-confirmada-bg: #dff4e9;
+  --status-parcial: #b45309;
+  --status-parcial-bg: #fef0d6;
+  --status-abierto: #1d5d8c;
+  --status-abierto-bg: #e0eef9;
+  --status-en-curso: #d9381e;
+  --status-en-curso-bg: #fde7e3;
+  --status-desmentida: #991b1b;
+  --status-desmentida-bg: #fce2e2;
 
-  /* Evidence vs Community bar tones */
-  --meter-evidence: #1f4f46;
-  --meter-community: #b86620;
+  /* Dual Meter Tones */
+  --meter-evidence: #0f7a4a;
+  --meter-community: #d95b16;
 
   /* Typography */
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Spacing & Layout */
-  --max-width: 1240px;
+  /* Layout & Radii */
+  --max-width: 1260px;
   --radius-xs: 3px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(24, 22, 19, 0.05), 0 1px 1px rgba(24, 22, 19, 0.03);
-  --shadow-md: 0 8px 24px rgba(24, 22, 19, 0.07), 0 2px 6px rgba(24, 22, 19, 0.04);
-  --shadow-lg: 0 22px 54px rgba(24, 22, 19, 0.16), 0 4px 12px rgba(24, 22, 19, 0.06);
+  /* Crisp Print Offset Shadows */
+  --shadow-ink-sm: 2px 2px 0 rgba(18, 17, 16, 0.9);
+  --shadow-ink-md: 4px 4px 0 rgba(18, 17, 16, 0.92);
+  --shadow-ink-lg: 6px 6px 0 rgba(18, 17, 16, 0.95);
+  --shadow-modal: 0 26px 64px rgba(18, 17, 16, 0.28);
 
-  /* Transitions */
+  /* Spring Motion */
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
-  /* Surfaces — Warm microfilm charcoal (zero purple/violet) */
-  --bg-page: #141311;
-  --bg-surface: #1b1916;
-  --bg-surface-elevated: #23201c;
-  --bg-surface-muted: #26231e;
-  --bg-inset: #171512;
+  /* Tactical Microfilm Charcoal (zero purple) */
+  --bg-page: #11100e;
+  --bg-surface: #191815;
+  --bg-surface-elevated: #211f1b;
+  --bg-surface-muted: #292621;
+  --bg-ink-bar: #080807;
 
   /* Ink */
-  --ink-primary: #efeae0;
-  --ink-secondary: #beb6a8;
-  --ink-muted: #938b7d;
-  --ink-faint: #6f685c;
-  --ink-inverse: #141311;
+  --ink-primary: #f4efe4;
+  --ink-secondary: #c7bfb1;
+  --ink-muted: #978f81;
+  --ink-faint: #6e675b;
+  --ink-inverse: #11100e;
 
   /* Rules */
-  --rule-subtle: rgba(239, 234, 224, 0.08);
-  --rule-default: rgba(239, 234, 224, 0.15);
-  --rule-strong: rgba(239, 234, 224, 0.3);
+  --rule-subtle: rgba(244, 239, 228, 0.1);
+  --rule-default: rgba(244, 239, 228, 0.2);
+  --rule-strong: #f4efe4;
 
-  /* Brand Accent */
-  --accent: #d96b4d;
-  --accent-hover: #ea8063;
-  --accent-soft: rgba(217, 107, 77, 0.16);
+  /* Accent */
+  --accent: #f05438;
+  --accent-hover: #ff6e54;
+  --accent-soft: rgba(240, 84, 56, 0.18);
 
-  /* Verdict Semantic Palette (dark-tuned) */
-  --status-confirmada: #5bc28c;
-  --status-confirmada-bg: rgba(91, 194, 140, 0.14);
-  --status-parcial: #e2a44c;
-  --status-parcial-bg: rgba(226, 164, 76, 0.14);
-  --status-abierto: #7ab3dc;
-  --status-abierto-bg: rgba(122, 179, 220, 0.14);
-  --status-en-curso: #e67c5c;
-  --status-en-curso-bg: rgba(230, 124, 92, 0.16);
-  --status-desmentida: #e26d70;
-  --status-desmentida-bg: rgba(226, 109, 112, 0.15);
+  /* Verdict Palette (dark-tuned) */
+  --status-confirmada: #34d399;
+  --status-confirmada-bg: rgba(52, 211, 153, 0.15);
+  --status-parcial: #f59e0b;
+  --status-parcial-bg: rgba(245, 158, 11, 0.15);
+  --status-abierto: #60a5fa;
+  --status-abierto-bg: rgba(96, 165, 250, 0.15);
+  --status-en-curso: #f05438;
+  --status-en-curso-bg: rgba(240, 84, 56, 0.17);
+  --status-desmentida: #f87171;
+  --status-desmentida-bg: rgba(248, 113, 113, 0.16);
 
-  /* Bars */
-  --meter-evidence: #53b89a;
-  --meter-community: #e29647;
+  /* Dual Meters */
+  --meter-evidence: #34d399;
+  --meter-community: #fb923c;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+  /* Print Offset Shadows */
+  --shadow-ink-sm: 2px 2px 0 rgba(0, 0, 0, 0.85);
+  --shadow-ink-md: 4px 4px 0 rgba(0, 0, 0, 0.9);
+  --shadow-ink-lg: 6px 6px 0 rgba(0, 0, 0, 0.95);
+  --shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.72);
 }
