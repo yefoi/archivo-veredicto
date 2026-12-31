@@ -1,9 +1,9 @@
 {
-  "name": "archivo-veredicto",
-  "version": "2.0.0",
+  "name": "tinfoilradar",
+  "version": "3.7.0",
   "private": true,
   "type": "module",
-  "description": "Directorio público de teorías conspirativas, archivos desclasificados y predicciones virales con verificación multi-fuente y Jev System One.",
+  "description": "TinfoilRadar — Multi-language radar of conspiracies, declassified files & viral forecasts powered by 8 live sources + TypeSafe Jev.",
   "engines": {
     "node": ">=20.0.0"
   }

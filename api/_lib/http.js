@@ -27,7 +27,7 @@ function getAllowedOrigins() {
 
 export function resolveCorsOrigin(req) {
   const origin = String(req?.headers?.origin || '').trim();
-  if (!origin) return 'https://archivo-veredicto.vercel.app';
+  if (!origin) return 'https://tinfoilradar.vercel.app';
   const allowed = getAllowedOrigins();
   if (allowed.has(origin)) return origin;
   // Permitir despliegues preview oficiales del proyecto en Vercel
@@ -255,5 +255,5 @@ export function getSiteBaseUrl(req) {
     const proto = host.startsWith('localhost') || host.startsWith('127.0.0.1') ? 'http' : 'https';
     return `${proto}://${host}`;
   }
-  return 'https://archivo-veredicto.vercel.app';
+  return 'https://tinfoilradar.vercel.app';
 }

@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /api/admin
 Disallow: /api/cron
 
-Sitemap: https://archivo-veredicto.vercel.app/sitemap.xml
+Sitemap: https://tinfoilradar.vercel.app/sitemap.xml
