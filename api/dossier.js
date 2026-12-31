@@ -262,6 +262,10 @@ export default async function handler(req, res) {
       `<meta property="og:description" content="${escapeAttr(pageDesc)}" />`
     )
     .replace(/<meta\s+property="og:type"[\s\S]*?\/>/i, '<meta property="og:type" content="article" />')
+    .replace(/<meta\s+property="og:url"[\s\S]*?\/>\s*/gi, '')
+    .replace(/<meta\s+property="og:image(?::width|:height)?"[\s\S]*?\/>\s*/gi, '')
+    .replace(/<meta\s+name="twitter:[^"]+"[\s\S]*?\/>\s*/gi, '')
+    .replace(/<link\s+rel="canonical"[\s\S]*?\/>\s*/gi, '')
     .replace('<head>', `<head>${metaBlock}`)
     .replace(
       '</body>',
