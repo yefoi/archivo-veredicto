@@ -3,8 +3,8 @@
  * reto diario determinista, notas votables, propuestas moderadas, tarjetas IA/Fuentes y Matriz sincronizada).
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.1';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.1';
 import {
   CRITERIA_META,
   computeEvidenceScore,
@@ -12,7 +12,7 @@ import {
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js';
+} from './scoring.js?v=3.1';
 import {
   getVotes,
   setVote,
@@ -26,16 +26,16 @@ import {
   saveTheme,
   getSubscribedEmail,
   saveSubscribedEmail
-} from './storage.js';
-import { renderMatrixChart } from './matrix.js';
+} from './storage.js?v=3.1';
+import { renderMatrixChart } from './matrix.js?v=3.1';
 import {
   drawShareCard,
   drawSourceCard,
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js';
-import { createQuizController } from './quiz.js';
+} from './shareCard.js?v=3.1';
+import { createQuizController } from './quiz.js?v=3.1';
 import {
   fetchBackendHealth,
   fetchRemoteVoteCounts,
@@ -47,13 +47,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js';
+} from './api.js?v=3.1';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js';
+} from './verifier.js?v=3.1';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028'];
 

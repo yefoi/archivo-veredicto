@@ -4,10 +4,10 @@
  * detección automática de fecha límite y descarga de tarjetas virales PNG.
  */
 
-import { STATUS_META } from '../data/dossiers.js';
-import { CRITERIA_META } from './scoring.js';
-import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js';
-import { drawVerifierCard, downloadShareCard } from './shareCard.js';
+import { STATUS_META } from '../data/dossiers.js?v=3.1';
+import { CRITERIA_META } from './scoring.js?v=3.1';
+import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=3.1';
+import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=3.1';
 
 function escapeHtml(str) {
   return String(str ?? '')

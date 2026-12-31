@@ -3,9 +3,9 @@
  * Incluye expedientes, diploma del reto diario, veredictos del Verificador IA y fichas de Fuentes.
  */
 
-import { STATUS_META } from '../data/dossiers.js';
-import { computeSourceAccuracy } from '../data/sources.js';
-import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js';
+import { STATUS_META } from '../data/dossiers.js?v=3.1';
+import { computeSourceAccuracy } from '../data/sources.js?v=3.1';
+import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=3.1';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
