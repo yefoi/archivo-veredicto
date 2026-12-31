@@ -1,11 +1,12 @@
 /**
- * Archivo Veredicto — Controlador principal (v3.2 Preview Terminal Ámbar estilo CryptoPanic
- * + 30 logos ASCII turbios + Supabase completo, SEO /expediente/:id, reto diario y /admin).
+ * Archivo Veredicto — Controlador principal (v3.4 Terminal Ámbar estilo CryptoPanic
+ * + 20 mejoras interactivas: teclado J/K, atajos ?, glitch ASCII, póster PNG ASCII,
+ * interruptor Alto Hype, Radar 3 modos, Watchlist ★, leídos, URL bidireccional y densidad).
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.2';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.2';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.2';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.4';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.4';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.4';
 import {
   CRITERIA_META,
   computeEvidenceScore,
@@ -13,7 +14,7 @@ import {
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=3.2';
+} from './scoring.js?v=3.4';
 import {
   getVotes,
   setVote,
@@ -26,17 +27,25 @@ import {
   getSavedTheme,
   saveTheme,
   getSubscribedEmail,
-  saveSubscribedEmail
-} from './storage.js?v=3.2';
-import { renderMatrixChart } from './matrix.js?v=3.2';
+  saveSubscribedEmail,
+  getWatchlist,
+  toggleWatchlistItem,
+  getVisitedDossiers,
+  markDossierVisited,
+  getTerminalPrefs,
+  saveTerminalPrefs
+} from './storage.js?v=3.4';
+import { renderMatrixChart } from './matrix.js?v=3.4';
 import {
   drawShareCard,
   drawSourceCard,
+  drawAsciiPosterCard,
+  buildAsciiShareText,
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=3.2';
-import { createQuizController } from './quiz.js?v=3.2';
+} from './shareCard.js?v=3.4';
+import { createQuizController } from './quiz.js?v=3.4';
 import {
   fetchBackendHealth,
   fetchRemoteVoteCounts,
@@ -48,16 +57,19 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=3.2';
+} from './api.js?v=3.4';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=3.2';
+} from './verifier.js?v=3.4';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
+const VIEW_ORDER = ['directorio', 'reto', 'verificador', 'matriz', 'fuentes', 'metodologia'];
+
+const initialPrefs = getTerminalPrefs();
 
 const state = {
   theme: 'terminal',
@@ -66,6 +78,13 @@ const state = {
   status: 'all',
   category: 'all',
   sort: 'featured',
+  highHypeOnly: Boolean(initialPrefs.highHypeOnly),
+  watchlistOnly: Boolean(initialPrefs.watchlistOnly),
+  compactFeed: Boolean(initialPrefs.compact),
+  crtEnabled: initialPrefs.crt !== false,
+  radarMode: initialPrefs.radarMode || 'hype', // 'hype' | 'reloj' | 'real'
+  watchlist: getWatchlist(),
+  visited: getVisitedDossiers(),
   votes: getVotes(),
   remoteVoteDeltas: {},
   remotePersistedVotes: false,
@@ -76,6 +95,7 @@ const state = {
   remoteApprovedDossiers: [],
   dossierOverrides: {},
   selectedDossierId: 'EXP-013',
+  lastAnimatedAsciiId: null,
   activeDossierId: null,
   shareFormat: 'landscape',
   spotlightIdx: 0,
@@ -96,6 +116,15 @@ const els = {
   categorySelect: document.getElementById('category-select'),
   sortSelect: document.getElementById('sort-select'),
   statusPills: document.getElementById('status-pills'),
+  hypeOnlyToggle: document.getElementById('hype-only-toggle'),
+  watchlistOnlyBtn: document.getElementById('watchlist-only-btn'),
+  watchlistCount: document.getElementById('watchlist-count'),
+  densityToggleBtn: document.getElementById('density-toggle-btn'),
+  crtToggleBtn: document.getElementById('crt-toggle-btn'),
+  shortcutsBtn: document.getElementById('shortcuts-btn'),
+  shortcutsBackdrop: document.getElementById('shortcuts-backdrop'),
+  closeShortcutsBtn: document.getElementById('close-shortcuts-btn'),
+  termTelemetry: document.getElementById('term-telemetry'),
   resultsCount: document.getElementById('results-count'),
   resetFiltersBtn: document.getElementById('reset-filters-btn'),
   dossierGrid: document.getElementById('dossier-grid'),
@@ -139,6 +168,7 @@ const els = {
 let quizController = null;
 let countdownTimer = null;
 let inspectorCountdownTimer = null;
+let asciiDecryptTimer = null;
 
 function isTerminalTheme() {
   return state.theme === 'terminal';
@@ -155,6 +185,14 @@ function escapeHtml(str) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+function highlightMatch(text, query) {
+  const safe = escapeHtml(text);
+  const q = String(query || '').trim();
+  if (q.length < 2) return safe;
+  const escapedRe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return safe.replace(new RegExp(`(${escapedRe})`, 'gi'), '<mark class="term-hl">$1</mark>');
 }
 
 function safeUrl(url) {
@@ -224,8 +262,79 @@ function getCommunityStats(dossier) {
   return computeCommunityScore(dossier, state.votes[dossier.id]);
 }
 
+function getRelatedDossiers(dossier) {
+  const all = getAllDossiers().filter((d) => d.id !== dossier.id);
+  return all
+    .map((d) => {
+      let score = 0;
+      if (d.category === dossier.category) score += 3;
+      if (d.originSourceId === dossier.originSourceId) score += 2;
+      if (d.status === dossier.status) score += 1;
+      return { d, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((x) => x.d);
+}
+
 /* --------------------------------------------------------------------------
-   Backend Sync (Health + Supabase Votes + Approved Submissions + Overrides)
+   Teletype / Glitch Decrypt Animation for Creepy ASCII Sigils
+   -------------------------------------------------------------------------- */
+
+function animateAsciiDecrypt(preEl, targetArt, dossierId) {
+  if (!preEl || !targetArt) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || state.lastAnimatedAsciiId === dossierId) {
+    preEl.textContent = targetArt;
+    return;
+  }
+
+  state.lastAnimatedAsciiId = dossierId;
+  clearInterval(asciiDecryptTimer);
+
+  const noiseChars = '░▒▓#@%+=:./\\';
+  const chars = Array.from(targetArt);
+  const totalFrames = 7;
+  let frame = 0;
+
+  asciiDecryptTimer = setInterval(() => {
+    frame += 1;
+    const threshold = frame / totalFrames;
+    if (frame >= totalFrames) {
+      clearInterval(asciiDecryptTimer);
+      preEl.textContent = targetArt;
+      return;
+    }
+    const out = chars
+      .map((ch, i) => {
+        if (ch === '\n' || ch === ' ') return ch;
+        const revealPoint = ((i * 17) % 100) / 100;
+        if (revealPoint <= threshold) return ch;
+        return noiseChars[(i + frame * 3) % noiseChars.length];
+      })
+      .join('');
+    preEl.textContent = out;
+  }, 34);
+}
+
+/* --------------------------------------------------------------------------
+   Live UTC System Telemetry Clock
+   -------------------------------------------------------------------------- */
+
+function startTelemetryClock() {
+  function tick() {
+    if (!els.termTelemetry) return;
+    const now = new Date();
+    const utc = now.toISOString().slice(11, 19);
+    const supaOk = state.backendHealth?.data?.engines?.supabase ? 'SB:OK' : 'LOCAL';
+    els.termTelemetry.innerHTML = `<span style="color:#22c55e;">●</span> ${supaOk}<br />UTC ${utc}`;
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* --------------------------------------------------------------------------
+   Backend Sync
    -------------------------------------------------------------------------- */
 
 async function hydrateBackend() {
@@ -275,7 +384,7 @@ async function hydrateBackend() {
     renderWireTicker();
     if (isTerminalSplitDesktop()) {
       const sel = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
-      if (sel) renderTerminalInspector(sel);
+      if (sel) renderTerminalInspector(sel, { skipScrollTop: true });
     }
     if (state.view === 'matriz') renderMatrixView();
     if (state.activeDossierId) {
@@ -287,13 +396,42 @@ async function hydrateBackend() {
   const pendingInitial = detectInitialDossierId();
   if (pendingInitial && !state.activeDossierId) {
     const found = getDossierById(pendingInitial);
-    if (found) openDossier(found.id);
+    if (found) openDossier(found.id, { pushHistory: false });
   }
 }
 
 /* --------------------------------------------------------------------------
-   Theme Handling (Terminal Ámbar <-> Papel <-> Microfilm)
+   Theme, CRT & Terminal Command Controls
    -------------------------------------------------------------------------- */
+
+function applyCrtState() {
+  document.documentElement.setAttribute('data-crt', state.crtEnabled ? 'on' : 'off');
+  if (els.crtToggleBtn) {
+    els.crtToggleBtn.setAttribute('aria-pressed', String(state.crtEnabled));
+  }
+}
+
+function applyDensityState() {
+  if (els.dossierGrid) {
+    els.dossierGrid.classList.toggle('term-feed--compact', state.compactFeed);
+  }
+  if (els.densityToggleBtn) {
+    els.densityToggleBtn.setAttribute('aria-pressed', String(state.compactFeed));
+    els.densityToggleBtn.textContent = state.compactFeed ? 'Extendido' : 'Compacto';
+  }
+}
+
+function syncToolbarControls() {
+  if (els.hypeOnlyToggle) els.hypeOnlyToggle.checked = state.highHypeOnly;
+  if (els.watchlistOnlyBtn) {
+    els.watchlistOnlyBtn.setAttribute('aria-pressed', String(state.watchlistOnly));
+  }
+  if (els.watchlistCount) {
+    els.watchlistCount.textContent = String(state.watchlist.length);
+  }
+  applyDensityState();
+  applyCrtState();
+}
 
 function applyTheme(theme) {
   const valid = THEME_CYCLE.includes(theme) ? theme : 'terminal';
@@ -307,6 +445,7 @@ function applyTheme(theme) {
     els.themeToggle.setAttribute('aria-label', `Cambiar tema a ${nextLabel}`);
   }
 
+  syncToolbarControls();
   renderDirectory();
   renderTermRadar();
   if (isTerminalSplitDesktop()) {
@@ -355,7 +494,7 @@ function renderWireTicker() {
 }
 
 /* --------------------------------------------------------------------------
-   Viral Spotlight Card + Live Ticking Countdown in Hero (Papel / Microfilm)
+   Countdown Utility & Hero Spotlight (Papel / Microfilm)
    -------------------------------------------------------------------------- */
 
 function updateCountdownInside(rootEl, deadlineIso) {
@@ -440,12 +579,8 @@ function renderSpotlight() {
       <button type="button" class="qv-btn ${userVote === 'no' ? 'is-voted-no' : ''}" data-spot-vote="no" style="flex: 1;">
         ✕ Humo (${comm.no})
       </button>
-      <button type="button" class="btn btn--primary btn--sm" id="spot-open-btn">
-        Abrir ficha →
-      </button>
-      <a class="btn btn--sm" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" title="Compartir en X">
-        X ↗
-      </a>
+      <button type="button" class="btn btn--primary btn--sm" id="spot-open-btn">Abrir ficha →</button>
+      <a class="btn btn--sm" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" title="Compartir en X">X ↗</a>
     </div>
   `;
 
@@ -475,7 +610,7 @@ function rerenderVoteDependentViews(dossierId) {
   if (state.view === 'matriz') renderMatrixView();
   if (isTerminalSplitDesktop() && state.selectedDossierId === dossierId) {
     const sel = getDossierById(dossierId);
-    if (sel) renderTerminalInspector(sel);
+    if (sel) renderTerminalInspector(sel, { skipScrollTop: true });
   }
   if (state.activeDossierId === dossierId) {
     const d = getDossierById(dossierId);
@@ -518,8 +653,25 @@ async function castVote(dossierId, stance) {
   }
 }
 
+function handleToggleWatchlist(dossierId) {
+  state.watchlist = toggleWatchlistItem(dossierId);
+  const isNow = state.watchlist.includes(dossierId);
+  syncToolbarControls();
+  renderDirectory();
+  renderTermRadar();
+  if (isTerminalSplitDesktop() && state.selectedDossierId === dossierId) {
+    const d = getDossierById(dossierId);
+    if (d) renderTerminalInspector(d, { skipScrollTop: true });
+  }
+  if (state.activeDossierId === dossierId) {
+    const d = getDossierById(dossierId);
+    if (d) renderDossierDetailInto(els.drawerContent, d, { isInline: false });
+  }
+  showToast(isNow ? `★ ${dossierId} guardado en Watchlist` : `${dossierId} retirado de Watchlist`);
+}
+
 /* --------------------------------------------------------------------------
-   Ledger, Filters & Far-Right Radar Watchlist (CryptoPanic Style)
+   Ledger, Filters & Far-Right Radar Watchlist (3 Modes: HYPE | RELOJ | REAL)
    -------------------------------------------------------------------------- */
 
 function renderLedger() {
@@ -538,42 +690,71 @@ function renderTermRadar() {
   const confirmed = all.filter((d) => d.status === 'confirmada').length;
   const pending = all.filter((d) => d.status === 'en_curso').length;
 
-  const ranked = all
-    .map((d) => {
-      const ev = computeEvidenceScore(d.criteria);
-      const comm = getCommunityStats(d);
-      const gap = computeGap(ev, comm.percent);
-      const priority = d.status === 'en_curso' ? 1000 + gap : gap;
-      return { d, ev, comm, gap, priority };
-    })
-    .sort((a, b) => b.priority - a.priority)
-    .slice(0, 14);
+  let ranked = all.map((d) => {
+    const ev = computeEvidenceScore(d.criteria);
+    const comm = getCommunityStats(d);
+    const gap = computeGap(ev, comm.percent);
+    const dl = formatDeadlineInfo(d.deadline);
+    return { d, ev, comm, gap, dl };
+  });
+
+  if (state.radarMode === 'reloj') {
+    ranked = ranked
+      .filter((x) => x.d.deadline)
+      .sort((a, b) => new Date(a.d.deadline).getTime() - new Date(b.d.deadline).getTime());
+  } else if (state.radarMode === 'real') {
+    ranked = ranked.sort((a, b) => b.ev - a.ev);
+  } else {
+    ranked = ranked.sort((a, b) => b.gap - a.gap);
+  }
+
+  ranked = ranked.slice(0, 14);
 
   els.termRadar.innerHTML = `
-    <div class="term-radar__head">RADAR · HYPE</div>
+    <div class="term-radar__head">RADAR · ${state.radarMode.toUpperCase()}</div>
+    <div class="term-radar__tabs" role="group" aria-label="Modo del radar">
+      <button type="button" class="term-radar__tab" data-radar-mode="hype" aria-pressed="${state.radarMode === 'hype'}">Hype</button>
+      <button type="button" class="term-radar__tab" data-radar-mode="reloj" aria-pressed="${state.radarMode === 'reloj'}">Reloj</button>
+      <button type="button" class="term-radar__tab" data-radar-mode="real" aria-pressed="${state.radarMode === 'real'}">Real</button>
+    </div>
     <div class="term-radar__kpis">
       <div class="term-radar__kpi"><strong>${all.length}</strong><span>EXP</span></div>
       <div class="term-radar__kpi"><strong style="color:var(--status-confirmada);">${confirmed}</strong><span>REAL</span></div>
       <div class="term-radar__kpi"><strong style="color:var(--status-en-curso);">${pending}</strong><span>LIVE</span></div>
     </div>
     ${ranked
-      .map(({ d, ev, gap }) => {
+      .map(({ d, ev, gap, dl }) => {
         const isSel = d.id === state.selectedDossierId;
-        const gapTxt = gap > 0 ? `+${gap}` : `${gap}`;
-        const gapCls = gap >= 20 ? 'term-radar__gap' : 'term-radar__gap term-radar__gap--ok';
         const ascii = getAsciiArtForDossier(d.id);
+        let rightMetric = gap > 0 ? `+${gap}` : `${gap}`;
+        let metricCls = gap >= 20 ? 'term-radar__gap' : 'term-radar__gap term-radar__gap--ok';
+        if (state.radarMode === 'reloj' && dl) {
+          rightMetric = dl.expired ? 'VENC.' : `${dl.days}d`;
+          metricCls = 'term-radar__gap';
+        } else if (state.radarMode === 'real') {
+          rightMetric = `${ev}%`;
+          metricCls = 'term-radar__gap term-radar__gap--ok';
+        }
         return `
           <button type="button" class="term-radar__item ${isSel ? 'is-selected' : ''}" data-radar-id="${escapeHtml(d.id)}">
             <div class="term-radar__top">
-              <span>${escapeHtml(d.id)}</span>
-              <span class="${gapCls}">${gapTxt}</span>
+              <span>${state.watchlist.includes(d.id) ? '★ ' : ''}${escapeHtml(d.id)}</span>
+              <span class="${metricCls}">${escapeHtml(rightMetric)}</span>
             </div>
-            <div class="term-radar__sub">${escapeHtml(ascii.glyph)} EV ${ev}% · ${escapeHtml(d.title)}</div>
+            <div class="term-radar__sub">${escapeHtml(ascii.glyph)} ${escapeHtml(d.title)}</div>
           </button>
         `;
       })
       .join('')}
   `;
+
+  els.termRadar.querySelectorAll('[data-radar-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.radarMode = btn.dataset.radarMode;
+      saveTerminalPrefs({ radarMode: state.radarMode });
+      renderTermRadar();
+    });
+  });
 
   els.termRadar.querySelectorAll('[data-radar-id]').forEach((btn) => {
     btn.addEventListener('click', () => openDossier(btn.dataset.radarId));
@@ -621,6 +802,7 @@ function renderStatusPills() {
       state.status = btn.dataset.status;
       renderStatusPills();
       renderDirectory();
+      syncFilterParamsToUrl();
     });
   });
 }
@@ -630,6 +812,12 @@ function getFilteredDossiers() {
   const filtered = getAllDossiers().filter((d) => {
     if (state.status !== 'all' && d.status !== state.status) return false;
     if (state.category !== 'all' && d.category !== state.category) return false;
+    if (state.watchlistOnly && !state.watchlist.includes(d.id)) return false;
+    if (state.highHypeOnly) {
+      const ev = computeEvidenceScore(d.criteria);
+      const comm = getCommunityStats(d).percent;
+      if (computeGap(ev, comm) < 25) return false;
+    }
     if (query) {
       const hay = `${d.id} ${d.title} ${d.subtitle} ${d.summary} ${d.category} ${d.originPlace}`.toLowerCase();
       if (!hay.includes(query)) return false;
@@ -667,23 +855,37 @@ function getFilteredDossiers() {
 }
 
 /* --------------------------------------------------------------------------
-   View 1: Directory (Dense Terminal Feed in CryptoPanic mode | Cards in Papel/Microfilm)
+   View 1: Directory (CryptoPanic Dense Feed + Sparkbars + Highlight + Star)
    -------------------------------------------------------------------------- */
 
 function renderDirectory() {
   const list = getFilteredDossiers();
   const total = getAllDossiers().length;
+  const visitedCount = state.visited.filter((id) => Boolean(getDossierById(id))).length;
+  const avgGap = list.length
+    ? Math.round(
+        list.reduce((acc, d) => acc + computeGap(computeEvidenceScore(d.criteria), getCommunityStats(d).percent), 0) /
+          list.length
+      )
+    : 0;
+
   els.resultsCount.textContent = isTerminalTheme()
-    ? `DIR /EXPEDIENTES · ${list.length}/${total} REGISTROS · HAZ CLIC PARA INSPECCIONAR SIGILO ASCII`
+    ? `DIR /EXPEDIENTES · ${list.length}/${total} · LEÍDOS ${visitedCount}/${total} · BRECHA MEDIA ${avgGap > 0 ? `+${avgGap}` : avgGap} PTS · [↑/↓ J/K / ?]`
     : `Mostrando ${list.length} de ${total} expedientes`;
   els.resetFiltersBtn.hidden =
-    state.status === 'all' && state.category === 'all' && !state.search.trim();
+    state.status === 'all' &&
+    state.category === 'all' &&
+    !state.search.trim() &&
+    !state.highHypeOnly &&
+    !state.watchlistOnly;
+
+  applyDensityState();
 
   if (list.length === 0) {
     els.dossierGrid.innerHTML = `
-      <div class="empty-state" style="grid-column: 1 / -1;">
+      <div class="empty-state" style="grid-column: 1 / -1; margin: 16px;">
         <h3>Ningún expediente coincide con el filtro</h3>
-        <p>Prueba a limpiar la búsqueda o explorar todas las categorías del archivo.</p>
+        <p>Prueba a desactivar «Alto Hype» o «Guardados», o limpia la búsqueda.</p>
         <button type="button" class="btn btn--primary" id="empty-reset-btn">Ver todos los expedientes</button>
       </div>
     `;
@@ -702,38 +904,33 @@ function renderDirectory() {
         const deadline = formatDeadlineInfo(d.deadline);
         const ascii = getAsciiArtForDossier(d.id);
         const isSel = d.id === state.selectedDossierId;
+        const isStar = state.watchlist.includes(d.id);
+        const isVis = state.visited.includes(d.id);
 
         return `
           <article
-            class="term-row ${isSel ? 'is-selected' : ''}"
+            class="term-row ${isSel ? 'is-selected' : ''} ${isVis ? 'is-visited' : ''}"
             data-id="${escapeHtml(d.id)}"
             tabindex="0"
             role="button"
             aria-label="Abrir expediente ${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
           >
             <div class="term-row__id">
-              <span class="term-row__code">${escapeHtml(d.id)}</span>
+              <div style="display:flex; align-items:center; gap:3px;">
+                <button type="button" class="term-star ${isStar ? 'is-starred' : ''}" data-star-id="${escapeHtml(d.id)}" title="Guardar en ★ Watchlist">${isStar ? '★' : '☆'}</button>
+                <span class="term-row__code">${escapeHtml(d.id)}</span>
+              </div>
               <span class="term-row__glyph">${escapeHtml(ascii.glyph)}</span>
               <span>${escapeHtml(String(d.originYear))}</span>
             </div>
 
             <div class="term-row__main">
-              <h2 class="term-row__title">${escapeHtml(d.title)}</h2>
+              <h2 class="term-row__title">${highlightMatch(d.title, state.search)}</h2>
               <div class="term-row__meta">
-                <span class="term-row__source">↳ ${escapeHtml(d.originPlace)}</span>
+                <span class="term-row__source">↳ ${highlightMatch(d.originPlace, state.search)}</span>
                 <span class="term-row__votes">
-                  <button
-                    type="button"
-                    class="term-vote-mini ${userVote === 'yes' ? 'is-voted-yes' : ''}"
-                    data-qv-id="${escapeHtml(d.id)}"
-                    data-qv-stance="yes"
-                  >▲${comm.yes}</button>
-                  <button
-                    type="button"
-                    class="term-vote-mini ${userVote === 'no' ? 'is-voted-no' : ''}"
-                    data-qv-id="${escapeHtml(d.id)}"
-                    data-qv-stance="no"
-                  >▼${comm.no}</button>
+                  <button type="button" class="term-vote-mini ${userVote === 'yes' ? 'is-voted-yes' : ''}" data-qv-id="${escapeHtml(d.id)}" data-qv-stance="yes">▲${comm.yes}</button>
+                  <button type="button" class="term-vote-mini ${userVote === 'no' ? 'is-voted-no' : ''}" data-qv-id="${escapeHtml(d.id)}" data-qv-stance="no">▼${comm.no}</button>
                 </span>
                 ${deadline && d.status === 'en_curso' ? `<span class="deadline-tag">${escapeHtml(deadline.shortLabel)}</span>` : ''}
               </div>
@@ -743,6 +940,10 @@ function renderDirectory() {
               <div class="term-row__nums">
                 <span class="term-num-ev">EV ${ev}%</span>
                 <span class="term-num-hype">HP ${comm.percent}%</span>
+              </div>
+              <div class="term-spark" title="Evidencia ${ev}% vs Comunidad ${comm.percent}%">
+                <div class="term-spark__track"><div class="term-spark__ev" style="width:${ev}%;"></div></div>
+                <div class="term-spark__track"><div class="term-spark__hp" style="width:${comm.percent}%;"></div></div>
               </div>
               <span class="term-tag term-tag--${escapeHtml(d.status)}">${escapeHtml(status.shortLabel)}</span>
             </div>
@@ -787,7 +988,7 @@ function renderDirectory() {
             </div>
 
             <div>
-              <h2 class="dossier-card__title">${escapeHtml(d.title)}</h2>
+              <h2 class="dossier-card__title">${highlightMatch(d.title, state.search)}</h2>
               <p class="dossier-card__subtitle">${escapeHtml(d.subtitle)}</p>
             </div>
 
@@ -801,7 +1002,6 @@ function renderDirectory() {
                   <div class="meter__fill meter__fill--evidence" style="width: ${ev}%"></div>
                 </div>
               </div>
-
               <div>
                 <div class="meter__row">
                   <span class="meter__label">Termómetro comunidad (${comm.total})</span>
@@ -814,30 +1014,13 @@ function renderDirectory() {
             </div>
 
             <div class="quick-vote">
-              <button
-                type="button"
-                class="qv-btn ${userVote === 'yes' ? 'is-voted-yes' : ''}"
-                data-qv-id="${escapeHtml(d.id)}"
-                data-qv-stance="yes"
-              >
+              <button type="button" class="qv-btn ${userVote === 'yes' ? 'is-voted-yes' : ''}" data-qv-id="${escapeHtml(d.id)}" data-qv-stance="yes">
                 ✓ ${d.status === 'en_curso' ? 'Ocurrirá' : 'Creo'} (${comm.yes})
               </button>
-              <button
-                type="button"
-                class="qv-btn ${userVote === 'no' ? 'is-voted-no' : ''}"
-                data-qv-id="${escapeHtml(d.id)}"
-                data-qv-stance="no"
-              >
+              <button type="button" class="qv-btn ${userVote === 'no' ? 'is-voted-no' : ''}" data-qv-id="${escapeHtml(d.id)}" data-qv-stance="no">
                 ✕ Humo (${comm.no})
               </button>
-              <button
-                type="button"
-                class="qv-share"
-                data-qs-id="${escapeHtml(d.id)}"
-                title="Abrir tarjeta viral para compartir"
-              >
-                Tarjeta ↗
-              </button>
+              <button type="button" class="qv-share" data-qs-id="${escapeHtml(d.id)}" title="Abrir tarjeta viral">Tarjeta ↗</button>
             </div>
 
             <div class="dossier-card__footer">
@@ -865,6 +1048,13 @@ function renderDirectory() {
     });
   });
 
+  els.dossierGrid.querySelectorAll('[data-star-id]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handleToggleWatchlist(btn.dataset.starId);
+    });
+  });
+
   els.dossierGrid.querySelectorAll('[data-qv-id]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -885,15 +1075,20 @@ function resetFilters() {
   state.status = 'all';
   state.category = 'all';
   state.sort = 'featured';
+  state.highHypeOnly = false;
+  state.watchlistOnly = false;
+  saveTerminalPrefs({ highHypeOnly: false, watchlistOnly: false });
   els.searchInput.value = '';
   els.categorySelect.value = 'all';
   els.sortSelect.value = 'featured';
+  syncToolbarControls();
   renderStatusPills();
   renderDirectory();
+  syncFilterParamsToUrl();
 }
 
 /* --------------------------------------------------------------------------
-   View 3: Evidence vs Hype Matrix
+   Views 3, 4, 5 (Matrix, Sources, Methodology)
    -------------------------------------------------------------------------- */
 
 function renderMatrixView() {
@@ -931,7 +1126,6 @@ function renderMatrixView() {
           .join('')}
       </ul>
     </div>
-
     <div class="gap-highlight">
       <div class="gap-highlight__kicker">Mayor respaldo documental verificado</div>
       <ul class="gap-highlight__list">
@@ -953,10 +1147,6 @@ function renderMatrixView() {
     item.addEventListener('click', () => openDossier(item.dataset.openId, { forceModal: true }));
   });
 }
-
-/* --------------------------------------------------------------------------
-   View 4: Sources Track Record + Exportable PNG Cards
-   -------------------------------------------------------------------------- */
 
 function renderSourcesView() {
   const sorted = [...SOURCES].sort((a, b) => computeSourceAccuracy(b) - computeSourceAccuracy(a));
@@ -1017,10 +1207,6 @@ function renderSourcesView() {
   });
 }
 
-/* --------------------------------------------------------------------------
-   View 5: Methodology & Live Evidence Calculator
-   -------------------------------------------------------------------------- */
-
 function initMethodologyCalculator() {
   if (!els.calcSliders) return;
   const values = {
@@ -1079,30 +1265,111 @@ function initMethodologyCalculator() {
 }
 
 /* --------------------------------------------------------------------------
-   Unified Dossier Renderer (Right-Pane Terminal Inspector + Modal Drawer)
+   Bidirectional URL Sync (pushState + popstate + Filter Query Params)
    -------------------------------------------------------------------------- */
 
-function updateBrowserUrlForDossier(dossierId) {
+function buildFilterSearchQuery() {
+  const params = new URLSearchParams();
+  if (state.search.trim()) params.set('q', state.search.trim());
+  if (state.status !== 'all') params.set('status', state.status);
+  if (state.category !== 'all') params.set('cat', state.category);
+  if (state.highHypeOnly) params.set('hype', '1');
+  const qs = params.toString();
+  return qs ? `?${qs}` : '';
+}
+
+function syncFilterParamsToUrl() {
+  if (!window.location.origin.startsWith('http')) return;
+  const basePath = window.location.pathname.startsWith('/expediente/')
+    ? window.location.pathname
+    : '/';
+  const nextUrl = `${basePath}${buildFilterSearchQuery()}`;
+  history.replaceState({ dossierId: state.selectedDossierId }, '', nextUrl);
+}
+
+function updateBrowserUrlForDossier(dossierId, { pushHistory = true } = {}) {
   if (!window.location.origin.startsWith('http')) {
     if (dossierId) history.replaceState(null, '', `#${dossierId}`);
     else history.replaceState(null, '', window.location.pathname + window.location.search);
     return;
   }
-  if (dossierId) {
-    const targetPath = `/expediente/${encodeURIComponent(dossierId)}`;
-    if (window.location.pathname !== targetPath) {
-      history.replaceState(null, '', targetPath);
-    }
-  } else if (window.location.pathname.startsWith('/expediente/') || window.location.hash) {
-    history.replaceState(null, '', '/');
+  const qs = buildFilterSearchQuery();
+  const targetUrl = dossierId ? `/expediente/${encodeURIComponent(dossierId)}${qs}` : `/${qs}`;
+  const currentUrl = `${window.location.pathname}${window.location.search}`;
+  if (currentUrl !== targetUrl) {
+    if (pushHistory) history.pushState({ dossierId }, '', targetUrl);
+    else history.replaceState({ dossierId }, '', targetUrl);
   }
+}
+
+function hydrateFiltersFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q');
+  const st = params.get('status');
+  const cat = params.get('cat');
+  const hype = params.get('hype');
+  if (q) {
+    state.search = q;
+    if (els.searchInput) els.searchInput.value = q;
+  }
+  if (st && (st === 'all' || STATUS_META[st])) {
+    state.status = st;
+  }
+  if (cat && (cat === 'all' || CATEGORIES.includes(cat))) {
+    state.category = cat;
+    if (els.categorySelect) els.categorySelect.value = cat;
+  }
+  if (hype === '1') {
+    state.highHypeOnly = true;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Unified Dossier Renderer (Inspector + Drawer + ASCII Actions + Related + Prev/Next)
+   -------------------------------------------------------------------------- */
+
+function stepRelativeDossier(delta) {
+  const list = getFilteredDossiers();
+  if (list.length === 0) return;
+  const currentId = state.activeDossierId || state.selectedDossierId;
+  const idx = list.findIndex((d) => d.id === currentId);
+  const nextIdx = idx < 0 ? 0 : (idx + delta + list.length) % list.length;
+  const target = list[nextIdx];
+  if (!target) return;
+  openDossier(target.id);
+  const rowEl = els.dossierGrid?.querySelector(`[data-id="${CSS.escape(target.id)}"]`);
+  if (rowEl) rowEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+async function copyActiveAscii(dossier) {
+  if (!dossier) return;
+  const ascii = getAsciiArtForDossier(dossier.id);
+  const comm = getCommunityStats(dossier);
+  const txt = buildAsciiShareText(dossier, ascii, comm);
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(`ASCII + veredicto de ${dossier.id} copiado (listo para X/Reddit/Discord)`);
+  } catch {
+    showToast(`ASCII de ${dossier.id} listo`);
+  }
+}
+
+function downloadActiveAsciiPng(dossier) {
+  if (!dossier) return;
+  const ascii = getAsciiArtForDossier(dossier.id);
+  const comm = getCommunityStats(dossier);
+  const offscreen = document.createElement('canvas');
+  drawAsciiPosterCard(offscreen, dossier, ascii, comm);
+  downloadShareCard(offscreen, `${dossier.id.toLowerCase()}-ascii-terminal-archivo-veredicto`);
+  showToast(`Póster ASCII PNG de ${dossier.id} descargado`);
 }
 
 async function openDossier(dossierId, opts = {}) {
   const dossier = getDossierById(dossierId);
   if (!dossier) return;
   state.selectedDossierId = dossier.id;
-  updateBrowserUrlForDossier(dossier.id);
+  state.visited = markDossierVisited(dossier.id);
+  updateBrowserUrlForDossier(dossier.id, { pushHistory: opts.pushHistory !== false });
 
   if (isTerminalSplitDesktop() && state.view === 'directorio' && !opts.forceModal) {
     renderDirectory();
@@ -1111,7 +1378,7 @@ async function openDossier(dossierId, opts = {}) {
     const notesRes = await fetchRemoteNotes(dossier.id);
     if (notesRes?.ok && notesRes.data?.persisted && state.selectedDossierId === dossier.id) {
       state.remoteNotesByDossier[dossier.id] = notesRes.data.notes || [];
-      renderTerminalInspector(dossier);
+      renderTerminalInspector(dossier, { skipScrollTop: true });
     }
     return;
   }
@@ -1140,6 +1407,7 @@ async function openDossier(dossierId, opts = {}) {
 
 function renderTerminalInspector(dossier, opts = {}) {
   if (!els.termInspector || !dossier) return;
+  const prevScroll = opts.skipScrollTop ? els.termInspector.scrollTop : 0;
   renderDossierDetailInto(els.termInspector, dossier, { isInline: true });
   if (opts.scrollToShare) {
     requestAnimationFrame(() => {
@@ -1147,7 +1415,7 @@ function renderTerminalInspector(dossier, opts = {}) {
       if (shareSection) shareSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   } else {
-    els.termInspector.scrollTop = 0;
+    els.termInspector.scrollTop = prevScroll;
   }
 }
 
@@ -1157,7 +1425,7 @@ function closeDossierDrawer() {
   els.drawerBackdrop.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   if (!isTerminalSplitDesktop()) {
-    updateBrowserUrlForDossier(null);
+    updateBrowserUrlForDossier(null, { pushHistory: false });
   }
 }
 
@@ -1175,6 +1443,8 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
   const deadline = formatDeadlineInfo(dossier.deadline);
   const quadrant = getQuadrantLabel(ev, comm.percent);
   const ascii = getAsciiArtForDossier(dossier.id);
+  const isStar = state.watchlist.includes(dossier.id);
+  const related = getRelatedDossiers(dossier);
   const remoteNotes = state.remoteNotesByDossier[dossier.id] || [];
   const localNotes = state.customNotes[dossier.id] || [];
   const allNotes = [...remoteNotes, ...localNotes, ...(dossier.communityNotes || [])].sort(
@@ -1185,28 +1455,34 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
   container.innerHTML = `
     <div class="drawer__header">
-      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn--subtle btn--sm" data-act="prev-dossier" title="Expediente anterior (↑/K)">←</button>
+        <button type="button" class="btn btn--subtle btn--sm" data-act="next-dossier" title="Siguiente expediente (↓/J)">→</button>
         <span class="dossier-code">${escapeHtml(dossier.id)}</span>
         <span class="stamp stamp--${escapeHtml(dossier.status)} stamp--slam">${escapeHtml(status.label)}</span>
       </div>
-      <div style="display: flex; gap: 6px;">
-        <button type="button" class="btn btn--subtle btn--sm" data-act="copy-link">Copiar URL</button>
+      <div style="display: flex; gap: 6px; align-items:center;">
+        <button type="button" class="btn btn--subtle btn--sm" data-act="toggle-star" title="Guardar en Watchlist (S)">${isStar ? '★ Guardado' : '☆ Seguir'}</button>
+        <button type="button" class="btn btn--subtle btn--sm" data-act="copy-link">URL</button>
         ${
           isInline
-            ? `<button type="button" class="btn btn--subtle btn--sm" data-act="open-modal">Expandir ↗</button>`
-            : `<button type="button" class="btn btn--sm" data-act="close" aria-label="Cerrar expediente">Cerrar ✕</button>`
+            ? `<button type="button" class="btn btn--subtle btn--sm" data-act="open-modal" title="Abrir a pantalla completa">↗</button>`
+            : `<button type="button" class="btn btn--sm" data-act="close" aria-label="Cerrar expediente">✕</button>`
         }
       </div>
     </div>
 
     <div class="drawer__body">
-      <!-- Creepy Bespoke ASCII Sigil Console -->
+      <!-- Creepy Bespoke ASCII Sigil Console with Copy & PNG Export -->
       <div class="ascii-panel">
         <div class="ascii-panel__bar">
           <span>SIGIL // ${escapeHtml(ascii.code)}</span>
-          <span>${escapeHtml(dossier.id)} · ${escapeHtml(String(dossier.originYear))}</span>
+          <div class="ascii-actions">
+            <button type="button" class="ascii-mini-btn" data-act="copy-ascii" title="Copiar ASCII + veredicto (tecla C)">[COPY ASCII]</button>
+            <button type="button" class="ascii-mini-btn" data-act="png-ascii" title="Descargar póster PNG 1200x630 con este ASCII">[PNG ASCII]</button>
+          </div>
         </div>
-        <pre class="ascii-sigil">${escapeHtml(ascii.art)}</pre>
+        <pre class="ascii-sigil" data-slot="ascii-pre">${escapeHtml(ascii.art)}</pre>
       </div>
 
       <div>
@@ -1360,21 +1636,16 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
       <div class="detail-block" data-share-section="1">
         <h3 class="detail-block__title">Kit viral para compartir (X, Reddit, TikTok &amp; Stories)</h3>
         <div class="share-format-tabs">
-          <button type="button" class="status-pill" data-share-fmt="landscape" aria-pressed="${state.shareFormat === 'landscape'}">
-            Horizontal 16:9 (X / Reddit)
-          </button>
-          <button type="button" class="status-pill" data-share-fmt="story" aria-pressed="${state.shareFormat === 'story'}">
-            Vertical 9:16 (Stories / TikTok)
-          </button>
+          <button type="button" class="status-pill" data-share-fmt="landscape" aria-pressed="${state.shareFormat === 'landscape'}">Horizontal 16:9</button>
+          <button type="button" class="status-pill" data-share-fmt="story" aria-pressed="${state.shareFormat === 'story'}">Vertical 9:16</button>
         </div>
-
         <div class="share-canvas-wrap">
           <canvas data-slot="share-canvas" class="share-canvas-preview" aria-label="Vista previa de tarjeta viral"></canvas>
         </div>
-
         <div class="share-actions-row">
           <button type="button" class="btn btn--accent" data-act="download-card">Descargar PNG</button>
-          <a class="btn" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">Publicar en X ↗</a>
+          <button type="button" class="btn" data-act="png-ascii-2">Póster ASCII PNG</button>
+          <a class="btn" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">X ↗</a>
           <a class="btn" href="${social.waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">WhatsApp ↗</a>
           <button type="button" class="btn btn--subtle" data-act="copy-summary">Copiar texto</button>
         </div>
@@ -1411,6 +1682,28 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         `
             : ''
         }
+      </div>
+
+      <!-- Related Dossiers ("Conexiones del archivo") -->
+      <div class="detail-block">
+        <h3 class="detail-block__title">Conexiones del archivo (expedientes relacionados)</h3>
+        <div class="related-grid">
+          ${related
+            .map((r) => {
+              const rEv = computeEvidenceScore(r.criteria);
+              const rAscii = getAsciiArtForDossier(r.id);
+              return `
+                <button type="button" class="related-chip" data-rel-id="${escapeHtml(r.id)}">
+                  <span class="related-chip__top">
+                    <span>${escapeHtml(r.id)} ${escapeHtml(rAscii.glyph)}</span>
+                    <span>EV ${rEv}%</span>
+                  </span>
+                  <span class="related-chip__title">${escapeHtml(r.title)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
       </div>
 
       <!-- Structured Community Notes + Helpfulness Voting -->
@@ -1451,12 +1744,8 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
                         canRemoteVote
                           ? `<div class="note-helpful-bar">
                                <span>¿Útil?</span>
-                               <button type="button" class="note-vote-btn ${myVote === true ? 'is-yes' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="true">
-                                 Útil (${n.helpfulYes || 0})
-                               </button>
-                               <button type="button" class="note-vote-btn ${myVote === false ? 'is-no' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="false">
-                                 No útil (${n.helpfulNo || 0})
-                               </button>
+                               <button type="button" class="note-vote-btn ${myVote === true ? 'is-yes' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="true">Útil (${n.helpfulYes || 0})</button>
+                               <button type="button" class="note-vote-btn ${myVote === false ? 'is-no' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="false">No útil (${n.helpfulNo || 0})</button>
                              </div>`
                           : ''
                       }
@@ -1499,6 +1788,12 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
     </div>
   `;
 
+  // Animación glitch teletipo al cambiar de expediente
+  const asciiPre = container.querySelector('[data-slot="ascii-pre"]');
+  if (asciiPre) {
+    animateAsciiDecrypt(asciiPre, ascii.art, dossier.id);
+  }
+
   if (isInline) {
     clearInterval(inspectorCountdownTimer);
     if (dossier.deadline && dossier.status === 'en_curso') {
@@ -1514,11 +1809,33 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
     drawShareCard(canvas, dossier, userVote, state.shareFormat, comm);
   }
 
+  const prevBtn = container.querySelector('[data-act="prev-dossier"]');
+  if (prevBtn) prevBtn.addEventListener('click', () => stepRelativeDossier(-1));
+
+  const nextBtn = container.querySelector('[data-act="next-dossier"]');
+  if (nextBtn) nextBtn.addEventListener('click', () => stepRelativeDossier(1));
+
+  const starBtn = container.querySelector('[data-act="toggle-star"]');
+  if (starBtn) starBtn.addEventListener('click', () => handleToggleWatchlist(dossier.id));
+
+  const copyAsciiBtn = container.querySelector('[data-act="copy-ascii"]');
+  if (copyAsciiBtn) copyAsciiBtn.addEventListener('click', () => copyActiveAscii(dossier));
+
+  const pngAsciiBtn = container.querySelector('[data-act="png-ascii"]');
+  if (pngAsciiBtn) pngAsciiBtn.addEventListener('click', () => downloadActiveAsciiPng(dossier));
+
+  const pngAsciiBtn2 = container.querySelector('[data-act="png-ascii-2"]');
+  if (pngAsciiBtn2) pngAsciiBtn2.addEventListener('click', () => downloadActiveAsciiPng(dossier));
+
   const closeBtn = container.querySelector('[data-act="close"]');
   if (closeBtn) closeBtn.addEventListener('click', closeDossierDrawer);
 
   const expandBtn = container.querySelector('[data-act="open-modal"]');
   if (expandBtn) expandBtn.addEventListener('click', () => openDossier(dossier.id, { forceModal: true }));
+
+  container.querySelectorAll('[data-rel-id]').forEach((btn) => {
+    btn.addEventListener('click', () => openDossier(btn.dataset.relId));
+  });
 
   const auditBtn = container.querySelector('[data-act="live-audit"]');
   const auditOut = container.querySelector('[data-slot="live-audit-out"]');
@@ -1687,7 +2004,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 }
 
 /* --------------------------------------------------------------------------
-   Propose New Dossier Modal
+   Propose New Dossier & Shortcuts Modals
    -------------------------------------------------------------------------- */
 
 function openProposeModal(prefill = null) {
@@ -1701,16 +2018,12 @@ function openProposeModal(prefill = null) {
     if (prefill.evaluation?.classification?.suggestedStatus) {
       f.querySelector('[name="status"]').value = prefill.evaluation.classification.suggestedStatus;
     }
-    if (prefill.sourceUrl) {
-      f.querySelector('[name="sourceUrl"]').value = prefill.sourceUrl;
-    }
+    if (prefill.sourceUrl) f.querySelector('[name="sourceUrl"]').value = prefill.sourceUrl;
     if (prefill.detectedDeadline) {
       const deadlineInput = f.querySelector('[name="deadline"]');
       if (deadlineInput) deadlineInput.value = prefill.detectedDeadline;
     }
-    if (prefill.evaluation?.criteria) {
-      state.pendingPrefillCriteria = prefill.evaluation.criteria;
-    }
+    if (prefill.evaluation?.criteria) state.pendingPrefillCriteria = prefill.evaluation.criteria;
   }
   els.proposeBackdrop.classList.add('is-open');
   els.proposeBackdrop.setAttribute('aria-hidden', 'false');
@@ -1721,6 +2034,18 @@ function closeProposeModal() {
   els.proposeBackdrop.classList.remove('is-open');
   els.proposeBackdrop.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+}
+
+function openShortcutsModal() {
+  if (!els.shortcutsBackdrop) return;
+  els.shortcutsBackdrop.classList.add('is-open');
+  els.shortcutsBackdrop.setAttribute('aria-hidden', 'false');
+}
+
+function closeShortcutsModal() {
+  if (!els.shortcutsBackdrop) return;
+  els.shortcutsBackdrop.classList.remove('is-open');
+  els.shortcutsBackdrop.setAttribute('aria-hidden', 'true');
 }
 
 async function handleProposeSubmit(e) {
@@ -1807,7 +2132,7 @@ async function handleProposeSubmit(e) {
 }
 
 /* --------------------------------------------------------------------------
-   Navigation, Newsletter & Initialization
+   Navigation, Newsletter, Keyboard Power-User Engine & Init
    -------------------------------------------------------------------------- */
 
 function switchView(viewName) {
@@ -1821,7 +2146,7 @@ function switchView(viewName) {
 
   if (viewName === 'directorio' && isTerminalSplitDesktop()) {
     const sel = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
-    if (sel) renderTerminalInspector(sel);
+    if (sel) renderTerminalInspector(sel, { skipScrollTop: true });
   }
   if (viewName === 'matriz') renderMatrixView();
   if (viewName === 'fuentes') renderSourcesView();
@@ -1883,6 +2208,12 @@ function detectInitialDossierId() {
   return hashId || null;
 }
 
+function isTypingTarget(el) {
+  if (!el) return false;
+  const tag = el.tagName;
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
 function bindEvents() {
   els.navTabs.forEach((tab) => {
     tab.addEventListener('click', () => switchView(tab.dataset.view));
@@ -1895,28 +2226,68 @@ function bindEvents() {
     });
   }
 
-  if (els.heroRandomBtn) {
-    els.heroRandomBtn.addEventListener('click', openRandomDossier);
-  }
-
-  if (els.termRandomBtn) {
-    els.termRandomBtn.addEventListener('click', openRandomDossier);
-  }
+  if (els.heroRandomBtn) els.heroRandomBtn.addEventListener('click', openRandomDossier);
+  if (els.termRandomBtn) els.termRandomBtn.addEventListener('click', openRandomDossier);
 
   els.searchInput.addEventListener('input', (e) => {
     state.search = e.target.value;
     renderDirectory();
+    syncFilterParamsToUrl();
   });
 
   els.categorySelect.addEventListener('change', (e) => {
     state.category = e.target.value;
     renderDirectory();
+    syncFilterParamsToUrl();
   });
 
   els.sortSelect.addEventListener('change', (e) => {
     state.sort = e.target.value;
     renderDirectory();
   });
+
+  if (els.hypeOnlyToggle) {
+    els.hypeOnlyToggle.addEventListener('change', (e) => {
+      state.highHypeOnly = e.target.checked;
+      saveTerminalPrefs({ highHypeOnly: state.highHypeOnly });
+      renderDirectory();
+      syncFilterParamsToUrl();
+    });
+  }
+
+  if (els.watchlistOnlyBtn) {
+    els.watchlistOnlyBtn.addEventListener('click', () => {
+      state.watchlistOnly = !state.watchlistOnly;
+      saveTerminalPrefs({ watchlistOnly: state.watchlistOnly });
+      syncToolbarControls();
+      renderDirectory();
+    });
+  }
+
+  if (els.densityToggleBtn) {
+    els.densityToggleBtn.addEventListener('click', () => {
+      state.compactFeed = !state.compactFeed;
+      saveTerminalPrefs({ compact: state.compactFeed });
+      applyDensityState();
+    });
+  }
+
+  if (els.crtToggleBtn) {
+    els.crtToggleBtn.addEventListener('click', () => {
+      state.crtEnabled = !state.crtEnabled;
+      saveTerminalPrefs({ crt: state.crtEnabled });
+      applyCrtState();
+      showToast(state.crtEnabled ? 'Efecto CRT activado' : 'Efecto CRT desactivado');
+    });
+  }
+
+  if (els.shortcutsBtn) els.shortcutsBtn.addEventListener('click', openShortcutsModal);
+  if (els.closeShortcutsBtn) els.closeShortcutsBtn.addEventListener('click', closeShortcutsModal);
+  if (els.shortcutsBackdrop) {
+    els.shortcutsBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.shortcutsBackdrop) closeShortcutsModal();
+    });
+  }
 
   els.resetFiltersBtn.addEventListener('click', resetFilters);
 
@@ -1939,17 +2310,95 @@ function bindEvents() {
     if (e.target === els.proposeBackdrop) closeProposeModal();
   });
 
+  // Navegación Atrás / Adelante del navegador entre expedientes
+  window.addEventListener('popstate', () => {
+    const id = detectInitialDossierId();
+    if (id && getDossierById(id)) {
+      openDossier(id, { pushHistory: false });
+    } else if (state.activeDossierId) {
+      closeDossierDrawer();
+    }
+  });
+
+  // Motor completo de atajos de teclado del terminal
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (els.shortcutsBackdrop?.classList.contains('is-open')) closeShortcutsModal();
       if (state.activeDossierId) closeDossierDrawer();
       if (els.proposeBackdrop.classList.contains('is-open')) closeProposeModal();
+      return;
+    }
+
+    if (isTypingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.key === '/') {
+      e.preventDefault();
+      if (state.view !== 'directorio') switchView('directorio');
+      els.searchInput?.focus();
+      els.searchInput?.select();
+      return;
+    }
+
+    if (e.key === '?') {
+      e.preventDefault();
+      if (els.shortcutsBackdrop?.classList.contains('is-open')) closeShortcutsModal();
+      else openShortcutsModal();
+      return;
+    }
+
+    if ((e.key === 'ArrowDown' || e.key === 'j' || e.key === 'J') && state.view === 'directorio') {
+      e.preventDefault();
+      stepRelativeDossier(1);
+      return;
+    }
+
+    if ((e.key === 'ArrowUp' || e.key === 'k' || e.key === 'K') && state.view === 'directorio') {
+      e.preventDefault();
+      stepRelativeDossier(-1);
+      return;
+    }
+
+    if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      openRandomDossier();
+      return;
+    }
+
+    if (e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      const id = state.activeDossierId || state.selectedDossierId;
+      if (id) handleToggleWatchlist(id);
+      return;
+    }
+
+    if (e.key === 'c' || e.key === 'C') {
+      const id = state.activeDossierId || state.selectedDossierId;
+      const d = getDossierById(id);
+      if (d) copyActiveAscii(d);
+      return;
+    }
+
+    if (e.key === 't' || e.key === 'T') {
+      e.preventDefault();
+      const idx = THEME_CYCLE.indexOf(state.theme);
+      const next = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
+      saveTheme(next);
+      applyTheme(next);
+      return;
+    }
+
+    const num = Number(e.key);
+    if (num >= 1 && num <= 6) {
+      e.preventDefault();
+      switchView(VIEW_ORDER[num - 1]);
     }
   });
 }
 
 function init() {
-  initTheme();
   populateCategoryFilter();
+  hydrateFiltersFromUrl();
+  initTheme();
   renderLedger();
   renderWireTicker();
   renderSpotlight();
@@ -1959,6 +2408,7 @@ function init() {
   renderSourcesView();
   initMethodologyCalculator();
   initNewsletter();
+  startTelemetryClock();
   initVerifierPanel({
     formEl: els.verifyForm,
     resultEl: els.verifyResult,
@@ -1976,15 +2426,17 @@ function init() {
 
   const initialId = detectInitialDossierId();
   if (initialId && getDossierById(initialId)) {
-    openDossier(initialId);
+    openDossier(initialId, { pushHistory: false });
   } else if (isTerminalSplitDesktop()) {
     const first = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
     if (first) {
+      state.visited = markDossierVisited(first.id);
+      renderDirectory();
       renderTerminalInspector(first);
       fetchRemoteNotes(first.id).then((notesRes) => {
         if (notesRes?.ok && notesRes.data?.persisted && state.selectedDossierId === first.id) {
           state.remoteNotesByDossier[first.id] = notesRes.data.notes || [];
-          renderTerminalInspector(first);
+          renderTerminalInspector(first, { skipScrollTop: true });
         }
       });
     }

@@ -667,6 +667,140 @@ export function downloadShareCard(canvas, filenameBase) {
   link.click();
 }
 
+export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride = null) {
+  const ctx = canvas.getContext('2d');
+  const W = 1200;
+  const H = 630;
+  canvas.width = W;
+  canvas.height = H;
+
+  const ev = computeEvidenceScore(dossier.criteria);
+  const comm = communityOverride || computeCommunityScore(dossier, null);
+  const gap = computeGap(ev, comm.percent);
+  const status = STATUS_META[dossier.status] || STATUS_META.abierto;
+
+  // Pitch black terminal base
+  ctx.fillStyle = '#030405';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle CRT horizontal scanlines
+  ctx.fillStyle = 'rgba(247, 147, 26, 0.035)';
+  for (let sy = 0; sy < H; sy += 4) {
+    ctx.fillRect(0, sy, W, 1);
+  }
+
+  // Crisp orange terminal outer frame
+  ctx.strokeStyle = '#f7931a';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+
+  // Header strip
+  ctx.fillStyle = '#111418';
+  ctx.fillRect(26, 26, W - 52, 48);
+  ctx.fillStyle = '#f7931a';
+  ctx.fillRect(26, 26, 268, 48);
+  ctx.fillStyle = '#000000';
+  ctx.font = '700 18px "IBM Plex Mono", monospace';
+  ctx.fillText('ARCHIVO VEREDICTO', 48, 56);
+
+  ctx.fillStyle = '#f7931a';
+  ctx.font = '700 16px "IBM Plex Mono", monospace';
+  ctx.fillText(`SIGIL // ${asciiObj?.code || dossier.id}  ·  ${dossier.originYear}`, 314, 56);
+
+  ctx.fillStyle = '#ff5a1f';
+  ctx.textAlign = 'right';
+  ctx.fillText(`[${status.label.toUpperCase()}]`, W - 46, 56);
+  ctx.textAlign = 'left';
+
+  // Left ASCII Console Box
+  ctx.fillStyle = '#07090b';
+  ctx.fillRect(48, 98, 560, 354);
+  ctx.strokeStyle = 'rgba(247, 147, 26, 0.55)';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(48, 98, 560, 354);
+
+  ctx.fillStyle = '#ff9f2e';
+  ctx.font = '600 19px "IBM Plex Mono", monospace';
+  const asciiLines = String(asciiObj?.art || '').split('\n');
+  let ay = 160;
+  for (const line of asciiLines) {
+    ctx.fillText(line, 74, ay);
+    ay += 34;
+  }
+
+  // Right Editorial Dossier Column
+  const rx = 640;
+  const rw = W - rx - 48;
+
+  ctx.fillStyle = '#6c7682';
+  ctx.font = '700 15px "IBM Plex Mono", monospace';
+  ctx.fillText(`${dossier.id} · ${dossier.category.toUpperCase()}`, rx, 126);
+
+  ctx.fillStyle = '#f7931a';
+  ctx.font = '700 32px "IBM Plex Mono", monospace';
+  const tLines = wrapText(ctx, dossier.title, rw, 3);
+  let ty = 172;
+  for (const l of tLines) {
+    ctx.fillText(l, rx, ty);
+    ty += 40;
+  }
+
+  ctx.fillStyle = '#b5bfc9';
+  ctx.font = '400 17px "IBM Plex Mono", monospace';
+  const sLines = wrapText(ctx, dossier.subtitle, rw, 3);
+  ty += 10;
+  for (const l of sLines) {
+    ctx.fillText(l, rx, ty);
+    ty += 24;
+  }
+
+  // Segmented Terminal Duel Bars
+  const barY = 358;
+  ctx.fillStyle = '#8b95a1';
+  ctx.font = '700 14px "IBM Plex Mono", monospace';
+  ctx.fillText(`INDICE DE EVIDENCIA DOCUMENTAL: ${ev}%`, rx, barY);
+  ctx.fillStyle = '#1a1f26';
+  ctx.fillRect(rx, barY + 10, rw, 16);
+  ctx.fillStyle = '#f7931a';
+  ctx.fillRect(rx, barY + 10, Math.round((rw * ev) / 100), 16);
+
+  ctx.fillStyle = '#8b95a1';
+  ctx.fillText(`TERMOMETRO COMUNITARIO (${comm.total}): ${comm.percent}%`, rx, barY + 56);
+  ctx.fillStyle = '#1a1f26';
+  ctx.fillRect(rx, barY + 66, rw, 16);
+  ctx.fillStyle = '#ff5a1f';
+  ctx.fillRect(rx, barY + 66, Math.round((rw * comm.percent) / 100), 16);
+
+  // Footer strip
+  ctx.fillStyle = '#111418';
+  ctx.fillRect(26, H - 76, W - 52, 50);
+  ctx.fillStyle = '#ff5a1f';
+  ctx.font = '700 16px "IBM Plex Mono", monospace';
+  const gapStr = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
+  ctx.fillText(`${gapStr}  ·  ${dossier.originPlace.toUpperCase().slice(0, 32)}`, 48, H - 45);
+
+  ctx.fillStyle = '#e4e9ef';
+  ctx.textAlign = 'right';
+  ctx.fillText(`ARCHIVO-VEREDICTO.VERCEL.APP/EXPEDIENTE/${dossier.id}`, W - 48, H - 45);
+  ctx.textAlign = 'left';
+}
+
+export function buildAsciiShareText(dossier, asciiObj, communityOverride = null) {
+  const ev = computeEvidenceScore(dossier.criteria);
+  const comm = communityOverride || computeCommunityScore(dossier, null);
+  const status = STATUS_META[dossier.status] || STATUS_META.abierto;
+  const pageUrl = getDossierShareUrl(dossier.id);
+  return [
+    '```',
+    `[ARCHIVO VEREDICTO // ${dossier.id} // ${asciiObj?.code || 'FILE'}]`,
+    asciiObj?.art || '',
+    '```',
+    `${dossier.title} — ${status.label}`,
+    `Evidencia documental: ${ev}% | Comunidad: ${comm.percent}% (${comm.total} votos)`,
+    pageUrl
+  ].join('\n');
+}
+
 export function getDossierShareUrl(dossierId) {
   const origin = window.location.origin;
   if (origin.startsWith('http://') || origin.startsWith('https://')) {

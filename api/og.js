@@ -5,6 +5,7 @@
  */
 
 import { DOSSIERS } from '../data/dossiers.js';
+import { getAsciiArtForDossier } from '../data/asciiArt.js';
 import { computeEvidenceScore } from '../js/scoring.js';
 import { isSupabaseConfigured, supabaseSelect } from './_lib/supabase.js';
 import { renderOgPngBuffer, renderOgSvg } from './_lib/ogPng.js';
@@ -93,6 +94,7 @@ async function loadDossierForOg(id) {
     subtitle: base.subtitle,
     category: base.category,
     status,
+    sigilCode: getAsciiArtForDossier(base.id).code,
     evidenceScore,
     communityPercent,
     totalVotes,

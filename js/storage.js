@@ -1,5 +1,5 @@
 /**
- * Archivo Veredicto — Persistencia local (votos, notas, propuestas, tema, votos de utilidad y reto diario)
+ * Archivo Veredicto — Persistencia local (votos, notas, propuestas, tema, watchlist, leídos, preferencias CRT y reto diario)
  */
 
 const KEYS = {
@@ -10,7 +10,10 @@ const KEYS = {
   THEME: 'av_theme_v2',
   NEWSLETTER: 'av_newsletter_v1',
   DAILY_QUIZ: 'av_daily_quiz_v1',
-  QUIZ_STREAK: 'av_quiz_streak_v1'
+  QUIZ_STREAK: 'av_quiz_streak_v1',
+  WATCHLIST: 'av_watchlist_v1',
+  VISITED: 'av_visited_v1',
+  TERM_PREFS: 'av_term_prefs_v1'
 };
 
 function safeRead(key, fallback) {
@@ -119,7 +122,6 @@ export function getDailyQuizRecord(dateIso) {
 export function saveDailyQuizRecord(dateIso, record) {
   const all = safeRead(KEYS.DAILY_QUIZ, {});
   all[dateIso] = record;
-  // Conservar únicamente los últimos 30 días
   const keys = Object.keys(all).sort();
   while (keys.length > 30) {
     delete all[keys.shift()];
@@ -145,5 +147,48 @@ export function recordQuizStreak(dateIso) {
     lastDate: dateIso
   };
   safeWrite(KEYS.QUIZ_STREAK, next);
+  return next;
+}
+
+export function getWatchlist() {
+  return safeRead(KEYS.WATCHLIST, []);
+}
+
+export function toggleWatchlistItem(dossierId) {
+  const list = getWatchlist();
+  const idx = list.indexOf(dossierId);
+  if (idx >= 0) list.splice(idx, 1);
+  else list.unshift(dossierId);
+  safeWrite(KEYS.WATCHLIST, list);
+  return list;
+}
+
+export function getVisitedDossiers() {
+  return safeRead(KEYS.VISITED, []);
+}
+
+export function markDossierVisited(dossierId) {
+  const list = getVisitedDossiers();
+  if (!list.includes(dossierId)) {
+    list.push(dossierId);
+    safeWrite(KEYS.VISITED, list);
+  }
+  return list;
+}
+
+export function getTerminalPrefs() {
+  return {
+    crt: true,
+    compact: false,
+    radarMode: 'hype',
+    highHypeOnly: false,
+    watchlistOnly: false,
+    ...safeRead(KEYS.TERM_PREFS, {})
+  };
+}
+
+export function saveTerminalPrefs(patch) {
+  const next = { ...getTerminalPrefs(), ...patch };
+  safeWrite(KEYS.TERM_PREFS, next);
   return next;
 }

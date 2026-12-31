@@ -44,9 +44,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=3.2" />
-  <link rel="stylesheet" href="./styles/main.css?v=3.2" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=3.3" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=3.4" />
+  <link rel="stylesheet" href="./styles/main.css?v=3.4" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=3.4" />
 </head>
 <body>
   <div class="app-shell">
@@ -91,7 +91,9 @@
         </nav>
 
         <div class="masthead__actions">
-          <button type="button" class="btn btn--subtle btn--sm" id="theme-toggle">Modo Microfilm</button>
+          <div class="term-telemetry" id="term-telemetry" aria-label="Estado del sistema">SYS::OK<br />UTC --:--:--</div>
+          <button type="button" class="btn btn--subtle btn--sm" id="shortcuts-btn" title="Atajos de teclado (?)">? Atajos</button>
+          <button type="button" class="btn btn--subtle btn--sm" id="theme-toggle">Modo Papel</button>
           <button type="button" class="btn btn--primary btn--sm" id="open-propose-btn">+ Proponer</button>
         </div>
       </div>
@@ -167,7 +169,25 @@
             </select>
           </div>
 
-          <div class="status-pills" id="status-pills" role="group" aria-label="Filtrar por estado"></div>
+          <div class="toolbar__subrow">
+            <div class="status-pills" id="status-pills" role="group" aria-label="Filtrar por estado"></div>
+            <div class="term-cmd-controls">
+              <label class="cp-switch" title="Filtrar solo expedientes con brecha de hype >= 25 puntos">
+                <input type="checkbox" id="hype-only-toggle" />
+                <span class="cp-switch__track"></span>
+                <span>🔥 Alto Hype</span>
+              </label>
+              <button type="button" class="status-pill" id="watchlist-only-btn" aria-pressed="false" title="Ver expedientes guardados (★)">
+                ★ Guardados <span class="status-pill__count" id="watchlist-count">0</span>
+              </button>
+              <button type="button" class="status-pill" id="density-toggle-btn" aria-pressed="false" title="Alternar densidad del feed">
+                Compacto
+              </button>
+              <button type="button" class="status-pill" id="crt-toggle-btn" aria-pressed="true" title="Activar o desactivar textura CRT">
+                CRT
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="results-bar">
@@ -465,10 +485,30 @@
     </div>
   </div>
 
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop modal-backdrop--center" id="shortcuts-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h2 id="shortcuts-title" style="font-family: var(--font-mono); font-size: 1.05rem; margin: 0; color: var(--accent);">KEYS // ATAJOS DEL TERMINAL</h2>
+        <button type="button" class="btn btn--subtle btn--sm" id="close-shortcuts-btn" aria-label="Cerrar atajos">✕</button>
+      </div>
+      <div class="shortcuts-list">
+        <div class="shortcut-row"><kbd>↑</kbd> / <kbd>↓</kbd> o <kbd>J</kbd> / <kbd>K</kbd><span>Mover selección por el directorio</span></div>
+        <div class="shortcut-row"><kbd>/</kbd><span>Enfocar buscador de expedientes</span></div>
+        <div class="shortcut-row"><kbd>R</kbd><span>Abrir expediente aleatorio</span></div>
+        <div class="shortcut-row"><kbd>S</kbd><span>Guardar / quitar expediente en ★ Watchlist</span></div>
+        <div class="shortcut-row"><kbd>C</kbd><span>Copiar bloque ASCII + veredicto del expediente activo</span></div>
+        <div class="shortcut-row"><kbd>1</kbd>–<kbd>6</kbd><span>Cambiar entre Directorio, Reto, Verificador, Matriz, Fuentes, Metodología</span></div>
+        <div class="shortcut-row"><kbd>T</kbd><span>Alternar tema (Terminal Ámbar / Papel / Microfilm)</span></div>
+        <div class="shortcut-row"><kbd>?</kbd> / <kbd>Esc</kbd><span>Abrir o cerrar esta ventana</span></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=3.2"></script>
+  <script type="module" src="./js/app.js?v=3.4"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

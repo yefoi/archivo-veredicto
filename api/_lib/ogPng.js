@@ -6,11 +6,11 @@
 import zlib from 'node:zlib';
 
 const STATUS_STYLE = {
-  confirmada: { label: 'CONFIRMADA DOCUMENTALMENTE', fg: [15, 122, 74], bg: [223, 244, 233], hexFg: '#0f7a4a', hexBg: '#dff4e9' },
-  parcial: { label: 'PARCIALMENTE CIERTA', fg: [180, 83, 9], bg: [254, 240, 214], hexFg: '#b45309', hexBg: '#fef0d6' },
-  abierto: { label: 'EXPEDIENTE ABIERTO', fg: [29, 93, 140], bg: [224, 238, 249], hexFg: '#1d5d8c', hexBg: '#e0eef9' },
-  en_curso: { label: 'PREDICCION EN CURSO', fg: [217, 56, 30], bg: [253, 231, 227], hexFg: '#d9381e', hexBg: '#fde7e3' },
-  desmentida: { label: 'DESMENTIDA / LARP', fg: [153, 27, 27], bg: [252, 226, 226], hexFg: '#991b1b', hexBg: '#fce2e2' }
+  confirmada: { label: 'CONFIRMADA DOCUMENTALMENTE', fg: [34, 197, 94], bg: [14, 42, 24], hexFg: '#22c55e', hexBg: '#0e2a18' },
+  parcial: { label: 'PARCIALMENTE CIERTA', fg: [247, 147, 26], bg: [45, 28, 8], hexFg: '#f7931a', hexBg: '#2d1c08' },
+  abierto: { label: 'EXPEDIENTE ABIERTO', fg: [56, 189, 248], bg: [10, 34, 48], hexFg: '#38bdf8', hexBg: '#0a2230' },
+  en_curso: { label: 'PREDICCION EN CURSO', fg: [255, 90, 31], bg: [48, 17, 9], hexFg: '#ff5a1f', hexBg: '#301109' },
+  desmentida: { label: 'DESMENTIDA / LARP', fg: [239, 68, 68], bg: [46, 13, 13], hexFg: '#ef4444', hexBg: '#2e0d0d' }
 };
 
 // Segmentos vectoriales normalizados en caja [0..1] x [0..1] (y=0 arriba, y=1 abajo)
@@ -263,6 +263,7 @@ export function renderOgPngBuffer({
   subtitle = 'EVIDENCIA DOCUMENTAL VS. HYPE VIRAL',
   category = 'HEMEROTECA PUBLICA',
   status = 'abierto',
+  sigilCode = 'TERMINAL//AV',
   evidenceScore = 50,
   communityPercent = 50,
   totalVotes = 0,
@@ -272,91 +273,89 @@ export function renderOgPngBuffer({
   const H = 630;
   const c = makeCanvas(W, H);
 
-  const PAPER = [243, 238, 226];
-  const SURFACE = [250, 247, 240];
-  const WHITE = [255, 255, 255];
-  const INK = [18, 17, 16];
-  const MUTED = [105, 98, 87];
-  const TRACK = [232, 225, 210];
-  const VERMILION = [217, 56, 30];
-  const GREEN = [15, 122, 74];
-  const ORANGE = [217, 91, 22];
+  const PITCH = [4, 5, 7];
+  const SURFACE = [11, 13, 16];
+  const CARD = [17, 20, 24];
+  const WHITE = [230, 235, 241];
+  const MUTED = [142, 154, 168];
+  const BORDER = [38, 44, 52];
+  const TRACK = [26, 31, 38];
+  const ORANGE = [247, 147, 26];
+  const SIGNAL = [255, 90, 31];
+  const BLACK = [4, 5, 7];
 
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;
   const gap = communityPercent - evidenceScore;
 
-  // Fondo papel + sombra de tinta + tarjeta editorial
-  c.fillRect(0, 0, W, H, PAPER);
-  c.fillRect(42, 42, W - 72, H - 72, INK);
-  c.fillRect(32, 32, W - 72, H - 72, SURFACE);
-  c.strokeRect(32, 32, W - 72, H - 72, 3, INK);
+  // Fondo terminal negro carbón + marco naranja señal
+  c.fillRect(0, 0, W, H, PITCH);
+  c.fillRect(28, 28, W - 56, H - 56, SURFACE);
+  c.strokeRect(28, 28, W - 56, H - 56, 3, ORANGE);
 
-  // Barra superior negra + bloque bermellón
-  c.fillRect(32, 32, W - 72, 58, INK);
-  c.fillRect(32, 32, 286, 58, VERMILION);
-  c.drawText('ARCHIVO VEREDICTO', 52, 51, 18, WHITE, { weight: 0.16, tracking: 0.22 });
-  c.drawText(`${id} · ${category}`, 338, 52, 16, SURFACE, { weight: 0.14, tracking: 0.2 });
+  // Barra superior estilo CryptoPanic (bloque naranja + sigilo)
+  c.fillRect(28, 28, W - 56, 56, CARD);
+  c.fillRect(28, 28, 286, 56, ORANGE);
+  c.drawText('ARCHIVO VEREDICTO', 48, 47, 18, BLACK, { weight: 0.17, tracking: 0.22 });
+  c.drawText(`${id} · ${sigilCode} · ${category}`, 334, 48, 15, ORANGE, { weight: 0.14, tracking: 0.2 });
 
   // Sello de estado a la derecha
   const stampText = st.label;
   const stampW = Math.min(460, stampText.length * 14.5 + 36);
-  const stampX = W - 66 - stampW;
-  c.fillRect(stampX, 114, stampW, 42, st.bg);
-  c.strokeRect(stampX, 114, stampW, 42, 3, st.fg);
-  c.drawText(stampText, stampX + stampW / 2, 127, 15, st.fg, {
+  const stampX = W - 62 - stampW;
+  c.fillRect(stampX, 110, stampW, 42, st.bg);
+  c.strokeRect(stampX, 110, stampW, 42, 2.5, st.fg);
+  c.drawText(stampText, stampX + stampW / 2, 123, 15, st.fg, {
     weight: 0.16,
     tracking: 0.2,
     align: 'center'
   });
 
-  // Titular (hasta 2 líneas, ajustado al espacio libre a la izquierda del sello)
-  const availTitleW = Math.max(460, stampX - 66 - 28);
+  // Titular en naranja fósforo (ajustado a la izquierda del sello)
+  const availTitleW = Math.max(460, stampX - 62 - 28);
   const titleCharStep = 34 * (0.62 + 0.22);
   const maxTitleChars = Math.max(18, Math.floor(availTitleW / titleCharStep));
   const titleLines = wrapUpper(title, maxTitleChars, 2);
-  let y = 118;
+  let y = 114;
   for (const line of titleLines) {
-    c.drawText(line, 66, y, 34, INK, { weight: 0.15, tracking: 0.22 });
+    c.drawText(line, 62, y, 34, ORANGE, { weight: 0.16, tracking: 0.22 });
     y += 46;
   }
 
-  // Subtítulo (hasta 2 líneas)
+  // Subtítulo en blanco-plata de alta legibilidad
   const subLines = wrapUpper(subtitle, 62, 2);
-  y = Math.max(y + 12, 224);
+  y = Math.max(y + 12, 220);
   for (const line of subLines) {
-    c.drawText(line, 66, y, 16, MUTED, { weight: 0.12, tracking: 0.22 });
+    c.drawText(line, 62, y, 16, WHITE, { weight: 0.12, tracking: 0.22 });
     y += 26;
   }
 
   // Dos cajas duelo (Evidencia vs. Comunidad)
-  const boxY = 316;
+  const boxY = 312;
   const boxH = 194;
-  const boxW = Math.floor((W - 132 - 24) / 2);
+  const boxW = Math.floor((W - 124 - 24) / 2);
 
-  // Caja 1: Evidencia
-  c.fillRect(66, boxY, boxW, boxH, WHITE);
-  c.strokeRect(66, boxY, boxW, boxH, 3, INK);
-  c.drawText('INDICE DE EVIDENCIA DOCUMENTAL', 90, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
-  c.drawText(`${evidenceScore}%`, 90, boxY + 62, 66, GREEN, { weight: 0.16, tracking: 0.22 });
-  c.fillRect(90, boxY + 150, boxW - 48, 16, TRACK);
-  c.fillRect(90, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, evidenceScore))) / 100), 16, GREEN);
+  c.fillRect(62, boxY, boxW, boxH, CARD);
+  c.strokeRect(62, boxY, boxW, boxH, 2, BORDER);
+  c.drawText('INDICE DE EVIDENCIA DOCUMENTAL', 86, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
+  c.drawText(`${evidenceScore}%`, 86, boxY + 62, 66, ORANGE, { weight: 0.16, tracking: 0.22 });
+  c.fillRect(86, boxY + 150, boxW - 48, 16, TRACK);
+  c.fillRect(86, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, evidenceScore))) / 100), 16, ORANGE);
 
-  // Caja 2: Comunidad
-  const box2X = 66 + boxW + 24;
-  c.fillRect(box2X, boxY, boxW, boxH, WHITE);
-  c.strokeRect(box2X, boxY, boxW, boxH, 3, INK);
+  const box2X = 62 + boxW + 24;
+  c.fillRect(box2X, boxY, boxW, boxH, CARD);
+  c.strokeRect(box2X, boxY, boxW, boxH, 2, BORDER);
   const commTitle = totalVotes > 0 ? `TERMOMETRO COMUNIDAD (${totalVotes})` : 'TERMOMETRO COMUNITARIO';
   c.drawText(commTitle, box2X + 24, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
-  c.drawText(`${communityPercent}%`, box2X + 24, boxY + 62, 66, ORANGE, { weight: 0.16, tracking: 0.22 });
+  c.drawText(`${communityPercent}%`, box2X + 24, boxY + 62, 66, SIGNAL, { weight: 0.16, tracking: 0.22 });
   c.fillRect(box2X + 24, boxY + 150, boxW - 48, 16, TRACK);
-  c.fillRect(box2X + 24, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, communityPercent))) / 100), 16, ORANGE);
+  c.fillRect(box2X + 24, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, communityPercent))) / 100), 16, SIGNAL);
 
   // Pie de tarjeta
   const gapStr = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
-  c.drawText(`${gapStr} · ORIGEN ${originYear}`, 66, 542, 16, VERMILION, { weight: 0.16, tracking: 0.2 });
-  c.drawText('REAL O HUMO? · ARCHIVO-VEREDICTO.VERCEL.APP', W - 66, 542, 15, INK, {
-    weight: 0.15,
-    tracking: 0.2,
+  c.drawText(`${gapStr} · ORIGEN ${originYear}`, 62, 540, 16, SIGNAL, { weight: 0.16, tracking: 0.2 });
+  c.drawText(`ARCHIVO-VEREDICTO.VERCEL.APP/EXPEDIENTE/${id}`, W - 62, 540, 14, WHITE, {
+    weight: 0.14,
+    tracking: 0.18,
     align: 'right'
   });
 
