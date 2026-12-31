@@ -1,10 +1,11 @@
 /**
- * Archivo Veredicto — Controlador principal (v3: Supabase completo, SEO /expediente/:id,
- * reto diario determinista, notas votables, propuestas moderadas, tarjetas IA/Fuentes y Matriz sincronizada).
+ * Archivo Veredicto — Controlador principal (v3.2 Preview Terminal Ámbar estilo CryptoPanic
+ * + 30 logos ASCII turbios + Supabase completo, SEO /expediente/:id, reto diario y /admin).
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.1';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.1';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.2';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.2';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.2';
 import {
   CRITERIA_META,
   computeEvidenceScore,
@@ -12,7 +13,7 @@ import {
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=3.1';
+} from './scoring.js?v=3.2';
 import {
   getVotes,
   setVote,
@@ -26,16 +27,16 @@ import {
   saveTheme,
   getSubscribedEmail,
   saveSubscribedEmail
-} from './storage.js?v=3.1';
-import { renderMatrixChart } from './matrix.js?v=3.1';
+} from './storage.js?v=3.2';
+import { renderMatrixChart } from './matrix.js?v=3.2';
 import {
   drawShareCard,
   drawSourceCard,
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=3.1';
-import { createQuizController } from './quiz.js?v=3.1';
+} from './shareCard.js?v=3.2';
+import { createQuizController } from './quiz.js?v=3.2';
 import {
   fetchBackendHealth,
   fetchRemoteVoteCounts,
@@ -47,17 +48,19 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=3.1';
+} from './api.js?v=3.2';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=3.1';
+} from './verifier.js?v=3.2';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028'];
+const THEME_CYCLE = ['terminal', 'light', 'dark'];
 
 const state = {
+  theme: 'terminal',
   view: 'directorio',
   search: '',
   status: 'all',
@@ -72,6 +75,7 @@ const state = {
   customDossiers: getCustomDossiers(),
   remoteApprovedDossiers: [],
   dossierOverrides: {},
+  selectedDossierId: 'EXP-013',
   activeDossierId: null,
   shareFormat: 'landscape',
   spotlightIdx: 0,
@@ -87,6 +91,7 @@ const els = {
   spotlightCard: document.getElementById('spotlight-card'),
   heroQuizBtn: document.getElementById('hero-quiz-btn'),
   heroRandomBtn: document.getElementById('hero-random-btn'),
+  termRandomBtn: document.getElementById('term-random-btn'),
   searchInput: document.getElementById('search-input'),
   categorySelect: document.getElementById('category-select'),
   sortSelect: document.getElementById('sort-select'),
@@ -94,6 +99,8 @@ const els = {
   resultsCount: document.getElementById('results-count'),
   resetFiltersBtn: document.getElementById('reset-filters-btn'),
   dossierGrid: document.getElementById('dossier-grid'),
+  termInspector: document.getElementById('term-inspector'),
+  termRadar: document.getElementById('term-radar'),
   quizContainer: document.getElementById('quiz-container'),
   engineStatusStrip: document.getElementById('engine-status-strip'),
   verifyForm: document.getElementById('verify-form'),
@@ -131,6 +138,15 @@ const els = {
 
 let quizController = null;
 let countdownTimer = null;
+let inspectorCountdownTimer = null;
+
+function isTerminalTheme() {
+  return state.theme === 'terminal';
+}
+
+function isTerminalSplitDesktop() {
+  return isTerminalTheme() && window.innerWidth > 960;
+}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -255,39 +271,54 @@ async function hydrateBackend() {
     renderStatusPills();
     renderSpotlight();
     renderDirectory();
+    renderTermRadar();
     renderWireTicker();
+    if (isTerminalSplitDesktop()) {
+      const sel = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
+      if (sel) renderTerminalInspector(sel);
+    }
     if (state.view === 'matriz') renderMatrixView();
     if (state.activeDossierId) {
       const active = getDossierById(state.activeDossierId);
-      if (active) renderDrawerContent(active);
+      if (active) renderDossierDetailInto(els.drawerContent, active, { isInline: false });
     }
   }
 
-  // Si llegamos por /expediente/COM-xxxx (aprobado en Supabase), abrirlo ahora que ya cargó
   const pendingInitial = detectInitialDossierId();
   if (pendingInitial && !state.activeDossierId) {
     const found = getDossierById(pendingInitial);
-    if (found) openDossierDrawer(found.id);
+    if (found) openDossier(found.id);
   }
 }
 
 /* --------------------------------------------------------------------------
-   Theme Handling
+   Theme Handling (Terminal Ámbar <-> Papel <-> Microfilm)
    -------------------------------------------------------------------------- */
 
 function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
+  const valid = THEME_CYCLE.includes(theme) ? theme : 'terminal';
+  state.theme = valid;
+  document.documentElement.setAttribute('data-theme', valid);
+
   if (els.themeToggle) {
-    els.themeToggle.textContent = theme === 'dark' ? 'Modo Papel' : 'Modo Microfilm';
-    els.themeToggle.setAttribute(
-      'aria-label',
-      theme === 'dark' ? 'Cambiar a tema claro de papel' : 'Cambiar a tema oscuro de microfilm'
-    );
+    const nextLabel =
+      valid === 'terminal' ? 'Modo Papel' : valid === 'light' ? 'Microfilm' : 'Terminal';
+    els.themeToggle.textContent = nextLabel;
+    els.themeToggle.setAttribute('aria-label', `Cambiar tema a ${nextLabel}`);
+  }
+
+  renderDirectory();
+  renderTermRadar();
+  if (isTerminalSplitDesktop()) {
+    if (state.activeDossierId) closeDossierDrawer();
+    const sel = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
+    if (sel) renderTerminalInspector(sel);
   }
 }
 
 function initTheme() {
-  applyTheme(getSavedTheme() || 'light');
+  const saved = getSavedTheme();
+  applyTheme(saved && THEME_CYCLE.includes(saved) ? saved : 'terminal');
 }
 
 /* --------------------------------------------------------------------------
@@ -296,7 +327,7 @@ function initTheme() {
 
 function renderWireTicker() {
   if (!els.wireTrack) return;
-  const featured = getAllDossiers().slice(0, 10);
+  const featured = getAllDossiers().slice(0, 12);
   const buildChunk = () =>
     featured
       .map((d) => {
@@ -316,20 +347,24 @@ function renderWireTicker() {
 
   els.wireTrack.innerHTML = buildChunk() + buildChunk();
   els.wireTrack.querySelectorAll('[data-wire-id]').forEach((btn) => {
-    btn.addEventListener('click', () => openDossierDrawer(btn.dataset.wireId));
+    btn.addEventListener('click', () => {
+      if (state.view !== 'directorio' && isTerminalSplitDesktop()) switchView('directorio');
+      openDossier(btn.dataset.wireId);
+    });
   });
 }
 
 /* --------------------------------------------------------------------------
-   Viral Spotlight Card + Live Ticking Countdown in Hero
+   Viral Spotlight Card + Live Ticking Countdown in Hero (Papel / Microfilm)
    -------------------------------------------------------------------------- */
 
-function updateCountdownParts(deadlineIso) {
-  const numD = document.getElementById('cd-days');
-  const numH = document.getElementById('cd-hours');
-  const numM = document.getElementById('cd-mins');
-  const numS = document.getElementById('cd-secs');
-  if (!numD || !deadlineIso) return;
+function updateCountdownInside(rootEl, deadlineIso) {
+  if (!rootEl || !deadlineIso) return;
+  const numD = rootEl.querySelector('[data-cd="days"]');
+  const numH = rootEl.querySelector('[data-cd="hours"]');
+  const numM = rootEl.querySelector('[data-cd="mins"]');
+  const numS = rootEl.querySelector('[data-cd="secs"]');
+  if (!numD) return;
 
   const target = new Date(`${deadlineIso}T23:59:59Z`).getTime();
   const diff = Math.max(0, target - Date.now());
@@ -377,22 +412,10 @@ function renderSpotlight() {
       d.deadline
         ? `
       <div class="countdown" aria-label="Cuenta atrás hasta fecha de revisión">
-        <div class="countdown__unit">
-          <span class="countdown__num" id="cd-days">--</span>
-          <span class="countdown__lbl">Días</span>
-        </div>
-        <div class="countdown__unit">
-          <span class="countdown__num" id="cd-hours">--</span>
-          <span class="countdown__lbl">Horas</span>
-        </div>
-        <div class="countdown__unit">
-          <span class="countdown__num" id="cd-mins">--</span>
-          <span class="countdown__lbl">Min</span>
-        </div>
-        <div class="countdown__unit">
-          <span class="countdown__num" id="cd-secs">--</span>
-          <span class="countdown__lbl">Seg</span>
-        </div>
+        <div class="countdown__unit"><span class="countdown__num" data-cd="days">--</span><span class="countdown__lbl">Días</span></div>
+        <div class="countdown__unit"><span class="countdown__num" data-cd="hours">--</span><span class="countdown__lbl">Horas</span></div>
+        <div class="countdown__unit"><span class="countdown__num" data-cd="mins">--</span><span class="countdown__lbl">Min</span></div>
+        <div class="countdown__unit"><span class="countdown__num" data-cd="secs">--</span><span class="countdown__lbl">Seg</span></div>
       </div>
     `
         : ''
@@ -428,8 +451,8 @@ function renderSpotlight() {
 
   clearInterval(countdownTimer);
   if (d.deadline) {
-    updateCountdownParts(d.deadline);
-    countdownTimer = setInterval(() => updateCountdownParts(d.deadline), 1000);
+    updateCountdownInside(els.spotlightCard, d.deadline);
+    countdownTimer = setInterval(() => updateCountdownInside(els.spotlightCard, d.deadline), 1000);
   }
 
   document.getElementById('spot-next-btn').addEventListener('click', () => {
@@ -437,7 +460,7 @@ function renderSpotlight() {
     renderSpotlight();
   });
 
-  document.getElementById('spot-open-btn').addEventListener('click', () => openDossierDrawer(d.id));
+  document.getElementById('spot-open-btn').addEventListener('click', () => openDossier(d.id));
 
   els.spotlightCard.querySelectorAll('[data-spot-vote]').forEach((btn) => {
     btn.addEventListener('click', () => castVote(d.id, btn.dataset.spotVote));
@@ -447,11 +470,16 @@ function renderSpotlight() {
 function rerenderVoteDependentViews(dossierId) {
   renderSpotlight();
   renderDirectory();
+  renderTermRadar();
   renderWireTicker();
   if (state.view === 'matriz') renderMatrixView();
+  if (isTerminalSplitDesktop() && state.selectedDossierId === dossierId) {
+    const sel = getDossierById(dossierId);
+    if (sel) renderTerminalInspector(sel);
+  }
   if (state.activeDossierId === dossierId) {
     const d = getDossierById(dossierId);
-    if (d) renderDrawerContent(d);
+    if (d) renderDossierDetailInto(els.drawerContent, d, { isInline: false });
   }
 }
 
@@ -464,7 +492,6 @@ async function castVote(dossierId, stance) {
   state.votes = setVote(dossierId, stance);
   const nextStance = state.votes[dossierId] || 'clear';
 
-  // Actualización optimista sincronizada sin saltos visuales
   if (state.remotePersistedVotes) {
     const cur = state.remoteVoteDeltas[dossierId] || { yes: 0, no: 0 };
     const next = { ...cur };
@@ -484,7 +511,6 @@ async function castVote(dossierId, stance) {
     state.remoteVoteDeltas[dossierId] = { yes: res.data.yes, no: res.data.no };
     rerenderVoteDependentViews(dossierId);
   } else if (!res.unavailable && !res.ok) {
-    // Revertir si el servidor bloqueó por rate limit o error
     state.votes = setVote(dossierId, prevVote || nextStance);
     if (prevDeltaSnapshot) state.remoteVoteDeltas[dossierId] = prevDeltaSnapshot;
     rerenderVoteDependentViews(dossierId);
@@ -493,7 +519,7 @@ async function castVote(dossierId, stance) {
 }
 
 /* --------------------------------------------------------------------------
-   Ledger & Filter Controls
+   Ledger, Filters & Far-Right Radar Watchlist (CryptoPanic Style)
    -------------------------------------------------------------------------- */
 
 function renderLedger() {
@@ -504,6 +530,54 @@ function renderLedger() {
   els.ledgerTotal.textContent = all.length;
   els.ledgerConfirmed.textContent = confirmed;
   els.ledgerPending.textContent = pending;
+}
+
+function renderTermRadar() {
+  if (!els.termRadar) return;
+  const all = getAllDossiers();
+  const confirmed = all.filter((d) => d.status === 'confirmada').length;
+  const pending = all.filter((d) => d.status === 'en_curso').length;
+
+  const ranked = all
+    .map((d) => {
+      const ev = computeEvidenceScore(d.criteria);
+      const comm = getCommunityStats(d);
+      const gap = computeGap(ev, comm.percent);
+      const priority = d.status === 'en_curso' ? 1000 + gap : gap;
+      return { d, ev, comm, gap, priority };
+    })
+    .sort((a, b) => b.priority - a.priority)
+    .slice(0, 14);
+
+  els.termRadar.innerHTML = `
+    <div class="term-radar__head">RADAR · HYPE</div>
+    <div class="term-radar__kpis">
+      <div class="term-radar__kpi"><strong>${all.length}</strong><span>EXP</span></div>
+      <div class="term-radar__kpi"><strong style="color:var(--status-confirmada);">${confirmed}</strong><span>REAL</span></div>
+      <div class="term-radar__kpi"><strong style="color:var(--status-en-curso);">${pending}</strong><span>LIVE</span></div>
+    </div>
+    ${ranked
+      .map(({ d, ev, gap }) => {
+        const isSel = d.id === state.selectedDossierId;
+        const gapTxt = gap > 0 ? `+${gap}` : `${gap}`;
+        const gapCls = gap >= 20 ? 'term-radar__gap' : 'term-radar__gap term-radar__gap--ok';
+        const ascii = getAsciiArtForDossier(d.id);
+        return `
+          <button type="button" class="term-radar__item ${isSel ? 'is-selected' : ''}" data-radar-id="${escapeHtml(d.id)}">
+            <div class="term-radar__top">
+              <span>${escapeHtml(d.id)}</span>
+              <span class="${gapCls}">${gapTxt}</span>
+            </div>
+            <div class="term-radar__sub">${escapeHtml(ascii.glyph)} EV ${ev}% · ${escapeHtml(d.title)}</div>
+          </button>
+        `;
+      })
+      .join('')}
+  `;
+
+  els.termRadar.querySelectorAll('[data-radar-id]').forEach((btn) => {
+    btn.addEventListener('click', () => openDossier(btn.dataset.radarId));
+  });
 }
 
 function populateCategoryFilter() {
@@ -593,13 +667,15 @@ function getFilteredDossiers() {
 }
 
 /* --------------------------------------------------------------------------
-   View 1: Directory Cards with 1-Click Quick Vote & Share
+   View 1: Directory (Dense Terminal Feed in CryptoPanic mode | Cards in Papel/Microfilm)
    -------------------------------------------------------------------------- */
 
 function renderDirectory() {
   const list = getFilteredDossiers();
   const total = getAllDossiers().length;
-  els.resultsCount.textContent = `Mostrando ${list.length} de ${total} expedientes`;
+  els.resultsCount.textContent = isTerminalTheme()
+    ? `DIR /EXPEDIENTES · ${list.length}/${total} REGISTROS · HAZ CLIC PARA INSPECCIONAR SIGILO ASCII`
+    : `Mostrando ${list.length} de ${total} expedientes`;
   els.resetFiltersBtn.hidden =
     state.status === 'all' && state.category === 'all' && !state.search.trim();
 
@@ -616,106 +692,175 @@ function renderDirectory() {
     return;
   }
 
-  els.dossierGrid.innerHTML = list
-    .map((d, idx) => {
-      const ev = computeEvidenceScore(d.criteria);
-      const userVote = state.votes[d.id] || null;
-      const comm = getCommunityStats(d);
-      const gap = computeGap(ev, comm.percent);
-      const status = STATUS_META[d.status] || STATUS_META.abierto;
-      const deadline = formatDeadlineInfo(d.deadline);
-      const gapClass = gap >= 25 ? 'gap-tag gap-tag--high' : 'gap-tag';
-      const gapLabel = gap > 0 ? `+${gap} pts hype` : `${gap} pts brecha`;
-      const delay = Math.min(idx * 25, 240);
+  if (isTerminalTheme()) {
+    els.dossierGrid.innerHTML = list
+      .map((d) => {
+        const ev = computeEvidenceScore(d.criteria);
+        const userVote = state.votes[d.id] || null;
+        const comm = getCommunityStats(d);
+        const status = STATUS_META[d.status] || STATUS_META.abierto;
+        const deadline = formatDeadlineInfo(d.deadline);
+        const ascii = getAsciiArtForDossier(d.id);
+        const isSel = d.id === state.selectedDossierId;
 
-      return `
-        <article
-          class="dossier-card"
-          data-id="${escapeHtml(d.id)}"
-          style="animation-delay: ${delay}ms;"
-          tabindex="0"
-          role="button"
-          aria-label="Abrir expediente ${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
-        >
-          <div class="dossier-card__top">
-            <span class="dossier-code">${escapeHtml(d.id)} · ${escapeHtml(String(d.originYear))}</span>
-            <span class="stamp stamp--${escapeHtml(d.status)}">${escapeHtml(status.shortLabel)}</span>
-          </div>
+        return `
+          <article
+            class="term-row ${isSel ? 'is-selected' : ''}"
+            data-id="${escapeHtml(d.id)}"
+            tabindex="0"
+            role="button"
+            aria-label="Abrir expediente ${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
+          >
+            <div class="term-row__id">
+              <span class="term-row__code">${escapeHtml(d.id)}</span>
+              <span class="term-row__glyph">${escapeHtml(ascii.glyph)}</span>
+              <span>${escapeHtml(String(d.originYear))}</span>
+            </div>
 
-          <div>
-            <h2 class="dossier-card__title">${escapeHtml(d.title)}</h2>
-            <p class="dossier-card__subtitle">${escapeHtml(d.subtitle)}</p>
-          </div>
-
-          <div class="meters">
-            <div>
-              <div class="meter__row">
-                <span class="meter__label">Índice de evidencia</span>
-                <span class="meter__value" style="color: var(--meter-evidence);">${ev}%</span>
-              </div>
-              <div class="meter__track">
-                <div class="meter__fill meter__fill--evidence" style="width: ${ev}%"></div>
+            <div class="term-row__main">
+              <h2 class="term-row__title">${escapeHtml(d.title)}</h2>
+              <div class="term-row__meta">
+                <span class="term-row__source">↳ ${escapeHtml(d.originPlace)}</span>
+                <span class="term-row__votes">
+                  <button
+                    type="button"
+                    class="term-vote-mini ${userVote === 'yes' ? 'is-voted-yes' : ''}"
+                    data-qv-id="${escapeHtml(d.id)}"
+                    data-qv-stance="yes"
+                  >▲${comm.yes}</button>
+                  <button
+                    type="button"
+                    class="term-vote-mini ${userVote === 'no' ? 'is-voted-no' : ''}"
+                    data-qv-id="${escapeHtml(d.id)}"
+                    data-qv-stance="no"
+                  >▼${comm.no}</button>
+                </span>
+                ${deadline && d.status === 'en_curso' ? `<span class="deadline-tag">${escapeHtml(deadline.shortLabel)}</span>` : ''}
               </div>
             </div>
 
-            <div>
-              <div class="meter__row">
-                <span class="meter__label">Termómetro comunidad (${comm.total})</span>
-                <span class="meter__value" style="color: var(--meter-community);">${comm.percent}%</span>
+            <div class="term-row__right">
+              <div class="term-row__nums">
+                <span class="term-num-ev">EV ${ev}%</span>
+                <span class="term-num-hype">HP ${comm.percent}%</span>
               </div>
-              <div class="meter__track">
-                <div class="meter__fill meter__fill--community" style="width: ${comm.percent}%"></div>
+              <span class="term-tag term-tag--${escapeHtml(d.status)}">${escapeHtml(status.shortLabel)}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  } else {
+    els.dossierGrid.innerHTML = list
+      .map((d, idx) => {
+        const ev = computeEvidenceScore(d.criteria);
+        const userVote = state.votes[d.id] || null;
+        const comm = getCommunityStats(d);
+        const gap = computeGap(ev, comm.percent);
+        const status = STATUS_META[d.status] || STATUS_META.abierto;
+        const deadline = formatDeadlineInfo(d.deadline);
+        const ascii = getAsciiArtForDossier(d.id);
+        const gapClass = gap >= 25 ? 'gap-tag gap-tag--high' : 'gap-tag';
+        const gapLabel = gap > 0 ? `+${gap} pts hype` : `${gap} pts brecha`;
+        const delay = Math.min(idx * 25, 240);
+
+        return `
+          <article
+            class="dossier-card"
+            data-id="${escapeHtml(d.id)}"
+            style="animation-delay: ${delay}ms;"
+            tabindex="0"
+            role="button"
+            aria-label="Abrir expediente ${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
+          >
+            <div class="dossier-card__top">
+              <span class="dossier-code">${escapeHtml(d.id)} · ${escapeHtml(String(d.originYear))}</span>
+              <span class="stamp stamp--${escapeHtml(d.status)}">${escapeHtml(status.shortLabel)}</span>
+            </div>
+
+            <div class="ascii-panel">
+              <div class="ascii-panel__bar">
+                <span>${escapeHtml(ascii.code)}</span>
+                <span>${escapeHtml(ascii.glyph)}</span>
+              </div>
+              <pre class="ascii-sigil ascii-sigil--card">${escapeHtml(ascii.art)}</pre>
+            </div>
+
+            <div>
+              <h2 class="dossier-card__title">${escapeHtml(d.title)}</h2>
+              <p class="dossier-card__subtitle">${escapeHtml(d.subtitle)}</p>
+            </div>
+
+            <div class="meters">
+              <div>
+                <div class="meter__row">
+                  <span class="meter__label">Índice de evidencia</span>
+                  <span class="meter__value" style="color: var(--meter-evidence);">${ev}%</span>
+                </div>
+                <div class="meter__track">
+                  <div class="meter__fill meter__fill--evidence" style="width: ${ev}%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="meter__row">
+                  <span class="meter__label">Termómetro comunidad (${comm.total})</span>
+                  <span class="meter__value" style="color: var(--meter-community);">${comm.percent}%</span>
+                </div>
+                <div class="meter__track">
+                  <div class="meter__fill meter__fill--community" style="width: ${comm.percent}%"></div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="quick-vote">
-            <button
-              type="button"
-              class="qv-btn ${userVote === 'yes' ? 'is-voted-yes' : ''}"
-              data-qv-id="${escapeHtml(d.id)}"
-              data-qv-stance="yes"
-            >
-              ✓ ${d.status === 'en_curso' ? 'Ocurrirá' : 'Creo'} (${comm.yes})
-            </button>
-            <button
-              type="button"
-              class="qv-btn ${userVote === 'no' ? 'is-voted-no' : ''}"
-              data-qv-id="${escapeHtml(d.id)}"
-              data-qv-stance="no"
-            >
-              ✕ Humo (${comm.no})
-            </button>
-            <button
-              type="button"
-              class="qv-share"
-              data-qs-id="${escapeHtml(d.id)}"
-              title="Abrir tarjeta viral para compartir"
-            >
-              Tarjeta ↗
-            </button>
-          </div>
+            <div class="quick-vote">
+              <button
+                type="button"
+                class="qv-btn ${userVote === 'yes' ? 'is-voted-yes' : ''}"
+                data-qv-id="${escapeHtml(d.id)}"
+                data-qv-stance="yes"
+              >
+                ✓ ${d.status === 'en_curso' ? 'Ocurrirá' : 'Creo'} (${comm.yes})
+              </button>
+              <button
+                type="button"
+                class="qv-btn ${userVote === 'no' ? 'is-voted-no' : ''}"
+                data-qv-id="${escapeHtml(d.id)}"
+                data-qv-stance="no"
+              >
+                ✕ Humo (${comm.no})
+              </button>
+              <button
+                type="button"
+                class="qv-share"
+                data-qs-id="${escapeHtml(d.id)}"
+                title="Abrir tarjeta viral para compartir"
+              >
+                Tarjeta ↗
+              </button>
+            </div>
 
-          <div class="dossier-card__footer">
-            <span>${escapeHtml(d.category)}</span>
-            ${
-              deadline && d.status === 'en_curso'
-                ? `<span class="deadline-tag">${escapeHtml(deadline.shortLabel)}</span>`
-                : `<span class="${gapClass}">${escapeHtml(gapLabel)}</span>`
-            }
-          </div>
-        </article>
-      `;
-    })
-    .join('');
+            <div class="dossier-card__footer">
+              <span>${escapeHtml(d.category)}</span>
+              ${
+                deadline && d.status === 'en_curso'
+                  ? `<span class="deadline-tag">${escapeHtml(deadline.shortLabel)}</span>`
+                  : `<span class="${gapClass}">${escapeHtml(gapLabel)}</span>`
+              }
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
 
-  els.dossierGrid.querySelectorAll('.dossier-card').forEach((card) => {
+  els.dossierGrid.querySelectorAll('[data-id]').forEach((card) => {
     const id = card.dataset.id;
-    card.addEventListener('click', () => openDossierDrawer(id));
+    card.addEventListener('click', () => openDossier(id));
     card.addEventListener('keydown', (e) => {
       if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
-        openDossierDrawer(id);
+        openDossier(id);
       }
     });
   });
@@ -730,7 +875,7 @@ function renderDirectory() {
   els.dossierGrid.querySelectorAll('[data-qs-id]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      openDossierDrawer(btn.dataset.qsId, { scrollToShare: true });
+      openDossier(btn.dataset.qsId, { scrollToShare: true });
     });
   });
 }
@@ -748,7 +893,7 @@ function resetFilters() {
 }
 
 /* --------------------------------------------------------------------------
-   View 3: Evidence vs Hype Matrix (synced with Supabase community stats)
+   View 3: Evidence vs Hype Matrix
    -------------------------------------------------------------------------- */
 
 function renderMatrixView() {
@@ -757,7 +902,7 @@ function renderMatrixView() {
     els.matrixContainer,
     all,
     state.votes,
-    (id) => openDossierDrawer(id),
+    (id) => openDossier(id, { forceModal: true }),
     (d) => getCommunityStats(d)
   );
 
@@ -805,7 +950,7 @@ function renderMatrixView() {
   `;
 
   els.gapsHighlights.querySelectorAll('[data-open-id]').forEach((item) => {
-    item.addEventListener('click', () => openDossierDrawer(item.dataset.openId));
+    item.addEventListener('click', () => openDossier(item.dataset.openId, { forceModal: true }));
   });
 }
 
@@ -849,22 +994,10 @@ function renderSourcesView() {
               <div class="meter__fill" style="width: ${acc}%; background: ${rateColor};"></div>
             </div>
             <div class="source-stats__breakdown">
-              <div class="source-stats__cell">
-                <strong>${src.verifiedHits}</strong>
-                Aciertos
-              </div>
-              <div class="source-stats__cell">
-                <strong>${src.partialHits}</strong>
-                Parciales
-              </div>
-              <div class="source-stats__cell">
-                <strong>${src.misses}</strong>
-                Fallos
-              </div>
-              <div class="source-stats__cell">
-                <strong>${src.pending}</strong>
-                En curso
-              </div>
+              <div class="source-stats__cell"><strong>${src.verifiedHits}</strong>Aciertos</div>
+              <div class="source-stats__cell"><strong>${src.partialHits}</strong>Parciales</div>
+              <div class="source-stats__cell"><strong>${src.misses}</strong>Fallos</div>
+              <div class="source-stats__cell"><strong>${src.pending}</strong>En curso</div>
             </div>
           </div>
         </article>
@@ -946,7 +1079,7 @@ function initMethodologyCalculator() {
 }
 
 /* --------------------------------------------------------------------------
-   Dossier Detail Drawer + Clean URL /expediente/:id + Community Notes Voting
+   Unified Dossier Renderer (Right-Pane Terminal Inspector + Modal Drawer)
    -------------------------------------------------------------------------- */
 
 function updateBrowserUrlForDossier(dossierId) {
@@ -965,20 +1098,33 @@ function updateBrowserUrlForDossier(dossierId) {
   }
 }
 
-async function openDossierDrawer(dossierId, opts = {}) {
+async function openDossier(dossierId, opts = {}) {
   const dossier = getDossierById(dossierId);
   if (!dossier) return;
-  state.activeDossierId = dossier.id;
+  state.selectedDossierId = dossier.id;
   updateBrowserUrlForDossier(dossier.id);
 
-  renderDrawerContent(dossier);
+  if (isTerminalSplitDesktop() && state.view === 'directorio' && !opts.forceModal) {
+    renderDirectory();
+    renderTermRadar();
+    renderTerminalInspector(dossier, opts);
+    const notesRes = await fetchRemoteNotes(dossier.id);
+    if (notesRes?.ok && notesRes.data?.persisted && state.selectedDossierId === dossier.id) {
+      state.remoteNotesByDossier[dossier.id] = notesRes.data.notes || [];
+      renderTerminalInspector(dossier);
+    }
+    return;
+  }
+
+  state.activeDossierId = dossier.id;
+  renderDossierDetailInto(els.drawerContent, dossier, { isInline: false });
   els.drawerBackdrop.classList.add('is-open');
   els.drawerBackdrop.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 
   if (opts.scrollToShare) {
     requestAnimationFrame(() => {
-      const shareSection = document.getElementById('drawer-share-section');
+      const shareSection = els.drawerContent.querySelector('[data-share-section]');
       if (shareSection) shareSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   } else {
@@ -988,7 +1134,20 @@ async function openDossierDrawer(dossierId, opts = {}) {
   const notesRes = await fetchRemoteNotes(dossier.id);
   if (notesRes?.ok && notesRes.data?.persisted && state.activeDossierId === dossier.id) {
     state.remoteNotesByDossier[dossier.id] = notesRes.data.notes || [];
-    renderDrawerContent(dossier);
+    renderDossierDetailInto(els.drawerContent, dossier, { isInline: false });
+  }
+}
+
+function renderTerminalInspector(dossier, opts = {}) {
+  if (!els.termInspector || !dossier) return;
+  renderDossierDetailInto(els.termInspector, dossier, { isInline: true });
+  if (opts.scrollToShare) {
+    requestAnimationFrame(() => {
+      const shareSection = els.termInspector.querySelector('[data-share-section]');
+      if (shareSection) shareSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  } else {
+    els.termInspector.scrollTop = 0;
   }
 }
 
@@ -997,14 +1156,17 @@ function closeDossierDrawer() {
   els.drawerBackdrop.classList.remove('is-open');
   els.drawerBackdrop.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-  updateBrowserUrlForDossier(null);
+  if (!isTerminalSplitDesktop()) {
+    updateBrowserUrlForDossier(null);
+  }
 }
 
 function isUuid(id) {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''));
 }
 
-function renderDrawerContent(dossier) {
+function renderDossierDetailInto(container, dossier, { isInline = false } = {}) {
+  if (!container || !dossier) return;
   const ev = computeEvidenceScore(dossier.criteria);
   const userVote = state.votes[dossier.id] || null;
   const comm = getCommunityStats(dossier);
@@ -1012,6 +1174,7 @@ function renderDrawerContent(dossier) {
   const sourceObj = getSourceById(dossier.originSourceId);
   const deadline = formatDeadlineInfo(dossier.deadline);
   const quadrant = getQuadrantLabel(ev, comm.percent);
+  const ascii = getAsciiArtForDossier(dossier.id);
   const remoteNotes = state.remoteNotesByDossier[dossier.id] || [];
   const localNotes = state.customNotes[dossier.id] || [];
   const allNotes = [...remoteNotes, ...localNotes, ...(dossier.communityNotes || [])].sort(
@@ -1020,19 +1183,32 @@ function renderDrawerContent(dossier) {
   );
   const social = buildSocialShareLinks(dossier, userVote, comm);
 
-  els.drawerContent.innerHTML = `
+  container.innerHTML = `
     <div class="drawer__header">
-      <div style="display: flex; align-items: center; gap: 10px;">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
         <span class="dossier-code">${escapeHtml(dossier.id)}</span>
         <span class="stamp stamp--${escapeHtml(dossier.status)} stamp--slam">${escapeHtml(status.label)}</span>
       </div>
-      <div style="display: flex; gap: 8px;">
-        <button type="button" class="btn btn--subtle btn--sm" id="copy-link-btn">Copiar enlace</button>
-        <button type="button" class="btn btn--sm" id="close-drawer-btn" aria-label="Cerrar expediente">Cerrar ✕</button>
+      <div style="display: flex; gap: 6px;">
+        <button type="button" class="btn btn--subtle btn--sm" data-act="copy-link">Copiar URL</button>
+        ${
+          isInline
+            ? `<button type="button" class="btn btn--subtle btn--sm" data-act="open-modal">Expandir ↗</button>`
+            : `<button type="button" class="btn btn--sm" data-act="close" aria-label="Cerrar expediente">Cerrar ✕</button>`
+        }
       </div>
     </div>
 
     <div class="drawer__body">
+      <!-- Creepy Bespoke ASCII Sigil Console -->
+      <div class="ascii-panel">
+        <div class="ascii-panel__bar">
+          <span>SIGIL // ${escapeHtml(ascii.code)}</span>
+          <span>${escapeHtml(dossier.id)} · ${escapeHtml(String(dossier.originYear))}</span>
+        </div>
+        <pre class="ascii-sigil">${escapeHtml(ascii.art)}</pre>
+      </div>
+
       <div>
         <h2 class="drawer__title">${escapeHtml(dossier.title)}</h2>
         <p class="drawer__subtitle">${escapeHtml(dossier.subtitle)}</p>
@@ -1049,6 +1225,19 @@ function renderDrawerContent(dossier) {
         }
       </div>
 
+      ${
+        dossier.deadline && dossier.status === 'en_curso'
+          ? `
+        <div class="countdown" aria-label="Cuenta atrás hasta fecha de revisión">
+          <div class="countdown__unit"><span class="countdown__num" data-cd="days">--</span><span class="countdown__lbl">Días</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-cd="hours">--</span><span class="countdown__lbl">Horas</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-cd="mins">--</span><span class="countdown__lbl">Min</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-cd="secs">--</span><span class="countdown__lbl">Seg</span></div>
+        </div>
+      `
+          : ''
+      }
+
       <!-- Dual Verdict Panel -->
       <div class="verdict-panel">
         <div class="score-box">
@@ -1057,7 +1246,7 @@ function renderDrawerContent(dossier) {
           <div class="meter__track">
             <div class="meter__fill meter__fill--evidence" style="width: ${ev}%"></div>
           </div>
-          <p style="font-size: 0.78rem; color: var(--ink-muted); margin: 10px 0 0;">
+          <p style="font-size: 0.76rem; color: var(--ink-muted); margin: 8px 0 0;">
             ${escapeHtml(status.description)}
           </p>
         </div>
@@ -1069,19 +1258,11 @@ function renderDrawerContent(dossier) {
             <div class="meter__fill meter__fill--community" style="width: ${comm.percent}%"></div>
           </div>
           <div class="vote-actions">
-            <button
-              type="button"
-              class="vote-btn ${userVote === 'yes' ? 'is-active-yes' : ''}"
-              data-vote="yes"
-            >
-              ${dossier.status === 'en_curso' ? 'Creo que ocurrirá' : 'Creo que es real'} (${comm.yes})
+            <button type="button" class="vote-btn ${userVote === 'yes' ? 'is-active-yes' : ''}" data-vote="yes">
+              ${dossier.status === 'en_curso' ? 'Ocurrirá' : 'Es real'} (${comm.yes})
             </button>
-            <button
-              type="button"
-              class="vote-btn ${userVote === 'no' ? 'is-active-no' : ''}"
-              data-vote="no"
-            >
-              ${dossier.status === 'en_curso' ? 'No ocurrirá' : 'Es humo / mito'} (${comm.no})
+            <button type="button" class="vote-btn ${userVote === 'no' ? 'is-active-no' : ''}" data-vote="no">
+              ${dossier.status === 'en_curso' ? 'Humo' : 'Es humo'} (${comm.no})
             </button>
           </div>
         </div>
@@ -1090,16 +1271,16 @@ function renderDrawerContent(dossier) {
       <!-- Summary -->
       <div class="detail-block">
         <h3 class="detail-block__title">Resumen del expediente</h3>
-        <p style="margin: 0; font-size: 0.94rem;">${escapeHtml(dossier.summary)}</p>
+        <p style="margin: 0; font-size: 0.88rem;">${escapeHtml(dossier.summary)}</p>
       </div>
 
-      <!-- Live Audit Trigger right inside Drawer -->
+      <!-- Live Audit Trigger -->
       <div class="detail-block">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
           <h3 class="detail-block__title" style="margin:0;">Auditoría en vivo (Fact Check · Wayback · Polymarket · Jev)</h3>
-          <button type="button" class="btn btn--sm" id="drawer-live-audit-btn">Auditar fuentes ahora ↻</button>
+          <button type="button" class="btn btn--sm" data-act="live-audit">Auditar fuentes ahora ↻</button>
         </div>
-        <div id="drawer-live-audit-result"></div>
+        <div data-slot="live-audit-out"></div>
       </div>
 
       <!-- What was true vs false -->
@@ -1176,40 +1357,26 @@ function renderDrawerContent(dossier) {
       </div>
 
       <!-- Viral Share Kit -->
-      <div class="detail-block" id="drawer-share-section">
+      <div class="detail-block" data-share-section="1">
         <h3 class="detail-block__title">Kit viral para compartir (X, Reddit, TikTok &amp; Stories)</h3>
         <div class="share-format-tabs">
-          <button
-            type="button"
-            class="status-pill"
-            data-share-fmt="landscape"
-            aria-pressed="${state.shareFormat === 'landscape'}"
-          >
+          <button type="button" class="status-pill" data-share-fmt="landscape" aria-pressed="${state.shareFormat === 'landscape'}">
             Horizontal 16:9 (X / Reddit)
           </button>
-          <button
-            type="button"
-            class="status-pill"
-            data-share-fmt="story"
-            aria-pressed="${state.shareFormat === 'story'}"
-          >
-            Vertical 9:16 (Stories / TikTok / Reels)
+          <button type="button" class="status-pill" data-share-fmt="story" aria-pressed="${state.shareFormat === 'story'}">
+            Vertical 9:16 (Stories / TikTok)
           </button>
         </div>
 
         <div class="share-canvas-wrap">
-          <canvas id="share-card-canvas" class="share-canvas-preview" aria-label="Vista previa de tarjeta viral"></canvas>
+          <canvas data-slot="share-canvas" class="share-canvas-preview" aria-label="Vista previa de tarjeta viral"></canvas>
         </div>
 
         <div class="share-actions-row">
-          <button type="button" class="btn btn--accent" id="download-card-btn">Descargar PNG</button>
-          <a class="btn" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-            Publicar en X ↗
-          </a>
-          <a class="btn" href="${social.waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-            WhatsApp ↗
-          </a>
-          <button type="button" class="btn btn--subtle" id="copy-summary-btn">Copiar texto viral</button>
+          <button type="button" class="btn btn--accent" data-act="download-card">Descargar PNG</button>
+          <a class="btn" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">Publicar en X ↗</a>
+          <a class="btn" href="${social.waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">WhatsApp ↗</a>
+          <button type="button" class="btn btn--subtle" data-act="copy-summary">Copiar texto</button>
         </div>
       </div>
 
@@ -1249,14 +1416,14 @@ function renderDrawerContent(dossier) {
       <!-- Structured Community Notes + Helpfulness Voting -->
       <div class="detail-block">
         <h3 class="detail-block__title">Notas de la Comunidad con fuente (${allNotes.length})</h3>
-        <p style="font-size: 0.82rem; color: var(--ink-muted); margin: 0 0 12px;">
+        <p style="font-size: 0.78rem; color: var(--ink-muted); margin: 0 0 12px;">
           Cada nota exige URL verificable, pasa el guardrail de <strong>TypeSafe Jev</strong> y la comunidad vota si aporta contexto útil.
         </p>
 
         <div class="notes-list">
           ${
             allNotes.length === 0
-              ? '<div class="note-card"><p style="color: var(--ink-muted); margin: 0;">Todavía no hay notas comunitarias en este expediente. Aporta la primera con una fuente contrastable.</p></div>'
+              ? '<div class="note-card"><p style="color: var(--ink-muted); margin: 0;">Todavía no hay notas comunitarias en este expediente.</p></div>'
               : allNotes
                   .map((n, idx) => {
                     const href = safeUrl(n.sourceUrl);
@@ -1277,13 +1444,13 @@ function renderDrawerContent(dossier) {
                     <div class="note-card__foot">
                       ${
                         href
-                          ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem;">Fuente citada ↗</a>`
+                          ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.76rem;">Fuente citada ↗</a>`
                           : '<span></span>'
                       }
                       ${
                         canRemoteVote
                           ? `<div class="note-helpful-bar">
-                               <span>¿Aporta contexto?</span>
+                               <span>¿Útil?</span>
                                <button type="button" class="note-vote-btn ${myVote === true ? 'is-yes' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="true">
                                  Útil (${n.helpfulYes || 0})
                                </button>
@@ -1301,7 +1468,7 @@ function renderDrawerContent(dossier) {
           }
         </div>
 
-        <form id="note-form" class="form-stack">
+        <form data-slot="note-form" class="form-stack">
           <div class="form-row-2">
             <label class="field-label">
               Alias
@@ -1332,88 +1499,113 @@ function renderDrawerContent(dossier) {
     </div>
   `;
 
-  const canvas = document.getElementById('share-card-canvas');
+  if (isInline) {
+    clearInterval(inspectorCountdownTimer);
+    if (dossier.deadline && dossier.status === 'en_curso') {
+      updateCountdownInside(container, dossier.deadline);
+      inspectorCountdownTimer = setInterval(() => updateCountdownInside(container, dossier.deadline), 1000);
+    }
+  } else if (dossier.deadline && dossier.status === 'en_curso') {
+    updateCountdownInside(container, dossier.deadline);
+  }
+
+  const canvas = container.querySelector('[data-slot="share-canvas"]');
   if (canvas) {
     drawShareCard(canvas, dossier, userVote, state.shareFormat, comm);
   }
 
-  document.getElementById('close-drawer-btn').addEventListener('click', closeDossierDrawer);
+  const closeBtn = container.querySelector('[data-act="close"]');
+  if (closeBtn) closeBtn.addEventListener('click', closeDossierDrawer);
 
-  document.getElementById('drawer-live-audit-btn').addEventListener('click', async () => {
-    const btn = document.getElementById('drawer-live-audit-btn');
-    const out = document.getElementById('drawer-live-audit-result');
-    async function runDrawerAudit(forceRefresh = false) {
-      btn.disabled = true;
-      btn.textContent = 'Consultando...';
-      out.innerHTML = '<div class="verify-loading">Auditando fuentes y pasando guardrail Jev...</div>';
-      const firstUrl = dossier.sources?.[0]?.url || '';
-      const res = await runLiveVerification({
-        claim: dossier.title,
-        sourceUrl: firstUrl,
-        dossierId: dossier.id,
-        forceRefresh
-      });
-      btn.disabled = false;
-      btn.textContent = 'Auditar fuentes ahora ↻';
-      if (res.unavailable) {
-        out.innerHTML =
-          '<div class="verify-alert verify-alert--warn">API <code>/api/verify</code> no disponible en modo estático.</div>';
-        return;
+  const expandBtn = container.querySelector('[data-act="open-modal"]');
+  if (expandBtn) expandBtn.addEventListener('click', () => openDossier(dossier.id, { forceModal: true }));
+
+  const auditBtn = container.querySelector('[data-act="live-audit"]');
+  const auditOut = container.querySelector('[data-slot="live-audit-out"]');
+  if (auditBtn && auditOut) {
+    auditBtn.addEventListener('click', () => {
+      async function runAudit(forceRefresh = false) {
+        auditBtn.disabled = true;
+        auditBtn.textContent = 'Consultando...';
+        auditOut.innerHTML = '<div class="verify-loading">Auditando fuentes y pasando guardrail Jev...</div>';
+        const firstUrl = dossier.sources?.[0]?.url || '';
+        const res = await runLiveVerification({
+          claim: dossier.title,
+          sourceUrl: firstUrl,
+          dossierId: dossier.id,
+          forceRefresh
+        });
+        auditBtn.disabled = false;
+        auditBtn.textContent = 'Auditar fuentes ahora ↻';
+        if (res.unavailable) {
+          auditOut.innerHTML =
+            '<div class="verify-alert verify-alert--warn">API <code>/api/verify</code> no disponible en modo estático.</div>';
+          return;
+        }
+        if (!res.ok || !res.data?.ok) {
+          auditOut.innerHTML = `<div class="verify-alert verify-alert--danger">${escapeHtml(res.data?.error || 'Error al auditar.')}</div>`;
+          return;
+        }
+        auditOut.innerHTML = renderVerificationReportMarkup(res.data, { showCreateButton: false, showShareKit: false });
+        bindReportInteractiveActions(auditOut, res.data, {
+          onRefresh: () => runAudit(true),
+          onToast: showToast
+        });
       }
-      if (!res.ok || !res.data?.ok) {
-        out.innerHTML = `<div class="verify-alert verify-alert--danger">${escapeHtml(res.data?.error || 'Error al auditar.')}</div>`;
-        return;
+      runAudit(false);
+    });
+  }
+
+  const copyLinkBtn = container.querySelector('[data-act="copy-link"]');
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener('click', async () => {
+      const url = getDossierShareUrl(dossier.id);
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast(`Enlace SEO copiado: /expediente/${dossier.id}`);
+      } catch {
+        showToast(url);
       }
-      out.innerHTML = renderVerificationReportMarkup(res.data, { showCreateButton: false, showShareKit: false });
-      bindReportInteractiveActions(out, res.data, {
-        onRefresh: () => runDrawerAudit(true),
-        onToast: showToast
-      });
-    }
-    runDrawerAudit(false);
-  });
+    });
+  }
 
-  document.getElementById('copy-link-btn').addEventListener('click', async () => {
-    const url = getDossierShareUrl(dossier.id);
-    try {
-      await navigator.clipboard.writeText(url);
-      showToast(`Enlace SEO copiado: /expediente/${dossier.id}`);
-    } catch {
-      showToast(url);
-    }
-  });
+  const copySummaryBtn = container.querySelector('[data-act="copy-summary"]');
+  if (copySummaryBtn) {
+    copySummaryBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(social.copyText);
+        showToast('Texto viral copiado al portapapeles');
+      } catch {
+        showToast('Copiado listo');
+      }
+    });
+  }
 
-  document.getElementById('copy-summary-btn').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(social.copyText);
-      showToast('Texto viral copiado al portapapeles');
-    } catch {
-      showToast('Copiado listo');
-    }
-  });
-
-  els.drawerContent.querySelectorAll('[data-share-fmt]').forEach((btn) => {
+  container.querySelectorAll('[data-share-fmt]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.shareFormat = btn.dataset.shareFmt;
-      els.drawerContent.querySelectorAll('[data-share-fmt]').forEach((b) => {
+      container.querySelectorAll('[data-share-fmt]').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.shareFmt === state.shareFormat));
       });
       if (canvas) drawShareCard(canvas, dossier, userVote, state.shareFormat, comm);
     });
   });
 
-  document.getElementById('download-card-btn').addEventListener('click', () => {
-    if (canvas) {
-      downloadShareCard(canvas, `${dossier.id.toLowerCase()}-${state.shareFormat}-archivo-veredicto`);
-      showToast(`Tarjeta ${state.shareFormat === 'story' ? '9:16' : '16:9'} descargada`);
-    }
-  });
+  const dlBtn = container.querySelector('[data-act="download-card"]');
+  if (dlBtn) {
+    dlBtn.addEventListener('click', () => {
+      if (canvas) {
+        downloadShareCard(canvas, `${dossier.id.toLowerCase()}-${state.shareFormat}-archivo-veredicto`);
+        showToast(`Tarjeta ${state.shareFormat === 'story' ? '9:16' : '16:9'} descargada`);
+      }
+    });
+  }
 
-  els.drawerContent.querySelectorAll('[data-vote]').forEach((btn) => {
+  container.querySelectorAll('[data-vote]').forEach((btn) => {
     btn.addEventListener('click', () => castVote(dossier.id, btn.dataset.vote));
   });
 
-  els.drawerContent.querySelectorAll('[data-note-vote]').forEach((btn) => {
+  container.querySelectorAll('[data-note-vote]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const noteId = btn.dataset.noteVote;
       const helpful = btn.dataset.helpful === 'true';
@@ -1426,7 +1618,7 @@ function renderDrawerContent(dossier) {
           target.helpfulYes = res.data.helpfulYes;
           target.helpfulNo = res.data.helpfulNo;
         }
-        renderDrawerContent(dossier);
+        renderDossierDetailInto(container, dossier, { isInline });
         showToast(helpful ? 'Valorada como nota útil' : 'Valoración registrada');
       } else if (!res.unavailable && !res.ok) {
         showToast(res.data?.error || 'No se pudo valorar la nota');
@@ -1434,66 +1626,68 @@ function renderDrawerContent(dossier) {
     });
   });
 
-  const noteForm = document.getElementById('note-form');
-  noteForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const fd = new FormData(noteForm);
-    const url = safeUrl(fd.get('sourceUrl'));
-    if (!url) {
-      showToast('Introduce una URL válida que empiece por http:// o https://');
-      return;
-    }
+  const noteForm = container.querySelector('[data-slot="note-form"]');
+  if (noteForm) {
+    noteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(noteForm);
+      const url = safeUrl(fd.get('sourceUrl'));
+      if (!url) {
+        showToast('Introduce una URL válida que empiece por http:// o https://');
+        return;
+      }
 
-    const payload = {
-      dossierId: dossier.id,
-      author: String(fd.get('author')).trim() || 'Anónimo',
-      stance: String(fd.get('stance')),
-      text: String(fd.get('text')).trim(),
-      sourceUrl: url
-    };
+      const payload = {
+        dossierId: dossier.id,
+        author: String(fd.get('author')).trim() || 'Anónimo',
+        stance: String(fd.get('stance')),
+        text: String(fd.get('text')).trim(),
+        sourceUrl: url
+      };
 
-    const submitBtn = noteForm.querySelector('button[type="submit"]');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Validando con Jev...';
+      const submitBtn = noteForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Validando con Jev...';
 
-    const apiRes = await submitNoteToBackend(payload);
+      const apiRes = await submitNoteToBackend(payload);
 
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Enviar nota (con guardrail Jev)';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar nota (con guardrail Jev)';
 
-    if (!apiRes.unavailable && !apiRes.ok) {
-      showToast(apiRes.data?.error || 'Nota bloqueada por política editorial');
-      return;
-    }
+      if (!apiRes.unavailable && !apiRes.ok) {
+        showToast(apiRes.data?.error || 'Nota bloqueada por política editorial');
+        return;
+      }
 
-    if (apiRes.ok && apiRes.data?.persisted && apiRes.data?.note) {
-      state.remoteNotesByDossier[dossier.id] = [
-        apiRes.data.note,
-        ...(state.remoteNotesByDossier[dossier.id] || [])
-      ];
-      renderDrawerContent(dossier);
-      showToast('Nota aprobada y guardada en Supabase');
-      return;
-    }
+      if (apiRes.ok && apiRes.data?.persisted && apiRes.data?.note) {
+        state.remoteNotesByDossier[dossier.id] = [
+          apiRes.data.note,
+          ...(state.remoteNotesByDossier[dossier.id] || [])
+        ];
+        renderDossierDetailInto(container, dossier, { isInline });
+        showToast('Nota aprobada y guardada en Supabase');
+        return;
+      }
 
-    const note = {
-      id: `cn-local-${Date.now()}`,
-      author: payload.author,
-      stance: payload.stance,
-      text: payload.text,
-      sourceUrl: url,
-      helpfulYes: 0,
-      helpfulNo: 0,
-      date: new Date().toISOString().slice(0, 10)
-    };
-    state.customNotes = addCommunityNote(dossier.id, note);
-    renderDrawerContent(dossier);
-    showToast('Nota validada y guardada en local');
-  });
+      const note = {
+        id: `cn-local-${Date.now()}`,
+        author: payload.author,
+        stance: payload.stance,
+        text: payload.text,
+        sourceUrl: url,
+        helpfulYes: 0,
+        helpfulNo: 0,
+        date: new Date().toISOString().slice(0, 10)
+      };
+      state.customNotes = addCommunityNote(dossier.id, note);
+      renderDossierDetailInto(container, dossier, { isInline });
+      showToast('Nota validada y guardada en local');
+    });
+  }
 }
 
 /* --------------------------------------------------------------------------
-   Propose New Dossier Modal (Supabase moderation queue + Jev guardrail)
+   Propose New Dossier Modal
    -------------------------------------------------------------------------- */
 
 function openProposeModal(prefill = null) {
@@ -1574,7 +1768,6 @@ async function handleProposeSubmit(e) {
     return;
   }
 
-  // Fallback local si no hay backend activo
   const nextNum = getAllDossiers().length + 1;
   const id = `EXP-${String(nextNum).padStart(3, '0')}`;
   const newDossier = {
@@ -1607,13 +1800,14 @@ async function handleProposeSubmit(e) {
   renderWireTicker();
   renderStatusPills();
   renderDirectory();
+  renderTermRadar();
   if (state.view === 'matriz') renderMatrixView();
   showToast(`Expediente ${id} añadido a tu archivo local`);
-  openDossierDrawer(id);
+  openDossier(id);
 }
 
 /* --------------------------------------------------------------------------
-   Navigation, Newsletter (Supabase real) & Initialization
+   Navigation, Newsletter & Initialization
    -------------------------------------------------------------------------- */
 
 function switchView(viewName) {
@@ -1625,6 +1819,10 @@ function switchView(viewName) {
     if (section) section.hidden = key !== viewName;
   });
 
+  if (viewName === 'directorio' && isTerminalSplitDesktop()) {
+    const sel = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
+    if (sel) renderTerminalInspector(sel);
+  }
   if (viewName === 'matriz') renderMatrixView();
   if (viewName === 'fuentes') renderSourcesView();
   if (viewName === 'reto' && quizController) quizController.render();
@@ -1632,9 +1830,10 @@ function switchView(viewName) {
 
 function openRandomDossier() {
   const all = getAllDossiers();
-  const pool = all.filter((d) => d.id !== state.activeDossierId);
+  const currentId = isTerminalSplitDesktop() ? state.selectedDossierId : state.activeDossierId;
+  const pool = all.filter((d) => d.id !== currentId);
   const pick = pool[Math.floor(Math.random() * pool.length)] || all[0];
-  if (pick) openDossierDrawer(pick.id);
+  if (pick) openDossier(pick.id);
 }
 
 function initNewsletter() {
@@ -1700,6 +1899,10 @@ function bindEvents() {
     els.heroRandomBtn.addEventListener('click', openRandomDossier);
   }
 
+  if (els.termRandomBtn) {
+    els.termRandomBtn.addEventListener('click', openRandomDossier);
+  }
+
   els.searchInput.addEventListener('input', (e) => {
     state.search = e.target.value;
     renderDirectory();
@@ -1718,8 +1921,8 @@ function bindEvents() {
   els.resetFiltersBtn.addEventListener('click', resetFilters);
 
   els.themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
+    const idx = THEME_CYCLE.indexOf(state.theme);
+    const next = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
     saveTheme(next);
     applyTheme(next);
   });
@@ -1752,6 +1955,7 @@ function init() {
   renderSpotlight();
   renderStatusPills();
   renderDirectory();
+  renderTermRadar();
   renderSourcesView();
   initMethodologyCalculator();
   initNewsletter();
@@ -1764,7 +1968,7 @@ function init() {
     onToast: showToast
   });
   quizController = createQuizController(els.quizContainer, {
-    onOpenDossier: (id) => openDossierDrawer(id),
+    onOpenDossier: (id) => openDossier(id, { forceModal: true }),
     onToast: showToast
   });
   bindEvents();
@@ -1772,7 +1976,18 @@ function init() {
 
   const initialId = detectInitialDossierId();
   if (initialId && getDossierById(initialId)) {
-    openDossierDrawer(initialId);
+    openDossier(initialId);
+  } else if (isTerminalSplitDesktop()) {
+    const first = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
+    if (first) {
+      renderTerminalInspector(first);
+      fetchRemoteNotes(first.id).then((notesRes) => {
+        if (notesRes?.ok && notesRes.data?.persisted && state.selectedDossierId === first.id) {
+          state.remoteNotesByDossier[first.id] = notesRes.data.notes || [];
+          renderTerminalInspector(first);
+        }
+      });
+    }
   }
 }
 

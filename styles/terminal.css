@@ -1,0 +1,807 @@
+/* ==========================================================================
+   Archivo Veredicto — Modo Terminal-Directorio (Estilo CryptoPanic Naranja/Negro)
+   + Emblemas ASCII turbios en fósforo naranja para cada expediente.
+   ========================================================================== */
+
+/* Emblema ASCII compartido (visible en tarjetas, inspector y drawer) */
+.ascii-panel {
+  position: relative;
+  background: #050607;
+  border: 1px solid rgba(247, 147, 26, 0.45);
+  border-radius: 3px;
+  padding: 10px 14px 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 28px rgba(247, 147, 26, 0.08);
+}
+
+.ascii-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.26) 3px
+  );
+  pointer-events: none;
+}
+
+.ascii-panel__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f7931a;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(247, 147, 26, 0.25);
+}
+
+.ascii-sigil {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.24;
+  color: #ff9f2e;
+  text-shadow: 0 0 8px rgba(247, 147, 26, 0.42);
+  white-space: pre;
+  overflow-x: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.ascii-sigil--card {
+  font-size: 0.64rem;
+  line-height: 1.18;
+}
+
+[data-theme="light"] .ascii-panel {
+  background: #121110;
+  border-color: #121110;
+}
+
+/* Elementos exclusivos del modo terminal ocultos en Papel / Microfilm */
+.term-inspector,
+.term-radar,
+.term-workspace-head {
+  display: none;
+}
+
+/* ==========================================================================
+   CRYPTOPANIC TERMINAL WORKSPACE SHELL ([data-theme="terminal"])
+   ========================================================================== */
+
+[data-theme="terminal"] body {
+  background: #000000;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+[data-theme="terminal"] .wire-bar {
+  height: 28px;
+  background: #07090b;
+  border-bottom: 1px solid #22262c;
+  padding-left: 84px;
+}
+
+[data-theme="terminal"] .wire-bar__tag {
+  background: #f7931a;
+  color: #000000;
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  letter-spacing: 0.08em;
+}
+
+[data-theme="terminal"] .wire-item {
+  font-size: 0.71rem;
+  color: #b7c0ca;
+}
+
+[data-theme="terminal"] .wire-item__code {
+  color: #f7931a;
+}
+
+/* Slim Left Vertical Rail (exact CryptoPanic sidebar rhythm) */
+[data-theme="terminal"] .masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 84px;
+  z-index: 45;
+  background: #111418;
+  border-bottom: none;
+  border-right: 1px solid #22262c;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+[data-theme="terminal"] .masthead__main {
+  width: 100%;
+  max-width: none;
+  padding: 10px 6px 14px;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 100%;
+}
+
+[data-theme="terminal"] .brand {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #22262c;
+}
+
+[data-theme="terminal"] .brand__seal {
+  width: 38px;
+  height: 38px;
+  background: #f7931a;
+  color: #000000;
+  border: 1px solid #ffaa3b;
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: 0 0 14px rgba(247, 147, 26, 0.35);
+}
+
+[data-theme="terminal"] .brand__title {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: #f7931a;
+}
+
+[data-theme="terminal"] .brand__tag {
+  display: none;
+}
+
+[data-theme="terminal"] .nav-tabs {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+}
+
+[data-theme="terminal"] .nav-tab {
+  width: 100%;
+  text-align: left;
+  padding: 8px 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #9ba5b0;
+  border: none;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+[data-theme="terminal"] .nav-tab:hover {
+  background: #191e24;
+  color: #ffffff;
+}
+
+[data-theme="terminal"] .nav-tab[aria-selected="true"] {
+  background: #191e24;
+  color: #f7931a;
+  border-left-color: #f7931a;
+  box-shadow: none;
+}
+
+[data-theme="terminal"] .nav-tab--quiz {
+  color: #f7931a;
+}
+
+[data-theme="terminal"] .nav-tab--quiz[aria-selected="true"] {
+  background: rgba(247, 147, 26, 0.14);
+  color: #ffaa3b;
+}
+
+[data-theme="terminal"] .masthead__actions {
+  margin-top: auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #22262c;
+}
+
+[data-theme="terminal"] .masthead__actions .btn {
+  width: 100%;
+  padding: 7px 4px;
+  font-size: 0.64rem;
+  text-align: center;
+  justify-content: center;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* Collapse editorial Hero into ultra-compact CryptoPanic top telemetry strip */
+[data-theme="terminal"] .hero {
+  display: none;
+}
+
+[data-theme="terminal"] main.container {
+  max-width: none;
+  width: calc(100% - 84px);
+  margin-left: 84px;
+  padding: 0;
+}
+
+[data-theme="terminal"] .view-section {
+  padding: 0;
+}
+
+[data-theme="terminal"] #view-reto,
+[data-theme="terminal"] #view-verificador,
+[data-theme="terminal"] #view-matriz,
+[data-theme="terminal"] #view-fuentes,
+[data-theme="terminal"] #view-metodologia {
+  padding: 20px 26px 48px;
+  max-width: 1280px;
+}
+
+/* CryptoPanic Top Command & Filter Bar */
+[data-theme="terminal"] #view-directorio .toolbar {
+  margin: 0;
+  padding: 8px 14px;
+  background: #14171c;
+  border-bottom: 1px solid #242930;
+  gap: 8px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+[data-theme="terminal"] #view-directorio .toolbar__row {
+  gap: 8px;
+}
+
+[data-theme="terminal"] .search-field__input,
+[data-theme="terminal"] .select-control {
+  background: #0a0c0e;
+  border: 1px solid #2a3038;
+  color: #e4e9ef;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+[data-theme="terminal"] .search-field__input:focus,
+[data-theme="terminal"] .select-control:focus {
+  border-color: #f7931a;
+  outline: none;
+}
+
+[data-theme="terminal"] .status-pills {
+  gap: 5px;
+}
+
+[data-theme="terminal"] .status-pill {
+  padding: 3px 9px;
+  font-size: 0.7rem;
+  background: #0c0e11;
+  border: 1px solid #262c34;
+  color: #9ba5b0;
+  border-radius: 2px;
+}
+
+[data-theme="terminal"] .status-pill:hover {
+  border-color: #f7931a;
+  color: #f7931a;
+}
+
+[data-theme="terminal"] .status-pill[aria-pressed="true"] {
+  background: rgba(247, 147, 26, 0.16);
+  border-color: #f7931a;
+  color: #f7931a;
+  box-shadow: none;
+}
+
+[data-theme="terminal"] .results-bar {
+  margin: 0;
+  padding: 6px 14px;
+  background: #0d1014;
+  border-bottom: 1px solid #1e2329;
+  font-size: 0.7rem;
+}
+
+/* 3-Column CryptoPanic Split Workspace: Feed | Pitch-Black ASCII Inspector | Right Radar Rail */
+[data-theme="terminal"] .term-split {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.08fr) minmax(420px, 0.92fr) 168px;
+  min-height: calc(100vh - 134px);
+  align-items: start;
+}
+
+/* COLUMN 1: Dense Terminal Directory Feed */
+[data-theme="terminal"] .dossier-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #090b0d;
+  border-right: 1px solid #22262c;
+  max-height: calc(100vh - 134px);
+  overflow-y: auto;
+}
+
+[data-theme="terminal"] .term-row {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #181c21;
+  border-left: 3px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 110ms ease, border-left-color 110ms ease;
+}
+
+[data-theme="terminal"] .term-row:hover {
+  background: #12161b;
+}
+
+[data-theme="terminal"] .term-row.is-selected {
+  background: #161b22;
+  border-left-color: #f7931a;
+}
+
+[data-theme="terminal"] .term-row__id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.68rem;
+  color: #6c7682;
+  line-height: 1.2;
+}
+
+[data-theme="terminal"] .term-row__code {
+  color: #f7931a;
+  font-weight: 700;
+}
+
+[data-theme="terminal"] .term-row__glyph {
+  color: #ff8c1a;
+  font-size: 0.66rem;
+  opacity: 0.85;
+}
+
+[data-theme="terminal"] .term-row__main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+[data-theme="terminal"] .term-row__title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #e6ebf1;
+}
+
+[data-theme="terminal"] .term-row.is-selected .term-row__title {
+  color: #ffffff;
+}
+
+[data-theme="terminal"] .term-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  color: #6c7682;
+}
+
+[data-theme="terminal"] .term-row__source {
+  color: #828e9b;
+}
+
+[data-theme="terminal"] .term-row__votes {
+  display: inline-flex;
+  gap: 4px;
+}
+
+[data-theme="terminal"] .term-vote-mini {
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  border: 1px solid #252b33;
+  background: #0d1014;
+  color: #8d97a3;
+  border-radius: 2px;
+}
+
+[data-theme="terminal"] .term-vote-mini:hover {
+  border-color: #f7931a;
+  color: #f7931a;
+}
+
+[data-theme="terminal"] .term-vote-mini.is-voted-yes {
+  border-color: #22c55e;
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+[data-theme="terminal"] .term-vote-mini.is-voted-no {
+  border-color: #ef4444;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+[data-theme="terminal"] .term-row__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+[data-theme="terminal"] .term-row__nums {
+  font-size: 0.69rem;
+  font-weight: 700;
+  display: flex;
+  gap: 6px;
+}
+
+[data-theme="terminal"] .term-num-ev {
+  color: #f7931a;
+}
+
+[data-theme="terminal"] .term-num-hype {
+  color: #38bdf8;
+}
+
+[data-theme="terminal"] .term-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+[data-theme="terminal"] .term-tag--confirmada { color: var(--status-confirmada); background: var(--status-confirmada-bg); }
+[data-theme="terminal"] .term-tag--parcial { color: var(--status-parcial); background: var(--status-parcial-bg); }
+[data-theme="terminal"] .term-tag--abierto { color: var(--status-abierto); background: var(--status-abierto-bg); }
+[data-theme="terminal"] .term-tag--en_curso { color: var(--status-en-curso); background: var(--status-en-curso-bg); }
+[data-theme="terminal"] .term-tag--desmentida { color: var(--status-desmentida); background: var(--status-desmentida-bg); }
+
+/* COLUMN 2: Pitch-Black Right-Hand Dossier Inspector with Creepy ASCII Emblem */
+[data-theme="terminal"] .term-inspector {
+  display: block;
+  background: #000000;
+  max-height: calc(100vh - 134px);
+  overflow-y: auto;
+  padding: 0;
+}
+
+[data-theme="terminal"] .term-inspector .drawer__header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #080a0c;
+  border-bottom: 1px solid #22262c;
+  padding: 10px 18px;
+}
+
+[data-theme="terminal"] .term-inspector .drawer__body {
+  padding: 16px 18px 34px;
+  gap: 16px;
+}
+
+[data-theme="terminal"] .term-inspector .drawer__title {
+  font-size: 1.24rem;
+  color: #f7931a;
+  line-height: 1.24;
+}
+
+[data-theme="terminal"] .term-inspector .drawer__subtitle {
+  font-size: 0.8rem;
+  color: #b5bfc9;
+}
+
+[data-theme="terminal"] .term-inspector .verdict-panel {
+  gap: 10px;
+}
+
+[data-theme="terminal"] .term-inspector .score-box,
+[data-theme="terminal"] .term-inspector .compare-col,
+[data-theme="terminal"] .term-inspector .book-item,
+[data-theme="terminal"] .term-inspector .note-card,
+[data-theme="terminal"] .verify-box,
+[data-theme="terminal"] .verify-report,
+[data-theme="terminal"] .quiz-card,
+[data-theme="terminal"] .matrix-wrapper,
+[data-theme="terminal"] .source-row,
+[data-theme="terminal"] .method-card,
+[data-theme="terminal"] .gap-highlight {
+  background: #0a0c0e;
+  border: 1px solid #242a32;
+  box-shadow: none;
+}
+
+[data-theme="terminal"] .meter__fill--evidence {
+  background: repeating-linear-gradient(
+    to right,
+    #f7931a 0px,
+    #f7931a 6px,
+    #0a0c0e 6px,
+    #0a0c0e 8px
+  );
+}
+
+[data-theme="terminal"] .meter__fill--community {
+  background: repeating-linear-gradient(
+    to right,
+    #ff5a1f 0px,
+    #ff5a1f 6px,
+    #0a0c0e 6px,
+    #0a0c0e 8px
+  );
+}
+
+[data-theme="terminal"] .stamp {
+  transform: none;
+  border-width: 1px;
+  font-size: 0.65rem;
+}
+
+[data-theme="terminal"] .btn {
+  background: #12161b;
+  color: #e4e9ef;
+  border: 1px solid #2e3640;
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+[data-theme="terminal"] .btn:hover {
+  border-color: #f7931a;
+  color: #f7931a;
+  transform: none;
+  box-shadow: none;
+}
+
+[data-theme="terminal"] .btn--primary,
+[data-theme="terminal"] .btn--accent {
+  background: transparent;
+  color: #f7931a;
+  border: 1px solid #f7931a;
+}
+
+[data-theme="terminal"] .btn--primary:hover,
+[data-theme="terminal"] .btn--accent:hover {
+  background: #f7931a;
+  color: #000000;
+}
+
+/* COLUMN 3: Far-Right Watchlist / Radar Rail (like CryptoPanic BTC/ETH/SOL ticker rail) */
+[data-theme="terminal"] .term-radar {
+  display: flex;
+  flex-direction: column;
+  background: #0b0d10;
+  border-left: 1px solid #22262c;
+  max-height: calc(100vh - 134px);
+  overflow-y: auto;
+}
+
+[data-theme="terminal"] .term-radar__head {
+  position: sticky;
+  top: 0;
+  padding: 8px 10px;
+  background: #12161b;
+  border-bottom: 1px solid #22262c;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f7931a;
+  text-transform: uppercase;
+}
+
+[data-theme="terminal"] .term-radar__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 8px 6px;
+  border-bottom: 1px solid #1e2329;
+  text-align: center;
+  background: #07090b;
+}
+
+[data-theme="terminal"] .term-radar__kpi strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #f7931a;
+}
+
+[data-theme="terminal"] .term-radar__kpi span {
+  font-size: 0.56rem;
+  color: #6c7682;
+  text-transform: uppercase;
+}
+
+[data-theme="terminal"] .term-radar__item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #171b20;
+  border-left: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+}
+
+[data-theme="terminal"] .term-radar__item:hover {
+  background: #14181e;
+}
+
+[data-theme="terminal"] .term-radar__item.is-selected {
+  background: #171c23;
+  border-left-color: #f7931a;
+}
+
+[data-theme="terminal"] .term-radar__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e4e9ef;
+}
+
+[data-theme="terminal"] .term-radar__gap {
+  font-size: 0.65rem;
+  color: #ff5a1f;
+}
+
+[data-theme="terminal"] .term-radar__gap--ok {
+  color: #22c55e;
+}
+
+[data-theme="terminal"] .term-radar__sub {
+  font-size: 0.63rem;
+  color: #6c7682;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Newsletter & Footer aligned with left rail */
+[data-theme="terminal"] .newsletter-band,
+[data-theme="terminal"] .site-footer {
+  margin-left: 84px;
+  background: #0a0c0e;
+  border-top: 1px solid #22262c;
+}
+
+[data-theme="terminal"] .newsletter-band .container,
+[data-theme="terminal"] .site-footer .container {
+  max-width: none;
+  padding: 18px 24px;
+}
+
+[data-theme="terminal"] .newsletter-band h2 {
+  font-size: 1.05rem;
+  color: #f7931a;
+}
+
+/* Sleek dark terminal scrollbars */
+[data-theme="terminal"] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+[data-theme="terminal"] ::-webkit-scrollbar-track {
+  background: #07090b;
+}
+
+[data-theme="terminal"] ::-webkit-scrollbar-thumb {
+  background: #272e37;
+}
+
+[data-theme="terminal"] ::-webkit-scrollbar-thumb:hover {
+  background: #f7931a;
+}
+
+/* Responsive collapse for tablets & mobile */
+@media (max-width: 1320px) {
+  [data-theme="terminal"] .term-split {
+    grid-template-columns: minmax(360px, 1fr) minmax(380px, 0.95fr);
+  }
+  [data-theme="terminal"] .term-radar {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  [data-theme="terminal"] .wire-bar {
+    padding-left: 12px;
+  }
+  [data-theme="terminal"] .masthead {
+    position: sticky;
+    top: 0;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #22262c;
+  }
+  [data-theme="terminal"] .masthead__main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+    min-height: 0;
+  }
+  [data-theme="terminal"] .brand {
+    flex-direction: row;
+    border-bottom: none;
+    padding-bottom: 0;
+    text-align: left;
+  }
+  [data-theme="terminal"] .nav-tabs {
+    flex-direction: row;
+    width: auto;
+    overflow-x: auto;
+  }
+  [data-theme="terminal"] .nav-tab {
+    width: auto;
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+  [data-theme="terminal"] .nav-tab[aria-selected="true"] {
+    border-bottom-color: #f7931a;
+  }
+  [data-theme="terminal"] .masthead__actions {
+    margin-top: 0;
+    flex-direction: row;
+    border-top: none;
+    padding-top: 0;
+    width: auto;
+  }
+  [data-theme="terminal"] .masthead__actions .btn {
+    width: auto;
+    padding: 6px 10px;
+  }
+  [data-theme="terminal"] main.container,
+  [data-theme="terminal"] .newsletter-band,
+  [data-theme="terminal"] .site-footer {
+    width: 100%;
+    margin-left: 0;
+  }
+  [data-theme="terminal"] .term-split {
+    grid-template-columns: 1fr;
+  }
+  [data-theme="terminal"] .dossier-grid {
+    max-height: none;
+    border-right: none;
+  }
+  [data-theme="terminal"] .term-inspector {
+    display: none;
+  }
+}

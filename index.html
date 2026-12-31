@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="terminal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -44,8 +44,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=3.1" />
-  <link rel="stylesheet" href="./styles/main.css?v=3.1" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=3.2" />
+  <link rel="stylesheet" href="./styles/main.css?v=3.2" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=3.2" />
 </head>
 <body>
   <div class="app-shell">
@@ -171,10 +172,17 @@
 
         <div class="results-bar">
           <span id="results-count">Cargando expedientes...</span>
-          <button type="button" class="btn btn--subtle btn--sm" id="reset-filters-btn" hidden>Limpiar filtros</button>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="btn btn--subtle btn--sm" id="term-random-btn">Aleatorio ↻</button>
+            <button type="button" class="btn btn--subtle btn--sm" id="reset-filters-btn" hidden>Limpiar filtros</button>
+          </div>
         </div>
 
-        <div class="dossier-grid" id="dossier-grid"></div>
+        <div class="term-split">
+          <div class="dossier-grid" id="dossier-grid"></div>
+          <aside class="term-inspector" id="term-inspector" aria-label="Inspector de expediente seleccionado"></aside>
+          <aside class="term-radar" id="term-radar" aria-label="Radar de cuentas atrás y brecha de hype"></aside>
+        </div>
       </section>
 
       <!-- VIEW 2: Viral Quiz «¿Real o Humo?» -->
@@ -460,7 +468,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=3.1"></script>
+  <script type="module" src="./js/app.js?v=3.2"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

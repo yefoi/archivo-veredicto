@@ -7,7 +7,7 @@ const KEYS = {
   NOTES: 'av_notes_v1',
   NOTE_VOTES: 'av_note_votes_v1',
   CUSTOM_DOSSIERS: 'av_custom_dossiers_v1',
-  THEME: 'av_theme_v1',
+  THEME: 'av_theme_v2',
   NEWSLETTER: 'av_newsletter_v1',
   DAILY_QUIZ: 'av_daily_quiz_v1',
   QUIZ_STREAK: 'av_quiz_streak_v1'
