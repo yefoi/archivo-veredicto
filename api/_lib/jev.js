@@ -137,8 +137,12 @@ function normalizeScoreTo20(scoreAnswer, levelsCount = 4) {
 function buildHeuristicEvaluation({ claim, sourceUrl, evidence }) {
   const text = `${claim} ${sourceUrl || ''}`.toLowerCase();
   const fcItems = evidence?.factChecks?.items || [];
+  const pressItems = evidence?.pressNews?.items || [];
+  const archiveItems = evidence?.archiveDocs?.items || [];
   const wikiItems = evidence?.wikipedia?.items || [];
+  const paperItems = evidence?.openAlex?.items || [];
   const polyItems = evidence?.polymarket?.items || [];
+  const manifoldItems = evidence?.manifold?.items || [];
   const waybackFound = Boolean(evidence?.wayback?.snapshot?.available);
 
   const hasFalseFactCheck = fcItems.some((i) =>
@@ -147,23 +151,46 @@ function buildHeuristicEvaluation({ claim, sourceUrl, evidence }) {
   const hasTrueFactCheck = fcItems.some((i) =>
     /(verdadero|true|confirm|correct|cierto)/i.test(i.rating || '')
   );
-  const isOfficialDomain = /(cia\.gov|fbi\.gov|senate\.gov|archives\.gov|nasa\.gov|cdc\.gov|europa\.eu|nsarchive)/i.test(
+  const isOfficialDomain = /(cia\.gov|fbi\.gov|senate\.gov|archives\.gov|nasa\.gov|cdc\.gov|europa\.eu|nsarchive|nature\.com|jamanetwork|nist\.gov)/i.test(
     sourceUrl || ''
   );
   const isAnonymousForum = /(4chan|4plebs|8kun|reddit\.com\/r\/conspiracy|tiktok|telegram)/i.test(text);
   const hasFutureDate = /\b(2027|2028|2029|2030|próximo año|next year)\b/i.test(text);
+  const hasPeerReviewed = paperItems.some((p) => (p.citedBy || 0) >= 5);
 
-  const primaryDocs = isOfficialDomain ? 17 : hasTrueFactCheck ? 14 : wikiItems.length >= 2 && !isAnonymousForum ? 8 : 2;
+  const primaryDocs = isOfficialDomain
+    ? 17
+    : hasTrueFactCheck
+    ? 14
+    : (archiveItems.length > 0 || hasPeerReviewed) && !isAnonymousForum
+    ? 11
+    : wikiItems.length >= 2 && !isAnonymousForum
+    ? 8
+    : 2;
   const independentCorroboration = hasFalseFactCheck
     ? 1
     : hasTrueFactCheck
     ? 16
-    : wikiItems.length > 0
+    : pressItems.length >= 2 && wikiItems.length > 0 && !isAnonymousForum
+    ? 11
+    : wikiItems.length > 0 || pressItems.length > 0
     ? 7
     : 2;
   const falsifiability = hasFutureDate || /\b(19\d\d|20\d\d)\b/.test(text) ? 10 : 5;
-  const empiricalConsistency = hasFalseFactCheck ? 1 : isOfficialDomain ? 16 : isAnonymousForum ? 2 : 7;
-  const sourceTrackRecord = isOfficialDomain ? 17 : isAnonymousForum ? 2 : waybackFound ? 7 : 5;
+  const empiricalConsistency = hasFalseFactCheck
+    ? 1
+    : isOfficialDomain || hasPeerReviewed
+    ? 15
+    : isAnonymousForum
+    ? 2
+    : 7;
+  const sourceTrackRecord = isOfficialDomain
+    ? 17
+    : isAnonymousForum
+    ? 2
+    : hasPeerReviewed || waybackFound
+    ? 8
+    : 5;
 
   const totalScore = primaryDocs + independentCorroboration + falsifiability + empiricalConsistency + sourceTrackRecord;
 
@@ -174,21 +201,21 @@ function buildHeuristicEvaluation({ claim, sourceUrl, evidence }) {
   else if (totalScore >= 50) suggestedStatus = 'parcial';
 
   let category = 'Internet Lore & 4chan';
-  if (/(cia|nsa|pentágono|gobierno|foia|senado|espionaje|northwoods|mkultra)/i.test(text)) {
+  if (/(cia|nsa|pentágono|gobierno|foia|senado|espionaje|northwoods|mkultra|cointelpro|gladio|watergate|tonk[ií]n)/i.test(text)) {
     category = 'Inteligencia y Estado';
-  } else if (/(ovni|uap|alien|extraterrestre|roswell|mj-12|majestic|trantaloid|blue beam)/i.test(text)) {
+  } else if (/(ovni|uap|alien|extraterrestre|roswell|mj-12|majestic|trantaloid|blue beam|manises|libro azul|area 51|área 51)/i.test(text)) {
     category = isAnonymousForum ? 'Internet Lore & 4chan' : 'OVNI / UAP';
-  } else if (/(guerra|ir[aá]n|jerusal[eé]n|jiang|elecciones|geopol[ií]tica|3gm)/i.test(text)) {
+  } else if (/(guerra|ir[aá]n|jerusal[eé]n|jiang|elecciones|geopol[ií]tica|3gm|ajax)/i.test(text)) {
     category = 'Geopolítica y Predicción';
-  } else if (/(vacuna|salud|m[eé]dico|tuskegee|habana|virus)/i.test(text)) {
+  } else if (/(vacuna|salud|m[eé]dico|tuskegee|habana|virus|solar|haarp|di[aá]tlov|tierra plana)/i.test(text)) {
     category = 'Salud y Ciencia';
-  } else if (/(c[aá]rtel|obsolescencia|banco|cripto|ia|mercado)/i.test(text)) {
+  } else if (/(c[aá]rtel|obsolescencia|banco|cripto|bitcoin|satoshi|agi|cu[aá]ntic|mercado|internet muerto)/i.test(text)) {
     category = 'Tecnología y Economía';
   }
 
   return {
     engine: 'heuristic_fallback',
-    model: 'reglas-locales-v1',
+    model: 'reglas-locales-v2',
     configured: false,
     note: 'Añade TYPESAFE_API_KEY en Vercel para activar el triaje probabilístico calibrado de TypeSafe AI Jev.',
     guardrails: {
@@ -199,9 +226,9 @@ function buildHeuristicEvaluation({ claim, sourceUrl, evidence }) {
     },
     classification: {
       category,
-      categoryConfidence: 0.62,
+      categoryConfidence: 0.65,
       suggestedStatus,
-      statusConfidence: 0.55
+      statusConfidence: 0.58
     },
     criteria: {
       primaryDocs,
@@ -211,11 +238,14 @@ function buildHeuristicEvaluation({ claim, sourceUrl, evidence }) {
       sourceTrackRecord
     },
     evidenceScore: totalScore,
-    averageConfidence: 0.55,
+    averageConfidence: 0.58,
     needsHumanReview: true,
     reviewReasons: [
-      'Evaluación preliminar con heurística local (sin TYPESAFE_API_KEY).',
-      ...(polyItems.length > 0 ? ['Hay mercados activos en Polymarket para contrastar probabilidad.'] : []),
+      'Evaluación preliminar con heurística local sobre 7–8 fuentes en vivo (sin TYPESAFE_API_KEY).',
+      ...(polyItems.length > 0 || manifoldItems.length > 0
+        ? ['Hay mercados de predicción activos (Polymarket/Manifold) para contrastar probabilidad.']
+        : []),
+      ...(paperItems.length > 0 ? [`OpenAlex encontró ${paperItems.length} publicación(es) científica(s) relacionada(s).`] : []),
       ...(hasFalseFactCheck ? ['Google Fact Check detectó desmentidos publicados.'] : [])
     ]
   };
@@ -235,17 +265,37 @@ export async function evaluateWithJev({ claim, sourceUrl, evidence }) {
         rating: f.rating,
         title: f.title
       })),
+      live_press_news: (evidence?.pressNews?.items || []).map((p) => ({
+        source: p.source,
+        date: p.date,
+        title: p.title
+      })),
       wayback_archived: Boolean(evidence?.wayback?.snapshot?.available),
       wayback_date: evidence?.wayback?.snapshot?.date || null,
+      internet_archive_documents: (evidence?.archiveDocs?.items || []).map((d) => ({
+        title: d.title,
+        year: d.year
+      })),
       wikipedia_matches: (evidence?.wikipedia?.items || []).map((w) => ({
         lang: w.lang,
         title: w.title,
         snippet: w.snippet
       })),
+      scientific_papers_openalex: (evidence?.openAlex?.items || []).map((p) => ({
+        title: p.title,
+        year: p.year,
+        cited_by: p.citedBy,
+        journal: p.journal
+      })),
       polymarket_markets: (evidence?.polymarket?.items || []).map((m) => ({
         title: m.title,
         probability_yes_pct: m.probabilityYes,
         active: m.active
+      })),
+      manifold_markets: (evidence?.manifold?.items || []).map((m) => ({
+        title: m.title,
+        probability_yes_pct: m.probabilityYes,
+        resolved: m.isResolved
       }))
     }
   };

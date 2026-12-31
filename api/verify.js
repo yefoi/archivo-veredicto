@@ -206,9 +206,13 @@ export default async function handler(req, res) {
               category: evaluation.classification.category,
               detectedDeadline,
               factChecksCount: evidence.factChecks.items.length,
+              pressNewsCount: (evidence.pressNews?.items || []).length,
               waybackAvailable: Boolean(evidence.wayback.snapshot?.available),
+              archiveDocsCount: (evidence.archiveDocs?.items || []).length,
               wikipediaCount: evidence.wikipedia.items.length,
+              openAlexCount: (evidence.openAlex?.items || []).length,
               polymarketCount: evidence.polymarket.items.length,
+              manifoldCount: (evidence.manifold?.items || []).length,
               fullPayload: {
                 dossierId,
                 detectedDeadline,

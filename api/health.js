@@ -26,9 +26,13 @@ export default async function handler(req, res) {
         jev: isJevConfigured(),
         jevModel: isJevConfigured() ? getJevModel() : null,
         googleFactCheck: Boolean(String(process.env.GOOGLE_FACT_CHECK_API_KEY || '').trim()),
+        pressNews: true,
         waybackMachine: true,
+        archiveDocs: true,
         wikipedia: true,
+        openAlex: true,
         polymarket: true,
+        manifold: true,
         adminConfigured: Boolean(String(process.env.ADMIN_SECRET || '').trim()),
         resendNewsletter: Boolean(
           String(process.env.RESEND_API_KEY || '').trim() &&

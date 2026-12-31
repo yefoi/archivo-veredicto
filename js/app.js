@@ -63,7 +63,7 @@ import {
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=3.4';
+} from './verifier.js?v=3.5';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -353,7 +353,7 @@ async function hydrateBackend() {
       els.backendStatusFoot.textContent =
         'Modo estático local · despliega en Vercel para activar /api/verify, Jev y Supabase.';
     } else {
-      const active = ['Wayback', 'Wikipedia', 'Polymarket'];
+      const active = ['Prensa', 'Wayback', 'Archive', 'Wikipedia', 'OpenAlex', 'Polymarket', 'Manifold'];
       if (eng.googleFactCheck) active.push('FactCheck');
       if (eng.jev) active.push('Jev');
       if (eng.supabase) active.push('Supabase');

@@ -38,9 +38,13 @@ export function renderEngineBadges(container, health) {
   }
 
   const list = [
+    { label: 'Prensa (Google News)', on: engines.pressNews !== false },
     { label: 'Wayback Machine', on: engines.waybackMachine },
+    { label: 'Archive FOIA/Docs', on: engines.archiveDocs !== false },
     { label: 'Wikipedia ES/EN', on: engines.wikipedia },
+    { label: 'Papers (OpenAlex)', on: engines.openAlex !== false },
     { label: 'Polymarket', on: engines.polymarket },
+    { label: 'Manifold Markets', on: engines.manifold !== false },
     { label: engines.googleFactCheck ? 'Google Fact Check' : 'Google Fact Check (sin clave)', on: engines.googleFactCheck },
     { label: engines.jev ? `TypeSafe Jev (${engines.jevModel})` : 'Jev (respaldo heurístico)', on: engines.jev },
     { label: engines.supabase ? 'Supabase en vivo' : 'Votos locales (sin Supabase)', on: engines.supabase }
@@ -61,8 +65,12 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
   const src = payload.evidence;
   const status = STATUS_META[ev.classification.suggestedStatus] || STATUS_META.abierto;
   const fcItems = src.factChecks?.items || [];
+  const pressItems = src.pressNews?.items || [];
+  const archiveItems = src.archiveDocs?.items || [];
   const wikiItems = src.wikipedia?.items || [];
+  const paperItems = src.openAlex?.items || [];
   const polyItems = src.polymarket?.items || [];
+  const manifoldItems = src.manifold?.items || [];
   const wb = src.wayback;
 
   const defPct = Math.round((ev.guardrails.defamationRisk || 0) * 100);
@@ -205,6 +213,77 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
                       <span class="dossier-code">[${escapeHtml(w.lang.toUpperCase())}]</span>
                       ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(w.title)} ↗</a>` : escapeHtml(w.title)}
                       <div class="verify-snippet">${escapeHtml(w.snippet)}…</div>
+                    </li>`;
+                  })
+                  .join('')}</ul>`
+          }
+        </div>
+
+        <div class="verify-source-box">
+          <h4>Prensa en vivo (Google News)</h4>
+          ${
+            pressItems.length === 0
+              ? '<p class="verify-muted">Sin titulares recientes directos para esta búsqueda.</p>'
+              : `<ul class="ref-list">${pressItems
+                  .map((p) => {
+                    const href = safeUrl(p.url);
+                    return `<li>
+                      <strong>${escapeHtml(p.source)}</strong>${p.date ? ` <span class="dossier-code">(${escapeHtml(p.date)})</span>` : ''}<br/>
+                      ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)} ↗</a>` : escapeHtml(p.title)}
+                    </li>`;
+                  })
+                  .join('')}</ul>`
+          }
+        </div>
+
+        <div class="verify-source-box">
+          <h4>Papers científicos (OpenAlex)</h4>
+          ${
+            paperItems.length === 0
+              ? '<p class="verify-muted">Sin publicaciones académicas indexadas para esta consulta.</p>'
+              : `<ul class="ref-list">${paperItems
+                  .map((p) => {
+                    const href = safeUrl(p.url);
+                    return `<li>
+                      <span class="dossier-code">[${escapeHtml(String(p.year || 's/f'))} · ${p.citedBy || 0} citas]</span>
+                      ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)} ↗</a>` : escapeHtml(p.title)}
+                      <div class="verify-snippet">${escapeHtml(p.journal || '')}</div>
+                    </li>`;
+                  })
+                  .join('')}</ul>`
+          }
+        </div>
+
+        <div class="verify-source-box">
+          <h4>Archivos históricos / FOIA (Archive.org)</h4>
+          ${
+            archiveItems.length === 0
+              ? '<p class="verify-muted">Sin documentos textuales directos encontrados en Internet Archive.</p>'
+              : `<ul class="ref-list">${archiveItems
+                  .map((d) => {
+                    const href = safeUrl(d.url);
+                    return `<li>
+                      ${d.year ? `<span class="dossier-code">[${escapeHtml(d.year)}]</span> ` : ''}
+                      ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.title)} ↗</a>` : escapeHtml(d.title)}
+                    </li>`;
+                  })
+                  .join('')}</ul>`
+          }
+        </div>
+
+        <div class="verify-source-box">
+          <h4>Manifold Markets (Predicción abierta)</h4>
+          ${
+            manifoldItems.length === 0
+              ? '<p class="verify-muted">No hay mercados abiertos coincidentes en Manifold.</p>'
+              : `<ul class="ref-list">${manifoldItems
+                  .map((m) => {
+                    const href = safeUrl(m.url);
+                    const prob = m.probabilityYes !== null ? `${m.probabilityYes}% SÍ` : m.resolution || 'Sin precio';
+                    return `<li>
+                      <strong>${escapeHtml(prob)}</strong> · ${
+                        href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.title)} ↗</a>` : escapeHtml(m.title)
+                      }
                     </li>`;
                   })
                   .join('')}</ul>`
@@ -392,7 +471,7 @@ export function initVerifierPanel({ formEl, resultEl, presetsEl, recentEl, onPre
 
     submitBtn.disabled = true;
     submitBtn.textContent = forceRefresh ? 'Re-auditando en vivo...' : 'Auditando fuentes + Jev...';
-    resultEl.innerHTML = `<div class="verify-loading">Consultando Google Fact Check, Wayback Machine, Wikipedia, Polymarket y TypeSafe Jev...</div>`;
+    resultEl.innerHTML = `<div class="verify-loading">Consultando 8 fuentes en paralelo (Prensa, Fact Check, Wayback, Archive FOIA, Wikipedia, OpenAlex, Polymarket, Manifold) + TypeSafe Jev...</div>`;
 
     const res = await runLiveVerification({ claim, sourceUrl, forceRefresh });
 
