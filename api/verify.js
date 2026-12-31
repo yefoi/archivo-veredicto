@@ -20,8 +20,10 @@ import { enforceRateLimit } from './_lib/rateLimit.js';
 
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 
-function normalizeKey(claim, sourceUrl) {
-  return `${String(claim || '').trim().toLowerCase().replace(/\s+/g, ' ')}|${String(sourceUrl || '').trim().toLowerCase()}`;
+const VALID_LANGS = new Set(['es', 'en', 'pt', 'fr', 'de']);
+
+function normalizeKey(claim, sourceUrl, lang = 'es') {
+  return `${lang}|${String(claim || '').trim().toLowerCase().replace(/\s+/g, ' ')}|${String(sourceUrl || '').trim().toLowerCase()}`;
 }
 
 export default async function handler(req, res) {
@@ -100,6 +102,8 @@ export default async function handler(req, res) {
   const rawUrl = body.sourceUrl ? String(body.sourceUrl).trim() : '';
   const sourceUrl = rawUrl ? sanitizeHttpUrl(rawUrl) : null;
   const forceRefresh = Boolean(body.forceRefresh);
+  const rawLang = String(body.lang || 'es').slice(0, 2).toLowerCase();
+  const lang = VALID_LANGS.has(rawLang) ? rawLang : 'es';
 
   if (claim.length < 4 || claim.length > 500) {
     return sendJson(
@@ -120,7 +124,7 @@ export default async function handler(req, res) {
   }
 
   const startedAt = Date.now();
-  const cacheKey = normalizeKey(claim, sourceUrl);
+  const cacheKey = normalizeKey(claim, sourceUrl, lang);
   const detectedDeadline = extractFutureDeadline(claim);
 
   try {
@@ -135,7 +139,7 @@ export default async function handler(req, res) {
         );
         const hit = recentRows.find(
           (r) =>
-            normalizeKey(r.claim, r.source_url) === cacheKey &&
+            normalizeKey(r.claim, r.source_url, r.raw_summary?.lang || 'es') === cacheKey &&
             r.raw_summary?.fullPayload?.evidence &&
             r.raw_summary?.fullPayload?.evaluation
         );
@@ -165,8 +169,8 @@ export default async function handler(req, res) {
       }
     }
 
-    // 1. Recolección paralela de evidencia en vivo
-    const evidence = await gatherLiveEvidence({ claim, sourceUrl });
+    // 1. Recolección paralela de evidencia en vivo (adaptada al idioma del usuario)
+    const evidence = await gatherLiveEvidence({ claim, sourceUrl, lang });
 
     // 2. Evaluación calibrada con TypeSafe AI Jev (o respaldo heurístico transparente)
     const evaluation = await evaluateWithJev({ claim, sourceUrl, evidence });
@@ -203,6 +207,7 @@ export default async function handler(req, res) {
             defamation_risk: evaluation.guardrails.defamationRisk,
             needs_human_review: evaluation.needsHumanReview,
             raw_summary: {
+              lang,
               category: evaluation.classification.category,
               detectedDeadline,
               factChecksCount: evidence.factChecks.items.length,

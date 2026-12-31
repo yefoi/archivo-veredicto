@@ -108,14 +108,24 @@ export async function queryGoogleFactCheck(query, languageCode = '') {
   }
 }
 
-export async function queryLiveNewsPress(query) {
+const PRESS_LOCALE_MAP = {
+  es: { hl: 'es', gl: 'ES', ceid: 'ES:es' },
+  en: { hl: 'en-US', gl: 'US', ceid: 'US:en' },
+  pt: { hl: 'pt-BR', gl: 'BR', ceid: 'BR:pt-419' },
+  fr: { hl: 'fr', gl: 'FR', ceid: 'FR:fr' },
+  de: { hl: 'de', gl: 'DE', ceid: 'DE:de' }
+};
+
+export async function queryLiveNewsPress(query, lang = 'es') {
   const cleaned = String(query || '').trim().slice(0, 140);
   if (!cleaned) {
     return { provider: 'press_news', configured: true, status: 'skipped', items: [] };
   }
 
+  const loc = PRESS_LOCALE_MAP[lang] || PRESS_LOCALE_MAP.es;
+
   try {
-    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(cleaned)}&hl=es&gl=ES&ceid=ES:es`;
+    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(cleaned)}&hl=${loc.hl}&gl=${loc.gl}&ceid=${loc.ceid}`;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5500);
     let xml = '';
@@ -289,13 +299,16 @@ export async function queryInternetArchiveDocs(query) {
   }
 }
 
-export async function queryWikipediaContext(query) {
+export async function queryWikipediaContext(query, lang = 'es') {
   const cleaned = query.trim().slice(0, 140);
   if (!cleaned) {
     return { provider: 'wikipedia', configured: true, status: 'skipped', items: [] };
   }
 
-  async function searchLang(lang) {
+  const primaryLang = PRESS_LOCALE_MAP[lang] ? lang : 'es';
+  const secondaryLang = primaryLang === 'en' ? 'es' : 'en';
+
+  async function searchLang(wLang) {
     const params = new URLSearchParams({
       action: 'query',
       list: 'search',
@@ -304,20 +317,20 @@ export async function queryWikipediaContext(query) {
       utf8: '1',
       format: 'json'
     });
-    const url = `https://${lang}.wikipedia.org/w/api.php?${params.toString()}`;
+    const url = `https://${wLang}.wikipedia.org/w/api.php?${params.toString()}`;
     const res = await fetchJsonWithTimeout(url, { headers: { 'User-Agent': USER_AGENT } }, 5000);
     if (!res.ok || !Array.isArray(res.data?.query?.search)) return [];
     return res.data.query.search.map((hit) => ({
-      lang,
+      lang: wLang,
       title: hit.title,
       snippet: String(hit.snippet || '').replace(/<[^>]+>/g, ''),
-      url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`
+      url: `https://${wLang}.wikipedia.org/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`
     }));
   }
 
   try {
-    const [esHits, enHits] = await Promise.all([searchLang('es'), searchLang('en')]);
-    const merged = [...esHits, ...enHits].slice(0, 4);
+    const [firstHits, secondHits] = await Promise.all([searchLang(primaryLang), searchLang(secondaryLang)]);
+    const merged = [...firstHits, ...secondHits].slice(0, 4);
     return { provider: 'wikipedia', configured: true, status: 'ok', items: merged };
   } catch (err) {
     return { provider: 'wikipedia', configured: true, status: 'error', error: err.message, items: [] };
@@ -527,14 +540,14 @@ export async function triggerWaybackArchive(sourceUrl) {
   }
 }
 
-export async function gatherLiveEvidence({ claim, sourceUrl }) {
+export async function gatherLiveEvidence({ claim, sourceUrl, lang = 'es' }) {
   const [factChecks, pressNews, wayback, archiveDocs, wikipedia, openAlex, polymarket, manifold] =
     await Promise.all([
       queryGoogleFactCheck(claim),
-      queryLiveNewsPress(claim),
+      queryLiveNewsPress(claim, lang),
       queryWaybackMachine(sourceUrl),
       queryInternetArchiveDocs(claim),
-      queryWikipediaContext(claim),
+      queryWikipediaContext(claim, lang),
       queryOpenAlexPapers(claim),
       queryPolymarketOdds(claim),
       queryManifoldOdds(claim)

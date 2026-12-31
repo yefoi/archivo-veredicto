@@ -1,0 +1,345 @@
+/**
+ * TinfoilRadar — English Locale (50 dossiers + 6 sources)
+ */
+export default {
+  sources: {
+    'foia-senado': {
+      name: 'Declassified State Archives (FOIA / U.S. Senate)',
+      type: 'Primary government documentation',
+      origin: 'United States / Europe',
+      reliabilityNote: 'The documentary gold standard. Once an authenticated declassified memo surfaces, verification is direct.'
+    },
+    'periodismo-investigacion': {
+      name: 'Investigative Journalism with Primary Documents',
+      type: 'Verified press',
+      origin: 'International',
+      reliabilityNote: 'Very high accuracy when original documents are published for independent third-party review.'
+    },
+    'profesor-jiang': {
+      name: '«Professor Jiang» (Predictive History)',
+      type: 'Analyst / YouTube Channel',
+      origin: 'YouTube / Substack',
+      reliabilityNote: 'Classic case of two memorable hits skyrocketing fame while more extreme theses remain unfulfilled or hard to falsify.'
+    },
+    'divulgacion-misterio': {
+      name: 'Classic Mystery Radio & UFO Lore',
+      type: 'Cultural media / Archive',
+      origin: 'Spain / International',
+      reliabilityNote: 'Great late-night cultural archive; mixes genuinely declassified files with uncorroborated UFO mythology.'
+    },
+    '4chan-x-pol': {
+      name: 'Anonymous 4chan Threads (/x/ & /pol/)',
+      type: 'Anonymous board / Internet Lore',
+      origin: '4chan / 4plebs Archives',
+      reliabilityNote: 'Unmatched engine of collective sci-fi and virality; as an actual predictive source its verified hit rate hovers near 4%.'
+    },
+    'profecias-virales': {
+      name: 'Apocalyptic Prophecies & Conspiracy Bestsellers',
+      type: 'Esoteric literature / Hoaxes',
+      origin: 'Global',
+      reliabilityNote: 'Whenever concrete dates are set, the cumulative miss rate approaches 100%, yet claims recycle with new dates.'
+    }
+  },
+  dossiers: {
+    'EXP-001': {
+      title: 'Project MKUltra (CIA)',
+      subtitle: 'Clandestine mind-control, hypnosis and LSD experiments on unwitting human subjects.',
+      originPlace: 'United States & Canada',
+      summary: 'For decades, claiming the CIA secretly drugged citizens with LSD sounded like paranoid fiction. In 1975 the Church Committee and a 1977 FOIA release of 20,000 surviving financial records confirmed 149 real subprojects.'
+    },
+    'EXP-002': {
+      title: 'Global Mass Surveillance (PRISM / NSA)',
+      subtitle: 'What was dismissed as technophobic paranoia in the 2000s was proven with internal slides in 2013.',
+      originPlace: 'United States / Five Eyes Alliance',
+      summary: 'Before June 2013, claiming intelligence agencies collected nationwide phone metadata and tapped massive internet traffic sounded exaggerated. Edward Snowden leaks in The Guardian and The Washington Post confirmed PRISM, XKeyscore and Upstream.'
+    },
+    'EXP-003': {
+      title: 'Operation Northwoods',
+      subtitle: 'Official 1962 Pentagon proposal to stage false-flag attacks to justify invading Cuba.',
+      originPlace: 'The Pentagon, Washington D.C.',
+      summary: 'A real memo signed by the U.S. Joint Chiefs of Staff in March 1962 proposing fabricated pretexts—including staged bombings and drone aircraft—to justify military intervention in Cuba. Rejected by President JFK and declassified in 1997.'
+    },
+    'EXP-004': {
+      title: 'Operation Paperclip',
+      subtitle: 'Secret U.S. recruitment of over 1,600 Nazi German scientists and rocket engineers.',
+      originPlace: 'Germany / United States',
+      summary: 'After WWII, U.S. intelligence agencies recruited and whitewashed records of Nazi aerospace engineers, physicians and technicians—including Wernher von Braun—to keep them out of Soviet hands.'
+    },
+    'EXP-005': {
+      title: 'Tuskegee Syphilis Study',
+      subtitle: 'Forty years of state medical deception inflicted on hundreds of Black men in Alabama.',
+      originPlace: 'Macon County, Alabama',
+      summary: 'Between 1932 and 1972, the U.S. Public Health Service tracked untreated syphilis in 399 African American men who were never told their diagnosis and were denied penicillin long after it became the standard cure.'
+    },
+    'EXP-006': {
+      title: 'Pentagon Secret UFO/UAP Program (AATIP)',
+      subtitle: 'A real $22M Pentagon program existed, though with no public proof of extraterrestrial origin.',
+      originPlace: 'The Pentagon, United States',
+      summary: 'For years the DoD denied actively investigating UFOs since Project Blue Book closed in 1969. In 2017 The New York Times revealed AATIP (2007–2012), later confirmed by the Pentagon, though subsequent AARO reports found no verified alien technology.'
+    },
+    'EXP-007': {
+      title: 'Project Stargate (Military Remote Viewing)',
+      subtitle: 'Yes, the CIA and U.S. Army spent $20M on psychic spies… but it did not work.',
+      originPlace: 'Fort Meade, Maryland',
+      summary: 'Inspired "The Men Who Stare at Goats." From the 1970s to 1995, defense agencies tested whether "remote viewing" could locate Soviet targets or hostages. The program was 100% real; its operational accuracy was not.'
+    },
+    'EXP-008': {
+      title: 'Planned Obsolescence Cartel (Phoebus)',
+      subtitle: 'The secret 1924 pact to cap lightbulb lifespan really happened.',
+      originPlace: 'Geneva, Switzerland',
+      summary: 'Major lightbulb makers (Osram, Philips, GE) signed the 1924 Phoebus Cartel pact capping bulb life at 1,000 hours and fining members whose bulbs lasted too long. Modern battery-throttling fines also occurred, though not every modern failure is a cartel.'
+    },
+    'EXP-009': {
+      title: 'ECHELON Satellite Surveillance (Five Eyes)',
+      subtitle: 'What sounded like spy fiction in the 1990s was confirmed by the European Parliament in 2001.',
+      originPlace: 'UK / U.S. / European Parliament',
+      summary: 'Journalist Duncan Campbell exposed in 1988 a joint satellite interception network run by the U.S., UK, Canada, Australia and New Zealand. In 2001 a European Parliament committee confirmed its existence while noting limits over cable traffic.'
+    },
+    'EXP-010': {
+      title: 'Original Majestic 12 Documents (MJ-12)',
+      subtitle: 'The alleged Truman-era Roswell committee that defined a generation of UFO radio.',
+      originPlace: 'Burbank, California (anonymous film roll)',
+      summary: 'In 1984 a film producer received an anonymous film roll showing alleged 1947–1952 memos about a secret "Majestic 12" Roswell cover-up committee. The FBI concluded in 1988 the papers were bogus, though debate continues over hobbyist hoax vs. counterintelligence disinformation.'
+    },
+    'EXP-011': {
+      title: 'USS Nimitz Incident («Tic-Tac» UAP, 2004)',
+      subtitle: 'Authentic Navy videos and multi-radar tracks confirmed by the Pentagon, origin still unidentified.',
+      originPlace: 'San Diego Coast, Pacific Ocean',
+      summary: 'In November 2004 F/A-18 pilots from USS Nimitz (including Cmdr. David Fravor) intercepted a white oblong object also tracked by USS Princeton radar and captured on FLIR1 infrared. The Pentagon confirmed video authenticity in 2020; the case remains unresolved.'
+    },
+    'EXP-012': {
+      title: 'Havana Syndrome',
+      subtitle: 'Real neurological symptoms in diplomats, yet no conclusive proof of a foreign sonic weapon.',
+      originPlace: 'Havana, Cuba (and other embassies)',
+      summary: 'Since late 2016, dozens of U.S. and Canadian diplomats reported sudden piercing sounds followed by vertigo, tinnitus and cognitive issues. In 2023 the U.S. Intelligence Community deemed a foreign adversary "very unlikely," though 2024 reporting reignited debate.'
+    },
+    'EXP-013': {
+      title: 'MJ-12 Fake Alien Invasion (PLF) vs. Trantaloids',
+      subtitle: 'The viral June 2025 4chan thread about a staged alien false flag to join a Galactic Federation.',
+      originPlace: '4chan (/x/ & /pol/) → blogs & social media',
+      summary: 'Born in /x/ and /pol/ threads in June 2025 and revived in March 2026 with satirical framing, the lore claims Majestic 12 will stage a fake alien invasion ("PLF") to shock humanity into joining a Galactic Federation against "real" invaders called Trantaloids.'
+    },
+    'EXP-014': {
+      title: '«Professor Jiang» Geopolitical Forecasts',
+      subtitle: 'The Predictive History viral phenomenon: two striking hits alongside extreme Middle East theses.',
+      originPlace: 'YouTube (Predictive History) / Substack',
+      summary: 'Jiang Xueqin—a Canadian teacher in Beijing—went viral with Asimov-inspired "predictive history" lectures. After gaining fame for calling Trump’s return and U.S.–Iran escalation, his far more radical forecasts began circulating widely online.'
+    },
+    'EXP-015': {
+      title: 'Full UAP Disclosure («Imminent Confirmation»)',
+      subtitle: 'The recurring podcast promise of presidential confirmation of non-human tech before 2028.',
+      originPlace: 'U.S. Congress / UAP Podcasts',
+      summary: 'Following David Grusch’s 2023 congressional hearings and UAP transparency bills, commentators promise definitive disclosure "within 6 months" every quarter. This dossier tracks whether physical proof or official admission arrives before end of 2027.'
+    },
+    'EXP-016': {
+      title: 'The «4chan Alien Photo» That Crashed the Site',
+      subtitle: 'The classic 2017 myth of a crisp alien selfie allegedly scrubbed off the internet in 45 seconds.',
+      originPlace: '4chan (/pol/)',
+      summary: 'Urban legend claims someone posted a crisp grey alien photo on 4chan, the site went down within a minute, and the file vanished forever. It actually coincided with routine Cloudflare downtime; no original ever existed and Discord users admitted the troll.'
+    },
+    'EXP-017': {
+      title: 'Project Blue Beam (Serge Monast)',
+      subtitle: 'The alleged NASA/UN sky-hologram false invasion plan that inspired half the web… lifted from Star Trek.',
+      originPlace: 'Quebec, Canada',
+      summary: 'In 1994 Canadian conspiracy writer Serge Monast claimed NASA and the UN planned fake earthquakes, giant sky holograms and a staged alien invasion before the year 2000. Deadlines passed and the plot closely mirrors an unproduced Star Trek script.'
+    },
+    'EXP-018': {
+      title: '2012 Mayan Calendar Apocalypse (12/21/2012)',
+      subtitle: 'How an archaeological cycle rollover became a global doomsday industry.',
+      originPlace: 'New Age Books / Cinema / Global Media',
+      summary: 'The end of the 13th b’ak’tun of the Maya Long Count was spun by New Age writers and disaster movies into planetary doom via rogue planet "Nibiru" or instant pole shift. December 22, 2012 dawned as usual.'
+    },
+    'EXP-019': {
+      title: 'COINTELPRO (FBI, 1956–1971)',
+      subtitle: 'Covert FBI program to surveil, infiltrate and disrupt domestic civil and political groups.',
+      originPlace: 'United States (FBI)',
+      summary: 'For fifteen years the FBI ran illegal covert operations targeting civil rights leaders, anti-war activists and political organizations. Exposed in 1971 after files were taken from an FBI office in Media, Pennsylvania, and confirmed by the Senate Church Committee.'
+    },
+    'EXP-020': {
+      title: 'Operation Gladio (NATO Stay-Behind Networks)',
+      subtitle: 'Clandestine armed networks across Western Europe denied for decades until parliamentary admission in 1990.',
+      originPlace: 'Italy / Western Europe',
+      summary: 'Built early in the Cold War by Western intelligence and NATO to resist a Soviet invasion, "stay-behind" networks kept hidden arms caches for decades. In October 1990 Italian PM Giulio Andreotti confirmed Gladio before Parliament.'
+    },
+    'EXP-021': {
+      title: 'Operation Mockingbird (CIA Media Influence)',
+      subtitle: 'Real Cold War recruitment of journalists confirmed in 1976, distinct from modern total-control myths.',
+      originPlace: 'Washington D.C. / International Press',
+      summary: 'The 1976 Church Committee report and Carl Bernstein’s 1977 Rolling Stone investigation confirmed the CIA funded foreign front outlets and covertly worked with dozens of U.S. journalists during the Cold War.'
+    },
+    'EXP-022': {
+      title: 'Sugar Industry Covert Funding (1967)',
+      subtitle: 'Archival letters proved in 2016 the sugar lobby paid Harvard researchers to blame fat alone.',
+      originPlace: 'Boston / UC San Francisco (UCSF)',
+      summary: 'In 2016 UCSF researchers published 1965–1967 archival letters in JAMA Internal Medicine proving the Sugar Research Foundation paid ~$50,000 in today’s money to three Harvard scientists for an undisclosed NEJM review downplaying sugar’s heart-disease link.'
+    },
+    'EXP-023': {
+      title: 'Area 51 (Groom Lake, Nevada)',
+      subtitle: 'The base the U.S. denied for half a century was 100% real: spy-plane test site, not verified alien hangar.',
+      originPlace: 'Groom Lake, Nevada',
+      summary: 'Officially omitted from maps for decades, Area 51 became synonymous with alien autopsies. A 2013 FOIA release of CIA history confirmed its real role: testing secret spy planes like the U-2, A-12 Oxcart and F-117, explaining over half of 1950s–60s UFO reports.'
+    },
+    'EXP-024': {
+      title: 'Dead Internet Theory',
+      subtitle: 'False as a secret 2016 government plot that «killed» the web, eerily real in the surge of bots and AI slop.',
+      originPlace: 'Agora Road Forum / Social Media',
+      summary: 'Popularized on Agora Road in 2021, the original claim held that a coordinated conspiracy replaced humans online in 2016. While no single cabal shut down human users, Imperva’s 2024–2025 Bad Bot Reports confirm roughly half of global web traffic is now automated.'
+    },
+    'EXP-025': {
+      title: 'The «Wow!» Signal (Big Ear Observatory, 1977)',
+      subtitle: 'A 72-second narrowband radio signal at the hydrogen line that never repeated and remains open.',
+      originPlace: 'Ohio State University (Big Ear)',
+      summary: 'On August 15, 1977 the Big Ear telescope detected a 1420 MHz signal 30x above background from Sagittarius. Astronomer Jerry Ehman circled "6EQUJ5" and wrote "Wow!" Satellites and comets were ruled out; a 2024 Arecibo Wow! study proposed a natural hydrogen maser flare.'
+    },
+    'EXP-026': {
+      title: 'Dyatlov Pass Incident (Ural Mountains, 1959)',
+      subtitle: 'Nine hikers dead under eerie circumstances: modern physics points to a slab avalanche, yet lore endures.',
+      originPlace: 'Ural Mountains, former USSR',
+      summary: 'In February 1959 nine experienced Soviet hikers slashed open their tent from inside at -30°C and died of hypothermia and severe trauma. Decades of secret-weapon theories followed until a 2021 ETH Zurich model showed a delayed slab avalanche fits the injuries.'
+    },
+    'EXP-027': {
+      title: 'Autonomous AGI Arriving Before 2028',
+      subtitle: 'Silicon Valley and X’s hottest bet: true Artificial General Intelligence before end of 2027 or hype cycle?',
+      originPlace: 'Silicon Valley / X / Prediction Markets',
+      summary: 'Tech executives and viral pundits have predicted since 2024 that AGI matching or beating human experts across nearly all cognitive tasks will arrive before 2028. Prediction markets and academic researchers remain far more cautious due to disputed definitions.'
+    },
+    'EXP-028': {
+      title: 'Artificial Interstellar Object («Mothership Before April 2027»)',
+      subtitle: 'The TikTok and 4chan cycle turning every newly spotted interstellar comet into a braking alien probe.',
+      originPlace: 'TikTok / X / 4chan /x/',
+      summary: 'Following 1I/ʻOumuamua (2017), every new interstellar object catalogued by automated sky surveys sparks viral claims it will artificially alter orbit or deploy micro-probes before spring 2027. Tracked here against Minor Planet Center ephemerides.'
+    },
+    'EXP-029': {
+      title: 'John Titor, «Time Traveler» from 2036',
+      subtitle: 'The foundational internet LARP (2000): predicted U.S. civil war in 2008 and nuclear war in 2015—all missed.',
+      originPlace: 'Time Travel Institute / Art Bell BBS',
+      summary: 'Between Nov 2000 and Mar 2001 an anonymous poster called John Titor claimed to be a soldier from 2036 sent back for an IBM 5100. His faux technical manuals captivated the web, yet every testable forecast (2008 civil war, no Olympics after 2004, WW3 in 2015) failed.'
+    },
+    'EXP-030': {
+      title: 'HAARP as a Weather & Earthquake Weapon',
+      subtitle: 'The Alaskan radio research facility exists and holds open houses, yet cannot shift tectonic plates or spawn hurricanes.',
+      originPlace: 'Gakona, Alaska (University of Alaska Fairbanks)',
+      summary: 'Built in 1993 to study the ionosphere and transferred to UAF in 2015, HAARP is blamed online after every major quake or storm. Its radio waves act 80–300 km up in the ionosphere, never interact with weather in the troposphere, and carry negligible energy.'
+    },
+    'EXP-031': {
+      title: 'Gulf of Tonkin Incident (Second Attack, 1964)',
+      subtitle: 'Declassified NSA studies confirmed 40 years later that the second attack escalating Vietnam never happened.',
+      originPlace: 'Gulf of Tonkin / NSA (Washington D.C.)',
+      summary: 'In August 1964 the Johnson administration cited two North Vietnamese attacks on U.S. destroyers to pass the Gulf of Tonkin Resolution. While Aug 2 saw a real skirmish, a 2005 declassified NSA study confirmed the Aug 4 attack never occurred.'
+    },
+    'EXP-032': {
+      title: 'Watergate Scandal (Political Espionage, 1972)',
+      subtitle: 'The historical archetype of a real government conspiracy proven with audio tapes and prison convictions.',
+      originPlace: 'Watergate Complex, Washington D.C.',
+      summary: 'Initially dismissed by the White House as a "third-rate burglary" at DNC headquarters, Watergate proved to be an illegal espionage and cover-up operation tied directly to Nixon’s Oval Office, ending in the only U.S. presidential resignation.'
+    },
+    'EXP-033': {
+      title: 'Operation Sea-Spray (San Francisco Bioweapon Test, 1950)',
+      subtitle: 'The U.S. Navy secretly sprayed bacteria over the San Francisco Bay to simulate a biological attack.',
+      originPlace: 'San Francisco Bay, California',
+      summary: 'In September 1950 a Navy ship dispersed Serratia marcescens and Bacillus globigii aerosols over 800,000 unwitting San Francisco residents, believing them harmless. Days later a hospital logged unusual infections and one death; the Army acknowledged the test in 1977.'
+    },
+    'EXP-034': {
+      title: 'Operation Ajax (1953 Iran Coup)',
+      subtitle: 'Officially denied for decades until the CIA declassified its joint role with MI6 in toppling Mosaddegh.',
+      originPlace: 'Tehran / Washington D.C. / London',
+      summary: 'After Iran nationalized oil in 1951, the CIA and British MI6 ran Operation Ajax (TPAJAX) in August 1953 to fund protests, press campaigns and a coup against PM Mohammad Mosaddegh. The CIA formally acknowledged its role in 2013.'
+    },
+    'EXP-035': {
+      title: 'Project Sunshine (Secret Radiation Tissue Sampling, 1953)',
+      subtitle: 'The Atomic Energy Commission collected human tissues without consent across countries to measure strontium-90.',
+      originPlace: 'United States / United Kingdom / Australia',
+      summary: 'Started secretly in 1953 after Pacific nuclear tests, Project Sunshine tracked radioactive strontium-90 in human bones. In 1995 a U.S. government advisory committee confirmed cooperating hospitals sent samples without informing or asking families.'
+    },
+    'EXP-036': {
+      title: 'Operation Highjump & Nazi Antarctic Bases (1946)',
+      subtitle: 'Admiral Byrd’s 4,700-troop fleet was real Cold War polar training—not a battle with Nazi flying saucers.',
+      originPlace: 'Antarctica / Neuschwabenland',
+      summary: 'In 1946–47 the U.S. sent 13 ships and 4,700 personnel to Antarctica under Operation Highjump, while Germany had run a 1938 expedition (New Swabia). Conspiracy lore stitched the two together into air battles with UFOs and Hollow Earth portals.'
+    },
+    'EXP-037': {
+      title: 'Is Your Phone Secretly Listening via Microphone for Ads?',
+      subtitle: 'Technical audits find no secret continuous audio recording, yet cross-device ad profiling is eerily accurate.',
+      originPlace: 'Smartphones / Global AdTech Industry',
+      summary: 'Everyone has mentioned a product aloud and seen its ad minutes later. A 2018 Northeastern University audit of 17,000 Android apps found no hidden continuous audio uploads, but revealed screen grabs and Wi-Fi/GPS/data-broker profiling sharp enough to feel like eavesdropping.'
+    },
+    'EXP-038': {
+      title: 'Project Blue Book (USAF, 1952–1969)',
+      subtitle: 'The Air Force logged 12,618 UFO sightings leaving 701 unidentified, and used cover stories to hide U-2 spy flights.',
+      originPlace: 'Wright-Patterson AFB, Ohio',
+      summary: 'For 17 years the USAF investigated thousands of UFO reports advised by astronomer J. Allen Hynek. Closing in 1969 after the Condon Report, it concluded no alien threat existed—though the CIA later admitted Blue Book cover stories masked classified U-2 flights.'
+    },
+    'EXP-039': {
+      title: 'Geoengineering & Cloud Seeding (Op. Popeye vs. Chemtrails)',
+      subtitle: 'Military cloud seeding in Vietnam (1967) and modern UAE is 100% real; toxic commercial «chemtrails» are not.',
+      originPlace: 'Vietnam / UAE / Civil Aviation',
+      summary: 'Real history blurred into viral myth: from 1967–72 the U.S. ran Operation Popeye seeding clouds over Vietnam (prompting the 1977 UN ENMOD treaty), and 50+ nations use cloud seeding today. High-altitude commercial jet trails, however, are ordinary ice-crystal contrails.'
+    },
+    'EXP-040': {
+      title: 'Manises UFO Incident (Spain, 1979)',
+      subtitle: 'The first commercial airliner forced into an emergency diversion by a UFO in Spain, scrambled Mirage F-1 and open debate.',
+      originPlace: 'Valencia / Manises Airport, Spain',
+      summary: 'On Nov 11, 1979 TAE Flight JK-297 with 109 passengers made an emergency diversion to Manises after pilots reported two bright red lights on a collision course. An Air Force Mirage F-1 scrambled and its pilot also reported visual contact and radar warnings.'
+    },
+    'EXP-041': {
+      title: 'Cicada 3301 (4chan Cryptographic Puzzle, 2012)',
+      subtitle: 'Three rounds of brutal puzzles, physical posters in 14 cities and the still-undeciphered «Liber Primus».',
+      originPlace: '4chan /b/ → 14 cities worldwide / Tor',
+      summary: 'On Jan 4, 2012 a PGP-signed image on 4chan sought "highly intelligent individuals." Puzzles in 2012–2014 blended steganography, number theory, Mayan code and QR posters from Warsaw to Sydney. Most pages of its runic book Liber Primus remain unsolved.'
+    },
+    'EXP-042': {
+      title: 'The Bermuda Triangle',
+      subtitle: 'Real losses like Flight 19 in a busy, storm-heavy Atlantic corridor, with no proven statistical anomaly.',
+      originPlace: 'Western Atlantic (Miami–Bermuda–Puerto Rico)',
+      summary: 'Popularized by Charles Berlitz’s 1974 bestseller, the legend links real vanishings like Flight 19 (1945) and USS Cyclops (1918). Both the U.S. Coast Guard and Lloyd’s confirm the area has no higher loss rate than comparable hurricane-prone routes.'
+    },
+    'EXP-043': {
+      title: 'Identity of Satoshi Nakamoto (Bitcoin Creator, 2008)',
+      subtitle: 'The anonymous creator of the 21st century’s most disruptive financial protocol still has no cryptographic ID proof.',
+      originPlace: 'Cryptography Mailing List / Internet',
+      summary: 'In Oct 2008 Satoshi Nakamoto published the Bitcoin whitepaper, mined the genesis block in Jan 2009 and vanished in 2011 leaving ~1 million BTC untouched. No media-named candidate has ever moved coins or signed with the original PGP keys.'
+    },
+    'EXP-044': {
+      title: 'Global Internet Blackout from Solar Superstorm (Cycle 25)',
+      subtitle: 'Recurring viral alerts predict a new «Carrington Event» knocking out the web before autumn 2027.',
+      originPlace: 'TikTok / Viral Press / NOAA Monitoring',
+      summary: 'Solar Cycle 25’s peak (2024–2026) triggered vivid auroras and viral claims of a "months-long global internet apocalypse." While a 2021 paper flagged theoretical submarine-cable risks from an extreme 1859-class event, space agencies rate near-term odds very low.'
+    },
+    'EXP-045': {
+      title: '«Q-Day»: Quantum Break of RSA or Bitcoin Before 2029',
+      subtitle: 'Will a quantum computer crack live cryptography before 2029 or remain a 2030s threat?',
+      originPlace: 'Cryptography / Quantum Labs / Markets',
+      summary: 'Every logical-qubit milestone fuels viral claims that "Q-Day"—breaking RSA-2048 or Bitcoin ECDSA via Shor’s algorithm—will hit before 2029. NIST published post-quantum standards in 2024 against "harvest now, decrypt later," yet physics consensus still requires orders of magnitude more qubits.'
+    },
+    'EXP-046': {
+      title: 'Official Extraterrestrial Biosignature Confirmation (K2-18b / Mars)',
+      subtitle: 'After James Webb spectra and Mars’ Cheyava Falls rock, will science confirm microbial life before July 2028?',
+      originPlace: 'James Webb Space Telescope / NASA Perseverance',
+      summary: 'Tentative spectral hints on exoplanet K2-18b and intriguing mineral spots on Mars’ Cheyava Falls rock sparked headlines promising "definitive alien life within months." Astrobiology requires ruling out every abiotic pathway before confirming a biosignature.'
+    },
+    'EXP-047': {
+      title: 'Apollo 11 Moon Landing Filmed on a Soundstage (1969)',
+      subtitle: 'The mother of all space conspiracies—refuted by 382 kg of Moon rocks, laser reflectors and 4 nations’ orbiters.',
+      originPlace: 'United States / Sea of Tranquility',
+      summary: 'Popularized by Bill Kaysing’s 1976 pamphlet, the hoax claim collapses against overwhelming independent proof: 382 kg of lunar samples studied worldwide (including by the USSR), laser retroreflectors still pinged from Earth, and orbiter photos from the U.S., India, Japan and China.'
+    },
+    'EXP-048': {
+      title: 'The Philadelphia Experiment (Invisible USS Eldridge, 1943)',
+      subtitle: 'Naval legend of teleportation and crew fused into steel hulls—born from eccentric 1955 letters contradicted by ship logs.',
+      originPlace: 'Philadelphia Naval Shipyard, USA',
+      summary: 'In 1955 Carl Meredith Allen wrote astronomer Morris Jessup claiming the Navy rendered USS Eldridge invisible and teleported it to Norfolk in Oct 1943. Routine anti-mine degaussing existed, yet Navy logs prove the Eldridge was not even in Philadelphia on those dates.'
+    },
+    'EXP-049': {
+      title: 'Flat Earth (Algorithmic Revival on Social Media)',
+      subtitle: 'How recommendation engines revived a belief refuted since Eratosthenes over 2,200 years ago.',
+      originPlace: 'YouTube / TikTok / Viral Conventions',
+      summary: 'Despite Earth’s sphericity being proven since antiquity and verified daily by GPS, navigation, time zones, eclipses and satellites, 2015–2020 videos on an "Antarctic ice wall" racked up hundreds of millions of views—a textbook case of algorithmic confirmation bias.'
+    },
+    'EXP-050': {
+      title: 'CERN Shifted Our Timeline (Mandela Effect)',
+      subtitle: 'The Reddit and 4chan meme-conspiracy blaming the Large Hadron Collider for why you remember the Monopoly monocle.',
+      originPlace: 'Geneva (CERN) / Reddit r/MandelaEffect / 4chan',
+      summary: 'After CERN’s 2012 Higgs boson discovery, viral threads claimed the LHC shifted humanity into a parallel universe, citing shared false memories ("Mandela Effect"). In reality human memory reconstructs patterns by association, and cosmic rays hit Earth at far higher energies every second.'
+    }
+  }
+};

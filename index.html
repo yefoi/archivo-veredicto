@@ -44,15 +44,15 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=3.6" />
-  <link rel="stylesheet" href="./styles/main.css?v=3.6" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=3.6" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=3.7" />
+  <link rel="stylesheet" href="./styles/main.css?v=3.7" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=3.7" />
 </head>
 <body>
   <div class="app-shell">
     <!-- Kinetic Classified Wire Ticker -->
     <div class="wire-bar" role="region" aria-label="Cinta en vivo de expedientes">
-      <span class="wire-bar__tag">EN SEGUIMIENTO</span>
+      <span class="wire-bar__tag" data-i18n="wireTag">EN SEGUIMIENTO</span>
       <div class="wire-viewport">
         <div class="wire-track" id="wire-track"></div>
       </div>
@@ -65,36 +65,43 @@
           <span class="brand__seal" aria-hidden="true">TR</span>
           <span>
             <span class="brand__title">TinfoilRadar</span>
-            <span class="brand__tag">Evidencia vs. Hype</span>
+            <span class="brand__tag" data-i18n="brandTag">Evidencia vs. Hype</span>
           </span>
         </a>
 
         <nav class="nav-tabs" role="tablist" aria-label="Secciones principales">
-          <button type="button" class="nav-tab" role="tab" data-view="directorio" aria-selected="true" id="tab-directorio">
+          <button type="button" class="nav-tab" role="tab" data-view="directorio" aria-selected="true" id="tab-directorio" data-i18n="navDirectory">
             Directorio
           </button>
-          <button type="button" class="nav-tab nav-tab--quiz" role="tab" data-view="reto" aria-selected="false" id="tab-reto">
+          <button type="button" class="nav-tab nav-tab--quiz" role="tab" data-view="reto" aria-selected="false" id="tab-reto" data-i18n="navQuiz">
             Reto: ¿Real o Humo?
           </button>
-          <button type="button" class="nav-tab" role="tab" data-view="verificador" aria-selected="false" id="tab-verificador">
+          <button type="button" class="nav-tab" role="tab" data-view="verificador" aria-selected="false" id="tab-verificador" data-i18n="navVerifier">
             Verificador IA
           </button>
-          <button type="button" class="nav-tab" role="tab" data-view="matriz" aria-selected="false" id="tab-matriz">
+          <button type="button" class="nav-tab" role="tab" data-view="matriz" aria-selected="false" id="tab-matriz" data-i18n="navMatrix">
             Matriz
           </button>
-          <button type="button" class="nav-tab" role="tab" data-view="fuentes" aria-selected="false" id="tab-fuentes">
+          <button type="button" class="nav-tab" role="tab" data-view="fuentes" aria-selected="false" id="tab-fuentes" data-i18n="navSources">
             Fuentes
           </button>
-          <button type="button" class="nav-tab" role="tab" data-view="metodologia" aria-selected="false" id="tab-metodologia">
+          <button type="button" class="nav-tab" role="tab" data-view="metodologia" aria-selected="false" id="tab-metodologia" data-i18n="navMethodology">
             Metodología
           </button>
         </nav>
 
         <div class="masthead__actions">
           <div class="term-telemetry" id="term-telemetry" aria-label="Estado del sistema">SYS::OK<br />UTC --:--:--</div>
-          <button type="button" class="btn btn--subtle btn--sm" id="shortcuts-btn" title="Atajos de teclado (?)">? Atajos</button>
-          <button type="button" class="btn btn--subtle btn--sm" id="theme-toggle">Modo Papel</button>
-          <button type="button" class="btn btn--primary btn--sm" id="open-propose-btn">+ Proponer</button>
+          <select id="lang-select" class="lang-select" aria-label="Language / Idioma" title="Idioma / Language">
+            <option value="es">🌐 ES</option>
+            <option value="en">🌐 EN</option>
+            <option value="pt">🌐 PT</option>
+            <option value="fr">🌐 FR</option>
+            <option value="de">🌐 DE</option>
+          </select>
+          <button type="button" class="btn btn--subtle btn--sm" id="shortcuts-btn" title="Atajos de teclado (?)" data-i18n="btnShortcuts">? Atajos</button>
+          <button type="button" class="btn btn--subtle btn--sm" id="theme-toggle" data-i18n="btnThemePaper">Modo Papel</button>
+          <button type="button" class="btn btn--primary btn--sm" id="open-propose-btn" data-i18n="btnPropose">+ Proponer</button>
         </div>
       </div>
     </header>
@@ -104,17 +111,17 @@
       <div class="container hero__grid">
         <div class="hero__copy">
           <div>
-            <p class="hero__eyebrow">Hemeroteca pública de aciertos, bulos y cuentas atrás</p>
-            <h1 class="hero__title">¿Qué conspiraciones tenían razón y cuáles eran puro humo?</h1>
-            <p class="hero__lead">
+            <p class="hero__eyebrow" data-i18n="heroEyebrow">Hemeroteca pública de aciertos, bulos y cuentas atrás</p>
+            <h1 class="hero__title" data-i18n="heroTitle">¿Qué conspiraciones tenían razón y cuáles eran puro humo?</h1>
+            <p class="hero__lead" data-i18n-html="heroLeadHtml">
               Compara el <strong>Índice de Evidencia Documental</strong> frente al <strong>Termómetro Comunitario</strong>,
               vota en un clic, exporta tarjetas listas para X o Stories y comprueba si superas nuestro reto de 6 rondas.
             </p>
             <div class="hero__cta-row">
-              <button type="button" class="btn btn--accent" id="hero-quiz-btn">
+              <button type="button" class="btn btn--accent" id="hero-quiz-btn" data-i18n="heroQuizBtn">
                 Jugar reto «¿Real o Humo?» →
               </button>
-              <button type="button" class="btn" id="hero-random-btn">
+              <button type="button" class="btn" id="hero-random-btn" data-i18n="heroRandomBtn">
                 Expediente aleatorio ↻
               </button>
             </div>
@@ -123,15 +130,15 @@
           <div class="ledger" aria-label="Resumen del archivo">
             <div>
               <span class="ledger__value" id="ledger-total">0</span>
-              <span class="ledger__label">Expedientes auditados</span>
+              <span class="ledger__label" data-i18n="ledgerTotal">Expedientes auditados</span>
             </div>
             <div>
               <span class="ledger__value" id="ledger-confirmed" style="color: var(--status-confirmada);">0</span>
-              <span class="ledger__label">Confirmados con documentos</span>
+              <span class="ledger__label" data-i18n="ledgerConfirmed">Confirmados con documentos</span>
             </div>
             <div>
               <span class="ledger__value" id="ledger-pending" style="color: var(--status-en-curso);">0</span>
-              <span class="ledger__label">Cuentas atrás activas</span>
+              <span class="ledger__label" data-i18n="ledgerPending">Cuentas atrás activas</span>
             </div>
           </div>
         </div>
@@ -153,6 +160,7 @@
                 id="search-input"
                 class="search-field__input"
                 placeholder="Buscar: EXP-013, 4chan, Trantaloids, MKUltra, MJ-12, Jiang..."
+                data-i18n-placeholder="searchPlaceholder"
                 aria-label="Buscar expedientes"
               />
             </div>
@@ -160,12 +168,12 @@
             <select id="category-select" class="select-control" aria-label="Filtrar por categoría"></select>
 
             <select id="sort-select" class="select-control" aria-label="Ordenar expedientes">
-              <option value="featured">Ordenar: Destacados</option>
-              <option value="hype_gap">Mayor brecha Hype vs. Evidencia</option>
-              <option value="evidence_desc">Mayor índice de evidencia</option>
-              <option value="evidence_asc">Menor índice de evidencia</option>
-              <option value="deadline">Próxima fecha de caducidad</option>
-              <option value="newest">Origen más reciente</option>
+              <option value="featured" data-i18n="sortFeatured">Ordenar: Destacados</option>
+              <option value="hype_gap" data-i18n="sortHypeGap">Mayor brecha Hype vs. Evidencia</option>
+              <option value="evidence_desc" data-i18n="sortEvidenceDesc">Mayor índice de evidencia</option>
+              <option value="evidence_asc" data-i18n="sortEvidenceAsc">Menor índice de evidencia</option>
+              <option value="deadline" data-i18n="sortDeadline">Próxima fecha de caducidad</option>
+              <option value="newest" data-i18n="sortNewest">Origen más reciente</option>
             </select>
           </div>
 
@@ -175,12 +183,12 @@
               <label class="cp-switch" title="Filtrar solo expedientes con brecha de hype >= 25 puntos">
                 <input type="checkbox" id="hype-only-toggle" />
                 <span class="cp-switch__track"></span>
-                <span>🔥 Alto Hype</span>
+                <span data-i18n="switchHighHype">🔥 Alto Hype</span>
               </label>
               <button type="button" class="status-pill" id="watchlist-only-btn" aria-pressed="false" title="Ver expedientes guardados (★)">
-                ★ Guardados <span class="status-pill__count" id="watchlist-count">0</span>
+                <span data-i18n="btnWatchlist">★ Guardados</span> <span class="status-pill__count" id="watchlist-count">0</span>
               </button>
-              <button type="button" class="status-pill" id="density-toggle-btn" aria-pressed="false" title="Alternar densidad del feed">
+              <button type="button" class="status-pill" id="density-toggle-btn" aria-pressed="false" title="Alternar densidad del feed" data-i18n="btnCompact">
                 Compacto
               </button>
               <button type="button" class="status-pill" id="crt-toggle-btn" aria-pressed="true" title="Activar o desactivar textura CRT">
@@ -191,10 +199,10 @@
         </div>
 
         <div class="results-bar">
-          <span id="results-count">Cargando expedientes...</span>
+          <span id="results-count" data-i18n="loadingDossiers">Cargando expedientes...</span>
           <div style="display:flex; gap:8px; align-items:center;">
-            <button type="button" class="btn btn--subtle btn--sm" id="term-random-btn">Aleatorio ↻</button>
-            <button type="button" class="btn btn--subtle btn--sm" id="reset-filters-btn" hidden>Limpiar filtros</button>
+            <button type="button" class="btn btn--subtle btn--sm" id="term-random-btn" data-i18n="btnRandomShort">Aleatorio ↻</button>
+            <button type="button" class="btn btn--subtle btn--sm" id="reset-filters-btn" hidden data-i18n="btnResetFilters">Limpiar filtros</button>
           </div>
         </div>
 
@@ -209,8 +217,8 @@
       <section class="view-section" id="view-reto" aria-labelledby="tab-reto" hidden>
         <div class="section-header" style="max-width: 780px; margin: 0 auto 22px;">
           <div>
-            <h2 class="section-header__title">Reto rápido: ¿Real o Humo?</h2>
-            <p class="section-header__desc">
+            <h2 class="section-header__title" data-i18n="quizTitle">Reto rápido: ¿Real o Humo?</h2>
+            <p class="section-header__desc" data-i18n="quizDesc">
               6 expedientes al azar mezclando programas desclasificados reales con bulos históricos y LARPs de 4chan.
               Al terminar obtienes tu rango, tu cuadrícula tipo Wordle y un diploma PNG para compartir.
             </p>
@@ -223,8 +231,8 @@
       <section class="view-section" id="view-verificador" aria-labelledby="tab-verificador" hidden>
         <div class="section-header">
           <div>
-            <h2 class="section-header__title">Verificador en Vivo (Fuentes + TypeSafe Jev)</h2>
-            <p class="section-header__desc">
+            <h2 class="section-header__title" data-i18n="verifierTitle">Verificador en Vivo (Fuentes + TypeSafe Jev)</h2>
+            <p class="section-header__desc" data-i18n-html="verifierDescHtml">
               Introduce cualquier teoría, predicción o hilo viral y su enlace de origen. El backend en Vercel consulta
               en paralelo <strong>8 fuentes</strong> (<strong>Prensa en vivo</strong>, <strong>Google Fact Check</strong>,
               <strong>Wayback Machine</strong>, <strong>Archivos FOIA</strong>, <strong>Wikipedia</strong>,
@@ -240,7 +248,7 @@
           <form id="verify-form" class="form-stack">
             <div class="form-row-2">
               <label class="field-label">
-                Afirmación, teoría o hilo viral a auditar
+                <span data-i18n="verifierClaimLabel">Afirmación, teoría o hilo viral a auditar</span>
                 <input
                   class="field-input"
                   name="claim"
@@ -248,26 +256,27 @@
                   minlength="4"
                   maxlength="500"
                   placeholder="Ej. Proyecto Blue Beam NASA hologramas o Hilo 4chan Trantaloids MJ-12..."
+                  data-i18n-placeholder="verifierClaimPlaceholder"
                 />
               </label>
               <label class="field-label">
-                URL de origen (opcional, para comprobar en Wayback Machine)
+                <span data-i18n="verifierUrlLabel">URL de origen (opcional, para comprobar en Wayback Machine)</span>
                 <input
                   class="field-input"
                   name="sourceUrl"
                   type="url"
-                  placeholder="https://es.wikipedia.org/wiki/Majestic_12"
+                  placeholder="https://en.wikipedia.org/wiki/Majestic_12"
                 />
               </label>
             </div>
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
               <div class="verify-presets" id="verify-presets" style="margin-top: 0;">
-                <span>Pruebas rápidas:</span>
-                <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Proyecto MKUltra CIA" data-preset-url="https://es.wikipedia.org/wiki/Proyecto_MK_Ultra">MKUltra</button>
-                <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Majestic 12 MJ-12 fake alien invasion 4chan Trantaloids" data-preset-url="https://es.wikipedia.org/wiki/Majestic_12">MJ-12 / Trantaloids</button>
-                <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Project Blue Beam NASA" data-preset-url="https://rationalwiki.org/wiki/Project_Blue_Beam">Blue Beam</button>
+                <span data-i18n="verifierPresetsLabel">Pruebas rápidas:</span>
+                <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="MKUltra CIA" data-preset-url="https://en.wikipedia.org/wiki/MKUltra">MKUltra</button>
+                <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Majestic 12 MJ-12 fake alien invasion 4chan Trantaloids" data-preset-url="https://en.wikipedia.org/wiki/Majestic_12">MJ-12 / Trantaloids</button>
+                <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Project Blue Beam NASA" data-preset-url="https://en.wikipedia.org/wiki/Serge_Monast">Blue Beam</button>
               </div>
-              <button type="submit" class="btn btn--accent">Auditar en vivo →</button>
+              <button type="submit" class="btn btn--accent" data-i18n="verifierSubmitBtn">Auditar en vivo →</button>
             </div>
           </form>
         </div>
@@ -280,20 +289,20 @@
       <section class="view-section" id="view-matriz" aria-labelledby="tab-matriz" hidden>
         <div class="section-header">
           <div>
-            <h2 class="section-header__title">Matriz Evidencia vs. Hype</h2>
-            <p class="section-header__desc">
+            <h2 class="section-header__title" data-i18n="matrixTitle">Matriz Evidencia vs. Hype</h2>
+            <p class="section-header__desc" data-i18n="matrixDesc">
               Cada punto representa un expediente. Cuanto más arriba a la izquierda aparece, mayor es la distancia
               entre el revuelo viral y las pruebas reales. Haz clic en cualquier punto para abrir su ficha completa.
             </p>
           </div>
         </div>
 
-        <div class="matrix-legend" aria-label="Leyenda de estados">
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-confirmada);"></span>Confirmada</span>
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-parcial);"></span>Parcialmente cierta</span>
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-abierto);"></span>Expediente abierto</span>
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-en-curso);"></span>En curso (con fecha)</span>
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-desmentida);"></span>Desmentida / LARP</span>
+        <div class="matrix-legend" id="matrix-legend" aria-label="Leyenda de estados">
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-confirmada);"></span><span data-status-legend="confirmada">Confirmada</span></span>
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-parcial);"></span><span data-status-legend="parcial">Parcialmente cierta</span></span>
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-abierto);"></span><span data-status-legend="abierto">Expediente abierto</span></span>
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-en-curso);"></span><span data-status-legend="en_curso">En curso (con fecha)</span></span>
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-desmentida);"></span><span data-status-legend="desmentida">Desmentida / LARP</span></span>
         </div>
 
         <div class="matrix-wrapper" id="matrix-container"></div>
@@ -304,8 +313,8 @@
       <section class="view-section" id="view-fuentes" aria-labelledby="tab-fuentes" hidden>
         <div class="section-header">
           <div>
-            <h2 class="section-header__title">Ranking de Fuentes y «Profetas» (Track Record)</h2>
-            <p class="section-header__desc">
+            <h2 class="section-header__title" data-i18n="sourcesTitle">Ranking de Fuentes y «Profetas» (Track Record)</h2>
+            <p class="section-header__desc" data-i18n="sourcesDesc">
               El antídoto contra el sesgo de supervivencia: internet siempre recuerda el único clip en el que alguien
               acertó y olvida las cuarenta predicciones fallidas. Aquí se registra la tasa histórica verificada de cada
               tipo de fuente.
@@ -320,8 +329,8 @@
       <section class="view-section" id="view-metodologia" aria-labelledby="tab-metodologia" hidden>
         <div class="section-header">
           <div>
-            <h2 class="section-header__title">Metodología del Índice y Política Editorial</h2>
-            <p class="section-header__desc">
+            <h2 class="section-header__title" data-i18n="methodTitle">Metodología del Índice y Política Editorial</h2>
+            <p class="section-header__desc" data-i18n="methodDesc">
               El Índice de Evidencia (0–100 %) suma cinco criterios públicos de 20 puntos cada uno, completamente
               separados del voto comunitario.
             </p>
@@ -330,8 +339,8 @@
 
         <div class="methodology-grid">
           <article class="method-card">
-            <h3>Prueba la calculadora de evidencia</h3>
-            <p>Evalúa cualquier hilo viral o teoría que hayas leído hoy para ver qué puntuación obtendría:</p>
+            <h3 data-i18n="calcTitle">Prueba la calculadora de evidencia</h3>
+            <p data-i18n="calcDesc">Evalúa cualquier hilo viral o teoría que hayas leído hoy para ver qué puntuación obtendría:</p>
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 18px; padding: 12px 14px; background: var(--bg-surface); border: 1.5px solid var(--rule-strong); border-radius: var(--radius-xs);">
               <span style="font-family: var(--font-mono); font-size: 1.7rem; font-weight: 700;" id="calc-total">42%</span>
               <span class="stamp stamp--abierto" id="calc-verdict">Expediente abierto</span>
@@ -340,13 +349,13 @@
           </article>
 
           <article class="method-card">
-            <h3>Líneas rojas editoriales y legales</h3>
+            <h3 data-i18n="redLinesTitle">Líneas rojas editoriales y legales</h3>
             <ul class="method-list">
-              <li><strong>Cero difamación contra personas vivas:</strong> El archivo documenta hechos históricos, archivos desclasificados, fenómenos culturales anónimos y pronósticos públicos verificables; nunca atribuye delitos no probados a particulares.</li>
-              <li><strong>Separación estricta Hechos vs. Hype:</strong> Un expediente puede tener 90 % de interés comunitario y 2 % de evidencia documental; ambos datos se muestran a la par sin sermonear.</li>
-              <li><strong>Fechas de caducidad auditables:</strong> Toda predicción viral con ventana temporal pasa a revisión automática al vencer la fecha límite.</li>
-              <li><strong>Notas con fuente obligatoria:</strong> En lugar de comentarios libres tóxicos, las aportaciones comunitarias exigen cita verificable y pasan el guardrail de Jev.</li>
-              <li><strong>Sin apuestas con dinero real:</strong> La participación comunitaria funciona únicamente como termómetro informativo.</li>
+              <li data-i18n-html="redLine1Html"><strong>Cero difamación contra personas vivas:</strong> El archivo documenta hechos históricos, archivos desclasificados, fenómenos culturales anónimos y pronósticos públicos verificables; nunca atribuye delitos no probados a particulares.</li>
+              <li data-i18n-html="redLine2Html"><strong>Separación estricta Hechos vs. Hype:</strong> Un expediente puede tener 90 % de interés comunitario y 2 % de evidencia documental; ambos datos se muestran a la par sin sermonear.</li>
+              <li data-i18n-html="redLine3Html"><strong>Fechas de caducidad auditables:</strong> Toda predicción viral con ventana temporal pasa a revisión automática al vencer la fecha límite.</li>
+              <li data-i18n-html="redLine4Html"><strong>Notas con fuente obligatoria:</strong> En lugar de comentarios libres tóxicos, las aportaciones comunitarias exigen cita verificable y pasan el guardrail de Jev.</li>
+              <li data-i18n-html="redLine5Html"><strong>Sin apuestas con dinero real:</strong> La participación comunitaria funciona únicamente como termómetro informativo.</li>
             </ul>
           </article>
         </div>
@@ -357,8 +366,8 @@
     <section class="newsletter-band" aria-label="Boletín semanal">
       <div class="container newsletter-band__inner">
         <div>
-          <h2>El Parte Semanal de Expedientes</h2>
-          <p>
+          <h2 data-i18n="newsTitle">El Parte Semanal de Expedientes</h2>
+          <p data-i18n="newsDesc">
             Cada domingo: qué predicciones virales caducaron esta semana, qué hilo acaba de explotar en redes y un
             expediente histórico desclasificado explicado en cinco minutos.
           </p>
@@ -369,9 +378,10 @@
             id="newsletter-email"
             required
             placeholder="tu@correo.com"
+            data-i18n-placeholder="newsPlaceholder"
             aria-label="Correo electrónico para el boletín semanal"
           />
-          <button type="submit" class="btn btn--primary">Suscribirme</button>
+          <button type="submit" class="btn btn--primary" data-i18n="newsSubmit">Suscribirme</button>
           <div class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></div>
         </form>
       </div>
@@ -380,8 +390,8 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <span><strong>TinfoilRadar</strong> · Radar abierto de expedientes desclasificados, evidencia y cultura digital · <a href="/admin" style="color: inherit; text-decoration: underline;">Panel editorial</a></span>
-        <span id="backend-status-foot">Comprobando motores de verificación...</span>
+        <span data-i18n-html="footerBrandHtml"><strong>TinfoilRadar</strong> · Radar abierto de expedientes desclasificados, evidencia y cultura digital · <a href="/admin" style="color: inherit; text-decoration: underline;">Panel editorial</a></span>
+        <span id="backend-status-foot" data-i18n="footerChecking">Comprobando motores de verificación...</span>
       </div>
     </footer>
   </div>
@@ -395,22 +405,22 @@
   <div class="modal-backdrop modal-backdrop--center" id="propose-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="propose-modal-title">
     <div class="modal-dialog">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h2 id="propose-modal-title" style="font-family: var(--font-serif); margin: 0;">Proponer nuevo expediente</h2>
+        <h2 id="propose-modal-title" style="font-family: var(--font-serif); margin: 0;" data-i18n="proposeTitle">Proponer nuevo expediente</h2>
         <button type="button" class="btn btn--subtle btn--sm" id="close-propose-btn" aria-label="Cerrar formulario">✕</button>
       </div>
-      <p style="font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 18px;">
+      <p style="font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 18px;" data-i18n-html="proposeDescHtml">
         Registra una teoría histórica o predicción viral con fecha límite. Tu propuesta pasa el guardrail de <strong>TypeSafe Jev</strong> y entra en la cola editorial de Supabase para publicación pública.
       </p>
 
       <form id="propose-form" class="form-stack">
         <label class="field-label">
-          Título del expediente
-          <input class="field-input" name="title" required maxlength="90" placeholder="Ej. Hilo viral sobre anomalía lunar 2027" />
+          <span data-i18n="proposeFieldTitle">Título del expediente</span>
+          <input class="field-input" name="title" required maxlength="90" placeholder="Ej. Hilo viral sobre anomalía lunar 2027" data-i18n-placeholder="proposeFieldTitlePh" />
         </label>
 
         <label class="field-label">
-          Subtítulo breve (una línea)
-          <input class="field-input" name="subtitle" required maxlength="150" placeholder="Resumen claro de la afirmación central..." />
+          <span data-i18n="proposeFieldSub">Subtítulo breve (una línea)</span>
+          <input class="field-input" name="subtitle" required maxlength="150" placeholder="Resumen claro de la afirmación central..." data-i18n-placeholder="proposeFieldSubPh" />
         </label>
 
         <div class="form-row-2">
@@ -470,17 +480,17 @@
         </div>
 
         <label class="field-label">
-          Resumen neutral y contexto
-          <textarea class="field-textarea" name="summary" required maxlength="500" placeholder="Describe qué afirma la teoría, cómo surgió y qué pruebas existen hoy..."></textarea>
+          <span data-i18n="proposeFieldSummary">Resumen neutral y contexto</span>
+          <textarea class="field-textarea" name="summary" required maxlength="500" placeholder="Describe qué afirma la teoría, cómo surgió y qué pruebas existen hoy..." data-i18n-placeholder="proposeFieldSummaryPh"></textarea>
         </label>
 
         <label class="field-label">
-          Enlace a fuente o archivo de referencia (https://...)
-          <input class="field-input" name="sourceUrl" type="url" required placeholder="https://es.wikipedia.org/..." />
+          <span data-i18n="proposeFieldUrl">Enlace a fuente o archivo de referencia (https://...)</span>
+          <input class="field-input" name="sourceUrl" type="url" required placeholder="https://en.wikipedia.org/..." />
         </label>
 
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
-          <button type="submit" class="btn btn--primary">Registrar expediente</button>
+          <button type="submit" class="btn btn--primary" data-i18n="proposeSubmit">Registrar expediente</button>
         </div>
       </form>
     </div>
@@ -490,18 +500,18 @@
   <div class="modal-backdrop modal-backdrop--center" id="shortcuts-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
     <div class="modal-dialog" style="max-width: 520px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h2 id="shortcuts-title" style="font-family: var(--font-mono); font-size: 1.05rem; margin: 0; color: var(--accent);">KEYS // ATAJOS DEL TERMINAL</h2>
+        <h2 id="shortcuts-title" style="font-family: var(--font-mono); font-size: 1.05rem; margin: 0; color: var(--accent);" data-i18n="shortcutsTitle">KEYS // ATAJOS DEL TERMINAL</h2>
         <button type="button" class="btn btn--subtle btn--sm" id="close-shortcuts-btn" aria-label="Cerrar atajos">✕</button>
       </div>
       <div class="shortcuts-list">
-        <div class="shortcut-row"><kbd>↑</kbd> / <kbd>↓</kbd> o <kbd>J</kbd> / <kbd>K</kbd><span>Mover selección por el directorio</span></div>
-        <div class="shortcut-row"><kbd>/</kbd><span>Enfocar buscador de expedientes</span></div>
-        <div class="shortcut-row"><kbd>R</kbd><span>Abrir expediente aleatorio</span></div>
-        <div class="shortcut-row"><kbd>S</kbd><span>Guardar / quitar expediente en ★ Watchlist</span></div>
-        <div class="shortcut-row"><kbd>C</kbd><span>Copiar bloque ASCII + veredicto del expediente activo</span></div>
-        <div class="shortcut-row"><kbd>1</kbd>–<kbd>6</kbd><span>Cambiar entre Directorio, Reto, Verificador, Matriz, Fuentes, Metodología</span></div>
-        <div class="shortcut-row"><kbd>T</kbd><span>Alternar tema (Terminal Ámbar / Papel / Microfilm)</span></div>
-        <div class="shortcut-row"><kbd>?</kbd> / <kbd>Esc</kbd><span>Abrir o cerrar esta ventana</span></div>
+        <div class="shortcut-row"><kbd>↑</kbd> / <kbd>↓</kbd> o <kbd>J</kbd> / <kbd>K</kbd><span data-i18n="scMove">Mover selección por el directorio</span></div>
+        <div class="shortcut-row"><kbd>/</kbd><span data-i18n="scSearch">Enfocar buscador de expedientes</span></div>
+        <div class="shortcut-row"><kbd>R</kbd><span data-i18n="scRandom">Abrir expediente aleatorio</span></div>
+        <div class="shortcut-row"><kbd>S</kbd><span data-i18n="scWatch">Guardar / quitar expediente en ★ Watchlist</span></div>
+        <div class="shortcut-row"><kbd>C</kbd><span data-i18n="scCopy">Copiar bloque ASCII + veredicto del expediente activo</span></div>
+        <div class="shortcut-row"><kbd>1</kbd>–<kbd>6</kbd><span data-i18n="scTabs">Cambiar entre Directorio, Reto, Verificador, Matriz, Fuentes, Metodología</span></div>
+        <div class="shortcut-row"><kbd>T</kbd><span data-i18n="scTheme">Alternar tema (Terminal Ámbar / Papel / Microfilm)</span></div>
+        <div class="shortcut-row"><kbd>?</kbd> / <kbd>Esc</kbd><span data-i18n="scClose">Abrir o cerrar esta ventana</span></div>
       </div>
     </div>
   </div>
@@ -509,7 +519,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=3.6"></script>
+  <script type="module" src="./js/app.js?v=3.7"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

@@ -63,13 +63,15 @@ export function computeGap(evidenceScore, communityPercent) {
   return communityPercent - evidenceScore;
 }
 
-export function formatDeadlineInfo(deadlineIso) {
+export function formatDeadlineInfo(deadlineIso, opts = {}) {
   if (!deadlineIso) return null;
   const target = new Date(`${deadlineIso}T23:59:59Z`);
   const now = new Date();
   const diffMs = target.getTime() - now.getTime();
   const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-  const formatted = target.toLocaleDateString('es-ES', {
+  const dateLocale = opts.locale || 'es-ES';
+  const tr = typeof opts.t === 'function' ? opts.t : null;
+  const formatted = target.toLocaleDateString(dateLocale, {
     day: 'numeric',
     month: 'short',
     year: 'numeric'
@@ -79,29 +81,29 @@ export function formatDeadlineInfo(deadlineIso) {
     return {
       expired: true,
       days: Math.abs(diffDays),
-      label: `Venció el ${formatted}`,
-      shortLabel: `Vencida (${formatted})`
+      label: tr ? tr('deadlineExpired', { date: formatted }) : `Venció el ${formatted}`,
+      shortLabel: tr ? tr('deadlineExpiredShort', { date: formatted }) : `Vencida (${formatted})`
     };
   }
   if (diffDays === 0) {
     return {
       expired: false,
       days: 0,
-      label: `Revisión hoy (${formatted})`,
-      shortLabel: 'Vence hoy'
+      label: tr ? tr('deadlineToday', { date: formatted }) : `Revisión hoy (${formatted})`,
+      shortLabel: tr ? tr('deadlineTodayShort') : 'Vence hoy'
     };
   }
   return {
     expired: false,
     days: diffDays,
-    label: `Revisión: ${formatted} (faltan ${diffDays} días)`,
-    shortLabel: `Faltan ${diffDays} d`
+    label: tr ? tr('deadlineFuture', { date: formatted, days: diffDays }) : `Revisión: ${formatted} (faltan ${diffDays} días)`,
+    shortLabel: tr ? tr('deadlineFutureShort', { days: diffDays }) : `Faltan ${diffDays} d`
   };
 }
 
-export function getQuadrantLabel(evidence, community) {
-  if (evidence >= 50 && community >= 50) return 'Verdad contrastada';
-  if (evidence < 50 && community >= 50) return 'Alto hype, baja evidencia';
-  if (evidence >= 50 && community < 50) return 'Hecho real subestimado';
-  return 'Bulo o ruido enterrado';
+export function getQuadrantLabel(evidence, community, tr = null) {
+  if (evidence >= 50 && community >= 50) return tr ? tr('quadTrue') : 'Verdad contrastada';
+  if (evidence < 50 && community >= 50) return tr ? tr('quadHype') : 'Alto hype, baja evidencia';
+  if (evidence >= 50 && community < 50) return tr ? tr('quadUnderrated') : 'Hecho real subestimado';
+  return tr ? tr('quadNoise') : 'Bulo o ruido enterrado';
 }

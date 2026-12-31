@@ -3,8 +3,8 @@
  * Incluye detección de colisiones para etiquetas y colocación limpia de cuadrantes.
  */
 
-import { STATUS_META } from '../data/dossiers.js?v=3.1';
-import { computeEvidenceScore, computeCommunityScore, computeGap } from './scoring.js?v=3.1';
+import { computeEvidenceScore, computeCommunityScore, computeGap } from './scoring.js?v=3.7';
+import { t, getStatusText } from './i18n.js?v=3.7';
 
 const STATUS_COLORS = {
   confirmada: 'var(--status-confirmada)',
@@ -209,10 +209,10 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
         <rect x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" class="matrix-frame" />
 
         <!-- Quadrant Labels (positioned clear of corner data clusters) -->
-        <text x="${pad.left + 12}" y="${pad.top + 20}" class="matrix-quad-title">MÁXIMO HYPE · BAJA EVIDENCIA</text>
-        <text x="${xScale(50) + 12}" y="${pad.top + 20}" class="matrix-quad-title">VERDAD CONTRASTADA</text>
-        <text x="${pad.left + 12}" y="${yScale(50) + 20}" class="matrix-quad-title">BULO O RUIDO ENTERRADO</text>
-        <text x="${xScale(50) + 12}" y="${yScale(50) + 20}" class="matrix-quad-title">HECHO REAL SUBESTIMADO</text>
+        <text x="${pad.left + 12}" y="${pad.top + 20}" class="matrix-quad-title">${t('matrixQuadTL')}</text>
+        <text x="${xScale(50) + 12}" y="${pad.top + 20}" class="matrix-quad-title">${t('matrixQuadTR')}</text>
+        <text x="${pad.left + 12}" y="${yScale(50) + 20}" class="matrix-quad-title">${t('matrixQuadBL')}</text>
+        <text x="${xScale(50) + 12}" y="${yScale(50) + 20}" class="matrix-quad-title">${t('matrixQuadBR')}</text>
 
         <!-- Ticks X -->
         ${ticks
@@ -240,7 +240,7 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
 
         <!-- Axis Titles -->
         <text x="${pad.left + plotW / 2}" y="${height - 12}" text-anchor="middle" class="matrix-axis-label">
-          Índice de Evidencia Documental (0–100 %) →
+          ${t('matrixXAxis')}
         </text>
         <text
           x="18"
@@ -249,7 +249,7 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
           transform="rotate(-90, 18, ${pad.top + plotH / 2})"
           class="matrix-axis-label"
         >
-          Termómetro de la Comunidad (0–100 %) →
+          ${t('matrixYAxis')}
         </text>
 
         <!-- Data points -->
@@ -295,27 +295,20 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
   const byId = new Map(placed.map((p) => [p.dossier.id, p]));
 
   function showTooltip(pt, event) {
-    const status = STATUS_META[pt.dossier.status];
+    const statusShort = getStatusText(pt.dossier.status, true);
     const gapSign = pt.gap > 0 ? `+${pt.gap}` : `${pt.gap}`;
-    const gapText =
-      pt.gap > 15
-        ? `Brecha: ${gapSign} pts (sobreestimada por el hype)`
-        : pt.gap < -10
-        ? `Brecha: ${gapSign} pts (subestimada frente a pruebas)`
-        : `Brecha: ${gapSign} pts (bien calibrada)`;
 
     tooltip.innerHTML = `
       <div class="matrix-tooltip__meta">
         <span>${pt.dossier.id}</span>
-        <span>${status.shortLabel}</span>
+        <span>${statusShort}</span>
       </div>
       <div class="matrix-tooltip__title">${pt.dossier.title}</div>
       <div class="matrix-tooltip__scores">
-        <span>Evidencia: <strong>${pt.ev}%</strong></span>
-        <span>Comunidad: <strong>${pt.comm}%</strong></span>
+        <span>${t('evLabelShort')}: <strong>${pt.ev}%</strong></span>
+        <span>${t('hpLabelShort')}: <strong>${pt.comm}%</strong></span>
       </div>
-      <div class="matrix-tooltip__gap">${gapText}</div>
-      <div class="matrix-tooltip__hint">Haz clic para abrir el expediente</div>
+      <div class="matrix-tooltip__gap">Δ ${gapSign} pts</div>
     `;
     tooltip.hidden = false;
 

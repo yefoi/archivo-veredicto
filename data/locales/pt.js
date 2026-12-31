@@ -1,0 +1,345 @@
+/**
+ * TinfoilRadar — Português Locale (50 dossiers + 6 sources)
+ */
+export default {
+  sources: {
+    'foia-senado': {
+      name: 'Arquivos Desclassificados (FOIA / Senado EUA)',
+      type: 'Documentação estatal primária',
+      origin: 'Estados Unidos / Europa',
+      reliabilityNote: 'Padrão ouro documental. Quando surge um memorando desclassificado e autenticado, a verificação é direta.'
+    },
+    'periodismo-investigacion': {
+      name: 'Jornalismo Investigativo com Documentos Primários',
+      type: 'Imprensa contrastada',
+      origin: 'Internacional',
+      reliabilityNote: 'Taxa muito alta quando documentos originais são publicados para revisão independente.'
+    },
+    'profesor-jiang': {
+      name: '«Professor Jiang» (Predictive History)',
+      type: 'Analista / Canal do YouTube',
+      origin: 'YouTube / Substack',
+      reliabilityNote: 'Exemplo clássico de como dois acertos marcantes disparam a fama enquanto teses mais extremas seguem sem confirmação.'
+    },
+    'divulgacion-misterio': {
+      name: 'Rádio e Divulgação Clássica de Mistério e Ufologia',
+      type: 'Divulgação cultural / Acervo',
+      origin: 'Espanha / Internacional',
+      reliabilityNote: 'Excelente arquivo cultural noturno; mistura casos reais desclassificados com mitologia ufológica sem corroboração.'
+    },
+    '4chan-x-pol': {
+      name: 'Fios Anônimos do 4chan (/x/ e /pol/)',
+      type: 'Fórum anônimo / Lore da Internet',
+      origin: '4chan / Arquivos 4plebs',
+      reliabilityNote: 'Motor insuperável de ficção coletiva e viralidade; como fonte preditiva real sua taxa verificável gira em torno de 4%.'
+    },
+    'profecias-virales': {
+      name: 'Profecias Apocalípticas e Bestsellers Conspiratórios',
+      type: 'Literatura esotérica / Boatos',
+      origin: 'Global',
+      reliabilityNote: 'Quando fixam datas concretas, o histórico de erro se aproxima de 100%, mas reciclam-se com datas novas.'
+    }
+  },
+  dossiers: {
+    'EXP-001': {
+      title: 'Projeto MKUltra (CIA)',
+      subtitle: 'Experimentos clandestinos de controle mental, hipnose e LSD em pessoas sem consentimento.',
+      originPlace: 'Estados Unidos e Canadá',
+      summary: 'Por décadas, falar de experimentos secretos da CIA drogando cidadãos com LSD parecia paranoia de ficção. Em 1975 o Comitê Church e em 1977 um pedido FOIA com 20.000 documentos confirmaram 149 subprojetos reais.'
+    },
+    'EXP-002': {
+      title: 'Vigilância em Massa Global (PRISM / NSA)',
+      subtitle: 'O que era tratado como paranoia nos anos 2000 foi provado com documentos internos em 2013.',
+      originPlace: 'Estados Unidos / Aliança Five Eyes',
+      summary: 'Antes de junho de 2013, afirmar que agências coletavam metadados telefônicos e tráfego massivo da internet parecia exagero. Os vazamentos de Edward Snowden confirmaram os programas PRISM, XKeyscore e Upstream.'
+    },
+    'EXP-003': {
+      title: 'Operação Northwoods',
+      subtitle: 'Proposta oficial do Pentágono em 1962 para simular ataques de falsa bandeira e invadir Cuba.',
+      originPlace: 'Pentágono, Washington D.C.',
+      summary: 'Memorando real assinado pelo Estado-Maior Conjunto dos EUA em março de 1962 propondo fabricar pretextos (atentados falsos e aviões controlados remotamente) para invadir Cuba. Rejeitado por JFK e desclassificado em 1997.'
+    },
+    'EXP-004': {
+      title: 'Operação Paperclip',
+      subtitle: 'Recrutamento secreto de mais de 1.600 cientistas e engenheiros da Alemanha nazista pelos EUA.',
+      originPlace: 'Alemanha / Estados Unidos',
+      summary: 'Ao fim da Segunda Guerra Mundial, agências americanas recrutaram e limparam históricos de engenheiros aeroespaciais e técnicos nazistas — entre eles Wernher von Braun — para evitar que fossem para a URSS.'
+    },
+    'EXP-005': {
+      title: 'Estudo de Sífilis de Tuskegee',
+      subtitle: 'Quarenta anos de engano médico estatal contra centenas de homens negros no Alabama.',
+      originPlace: 'Condado de Macon, Alabama',
+      summary: 'Entre 1932 e 1972, o Serviço de Saúde Pública dos EUA acompanhou sífilis não tratada em 399 homens afro-americanos ocultando o diagnóstico e negando penicilina mesmo décadas após virar cura padrão.'
+    },
+    'EXP-006': {
+      title: 'Programa Oculto OVNI/UAP do Pentágono (AATIP)',
+      subtitle: 'Existiu um programa oficial de US$ 22 milhões, mas sem prova pública de origem extraterrestre.',
+      originPlace: 'Pentágono, Estados Unidos',
+      summary: 'Por anos o Pentágono negou investigar OVNIs após o Projeto Livro Azul (1969). Em 2017 o The New York Times revelou o AATIP (2007–2012), confirmado depois, embora relatórios do AARO não corroborem tecnologia alienígena.'
+    },
+    'EXP-007': {
+      title: 'Projeto Stargate (Visão Remota Militar)',
+      subtitle: 'Sim, a CIA e o Exército dos EUA gastaram US$ 20 milhões em espiões psíquicos… mas não funcionou.',
+      originPlace: 'Fort Meade, Maryland',
+      summary: 'Inspirou o filme «Os Homens que Encaravam Cabras». Dos anos 70 a 1995, agências testaram se a visão remota localizava alvos soviéticos ou reféns. O programa foi 100% real; a eficácia prática, não.'
+    },
+    'EXP-008': {
+      title: 'Obsolescência Programada Coordenada (Cartel Phoebus)',
+      subtitle: 'O pacto secreto de 1924 para reduzir a vida útil das lâmpadas existiu de verdade.',
+      originPlace: 'Genebra, Suíça',
+      summary: 'Os maiores fabricantes mundiais (Osram, Philips, GE) assinaram em 1924 o Cartel Phoebus limitando lâmpadas a 1.000 horas e multando quem produzisse modelos mais duráveis.'
+    },
+    'EXP-009': {
+      title: 'Rede ECHELON de Escuta Satelital (Five Eyes)',
+      subtitle: 'O que parecia espionagem de ficção nos anos 90 foi confirmado pelo Parlamento Europeu em 2001.',
+      originPlace: 'Reino Unido / EUA / Parlamento Europeu',
+      summary: 'O jornalista Duncan Campbell expôs em 1988 uma rede conjunta de interceptação satelital de EUA, Reino Unido, Canadá, Austrália e Nova Zelândia, confirmada oficialmente pelo Parlamento Europeu em 2001.'
+    },
+    'EXP-010': {
+      title: 'Documentos Originais Majestic 12 (MJ-12)',
+      subtitle: 'O suposto comitê secreto de Truman sobre Roswell que marcou gerações de programas de mistério.',
+      originPlace: 'Burbank, Califórnia (filme anônimo)',
+      summary: 'Em 1984 um produtor recebeu um rolo de filme anônimo com supostos papéis de 1947–1952 sobre um comitê «Majestic 12». O FBI concluiu em 1988 serem falsos, mantendo o debate entre fraude amadora e contrainteligência.'
+    },
+    'EXP-011': {
+      title: 'Incidente do USS Nimitz (OVNI «Tic-Tac», 2004)',
+      subtitle: 'Vídeos autênticos confirmados pela Marinha dos EUA e múltiplos radares, mas origem sem explicação.',
+      originPlace: 'Costa de San Diego, Pacífico',
+      summary: 'Em novembro de 2004 pilotos de F/A-18 do USS Nimitz interceptaram um objeto branco oblongo registrado pelo radar do USS Princeton e câmera FLIR1. O Pentágono confirmou o vídeo em 2020; o caso segue sem solução.'
+    },
+    'EXP-012': {
+      title: 'Síndrome de Havana',
+      subtitle: 'Sintomas neurológicos reais em diplomatas, mas sem prova conclusiva de arma sônica estrangeira.',
+      originPlace: 'Havana, Cuba (e outras embaixadas)',
+      summary: 'Desde 2016 diplomatas americanos e canadenses relataram sons agudos súbitos seguidos de vertigens e problemas cognitivos. Em 2023 a inteligência americana considerou improvável ação estrangeira, mas reportagens de 2024 reabriram o debate.'
+    },
+    'EXP-013': {
+      title: 'Invasão Falsa PLF do MJ-12 vs. Trantaloids',
+      subtitle: 'O fio viral do 4chan (junho 2025) sobre falsa bandeira alienígena para entrar numa Federação Galáctica.',
+      originPlace: '4chan (/x/ e /pol/) → blogs e redes',
+      summary: 'Nascido em tópicos de /x/ e /pol/ em junho de 2025 e resgatado em 2026, o relato afirma que o Majestic 12 simulará uma invasão alienígena («PLF») para forçar a entrada humana numa Federação Galáctica contra os «Trantaloids».'
+    },
+    'EXP-014': {
+      title: 'Previsões Geopolíticas do «Professor Jiang»',
+      subtitle: 'O fenômeno viral de Predictive History: dois acertos chamativos diante de teses extremas no Oriente Médio.',
+      originPlace: 'YouTube (Predictive History) / Substack',
+      summary: 'Jiang Xueqin viralizou aulas de «história preditiva» inspiradas em Asimov. Após ganhar fama prevendo o retorno de Trump e tensão EUA–Irã, suas teses mais radicais passaram a circular massivamente.'
+    },
+    'EXP-015': {
+      title: 'Desclassificação Total UAP («Disclosure Iminente»)',
+      subtitle: 'A promessa recorrente em podcasts de uma confirmação presidencial de tecnologia não humana antes de 2028.',
+      originPlace: 'Congresso dos EUA / Podcasts UAP',
+      summary: 'Após audiências de David Grusch no Congresso (2023), comentaristas prometem revelação definitiva «nos próximos 6 meses» a cada trimestre. Este dossiê acompanha se haverá prova física ou admissão oficial antes do fim de 2027.'
+    },
+    'EXP-016': {
+      title: 'A Foto do «Alien do 4chan» que Derrubou o Site',
+      subtitle: 'O mito clássico de 2017 sobre uma suposta selfie extraterrestre apagada em 45 segundos.',
+      originPlace: '4chan (/pol/)',
+      summary: 'Segundo a lenda urbana, alguém postou foto nítida de um alienígena cinza, o site caiu em menos de um minuto e o arquivo sumiu da internet. Coincidiu com queda técnica da Cloudflare e usuários do Discord admitiram a pegadinha.'
+    },
+    'EXP-017': {
+      title: 'Projeto Blue Beam (Serge Monast)',
+      subtitle: 'O suposto plano de hologramas celestiais e invasão falsa que inspirou meia internet… copiado de Star Trek.',
+      originPlace: 'Quebec, Canadá',
+      summary: 'Em 1994 Serge Monast afirmou que NASA e ONU planejavam terremotos artificiais, hologramas gigantes no céu e falsa invasão alienígena antes de 2000. As datas venceram e a trama lembra um roteiro não produzido de Star Trek.'
+    },
+    'EXP-018': {
+      title: 'Fim do Mundo do Calendário Maia (21/12/2012)',
+      subtitle: 'Como uma virada de ciclo arqueológico virou um negócio apocalíptico bilionário.',
+      originPlace: 'Livros New Age / Cinema / Mídia global',
+      summary: 'O fim do 13º baktun maia foi reinterpretado por autores New Age e filmes como destruição planetária pelo planeta «Nibiru» ou inversão de polos. O dia 22 de dezembro de 2012 amanheceu normal.'
+    },
+    'EXP-019': {
+      title: 'COINTELPRO (FBI, 1956–1971)',
+      subtitle: 'Operação secreta do FBI para vigiar, infiltrar e desestabilizar organizações civis e políticas.',
+      originPlace: 'Estados Unidos (FBI)',
+      summary: 'Por quinze anos o FBI executou operações ilegais contra movimentos de direitos civis e antiguerra. Veio à tona em 1971 após arquivos retirados de um escritório na Pensilvânia e confirmação total do Comitê Church.'
+    },
+    'EXP-020': {
+      title: 'Operação Gladio (Redes «Stay-Behind» da OTAN)',
+      subtitle: 'Estruturas armadas clandestinas na Europa Ocidental negadas por décadas até confissão parlamentar em 1990.',
+      originPlace: 'Itália / Europa Ocidental',
+      summary: 'Criadas na Guerra Fria pela OTAN para resistir a uma invasão soviética, mantiveram arsenais ocultos por décadas. Em 1990 o premiê italiano Giulio Andreotti confirmou oficialmente sua existência.'
+    },
+    'EXP-021': {
+      title: 'Operação Mockingbird (Influência da CIA na Imprensa)',
+      subtitle: 'Recrutamento real de jornalistas na Guerra Fria confirmado em 1976, distinto do mito de controle total atual.',
+      originPlace: 'Washington D.C. / Imprensa internacional',
+      summary: 'O Comitê Church (1976) e Carl Bernstein na Rolling Stone (1977) confirmaram que a CIA financiou veículos de fachada no exterior e colaborou secretamente com dezenas de jornalistas americanos na Guerra Fria.'
+    },
+    'EXP-022': {
+      title: 'Financiamento Oculto da Indústria do Açúcar (1967)',
+      subtitle: 'Documentos provaram em 2016 que o lobby do açúcar pagou revisão em Harvard para culpar apenas gorduras.',
+      originPlace: 'Boston / Universidade da Califórnia (UCSF)',
+      summary: 'Em 2016 pesquisadores da UCSF publicaram cartas de 1965–1967 mostrando que a Sugar Research Foundation pagou o equivalente a US$ 50 mil a três cientistas de Harvard sem declarar conflito de interesse no NEJM.'
+    },
+    'EXP-023': {
+      title: 'Área 51 (Groom Lake, Nevada)',
+      subtitle: 'A base negada pelos EUA por meio século era 100% real: campo de aviões espiões, não hangar alienígena.',
+      originPlace: 'Groom Lake, Nevada',
+      summary: 'Ocultada de mapas por décadas, virou símbolo de autópsias alienígenas. Em 2013 a CIA confirmou via FOIA sua função real: testar aviões secretos como U-2, A-12 e F-117, explicando metade dos OVNIs dos anos 50 e 60.'
+    },
+    'EXP-024': {
+      title: 'Teoria da Internet Morta (Dead Internet Theory)',
+      subtitle: 'Falsa como conspiração que «matou» a web em 2016, mas assustadoramente real no peso de bots e IA.',
+      originPlace: 'Fórum Agora Road / Redes sociais',
+      summary: 'Popularizada em 2021, dizia que uma conspiração substituiu humanos na web em 2016. Embora não exista esse comitê único, relatórios Imperva (2024–2025) confirmam que cerca de metade do tráfego global já é automatizado.'
+    },
+    'EXP-025': {
+      title: 'O Sinal «Wow!» (Observatório Big Ear, 1977)',
+      subtitle: 'Transmissão de rádio de 72 segundos na linha do hidrogênio que nunca se repetiu e segue em aberto.',
+      originPlace: 'Universidade Estadual de Ohio (Big Ear)',
+      summary: 'Em 15 de agosto de 1977 o radiotelescópio Big Ear captou um sinal 30 vezes acima do ruído em 1420 MHz. Jerry Ehman circulou «6EQUJ5» e escreveu «Wow!». Em 2024 o projeto Arecibo Wow! propôs um fenômeno astrofísico natural ainda em estudo.'
+    },
+    'EXP-026': {
+      title: 'Incidente do Passo Dyatlov (Urais, 1959)',
+      subtitle: 'Nove montanhistas mortos em circunstâncias enigmáticas: a física aponta avalanche de placa, mas o mito resiste.',
+      originPlace: 'Montes Urais, antiga URSS',
+      summary: 'Em fevereiro de 1959 nove alpinistas soviéticos rasgaram a barraca por dentro a -30 °C e morreram com traumas graves. Em 2021 um modelo da ETH Zurique mostrou como uma avalanche retardada de placa explica exatamente as lesões.'
+    },
+    'EXP-027': {
+      title: 'Chegada da AGI Autônoma Antes de 2028',
+      subtitle: 'A aposta mais quente do Vale do Silício e do X: IA geral real antes de 2028 ou ciclo de hype?',
+      originPlace: 'Vale do Silício / X / Mercados de previsão',
+      summary: 'Líderes de tecnologia e influenciadores preveem desde 2024 uma Inteligência Artificial Geral (AGI) até o fim de 2027. Mercados de previsão e acadêmicos mantêm probabilidades muito mais cautelosas.'
+    },
+    'EXP-028': {
+      title: 'Objeto Interestelar Artificial («Nave-Mãe Antes de Abril 2027»)',
+      subtitle: 'O ciclo viral do TikTok e 4chan que transforma cada cometa interestelar em sonda alienígena freando.',
+      originPlace: 'TikTok / X / 4chan /x/',
+      summary: 'Na esteira de 1I/ʻOumuamua (2017), cada novo objeto interestelar detectado dispara fios garantindo que alterará sua órbita artificialmente antes da primavera de 2027. Acompanhado aqui frente aos dados do Minor Planet Center.'
+    },
+    'EXP-029': {
+      title: 'John Titor, o «Viajante do Tempo» de 2036',
+      subtitle: 'O LARP fundador da internet (2000): previu guerra civil nos EUA em 2008 e guerra nuclear em 2015 — tudo falhou.',
+      originPlace: 'Fóruns Time Travel Institute / Art Bell BBS',
+      summary: 'Entre 2000 e 2001 um usuário anônimo chamado John Titor disse ser soldado de 2036 buscando um IBM 5100. Todas as suas previsões testáveis (guerra civil em 2008, fim das Olimpíadas, 3ª Guerra em 2015) falharam completamente.'
+    },
+    'EXP-030': {
+      title: 'HAARP como Arma Climática e Gerador de Terremotos',
+      subtitle: 'A estação de rádio no Alasca existe e tem visitas abertas, mas não move placas tectônicas nem cria furacões.',
+      originPlace: 'Gakona, Alasca (UAF)',
+      summary: 'Construído em 1993 para estudar a ionosfera e operado pela Universidade do Alasca, o HAARP é acusado após cada grande terremoto ou tempestade. Suas ondas atuam a 80–300 km de altitude e não afetam o clima nem placas tectônicas.'
+    },
+    'EXP-031': {
+      title: 'Incidente do Golfo de Tonquim (Segundo Ataque, 1964)',
+      subtitle: 'Estudos desclassificados da NSA confirmaram 40 anos depois que o segundo ataque que escalou o Vietnã não ocorreu.',
+      originPlace: 'Golfo de Tonquim / NSA',
+      summary: 'Em agosto de 1964 a Casa Branca citou dois ataques norte-vietnamitas para aprovar a escalada no Vietnã. Em 2005 um estudo desclassificado da própria NSA confirmou que o segundo ataque de 4 de agosto nunca existiu.'
+    },
+    'EXP-032': {
+      title: 'Escândalo Watergate (Espionagem Política, 1972)',
+      subtitle: 'O arquétipo histórico de conspiração governamental provada com fitas gravadas e condenações.',
+      originPlace: 'Complexo Watergate, Washington D.C.',
+      summary: 'Descartado inicialmente como um «roubo de terceira categoria», revelou-se operação ilegal ligada diretamente ao gabinete de Richard Nixon, forçando a única renúncia presidencial da história dos EUA.'
+    },
+    'EXP-033': {
+      title: 'Operação Sea-Spray (Teste Biológico em São Francisco, 1950)',
+      subtitle: 'A Marinha dos EUA pulverizou bactérias em segredo sobre a baía de São Francisco simulando ataque biológico.',
+      originPlace: 'Baía de São Francisco, Califórnia',
+      summary: 'Em setembro de 1950 um navio pulverizou Serratia marcescens sobre 800 mil moradores sem aviso. Dias depois um hospital registrou surto incomum com um óbito; o Exército admitiu o teste ao Senado em 1977.'
+    },
+    'EXP-034': {
+      title: 'Operação Ajax (Golpe no Irã de 1953)',
+      subtitle: 'Negada por décadas até a CIA desclassificar em 2013 seu papel direto com o MI6 na queda de Mosaddegh.',
+      originPlace: 'Teerã / Washington D.C. / Londres',
+      summary: 'Após a nacionalização do petróleo iraniano, CIA e MI6 organizaram em 1953 a Operação Ajax para derrubar o primeiro-ministro Mohammad Mosaddegh. A CIA confirmou formalmente a autoria em 2013.'
+    },
+    'EXP-035': {
+      title: 'Projeto Sunshine (Coleta Secreta de Radiação, 1953)',
+      subtitle: 'A Comissão de Energia Atômica coletou tecidos humanos sem consentimento para medir estrôncio-90 nuclear.',
+      originPlace: 'Estados Unidos / Reino Unido / Austrália',
+      summary: 'Iniciado em segredo em 1953 após testes nucleares no Pacífico, mediu estrôncio-90 em ossos humanos. Em 1995 um comitê oficial americano confirmou que hospitais enviaram amostras sem avisar as famílias.'
+    },
+    'EXP-036': {
+      title: 'Operação Highjump e Bases Nazistas na Antártida (1946)',
+      subtitle: 'A frota de 4.700 militares do almirante Byrd foi real — treino polar da Guerra Fria, não batalha contra discos voadores.',
+      originPlace: 'Antártida / Nova Suábia',
+      summary: 'Em 1946–47 os EUA enviaram 13 navios à Antártida na Operação Highjump, enquanto a Alemanha fizera expedição em 1938. Livros conspiratórios uniram os fatos inventando batalhas contra OVNIs nazistas.'
+    },
+    'EXP-037': {
+      title: 'Seu Celular Escuta o Microfone para Mostrar Anúncios?',
+      subtitle: 'Auditorias técnicas não acham gravação contínua oculta, mas o cruzamento de dados é tão preciso que parece escuta.',
+      originPlace: 'Smartphones / Indústria AdTech global',
+      summary: 'Um estudo da Universidade Northeastern em 17.000 apps Android (2018) não achou envio oculto de áudio contínuo, mas mostrou rastreamento por Wi-Fi, GPS e corretores de dados capaz de prever desejos sem usar microfone.'
+    },
+    'EXP-038': {
+      title: 'Projeto Livro Azul (Project Blue Book, USAF 1952–1969)',
+      subtitle: 'A Força Aérea catalogou 12.618 relatos de OVNIs deixando 701 sem solução e usou fachadas para ocultar voos U-2.',
+      originPlace: 'Base Aérea Wright-Patterson, Ohio',
+      summary: 'Por 17 anos a USAF investigou milhares de avistamentos com o astrônomo J. Allen Hynek. Encerrado em 1969 sem prova alienígena, embora a CIA tenha admitido depois que parte das explicações encobriu voos secretos do avião espião U-2.'
+    },
+    'EXP-039': {
+      title: 'Geoengenharia e Semeadura de Nuvens (Op. Popeye vs. Chemtrails)',
+      subtitle: 'A semeadura militar no Vietnã (1967) e atual nos Emirados é 100% real; rastros comerciais tóxicos («chemtrails»), não.',
+      originPlace: 'Vietnã / Emirados Árabes / Aviação civil',
+      summary: 'Entre 1967 e 1972 os EUA executaram a Operação Popeye semeando nuvens no Vietnã, e hoje mais de 50 países usam semeadura pública. Já as trilhas brancas de aviões comerciais a 10 km de altitude são simples cristais de gelo.'
+    },
+    'EXP-040': {
+      title: 'Caso Manises (OVNI sobre Valência, 1979)',
+      subtitle: 'O primeiro voo comercial forçado a desviar em emergência por um OVNI na Espanha, com caça Mirage F-1.',
+      originPlace: 'Valência / Aeroporto de Manises, Espanha',
+      summary: 'Em 11 de novembro de 1979 o voo JK-297 com 109 passageiros fez pouso de emergência após o comandante avistar duas luzes vermelhas em rota de colisão. Um Mirage F-1 decolou e também relatou contato visual e alertas de radar.'
+    },
+    'EXP-041': {
+      title: 'Cicada 3301 (O Enigma Criptográfico do 4chan, 2012)',
+      subtitle: 'Três rodadas de enigmas impossíveis, cartazes físicos em 14 cidades e o manuscrito ainda indecifrado «Liber Primus».',
+      originPlace: '4chan /b/ → 14 cidades / Tor',
+      summary: 'Em 4 de janeiro de 2012 uma imagem assinada com PGP convocou «indivíduos altamente inteligentes». Desafios de 2012–2014 misturaram esteganografia, código maia e cartazes de Varsóvia a Sydney. Grande parte do Liber Primus segue sem decifrar.'
+    },
+    'EXP-042': {
+      title: 'O Triângulo das Bermudas',
+      subtitle: 'Naufrágios reais como o Voo 19 numa rota movimentada e tempestuosa, sem anomalia estatística comprovada.',
+      originPlace: 'Atlântico Ocidental (Miami–Bermudas–Porto Rico)',
+      summary: 'Popularizado por Charles Berlitz em 1974, o mito reúne casos reais como o Voo 19 (1945) e o USS Cyclops (1918). A Guarda Costeira dos EUA e a seguradora Lloyd’s confirmam que a taxa de sinistros não excede outras rotas equivalentes.'
+    },
+    'EXP-043': {
+      title: 'Identidade de Satoshi Nakamoto (Criador do Bitcoin, 2008)',
+      subtitle: 'O criador anônimo do protocolo financeiro mais influente do século XXI segue sem prova criptográfica de identidade.',
+      originPlace: 'Lista Cryptography / Internet',
+      summary: 'Em outubro de 2008 Satoshi Nakamoto publicou o whitepaper do Bitcoin, lançou o bloco gênesis em 2009 e sumiu em 2011 deixando cerca de 1 milhão de BTC intactos. Nenhum candidato jamais assinou com as chaves originais.'
+    },
+    'EXP-044': {
+      title: 'Apagão Global da Internet por Supertempestade Solar (Ciclo 25)',
+      subtitle: 'Virais recorrentes anunciam um novo «Evento Carrington» derrubando a rede mundial antes do outono de 2027.',
+      originPlace: 'TikTok / Imprensa viral / NOAA',
+      summary: 'O pico do Ciclo Solar 25 reavivou manchetes prometendo um «apagão total da internet por meses». Embora um estudo de 2021 aponte vulnerabilidade teórica em cabos submarinos, agências espaciais indicam probabilidade muito baixa no curto prazo.'
+    },
+    'EXP-045': {
+      title: '«Q-Day»: Quebra Quântica de RSA ou Bitcoin Antes de 2029',
+      subtitle: 'Um computador quântico quebrará criptografia real antes de 2029 ou seguirá ameaça da década de 2030?',
+      originPlace: 'Criptografia / Laboratórios quânticos / Mercados',
+      summary: 'Cada avanço em qubits dispara fios anunciando o «Q-Day» antes de 2029. O NIST publicou padrões pós-quânticos preventivos em 2024, mas o consenso físico segue exigindo ordens de grandeza a mais de qubits estáveis.'
+    },
+    'EXP-046': {
+      title: 'Confirmação Oficial de Bioassinatura Extraterrestre (K2-18b / Marte)',
+      subtitle: 'Após espectros do James Webb e a rocha Cheyava Falls em Marte, haverá prova científica de vida antes de julho de 2028?',
+      originPlace: 'Telescópio James Webb / NASA Perseverance',
+      summary: 'Indícios espectrais no exoplaneta K2-18b e manchas minerais observadas pelo rover Perseverance em Marte geraram manchetes prometendo prova definitiva de vida microbiana. A astrobiologia exige descartar toda origem abiótica.'
+    },
+    'EXP-047': {
+      title: 'O Pouso da Apollo 11 na Lua Foi Gravado em Estúdio (1969)',
+      subtitle: 'A mãe de todas as conspirações espaciais: refutada por 382 kg de rochas, espelhos a laser e sondas de 4 países.',
+      originPlace: 'Estados Unidos / Mar da Tranquilidade',
+      summary: 'Popularizada em 1976 por Bill Kaysing, a teoria desaba diante de 382 kg de amostras lunares estudadas no mundo todo (inclusive na URSS), refletores a laser ativos até hoje e fotos orbitais de EUA, Índia, Japão e China.'
+    },
+    'EXP-048': {
+      title: 'O Experimento Filadélfia (Contratorpedeiro USS Eldridge, 1943)',
+      subtitle: 'Lenda naval de teletransporte nascida de cartas excêntricas em 1955 e desmentida pelos diários de bordo.',
+      originPlace: 'Estaleiro Naval da Filadélfia, EUA',
+      summary: 'Em 1955 Carl Allen escreveu alegando que a Marinha tornou o USS Eldridge invisível e o teletransportou em 1943. Havia desmagnetização contra minas, mas os diários provam que o navio nem sequer estava na Filadélfia.'
+    },
+    'EXP-049': {
+      title: 'A Terra Plana (Renascimento Algorítmico nas Redes)',
+      subtitle: 'Como algoritmos de recomendação ressuscitaram no século XXI uma crença refutada desde Eratóstenes há 2.200 anos.',
+      originPlace: 'YouTube / TikTok / Congressos virais',
+      summary: 'Embora a esfericidade da Terra seja comprovada há milênios e confirmada diariamente por GPS, fusos, eclipses e satélites, vídeos sobre um «muro de gelo» somaram centenas de milhões de visualizações por viés algorítmico.'
+    },
+    'EXP-050': {
+      title: 'O CERN Mudou Nossa Linha do Tempo (Efeito Mandela)',
+      subtitle: 'O meme-conspiração do Reddit e 4chan que culpa o Grande Colisor de Hádrons por falsas memórias coletivas.',
+      originPlace: 'Genebra (CERN) / Reddit r/MandelaEffect / 4chan',
+      summary: 'Após a descoberta do bóson de Higgs em 2012, fios virais culparam o LHC por deslocar a humanidade a um universo paralelo citando o Efeito Mandela. Na realidade a memória humana reconstrói padrões e raios cósmicos muito mais energéticos atingem a Terra todo segundo.'
+    }
+  }
+};

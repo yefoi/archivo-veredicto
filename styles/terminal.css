@@ -1152,3 +1152,42 @@
     display: none;
   }
 }
+
+/* Language Switcher (ES / EN / PT / FR / DE) */
+.lang-select {
+  appearance: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-default);
+  border-radius: var(--radius-xs);
+  padding: 5px 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.lang-select:hover,
+.lang-select:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  outline: none;
+}
+
+[data-theme="terminal"] .lang-select {
+  width: 100%;
+  background: #0d1014;
+  border-color: #262c34;
+  color: #f7931a;
+  font-size: 0.68rem;
+  padding: 5px 4px;
+}
+
+@media (max-width: 960px) {
+  [data-theme="terminal"] .lang-select {
+    width: auto;
+    padding: 5px 8px;
+  }
+}

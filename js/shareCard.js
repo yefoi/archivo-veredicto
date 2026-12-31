@@ -3,9 +3,9 @@
  * Incluye expedientes, diploma del reto diario, veredictos del Verificador IA y fichas de Fuentes.
  */
 
-import { STATUS_META } from '../data/dossiers.js?v=3.1';
-import { computeSourceAccuracy } from '../data/sources.js?v=3.1';
-import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=3.1';
+import { computeSourceAccuracy } from '../data/sources.js?v=3.7';
+import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=3.7';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=3.7';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
@@ -61,9 +61,8 @@ function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, userVote);
   const gap = computeGap(ev, comm.percent);
-  const status = STATUS_META[dossier.status] || STATUS_META.abierto;
   const stamp = STAMP_COLORS[dossier.status] || STAMP_COLORS.abierto;
-  const deadline = formatDeadlineInfo(dossier.deadline);
+  const deadline = formatDeadlineInfo(dossier.deadline, { locale: getDateLocale(), t });
 
   ctx.fillStyle = '#f3eee2';
   ctx.fillRect(0, 0, W, H);
@@ -87,11 +86,11 @@ function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
 
   ctx.fillStyle = '#f4efe4';
   ctx.font = '600 17px "IBM Plex Mono", monospace';
-  ctx.fillText(`${dossier.id}  ·  ${dossier.category.toUpperCase()}`, 258, 66);
+  ctx.fillText(`${dossier.id}  ·  ${getCategoryLabel(dossier.category).toUpperCase()}`, 258, 66);
 
   ctx.save();
   ctx.font = '700 17px "IBM Plex Mono", monospace';
-  const stampText = status.label.toUpperCase();
+  const stampText = getStatusText(dossier.status, false).toUpperCase();
   const stampW = ctx.measureText(stampText).width + 32;
   ctx.translate(W - 68 - stampW / 2, 134);
   ctx.rotate(-0.04);
@@ -189,9 +188,8 @@ function drawStoryCard(canvas, dossier, userVote, communityOverride) {
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, userVote);
   const gap = computeGap(ev, comm.percent);
-  const status = STATUS_META[dossier.status] || STATUS_META.abierto;
   const stamp = STAMP_COLORS[dossier.status] || STAMP_COLORS.abierto;
-  const deadline = formatDeadlineInfo(dossier.deadline);
+  const deadline = formatDeadlineInfo(dossier.deadline, { locale: getDateLocale(), t });
 
   ctx.fillStyle = '#f3eee2';
   ctx.fillRect(0, 0, W, H);
@@ -219,11 +217,11 @@ function drawStoryCard(canvas, dossier, userVote, communityOverride) {
 
   ctx.fillStyle = '#696257';
   ctx.font = '700 26px "IBM Plex Mono", monospace';
-  ctx.fillText(`${dossier.category.toUpperCase()}  ·  ${dossier.originYear}`, 106, 260);
+  ctx.fillText(`${getCategoryLabel(dossier.category).toUpperCase()}  ·  ${dossier.originYear}`, 106, 260);
 
   ctx.save();
   ctx.font = '700 32px "IBM Plex Mono", monospace';
-  const stText = status.label.toUpperCase();
+  const stText = getStatusText(dossier.status, false).toUpperCase();
   const stW = ctx.measureText(stText).width + 58;
   ctx.translate(106 + stW / 2, 344);
   ctx.rotate(-0.035);
@@ -324,7 +322,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
   const ev = report.evaluation;
   const src = report.evidence || {};
   const statusKey = ev.classification?.suggestedStatus || 'abierto';
-  const status = STATUS_META[statusKey] || STATUS_META.abierto;
+  const statusLabel = getStatusText(statusKey, false);
   const stamp = STAMP_COLORS[statusKey] || STAMP_COLORS.abierto;
   const score = Number(ev.evidenceScore || 0);
   const confPct = Math.round((ev.averageConfidence || 0) * 100);
@@ -357,7 +355,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
 
     ctx.save();
     ctx.font = '700 17px "IBM Plex Mono", monospace';
-    const stampText = status.label.toUpperCase();
+    const stampText = statusLabel.toUpperCase();
     const stampW = ctx.measureText(stampText).width + 32;
     ctx.translate(W - 68 - stampW / 2, 134);
     ctx.rotate(-0.04);
@@ -443,7 +441,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
 
   ctx.save();
   ctx.font = '700 30px "IBM Plex Mono", monospace';
-  const stText = status.label.toUpperCase();
+  const stText = statusLabel.toUpperCase();
   const stW = ctx.measureText(stText).width + 52;
   ctx.translate(106 + stW / 2, 342);
   ctx.rotate(-0.03);
@@ -677,7 +675,7 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, null);
   const gap = computeGap(ev, comm.percent);
-  const status = STATUS_META[dossier.status] || STATUS_META.abierto;
+  const statusLabel = getStatusText(dossier.status, false);
 
   // Pitch black terminal base
   ctx.fillStyle = '#030405';
@@ -709,7 +707,7 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
 
   ctx.fillStyle = '#ff5a1f';
   ctx.textAlign = 'right';
-  ctx.fillText(`[${status.label.toUpperCase()}]`, W - 46, 56);
+  ctx.fillText(`[${statusLabel.toUpperCase()}]`, W - 46, 56);
   ctx.textAlign = 'left';
 
   // Left ASCII Console Box
@@ -734,7 +732,7 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
 
   ctx.fillStyle = '#6c7682';
   ctx.font = '700 15px "IBM Plex Mono", monospace';
-  ctx.fillText(`${dossier.id} · ${dossier.category.toUpperCase()}`, rx, 126);
+  ctx.fillText(`${dossier.id} · ${getCategoryLabel(dossier.category).toUpperCase()}`, rx, 126);
 
   ctx.fillStyle = '#f7931a';
   ctx.font = '700 32px "IBM Plex Mono", monospace';
@@ -758,14 +756,14 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
   const barY = 358;
   ctx.fillStyle = '#8b95a1';
   ctx.font = '700 14px "IBM Plex Mono", monospace';
-  ctx.fillText(`INDICE DE EVIDENCIA DOCUMENTAL: ${ev}%`, rx, barY);
+  ctx.fillText(`${t('evMeterTitle')}: ${ev}%`, rx, barY);
   ctx.fillStyle = '#1a1f26';
   ctx.fillRect(rx, barY + 10, rw, 16);
   ctx.fillStyle = '#f7931a';
   ctx.fillRect(rx, barY + 10, Math.round((rw * ev) / 100), 16);
 
   ctx.fillStyle = '#8b95a1';
-  ctx.fillText(`TERMOMETRO COMUNITARIO (${comm.total}): ${comm.percent}%`, rx, barY + 56);
+  ctx.fillText(`${t('commMeterTitle', { n: comm.total })}: ${comm.percent}%`, rx, barY + 56);
   ctx.fillStyle = '#1a1f26';
   ctx.fillRect(rx, barY + 66, rw, 16);
   ctx.fillStyle = '#ff5a1f';
@@ -788,23 +786,25 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
 export function buildAsciiShareText(dossier, asciiObj, communityOverride = null) {
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, null);
-  const status = STATUS_META[dossier.status] || STATUS_META.abierto;
+  const statusLabel = getStatusText(dossier.status, false);
   const pageUrl = getDossierShareUrl(dossier.id);
   return [
     '```',
     `[TINFOILRADAR // ${dossier.id} // ${asciiObj?.code || 'FILE'}]`,
     asciiObj?.art || '',
     '```',
-    `${dossier.title} — ${status.label}`,
-    `Evidencia documental: ${ev}% | Comunidad: ${comm.percent}% (${comm.total} votos)`,
+    `${dossier.title} — ${statusLabel}`,
+    `${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${comm.percent}% (${comm.total})`,
     pageUrl
   ].join('\n');
 }
 
 export function getDossierShareUrl(dossierId) {
   const origin = window.location.origin;
+  const lang = getLang();
+  const langQs = lang && lang !== 'es' ? `?lang=${encodeURIComponent(lang)}` : '';
   if (origin.startsWith('http://') || origin.startsWith('https://')) {
-    return `${origin}/expediente/${encodeURIComponent(dossierId)}`;
+    return `${origin}/expediente/${encodeURIComponent(dossierId)}${langQs}`;
   }
   return `${origin}${window.location.pathname}#${dossierId}`;
 }
@@ -814,7 +814,7 @@ export function buildSocialShareLinks(dossier, userVote, communityOverride = nul
   const comm = communityOverride || computeCommunityScore(dossier, userVote);
   const gap = computeGap(ev, comm.percent);
   const pageUrl = getDossierShareUrl(dossier.id);
-  const text = `${dossier.id} · ${dossier.title}\nEvidencia documental: ${ev}% | Comunidad: ${comm.percent}% (${gap > 0 ? '+' + gap : gap} pts brecha).\n¿Tú qué votas: real o humo?`;
+  const text = `${dossier.id} · ${dossier.title}\n${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${comm.percent}% (${gap > 0 ? '+' + gap : gap} pts)\nTinfoilRadar — ${t('navQuiz')}`;
   return {
     pageUrl,
     xUrl: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`,

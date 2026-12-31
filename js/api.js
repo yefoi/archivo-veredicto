@@ -90,10 +90,10 @@ export async function voteCommunityNote({ noteId, helpful }) {
   });
 }
 
-export async function runLiveVerification({ claim, sourceUrl, dossierId = null, forceRefresh = false }) {
+export async function runLiveVerification({ claim, sourceUrl, dossierId = null, forceRefresh = false, lang = 'es' }) {
   return apiFetch('/api/verify', {
     method: 'POST',
-    body: JSON.stringify({ claim, sourceUrl, dossierId, forceRefresh })
+    body: JSON.stringify({ claim, sourceUrl, dossierId, forceRefresh, lang })
   });
 }
 

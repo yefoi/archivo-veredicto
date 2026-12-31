@@ -4,10 +4,10 @@
  * detección automática de fecha límite y descarga de tarjetas virales PNG.
  */
 
-import { STATUS_META } from '../data/dossiers.js?v=3.1';
-import { CRITERIA_META } from './scoring.js?v=3.1';
-import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=3.1';
-import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=3.1';
+import { CRITERIA_META } from './scoring.js?v=3.7';
+import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=3.7';
+import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=3.7';
+import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=3.7';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -38,16 +38,16 @@ export function renderEngineBadges(container, health) {
   }
 
   const list = [
-    { label: 'Prensa (Google News)', on: engines.pressNews !== false },
+    { label: 'Google News', on: engines.pressNews !== false },
     { label: 'Wayback Machine', on: engines.waybackMachine },
     { label: 'Archive FOIA/Docs', on: engines.archiveDocs !== false },
-    { label: 'Wikipedia ES/EN', on: engines.wikipedia },
-    { label: 'Papers (OpenAlex)', on: engines.openAlex !== false },
+    { label: `Wikipedia (${getLang().toUpperCase()}/EN)`, on: engines.wikipedia },
+    { label: 'OpenAlex Papers', on: engines.openAlex !== false },
     { label: 'Polymarket', on: engines.polymarket },
     { label: 'Manifold Markets', on: engines.manifold !== false },
-    { label: engines.googleFactCheck ? 'Google Fact Check' : 'Google Fact Check (sin clave)', on: engines.googleFactCheck },
-    { label: engines.jev ? `TypeSafe Jev (${engines.jevModel})` : 'Jev (respaldo heurístico)', on: engines.jev },
-    { label: engines.supabase ? 'Supabase en vivo' : 'Votos locales (sin Supabase)', on: engines.supabase }
+    { label: engines.googleFactCheck ? 'Google Fact Check' : 'Google Fact Check (OFF)', on: engines.googleFactCheck },
+    { label: engines.jev ? `TypeSafe Jev (${engines.jevModel})` : 'Jev (fallback)', on: engines.jev },
+    { label: engines.supabase ? 'Supabase Live' : 'Local storage', on: engines.supabase }
   ];
 
   container.innerHTML = list
@@ -63,7 +63,7 @@ export function renderEngineBadges(container, health) {
 export function renderVerificationReportMarkup(payload, { showCreateButton = false, showShareKit = false } = {}) {
   const ev = payload.evaluation;
   const src = payload.evidence;
-  const status = STATUS_META[ev.classification.suggestedStatus] || STATUS_META.abierto;
+  const statusLabel = getStatusText(ev.classification.suggestedStatus, false);
   const fcItems = src.factChecks?.items || [];
   const pressItems = src.pressNews?.items || [];
   const archiveItems = src.archiveDocs?.items || [];
@@ -83,21 +83,21 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
       <div class="verify-report__head">
         <div>
           <span class="dossier-code">
-            MOTOR: ${escapeHtml(ev.engine === 'typesafe_jev' ? `TYPESAFE JEV (${ev.model})` : 'HEURÍSTICA LOCAL (SIN CLAVE JEV)')}
+            ${escapeHtml(ev.engine === 'typesafe_jev' ? `${t('vEngineJev')} (${ev.model})` : t('vEngineFallback'))}
             · ${escapeHtml(String(payload.elapsedMs || 0))} ms
-            ${payload.cached ? ' · ⚡ CACHÉ 12H' : ''}
-            ${payload.detectedDeadline ? ` · FECHA LÍMITE DETECTADA: ${escapeHtml(payload.detectedDeadline)}` : ''}
+            ${payload.cached ? ` · ⚡ ${t('vCacheHit')}` : ''}
+            ${payload.detectedDeadline ? ` · ⏱ ${escapeHtml(payload.detectedDeadline)}` : ''}
           </span>
-          <h3 class="verify-report__title">Auditoría en vivo: ${escapeHtml(payload.claim)}</h3>
+          <h3 class="verify-report__title">${escapeHtml(t('vAuditHeading'))} ${escapeHtml(payload.claim)}</h3>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           ${
             payload.cached
-              ? `<button type="button" class="btn btn--subtle btn--sm" data-verify-refresh="1">Re-auditar en vivo ↻</button>`
+              ? `<button type="button" class="btn btn--subtle btn--sm" data-verify-refresh="1">↻</button>`
               : ''
           }
           <span class="stamp stamp--${escapeHtml(ev.classification.suggestedStatus)} stamp--slam">
-            ${escapeHtml(status.label)}
+            ${escapeHtml(statusLabel)}
           </span>
         </div>
       </div>
@@ -107,19 +107,19 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
       <!-- Score & Guardrails -->
       <div class="verify-kpis">
         <div class="verify-kpi">
-          <span class="verify-kpi__label">Evidencia sugerida</span>
+          <span class="verify-kpi__label">${escapeHtml(t('vScoreLabel'))}</span>
           <strong class="verify-kpi__val" style="color: var(--meter-evidence);">${ev.evidenceScore}%</strong>
         </div>
         <div class="verify-kpi">
-          <span class="verify-kpi__label">Confianza calibrada</span>
+          <span class="verify-kpi__label">${escapeHtml(t('vConfLabel'))}</span>
           <strong class="verify-kpi__val">${confPct}%</strong>
         </div>
         <div class="verify-kpi">
-          <span class="verify-kpi__label">Riesgo difamación</span>
+          <span class="verify-kpi__label">${escapeHtml(t('vDefLabel'))}</span>
           <strong class="verify-kpi__val" style="color: ${defPct >= 35 ? 'var(--status-desmentida)' : 'var(--status-confirmada)'};">${defPct}%</strong>
         </div>
         <div class="verify-kpi">
-          <span class="verify-kpi__label">Falsabilidad</span>
+          <span class="verify-kpi__label">${escapeHtml(t('vFalsLabel'))}</span>
           <strong class="verify-kpi__val">${falsPct}%</strong>
         </div>
       </div>
@@ -127,28 +127,29 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
       ${
         ev.guardrails.blocked
           ? `<div class="verify-alert verify-alert--danger">
-               <strong>BLOQUEADO POR GUARDRAIL:</strong> Alta probabilidad de difamación (${defPct}%) o spam/odio (${spamPct}%). No apto para publicación automática.
+               <strong>${escapeHtml(t('vGuardBlocked'))}</strong> (${defPct}% / ${spamPct}%)
              </div>`
           : ev.needsHumanReview
           ? `<div class="verify-alert verify-alert--warn">
-               <strong>ESCALAR A REVISIÓN HUMANA:</strong> ${escapeHtml((ev.reviewReasons || []).join(' '))}
+               <strong>${escapeHtml(t('vGuardReview'))}</strong> ${escapeHtml((ev.reviewReasons || []).join(' '))}
              </div>`
           : `<div class="verify-alert verify-alert--ok">
-               <strong>APROBADO POR GUARDRAIL SISTEMA 1:</strong> Sin señales de difamación ni spam (${spamPct}%).
+               ${escapeHtml(t('vGuardApproved', { pct: spamPct }))}
              </div>`
       }
 
       <!-- 5 Criteria Bars -->
       <div class="detail-block">
-        <h4 class="detail-block__title">Desglose de 5 criterios (${ev.evidenceScore} / 100) · Categoría: ${escapeHtml(ev.classification.category)}</h4>
+        <h4 class="detail-block__title">${escapeHtml(t('vBreakdownTitle', { score: ev.evidenceScore, cat: getCategoryLabel(ev.classification.category) }))}</h4>
         <div class="criteria-list">
           ${CRITERIA_META.map((c) => {
             const pts = ev.criteria?.[c.key] ?? 0;
             const pct = Math.round((pts / c.max) * 100);
+            const cText = getCriteriaText(c.key);
             return `
               <div>
                 <div class="criteria-item__head">
-                  <span>${escapeHtml(c.label)}</span>
+                  <span>${escapeHtml(cText.label)}</span>
                   <span class="criteria-item__pts">${pts} / ${c.max}</span>
                 </div>
                 <div class="meter__track">
@@ -163,12 +164,12 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
       <!-- Live Evidence Sources Grid -->
       <div class="verify-sources-grid">
         <div class="verify-source-box">
-          <h4>Google Fact Check (ClaimReview)</h4>
+          <h4>${escapeHtml(t('vFactCheckTitle'))}</h4>
           ${
             !src.factChecks?.configured
-              ? `<p class="verify-muted">${escapeHtml(src.factChecks?.note || 'Sin clave configurada.')}</p>`
+              ? `<p class="verify-muted">${escapeHtml(src.factChecks?.note || '')}</p>`
               : fcItems.length === 0
-              ? '<p class="verify-muted">Sin verificaciones exactas publicadas para esta consulta.</p>'
+              ? `<p class="verify-muted">${escapeHtml(t('vFactCheckEmpty'))}</p>`
               : `<ul class="ref-list">${fcItems
                   .map((f) => {
                     const href = safeUrl(f.url);
@@ -182,30 +183,30 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
         </div>
 
         <div class="verify-source-box">
-          <h4>Wayback Machine (Archive.org)</h4>
+          <h4>${escapeHtml(t('vWaybackTitle'))}</h4>
           ${
             wb?.snapshot?.available
-              ? `<p style="margin:0 0 8px; font-size:0.85rem;">Captura congelada encontrada (${escapeHtml(wb.snapshot.date)}):</p>
+              ? `<p style="margin:0 0 8px; font-size:0.85rem;">Snapshot (${escapeHtml(wb.snapshot.date)}):</p>
                  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                   <a href="${escapeHtml(safeUrl(wb.snapshot.url) || '#')}" target="_blank" rel="noopener noreferrer">Abrir copia archivada ↗</a>
-                   ${payload.sourceUrl ? `<button type="button" class="btn btn--subtle btn--sm" data-wayback-freeze="${escapeHtml(payload.sourceUrl)}">Congelar copia nueva ❄</button>` : ''}
+                   <a href="${escapeHtml(safeUrl(wb.snapshot.url) || '#')}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('vWaybackOpen'))}</a>
+                   ${payload.sourceUrl ? `<button type="button" class="btn btn--subtle btn--sm" data-wayback-freeze="${escapeHtml(payload.sourceUrl)}">${escapeHtml(t('vWaybackFreeze'))}</button>` : ''}
                  </div>`
               : payload.sourceUrl
-              ? `<p class="verify-muted" style="margin-bottom:8px;">${escapeHtml(wb?.note || 'Sin captura previa.')}</p>
+              ? `<p class="verify-muted" style="margin-bottom:8px;">${escapeHtml(wb?.note || '')}</p>
                  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                   <button type="button" class="btn btn--sm" data-wayback-freeze="${escapeHtml(payload.sourceUrl)}">Congelar prueba ahora ❄</button>
-                   ${wb?.saveUrl ? `<a href="${escapeHtml(safeUrl(wb.saveUrl) || '#')}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;">Enlace directo ↗</a>` : ''}
+                   <button type="button" class="btn btn--sm" data-wayback-freeze="${escapeHtml(payload.sourceUrl)}">${escapeHtml(t('vWaybackFreeze'))}</button>
+                   ${wb?.saveUrl ? `<a href="${escapeHtml(safeUrl(wb.saveUrl) || '#')}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;">Wayback ↗</a>` : ''}
                  </div>`
-              : `<p class="verify-muted">${escapeHtml(wb?.note || 'Añade una URL para verificar o congelar su archivo histórico.')}</p>`
+              : `<p class="verify-muted">${escapeHtml(t('vWaybackNoUrl'))}</p>`
           }
           <div class="wayback-freeze-out" style="margin-top:8px; font-size:0.8rem;"></div>
         </div>
 
         <div class="verify-source-box">
-          <h4>Wikipedia (ES / EN)</h4>
+          <h4>${escapeHtml(t('vWikiTitle'))}</h4>
           ${
             wikiItems.length === 0
-              ? '<p class="verify-muted">No se encontraron entradas enciclopédicas directas para esta búsqueda.</p>'
+              ? `<p class="verify-muted">${escapeHtml(t('vWikiEmpty'))}</p>`
               : `<ul class="ref-list">${wikiItems
                   .map((w) => {
                     const href = safeUrl(w.url);
@@ -220,10 +221,10 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
         </div>
 
         <div class="verify-source-box">
-          <h4>Prensa en vivo (Google News)</h4>
+          <h4>${escapeHtml(t('vPressTitle'))}</h4>
           ${
             pressItems.length === 0
-              ? '<p class="verify-muted">Sin titulares recientes directos para esta búsqueda.</p>'
+              ? `<p class="verify-muted">${escapeHtml(t('vPressEmpty'))}</p>`
               : `<ul class="ref-list">${pressItems
                   .map((p) => {
                     const href = safeUrl(p.url);
@@ -237,15 +238,15 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
         </div>
 
         <div class="verify-source-box">
-          <h4>Papers científicos (OpenAlex)</h4>
+          <h4>${escapeHtml(t('vPapersTitle'))}</h4>
           ${
             paperItems.length === 0
-              ? '<p class="verify-muted">Sin publicaciones académicas indexadas para esta consulta.</p>'
+              ? `<p class="verify-muted">${escapeHtml(t('vPapersEmpty'))}</p>`
               : `<ul class="ref-list">${paperItems
                   .map((p) => {
                     const href = safeUrl(p.url);
                     return `<li>
-                      <span class="dossier-code">[${escapeHtml(String(p.year || 's/f'))} · ${p.citedBy || 0} citas]</span>
+                      <span class="dossier-code">[${escapeHtml(String(p.year || 'n/d'))} · ${p.citedBy || 0} ${escapeHtml(t('vPapersCitations'))}]</span>
                       ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)} ↗</a>` : escapeHtml(p.title)}
                       <div class="verify-snippet">${escapeHtml(p.journal || '')}</div>
                     </li>`;
@@ -255,10 +256,10 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
         </div>
 
         <div class="verify-source-box">
-          <h4>Archivos históricos / FOIA (Archive.org)</h4>
+          <h4>${escapeHtml(t('vArchiveTitle'))}</h4>
           ${
             archiveItems.length === 0
-              ? '<p class="verify-muted">Sin documentos textuales directos encontrados en Internet Archive.</p>'
+              ? `<p class="verify-muted">${escapeHtml(t('vArchiveEmpty'))}</p>`
               : `<ul class="ref-list">${archiveItems
                   .map((d) => {
                     const href = safeUrl(d.url);
@@ -272,14 +273,14 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
         </div>
 
         <div class="verify-source-box">
-          <h4>Manifold Markets (Predicción abierta)</h4>
+          <h4>${escapeHtml(t('vManifoldTitle'))}</h4>
           ${
             manifoldItems.length === 0
-              ? '<p class="verify-muted">No hay mercados abiertos coincidentes en Manifold.</p>'
+              ? `<p class="verify-muted">${escapeHtml(t('vManifoldEmpty'))}</p>`
               : `<ul class="ref-list">${manifoldItems
                   .map((m) => {
                     const href = safeUrl(m.url);
-                    const prob = m.probabilityYes !== null ? `${m.probabilityYes}% SÍ` : m.resolution || 'Sin precio';
+                    const prob = m.probabilityYes !== null ? `${m.probabilityYes}% ${t('vYes')}` : m.resolution || '—';
                     return `<li>
                       <strong>${escapeHtml(prob)}</strong> · ${
                         href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.title)} ↗</a>` : escapeHtml(m.title)
@@ -291,14 +292,14 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
         </div>
 
         <div class="verify-source-box">
-          <h4>Polymarket (Probabilidad de mercado)</h4>
+          <h4>${escapeHtml(t('vPolyTitle'))}</h4>
           ${
             polyItems.length === 0
-              ? '<p class="verify-muted">No hay mercados activos o recientes relacionados con esta consulta.</p>'
+              ? `<p class="verify-muted">${escapeHtml(t('vPolyEmpty'))}</p>`
               : `<ul class="ref-list">${polyItems
                   .map((m) => {
                     const href = safeUrl(m.url);
-                    const prob = m.probabilityYes !== null ? `${m.probabilityYes}% SÍ` : 'Sin precio';
+                    const prob = m.probabilityYes !== null ? `${m.probabilityYes}% ${t('vYes')}` : '—';
                     return `<li>
                       <strong>${escapeHtml(prob)}</strong> · ${
                         href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.title)} ↗</a>` : escapeHtml(m.title)
@@ -313,13 +314,13 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
       ${
         showShareKit && !ev.guardrails.blocked
           ? `<div class="detail-block">
-               <h4 class="detail-block__title">Exportar tarjeta viral de esta auditoría (PNG)</h4>
+               <h4 class="detail-block__title">${escapeHtml(t('vExportTitle'))}</h4>
                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                 <button type="button" class="btn btn--sm" data-verify-png="landscape">Descargar 16:9 (X / Reddit)</button>
-                 <button type="button" class="btn btn--sm" data-verify-png="story">Descargar 9:16 (Stories / TikTok)</button>
-                 <button type="button" class="btn btn--subtle btn--sm" data-verify-copy="1">Copiar resumen viral</button>
+                 <button type="button" class="btn btn--sm" data-verify-png="landscape">${escapeHtml(t('shareLandscape'))}</button>
+                 <button type="button" class="btn btn--sm" data-verify-png="story">${escapeHtml(t('shareStory'))}</button>
+                 <button type="button" class="btn btn--subtle btn--sm" data-verify-copy="1">${escapeHtml(t('vCopySummary'))}</button>
                </div>
-               <canvas id="verify-share-canvas" class="share-canvas-preview" style="max-height:240px;" aria-label="Vista previa tarjeta auditoría"></canvas>
+               <canvas id="verify-share-canvas" class="share-canvas-preview" style="max-height:240px;" aria-label="Audit card preview"></canvas>
              </div>`
           : ''
       }
@@ -328,7 +329,7 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
         showCreateButton && !ev.guardrails.blocked
           ? `<div style="display:flex; justify-content:flex-end; margin-top:4px;">
                <button type="button" class="btn btn--primary" id="verify-to-propose-btn">
-                 Pre-rellenar nuevo expediente con esta auditoría →
+                 ${escapeHtml(t('vProposeFromAudit'))}
                </button>
              </div>`
           : ''
@@ -387,8 +388,8 @@ export function bindReportInteractiveActions(container, payload, { onRefresh, on
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
       const ev = payload.evaluation;
-      const st = STATUS_META[ev.classification?.suggestedStatus]?.label || 'Auditado';
-      const txt = `TinfoilRadar · Auditoría en vivo\n«${payload.claim}»\nVeredicto sugerido: ${st} (${ev.evidenceScore}% evidencia)\n${window.location.origin}/`;
+      const st = getStatusText(ev.classification?.suggestedStatus, false);
+      const txt = `TinfoilRadar · ${t('vAuditHeading')}\n«${payload.claim}»\n${st} (${ev.evidenceScore}% ${t('evLabelShort')})\n${window.location.origin}/`;
       try {
         await navigator.clipboard.writeText(txt);
         if (onToast) onToast('Resumen de auditoría copiado');
@@ -416,13 +417,13 @@ export async function renderRecentVerifications(container, onSelectItem) {
   container.innerHTML = `
     <div class="recent-audits">
       <div class="recent-audits__head">
-        <h3>Últimas auditorías en vivo (Supabase)</h3>
-        <span>Haz clic para consultar o re-auditar</span>
+        <h3>${escapeHtml(t('vRecentTitle'))}</h3>
+        <span>↻</span>
       </div>
       <div class="recent-audits__list">
         ${items
           .map((item) => {
-            const st = STATUS_META[item.suggestedStatus] || STATUS_META.abierto;
+            const stShort = getStatusText(item.suggestedStatus, true);
             const dateStr = String(item.createdAt || '').slice(0, 10);
             return `
               <button
@@ -431,9 +432,9 @@ export async function renderRecentVerifications(container, onSelectItem) {
                 data-recent-claim="${escapeHtml(item.claim)}"
                 data-recent-url="${escapeHtml(item.sourceUrl || '')}"
               >
-                <span class="stamp stamp--${escapeHtml(item.suggestedStatus)}">${escapeHtml(st.shortLabel)}</span>
+                <span class="stamp stamp--${escapeHtml(item.suggestedStatus)}">${escapeHtml(stShort)}</span>
                 <span class="recent-audit-row__claim">${escapeHtml(item.claim)}</span>
-                <span class="dossier-code">${item.evidenceScore}% EV · ${escapeHtml(dateStr)}</span>
+                <span class="dossier-code">${item.evidenceScore}% ${t('evLabelShort')} · ${escapeHtml(dateStr)}</span>
               </button>
             `;
           })
@@ -470,13 +471,13 @@ export function initVerifierPanel({ formEl, resultEl, presetsEl, recentEl, onPre
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = forceRefresh ? 'Re-auditando en vivo...' : 'Auditando fuentes + Jev...';
-    resultEl.innerHTML = `<div class="verify-loading">Consultando 8 fuentes en paralelo (Prensa, Fact Check, Wayback, Archive FOIA, Wikipedia, OpenAlex, Polymarket, Manifold) + TypeSafe Jev...</div>`;
+    submitBtn.textContent = '...';
+    resultEl.innerHTML = `<div class="verify-loading">${escapeHtml(t('vAuditing'))}</div>`;
 
-    const res = await runLiveVerification({ claim, sourceUrl, forceRefresh });
+    const res = await runLiveVerification({ claim, sourceUrl, forceRefresh, lang: getLang() });
 
     submitBtn.disabled = false;
-    submitBtn.textContent = 'Auditar en vivo →';
+    submitBtn.textContent = t('verifierSubmitBtn');
 
     if (res.unavailable) {
       resultEl.innerHTML = `

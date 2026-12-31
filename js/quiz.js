@@ -3,16 +3,17 @@
  * Todos los jugadores reciben exactamente las mismas 6 rondas cada día UTC, con modo práctica extra.
  */
 
-import { DOSSIERS, STATUS_META } from '../data/dossiers.js?v=3.1';
-import { computeEvidenceScore } from './scoring.js?v=3.1';
-import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=3.1';
+import { DOSSIERS } from '../data/dossiers.js?v=3.7';
+import { computeEvidenceScore } from './scoring.js?v=3.7';
+import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=3.7';
 import {
   getDailyQuizRecord,
   saveDailyQuizRecord,
   getQuizStreak,
   recordQuizStreak
-} from './storage.js?v=3.1';
-import { fetchDailyQuizStats, submitDailyQuizAttempt } from './api.js?v=3.1';
+} from './storage.js?v=3.7';
+import { fetchDailyQuizStats, submitDailyQuizAttempt } from './api.js?v=3.7';
+import { t, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=3.7';
 
 const QUIZ_POOL_IDS = [
   'EXP-001', // MKUltra — real
@@ -98,28 +99,15 @@ function isRealBase(dossier) {
 
 function getRank(score, total) {
   const ratio = score / total;
-  if (ratio === 1) {
-    return {
-      title: 'Director de Archivo Nivel MJ-12',
-      desc: 'Pleno absoluto. Ningún hilo de 4chan te la cuela y conoces las desclasificaciones reales al dedillo.'
-    };
-  }
-  if (ratio >= 0.8) {
-    return {
-      title: 'Analista Desclasificado',
-      desc: 'Ojo clínico excelente para separar documentos FOIA reales del humo viral de internet.'
-    };
-  }
-  if (ratio >= 0.5) {
-    return {
-      title: 'Escéptico de Guardia',
-      desc: 'Aciertas más que fallas, pero algún expediente histórico real (o algún LARP bien montado) te sorprendió.'
-    };
-  }
-  return {
-    title: 'Turista de la Federación Galáctica',
-    desc: 'Cuidado con los hilos anónimos de madrugada: date una vuelta por el directorio para afinar el radar.'
+  const pick = (key) => {
+    const pair = t(key);
+    return Array.isArray(pair) ? { title: pair[0], desc: pair[1] } : { title: String(pair), desc: '' };
   };
+  if (ratio === 1) return pick('quizRank5');
+  if (ratio >= 0.8) return pick('quizRank4');
+  if (ratio >= 0.6) return pick('quizRank3');
+  if (ratio >= 0.4) return pick('quizRank2');
+  return pick('quizRank0');
 }
 
 function pickSixDossiers(mode = 'daily', dateIso = getTodayIsoUtc()) {
@@ -177,27 +165,27 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
       return;
     }
 
-    const current = rounds[index];
+    const current = localizeDossier(rounds[index]);
     const ev = computeEvidenceScore(current.criteria);
     const actualReal = isRealBase(current);
-    const status = STATUS_META[current.status];
+    const statusLabel = getStatusText(current.status, false);
     const lastAnswer = revealed ? answers[answers.length - 1] : null;
     const streak = computeStreak();
     const dailyStreak = getQuizStreak();
     const modeLabel =
       mode === 'daily'
-        ? `RETO DIARIO #${String(editionNum).padStart(3, '0')} (${todayIso})`
-        : 'MODO PRÁCTICA ALEATORIA';
+        ? t('quizDailyBadge', { num: String(editionNum).padStart(3, '0'), date: todayIso })
+        : t('quizPracticeBadge');
 
     container.innerHTML = `
       <div class="quiz-shell">
         <div class="quiz-header">
           <span>
-            ${modeLabel} · RONDA ${index + 1} DE ${rounds.length}
-            ${streak >= 2 ? ` · RACHA ×${streak}` : ''}
-            ${dailyStreak.count > 0 ? ` · 🔥 ${dailyStreak.count}d` : ''}
+            ${modeLabel} · ${t('quizRound', { i: index + 1, n: rounds.length })}
+            ${streak >= 2 ? ` · ×${streak}` : ''}
+            ${dailyStreak.count > 0 ? ` · ${t('quizStreak', { n: dailyStreak.count })}` : ''}
           </span>
-          <div class="quiz-progress" aria-label="Progreso del reto">
+          <div class="quiz-progress" aria-label="Progress">
             ${rounds
               .map((_, i) => {
                 const a = answers[i];
@@ -216,7 +204,7 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
 
         <article class="quiz-card">
           <div class="quiz-card__kicker">
-            EXPEDIENTE ${current.id} · ${current.category.toUpperCase()} · ORIGEN ${current.originYear}
+            ${current.id} · ${getCategoryLabel(current.category).toUpperCase()} · ${current.originYear}
           </div>
 
           <h3 class="quiz-card__prompt">${current.title}</h3>
@@ -227,10 +215,10 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
               ? `
             <div class="quiz-choices">
               <button type="button" class="quiz-choice quiz-choice--real" data-guess="real">
-                ✓ Tuvo base real
+                ${t('quizBtnReal')}
               </button>
               <button type="button" class="quiz-choice quiz-choice--humo" data-guess="humo">
-                ✕ Puro humo / LARP
+                ${t('quizBtnSmoke')}
               </button>
             </div>
           `
@@ -240,29 +228,21 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
                 <strong style="font-family: var(--font-mono); font-size: 0.96rem; color: ${
                   lastAnswer.correct ? 'var(--status-confirmada)' : 'var(--status-desmentida)'
                 };">
-                  ${lastAnswer.correct ? '¡ACERTASTE!' : 'TE LA COLARON'} · Evidencia documental: ${ev}%
+                  ${lastAnswer.correct ? t('quizHit') : t('quizMiss')} · ${t('evLabelShort')} ${ev}%
                 </strong>
-                <span class="stamp stamp--${current.status} stamp--slam">${status.label}</span>
+                <span class="stamp stamp--${current.status} stamp--slam">${statusLabel}</span>
               </div>
 
               <p style="margin: 0; font-size: 0.92rem; color: var(--ink-secondary);">
                 ${current.summary}
               </p>
 
-              <p style="margin: 0; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);">
-                Veredicto del reto: ${
-                  actualReal
-                    ? 'Existió documentación o programa real detrás del mito.'
-                    : 'Sin respaldo documental verificable (bulo, LARP o fechas vencidas).'
-                }
-              </p>
-
               <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
                 <button type="button" class="btn btn--primary" id="quiz-next-btn">
-                  ${index + 1 < rounds.length ? 'Siguiente expediente →' : 'Ver mi veredicto final →'}
+                  ${index + 1 < rounds.length ? t('quizNext') : t('quizFinish')}
                 </button>
                 <button type="button" class="btn btn--subtle" id="quiz-inspect-btn">
-                  Leer ficha completa (${current.id})
+                  ${t('spotlightOpen')} (${current.id})
                 </button>
               </div>
             </div>
@@ -319,9 +299,9 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
     const dailyStreak = getQuizStreak();
     const challengeTitle =
       mode === 'daily'
-        ? `Reto Diario #${String(editionNum).padStart(3, '0')}`
-        : 'Reto Práctica';
-    const shareText = `TinfoilRadar · ${challengeTitle} ¿Real o Humo?\n${emojiStrip} (${score}/${total})\nRango: ${rank.title}\n¿Cuántas conspiraciones sabes distinguir tú?`;
+        ? `#${String(editionNum).padStart(3, '0')}`
+        : t('quizDonePractice');
+    const shareText = `TinfoilRadar · ${t('navQuiz')} ${challengeTitle}\n${emojiStrip} (${score}/${total})\n${rank.title}`;
     const pageUrl = `${window.location.origin}/`;
     const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
     const waUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${pageUrl}`)}`;
@@ -331,19 +311,20 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
         ? `
           <div class="quiz-global-stats">
             <div class="quiz-global-stats__head">
-              <strong>Comparativa mundial hoy (${todayIso})</strong>
-              <span>${globalStats.totalPlayers} jugadores · Media: ${globalStats.avgScore}/${total} ${dailyStreak.count > 0 ? `· 🔥 Racha: ${dailyStreak.count} día(s)` : ''}</span>
+              <strong>${t('quizGlobalToday', { date: todayIso })}</strong>
+              <span>${t('quizPlayersAvg', { players: globalStats.totalPlayers, avg: globalStats.avgScore, total })} ${dailyStreak.count > 0 ? `· ${t('quizStreak', { n: dailyStreak.count })}` : ''}</span>
             </div>
             <div class="quiz-round-bars">
               ${rounds
-                .map((r, i) => {
+                .map((rawR, i) => {
+                  const r = localizeDossier(rawR);
                   const ans = answers[i];
                   const stat = globalStats.perRound?.[r.id];
                   const pct = stat ? stat.accuracyPct : null;
                   return `
                     <div class="quiz-round-row">
                       <span>${ans?.correct ? '🟩' : '🟥'} <strong>${r.id}</strong> ${r.title.slice(0, 34)}</span>
-                      <span class="dossier-code">${pct !== null ? `${pct}% acertó` : '—'}</span>
+                      <span class="dossier-code">${pct !== null ? t('quizPctCorrect', { pct }) : '—'}</span>
                     </div>
                   `;
                 })
@@ -357,7 +338,7 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
       <div class="quiz-shell">
         <article class="quiz-card">
           <div class="quiz-card__kicker">
-            ${mode === 'daily' ? `RETO DIARIO #${String(editionNum).padStart(3, '0')} COMPLETADO · MISMA TANDA PARA TODOS HOY` : 'PRÁCTICA COMPLETADA'}
+            ${mode === 'daily' ? t('quizDoneDaily', { num: String(editionNum).padStart(3, '0') }) : t('quizDonePractice')}
           </div>
           <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
             <div>
@@ -369,29 +350,29 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
             </div>
           </div>
 
-          <div class="quiz-result-grid" aria-label="Resumen visual de aciertos">${emojiStrip}</div>
+          <div class="quiz-result-grid" aria-label="Results">${emojiStrip}</div>
 
           ${statsBlock}
 
           <div class="share-canvas-wrap">
-            <canvas id="quiz-diploma-canvas" class="share-canvas-preview" aria-label="Diploma descargable del reto"></canvas>
+            <canvas id="quiz-diploma-canvas" class="share-canvas-preview" aria-label="Diploma"></canvas>
           </div>
 
           <div class="share-actions-row">
             <button type="button" class="btn btn--accent" id="quiz-copy-wordle">
-              Copiar resultado (${emojiStrip})
+              ${t('quizCopyWordle', { strip: emojiStrip })}
             </button>
             <button type="button" class="btn btn--primary" id="quiz-download-diploma">
-              Descargar diploma PNG
+              ${t('quizDownloadDiploma')}
             </button>
             <a class="btn" href="${xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-              Publicar en X ↗
+              ${t('shareX')}
             </a>
             <a class="btn" href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-              WhatsApp ↗
+              ${t('shareWa')}
             </a>
             <button type="button" class="btn btn--subtle" id="quiz-practice-btn">
-              Jugar tanda práctica aleatoria ↻
+              ${t('quizPlayPractice')}
             </button>
           </div>
         </article>

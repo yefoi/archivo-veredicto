@@ -4,9 +4,9 @@
  * interruptor Alto Hype, Radar 3 modos, Watchlist ★, leídos, URL bidireccional y densidad).
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.4';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.4';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.4';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.7';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.7';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.7';
 import {
   CRITERIA_META,
   computeEvidenceScore,
@@ -14,7 +14,7 @@ import {
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=3.4';
+} from './scoring.js?v=3.7';
 import {
   getVotes,
   setVote,
@@ -34,8 +34,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=3.4';
-import { renderMatrixChart } from './matrix.js?v=3.4';
+} from './storage.js?v=3.7';
+import { renderMatrixChart } from './matrix.js?v=3.7';
 import {
   drawShareCard,
   drawSourceCard,
@@ -44,8 +44,8 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=3.4';
-import { createQuizController } from './quiz.js?v=3.4';
+} from './shareCard.js?v=3.7';
+import { createQuizController } from './quiz.js?v=3.7';
 import {
   fetchBackendHealth,
   fetchRemoteVoteCounts,
@@ -57,13 +57,27 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=3.4';
+} from './api.js?v=3.7';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=3.5';
+} from './verifier.js?v=3.7';
+import {
+  SUPPORTED_LANGS,
+  getLang,
+  setLang,
+  loadLocaleData,
+  t,
+  getStatusText,
+  getCategoryLabel,
+  getCriteriaText,
+  getDateLocale,
+  localizeDossier,
+  localizeSource,
+  applyStaticTranslations
+} from './i18n.js?v=3.7';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -149,6 +163,7 @@ const els = {
     metodologia: document.getElementById('view-metodologia')
   },
   themeToggle: document.getElementById('theme-toggle'),
+  langSelect: document.getElementById('lang-select'),
   openProposeBtn: document.getElementById('open-propose-btn'),
   drawerBackdrop: document.getElementById('drawer-backdrop'),
   drawerContent: document.getElementById('drawer-content'),
@@ -235,10 +250,16 @@ function getAllDossiers() {
   for (const d of [...state.remoteApprovedDossiers, ...state.customDossiers, ...DOSSIERS]) {
     if (!seen.has(d.id)) {
       seen.add(d.id);
-      merged.push(applyEditorialOverride(d));
+      const overridden = applyEditorialOverride(d);
+      const localized = localizeDossier(overridden);
+      merged.push({ ...localized, _rawTitle: overridden.title });
     }
   }
   return merged;
+}
+
+function fmtDeadline(deadlineIso) {
+  return formatDeadlineInfo(deadlineIso, { locale: getDateLocale(), t });
 }
 
 function getDossierById(id) {
@@ -350,14 +371,18 @@ async function hydrateBackend() {
   if (els.backendStatusFoot) {
     const eng = health?.data?.engines;
     if (!eng) {
-      els.backendStatusFoot.textContent =
-        'Modo estático local · despliega en Vercel para activar /api/verify, Jev y Supabase.';
+      els.backendStatusFoot.textContent = t('backendPartial', { n: 0 });
     } else {
-      const active = ['Prensa', 'Wayback', 'Archive', 'Wikipedia', 'OpenAlex', 'Polymarket', 'Manifold'];
-      if (eng.googleFactCheck) active.push('FactCheck');
-      if (eng.jev) active.push('Jev');
-      if (eng.supabase) active.push('Supabase');
-      els.backendStatusFoot.textContent = `● Motores activos: ${active.join(' · ')}`;
+      const allActive = eng.supabase && eng.jev && eng.googleFactCheck;
+      if (allActive) {
+        els.backendStatusFoot.textContent = `● ${t('backendReady')}`;
+      } else {
+        const active = ['News', 'Wayback', 'Archive', 'Wikipedia', 'OpenAlex', 'Polymarket', 'Manifold'];
+        if (eng.googleFactCheck) active.push('FactCheck');
+        if (eng.jev) active.push('Jev');
+        if (eng.supabase) active.push('Supabase');
+        els.backendStatusFoot.textContent = `● ${t('backendPartial', { n: active.length })}: ${active.join(' · ')}`;
+      }
     }
   }
 
@@ -417,7 +442,7 @@ function applyDensityState() {
   }
   if (els.densityToggleBtn) {
     els.densityToggleBtn.setAttribute('aria-pressed', String(state.compactFeed));
-    els.densityToggleBtn.textContent = state.compactFeed ? 'Extendido' : 'Compacto';
+    els.densityToggleBtn.textContent = t('btnCompact');
   }
 }
 
@@ -440,9 +465,9 @@ function applyTheme(theme) {
 
   if (els.themeToggle) {
     const nextLabel =
-      valid === 'terminal' ? 'Modo Papel' : valid === 'light' ? 'Microfilm' : 'Terminal';
+      valid === 'terminal' ? t('btnThemePaper') : valid === 'light' ? t('btnThemeMicrofilm') : t('btnThemeTerminal');
     els.themeToggle.textContent = nextLabel;
-    els.themeToggle.setAttribute('aria-label', `Cambiar tema a ${nextLabel}`);
+    els.themeToggle.setAttribute('aria-label', nextLabel);
   }
 
   syncToolbarControls();
@@ -472,12 +497,12 @@ function renderWireTicker() {
       .map((d) => {
         const ev = computeEvidenceScore(d.criteria);
         const comm = getCommunityStats(d).percent;
-        const st = STATUS_META[d.status].shortLabel.toUpperCase();
+        const st = getStatusText(d.status, true).toUpperCase();
         return `
           <button type="button" class="wire-item" data-wire-id="${escapeHtml(d.id)}">
             <span class="wire-item__code">${escapeHtml(d.id)}</span>
             <span>${escapeHtml(d.title)}</span>
-            <span>[${st} · EV ${ev}% / HYPE ${comm}%]</span>
+            <span>[${st} · ${t('evLabelShort')} ${ev}% / ${t('hpLabelShort')} ${comm}%]</span>
             <span class="wire-item__sep">///</span>
           </button>
         `;
@@ -528,16 +553,16 @@ function renderSpotlight() {
   const userVote = state.votes[d.id] || null;
   const comm = getCommunityStats(d);
   const gap = computeGap(ev, comm.percent);
-  const status = STATUS_META[d.status];
+  const statusShort = getStatusText(d.status, true);
   const social = buildSocialShareLinks(d, userVote, comm);
 
   els.spotlightCard.innerHTML = `
     <div class="spotlight__top">
-      <span class="spotlight__kicker">EXPEDIENTE VIRAL EN SEGUIMIENTO · ${escapeHtml(d.id)}</span>
+      <span class="spotlight__kicker">${escapeHtml(t('spotlightKicker'))} · ${escapeHtml(d.id)}</span>
       <div style="display: flex; align-items: center; gap: 8px;">
-        <span class="stamp stamp--${escapeHtml(d.status)}">${escapeHtml(status.shortLabel)}</span>
-        <button type="button" class="btn btn--subtle btn--sm" id="spot-next-btn" title="Ver otra predicción activa">
-          Otro ↻
+        <span class="stamp stamp--${escapeHtml(d.status)}">${escapeHtml(statusShort)}</span>
+        <button type="button" class="btn btn--subtle btn--sm" id="spot-next-btn" title="${escapeHtml(t('spotlightNext'))}">
+          ↻
         </button>
       </div>
     </div>
@@ -550,11 +575,11 @@ function renderSpotlight() {
     ${
       d.deadline
         ? `
-      <div class="countdown" aria-label="Cuenta atrás hasta fecha de revisión">
-        <div class="countdown__unit"><span class="countdown__num" data-cd="days">--</span><span class="countdown__lbl">Días</span></div>
-        <div class="countdown__unit"><span class="countdown__num" data-cd="hours">--</span><span class="countdown__lbl">Horas</span></div>
-        <div class="countdown__unit"><span class="countdown__num" data-cd="mins">--</span><span class="countdown__lbl">Min</span></div>
-        <div class="countdown__unit"><span class="countdown__num" data-cd="secs">--</span><span class="countdown__lbl">Seg</span></div>
+      <div class="countdown" aria-label="Countdown">
+        <div class="countdown__unit"><span class="countdown__num" data-cd="days">--</span><span class="countdown__lbl">${escapeHtml(t('daysUnit'))}</span></div>
+        <div class="countdown__unit"><span class="countdown__num" data-cd="hours">--</span><span class="countdown__lbl">${escapeHtml(t('hoursUnit'))}</span></div>
+        <div class="countdown__unit"><span class="countdown__num" data-cd="mins">--</span><span class="countdown__lbl">${escapeHtml(t('minUnit'))}</span></div>
+        <div class="countdown__unit"><span class="countdown__num" data-cd="secs">--</span><span class="countdown__lbl">${escapeHtml(t('secUnit'))}</span></div>
       </div>
     `
         : ''
@@ -562,25 +587,25 @@ function renderSpotlight() {
 
     <div class="duel-strip">
       <div>
-        <div class="duel-side__label">Evidencia real</div>
+        <div class="duel-side__label">${escapeHtml(t('evLabelShort'))}</div>
         <div class="duel-side__val duel-side__val--ev">${ev}%</div>
       </div>
       <span class="duel-vs">${gap > 0 ? `+${gap} HYPE` : `${gap} PTS`}</span>
       <div style="text-align: right;">
-        <div class="duel-side__label">Comunidad (${comm.total})</div>
+        <div class="duel-side__label">${escapeHtml(t('hpLabelShort'))} (${comm.total})</div>
         <div class="duel-side__val duel-side__val--hype">${comm.percent}%</div>
       </div>
     </div>
 
     <div class="spotlight__actions">
       <button type="button" class="qv-btn ${userVote === 'yes' ? 'is-voted-yes' : ''}" data-spot-vote="yes" style="flex: 1;">
-        ✓ Ocurrirá (${comm.yes})
+        ✓ ${escapeHtml(t('voteRealShort'))} (${comm.yes})
       </button>
       <button type="button" class="qv-btn ${userVote === 'no' ? 'is-voted-no' : ''}" data-spot-vote="no" style="flex: 1;">
-        ✕ Humo (${comm.no})
+        ✕ ${escapeHtml(t('voteSmoke'))} (${comm.no})
       </button>
-      <button type="button" class="btn btn--primary btn--sm" id="spot-open-btn">Abrir ficha →</button>
-      <a class="btn btn--sm" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" title="Compartir en X">X ↗</a>
+      <button type="button" class="btn btn--primary btn--sm" id="spot-open-btn">${escapeHtml(t('spotlightOpen'))}</button>
+      <a class="btn btn--sm" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" title="X">X ↗</a>
     </div>
   `;
 
@@ -694,7 +719,7 @@ function renderTermRadar() {
     const ev = computeEvidenceScore(d.criteria);
     const comm = getCommunityStats(d);
     const gap = computeGap(ev, comm.percent);
-    const dl = formatDeadlineInfo(d.deadline);
+    const dl = fmtDeadline(d.deadline);
     return { d, ev, comm, gap, dl };
   });
 
@@ -709,18 +734,24 @@ function renderTermRadar() {
   }
 
   ranked = ranked.slice(0, 14);
+  const modeLabel =
+    state.radarMode === 'reloj'
+      ? t('radarTabClock')
+      : state.radarMode === 'real'
+      ? t('radarTabReal')
+      : t('radarTabHype');
 
   els.termRadar.innerHTML = `
-    <div class="term-radar__head">RADAR · ${state.radarMode.toUpperCase()}</div>
-    <div class="term-radar__tabs" role="group" aria-label="Modo del radar">
-      <button type="button" class="term-radar__tab" data-radar-mode="hype" aria-pressed="${state.radarMode === 'hype'}">Hype</button>
-      <button type="button" class="term-radar__tab" data-radar-mode="reloj" aria-pressed="${state.radarMode === 'reloj'}">Reloj</button>
-      <button type="button" class="term-radar__tab" data-radar-mode="real" aria-pressed="${state.radarMode === 'real'}">Real</button>
+    <div class="term-radar__head">${escapeHtml(t('radarTitle'))} · ${escapeHtml(modeLabel)}</div>
+    <div class="term-radar__tabs" role="group" aria-label="Radar mode">
+      <button type="button" class="term-radar__tab" data-radar-mode="hype" aria-pressed="${state.radarMode === 'hype'}">${escapeHtml(t('radarTabHype'))}</button>
+      <button type="button" class="term-radar__tab" data-radar-mode="reloj" aria-pressed="${state.radarMode === 'reloj'}">${escapeHtml(t('radarTabClock'))}</button>
+      <button type="button" class="term-radar__tab" data-radar-mode="real" aria-pressed="${state.radarMode === 'real'}">${escapeHtml(t('radarTabReal'))}</button>
     </div>
     <div class="term-radar__kpis">
-      <div class="term-radar__kpi"><strong>${all.length}</strong><span>EXP</span></div>
-      <div class="term-radar__kpi"><strong style="color:var(--status-confirmada);">${confirmed}</strong><span>REAL</span></div>
-      <div class="term-radar__kpi"><strong style="color:var(--status-en-curso);">${pending}</strong><span>LIVE</span></div>
+      <div class="term-radar__kpi"><strong>${all.length}</strong><span>${escapeHtml(t('radarExp'))}</span></div>
+      <div class="term-radar__kpi"><strong style="color:var(--status-confirmada);">${confirmed}</strong><span>${escapeHtml(t('radarReal'))}</span></div>
+      <div class="term-radar__kpi"><strong style="color:var(--status-en-curso);">${pending}</strong><span>${escapeHtml(t('radarLive'))}</span></div>
     </div>
     ${ranked
       .map(({ d, ev, gap, dl }) => {
@@ -762,11 +793,12 @@ function renderTermRadar() {
 }
 
 function populateCategoryFilter() {
-  const options = ['<option value="all">Todas las categorías</option>'];
+  const options = [`<option value="all">${escapeHtml(t('allCategories'))}</option>`];
   for (const cat of CATEGORIES) {
-    options.push(`<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`);
+    options.push(`<option value="${escapeHtml(cat)}">${escapeHtml(getCategoryLabel(cat))}</option>`);
   }
   els.categorySelect.innerHTML = options.join('');
+  els.categorySelect.value = state.category || 'all';
 }
 
 function renderStatusPills() {
@@ -777,8 +809,8 @@ function renderStatusPills() {
   }
 
   const items = [
-    { id: 'all', label: 'Todos' },
-    ...Object.values(STATUS_META).map((m) => ({ id: m.id, label: m.shortLabel }))
+    { id: 'all', label: t('filterAll') },
+    ...Object.values(STATUS_META).map((m) => ({ id: m.id, label: getStatusText(m.id, true) }))
   ];
 
   els.statusPills.innerHTML = items
@@ -819,7 +851,7 @@ function getFilteredDossiers() {
       if (computeGap(ev, comm) < 25) return false;
     }
     if (query) {
-      const hay = `${d.id} ${d.title} ${d.subtitle} ${d.summary} ${d.category} ${d.originPlace}`.toLowerCase();
+      const hay = `${d.id} ${d.title} ${d._rawTitle || ''} ${d.subtitle} ${d.summary} ${d.category} ${getCategoryLabel(d.category)} ${d.originPlace}`.toLowerCase();
       if (!hay.includes(query)) return false;
     }
     return true;
@@ -869,9 +901,10 @@ function renderDirectory() {
       )
     : 0;
 
+  const gapStr = avgGap > 0 ? `+${avgGap}` : String(avgGap);
   els.resultsCount.textContent = isTerminalTheme()
-    ? `DIR /EXPEDIENTES · ${list.length}/${total} · LEÍDOS ${visitedCount}/${total} · BRECHA MEDIA ${avgGap > 0 ? `+${avgGap}` : avgGap} PTS · [↑/↓ J/K / ?]`
-    : `Mostrando ${list.length} de ${total} expedientes`;
+    ? t('dirStatusLine', { shown: list.length, total, read: visitedCount, gap: gapStr })
+    : t('dirSimpleCount', { shown: list.length, total, gap: gapStr });
   els.resetFiltersBtn.hidden =
     state.status === 'all' &&
     state.category === 'all' &&
@@ -884,9 +917,9 @@ function renderDirectory() {
   if (list.length === 0) {
     els.dossierGrid.innerHTML = `
       <div class="empty-state" style="grid-column: 1 / -1; margin: 16px;">
-        <h3>Ningún expediente coincide con el filtro</h3>
-        <p>Prueba a desactivar «Alto Hype» o «Guardados», o limpia la búsqueda.</p>
-        <button type="button" class="btn btn--primary" id="empty-reset-btn">Ver todos los expedientes</button>
+        <h3>${escapeHtml(t('emptyTitle'))}</h3>
+        <p>${escapeHtml(t('emptyDesc'))}</p>
+        <button type="button" class="btn btn--primary" id="empty-reset-btn">${escapeHtml(t('emptyReset'))}</button>
       </div>
     `;
     const emptyBtn = document.getElementById('empty-reset-btn');
@@ -900,8 +933,8 @@ function renderDirectory() {
         const ev = computeEvidenceScore(d.criteria);
         const userVote = state.votes[d.id] || null;
         const comm = getCommunityStats(d);
-        const status = STATUS_META[d.status] || STATUS_META.abierto;
-        const deadline = formatDeadlineInfo(d.deadline);
+        const statusShort = getStatusText(d.status, true);
+        const deadline = fmtDeadline(d.deadline);
         const ascii = getAsciiArtForDossier(d.id);
         const isSel = d.id === state.selectedDossierId;
         const isStar = state.watchlist.includes(d.id);
@@ -913,11 +946,11 @@ function renderDirectory() {
             data-id="${escapeHtml(d.id)}"
             tabindex="0"
             role="button"
-            aria-label="Abrir expediente ${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
+            aria-label="${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
           >
             <div class="term-row__id">
               <div style="display:flex; align-items:center; gap:3px;">
-                <button type="button" class="term-star ${isStar ? 'is-starred' : ''}" data-star-id="${escapeHtml(d.id)}" title="Guardar en ★ Watchlist">${isStar ? '★' : '☆'}</button>
+                <button type="button" class="term-star ${isStar ? 'is-starred' : ''}" data-star-id="${escapeHtml(d.id)}" title="★ Watchlist">${isStar ? '★' : '☆'}</button>
                 <span class="term-row__code">${escapeHtml(d.id)}</span>
               </div>
               <span class="term-row__glyph">${escapeHtml(ascii.glyph)}</span>
@@ -938,14 +971,14 @@ function renderDirectory() {
 
             <div class="term-row__right">
               <div class="term-row__nums">
-                <span class="term-num-ev">EV ${ev}%</span>
-                <span class="term-num-hype">HP ${comm.percent}%</span>
+                <span class="term-num-ev">${escapeHtml(t('evLabelShort'))} ${ev}%</span>
+                <span class="term-num-hype">${escapeHtml(t('hpLabelShort'))} ${comm.percent}%</span>
               </div>
-              <div class="term-spark" title="Evidencia ${ev}% vs Comunidad ${comm.percent}%">
+              <div class="term-spark" title="${escapeHtml(t('evLabelShort'))} ${ev}% vs ${escapeHtml(t('hpLabelShort'))} ${comm.percent}%">
                 <div class="term-spark__track"><div class="term-spark__ev" style="width:${ev}%;"></div></div>
                 <div class="term-spark__track"><div class="term-spark__hp" style="width:${comm.percent}%;"></div></div>
               </div>
-              <span class="term-tag term-tag--${escapeHtml(d.status)}">${escapeHtml(status.shortLabel)}</span>
+              <span class="term-tag term-tag--${escapeHtml(d.status)}">${escapeHtml(statusShort)}</span>
             </div>
           </article>
         `;
@@ -958,11 +991,11 @@ function renderDirectory() {
         const userVote = state.votes[d.id] || null;
         const comm = getCommunityStats(d);
         const gap = computeGap(ev, comm.percent);
-        const status = STATUS_META[d.status] || STATUS_META.abierto;
-        const deadline = formatDeadlineInfo(d.deadline);
+        const statusShort = getStatusText(d.status, true);
+        const deadline = fmtDeadline(d.deadline);
         const ascii = getAsciiArtForDossier(d.id);
         const gapClass = gap >= 25 ? 'gap-tag gap-tag--high' : 'gap-tag';
-        const gapLabel = gap > 0 ? `+${gap} pts hype` : `${gap} pts brecha`;
+        const gapLabel = gap > 0 ? `+${gap} pts hype` : `${gap} pts`;
         const delay = Math.min(idx * 25, 240);
 
         return `
@@ -972,11 +1005,11 @@ function renderDirectory() {
             style="animation-delay: ${delay}ms;"
             tabindex="0"
             role="button"
-            aria-label="Abrir expediente ${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
+            aria-label="${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
           >
             <div class="dossier-card__top">
               <span class="dossier-code">${escapeHtml(d.id)} · ${escapeHtml(String(d.originYear))}</span>
-              <span class="stamp stamp--${escapeHtml(d.status)}">${escapeHtml(status.shortLabel)}</span>
+              <span class="stamp stamp--${escapeHtml(d.status)}">${escapeHtml(statusShort)}</span>
             </div>
 
             <div class="ascii-panel">
@@ -995,7 +1028,7 @@ function renderDirectory() {
             <div class="meters">
               <div>
                 <div class="meter__row">
-                  <span class="meter__label">Índice de evidencia</span>
+                  <span class="meter__label">${escapeHtml(t('evMeterTitle'))}</span>
                   <span class="meter__value" style="color: var(--meter-evidence);">${ev}%</span>
                 </div>
                 <div class="meter__track">
@@ -1004,7 +1037,7 @@ function renderDirectory() {
               </div>
               <div>
                 <div class="meter__row">
-                  <span class="meter__label">Termómetro comunidad (${comm.total})</span>
+                  <span class="meter__label">${escapeHtml(t('commMeterTitle', { n: comm.total }))}</span>
                   <span class="meter__value" style="color: var(--meter-community);">${comm.percent}%</span>
                 </div>
                 <div class="meter__track">
@@ -1015,16 +1048,16 @@ function renderDirectory() {
 
             <div class="quick-vote">
               <button type="button" class="qv-btn ${userVote === 'yes' ? 'is-voted-yes' : ''}" data-qv-id="${escapeHtml(d.id)}" data-qv-stance="yes">
-                ✓ ${d.status === 'en_curso' ? 'Ocurrirá' : 'Creo'} (${comm.yes})
+                ✓ ${escapeHtml(t('voteRealShort'))} (${comm.yes})
               </button>
               <button type="button" class="qv-btn ${userVote === 'no' ? 'is-voted-no' : ''}" data-qv-id="${escapeHtml(d.id)}" data-qv-stance="no">
-                ✕ Humo (${comm.no})
+                ✕ ${escapeHtml(t('voteSmoke'))} (${comm.no})
               </button>
-              <button type="button" class="qv-share" data-qs-id="${escapeHtml(d.id)}" title="Abrir tarjeta viral">Tarjeta ↗</button>
+              <button type="button" class="qv-share" data-qs-id="${escapeHtml(d.id)}" title="PNG">PNG ↗</button>
             </div>
 
             <div class="dossier-card__footer">
-              <span>${escapeHtml(d.category)}</span>
+              <span>${escapeHtml(getCategoryLabel(d.category))}</span>
               ${
                 deadline && d.status === 'en_curso'
                   ? `<span class="deadline-tag">${escapeHtml(deadline.shortLabel)}</span>`
@@ -1112,7 +1145,7 @@ function renderMatrixView() {
 
   els.gapsHighlights.innerHTML = `
     <div class="gap-highlight">
-      <div class="gap-highlight__kicker">Mayor brecha de hype (Comunidad &gt;&gt; Evidencia)</div>
+      <div class="gap-highlight__kicker">${escapeHtml(t('gapCardHype'))}</div>
       <ul class="gap-highlight__list">
         ${highestHype
           .map(
@@ -1127,14 +1160,14 @@ function renderMatrixView() {
       </ul>
     </div>
     <div class="gap-highlight">
-      <div class="gap-highlight__kicker">Mayor respaldo documental verificado</div>
+      <div class="gap-highlight__kicker">${escapeHtml(t('quadTrue'))}</div>
       <ul class="gap-highlight__list">
         ${mostProven
           .map(
             (x) => `
           <li class="gap-highlight__item" data-open-id="${escapeHtml(x.d.id)}">
             <span class="gap-highlight__name">${escapeHtml(x.d.title)}</span>
-            <span class="gap-highlight__delta" style="color: var(--status-confirmada);">${x.ev}% evidencia</span>
+            <span class="gap-highlight__delta" style="color: var(--status-confirmada);">${x.ev}% ${escapeHtml(t('evLabelShort'))}</span>
           </li>
         `
           )
@@ -1149,7 +1182,7 @@ function renderMatrixView() {
 }
 
 function renderSourcesView() {
-  const sorted = [...SOURCES].sort((a, b) => computeSourceAccuracy(b) - computeSourceAccuracy(a));
+  const sorted = [...SOURCES].map((s) => localizeSource(s)).sort((a, b) => computeSourceAccuracy(b) - computeSourceAccuracy(a));
 
   els.sourcesList.innerHTML = sorted
     .map((src) => {
@@ -1166,28 +1199,27 @@ function renderSourcesView() {
           <div>
             <div class="source-row__type">${escapeHtml(src.type)} · ${escapeHtml(src.origin)}</div>
             <h3 class="source-row__name">${escapeHtml(src.name)}</h3>
-            <p class="source-row__desc">${escapeHtml(src.description)}</p>
             <p class="source-row__note">«${escapeHtml(src.reliabilityNote)}»</p>
             <div style="margin-top: 10px;">
               <button type="button" class="btn btn--subtle btn--sm" data-export-source="${escapeHtml(src.id)}">
-                Descargar ficha PNG ↗
+                ${escapeHtml(t('srcExportBtn'))} ↗
               </button>
             </div>
           </div>
 
           <div class="source-stats">
             <div class="source-stats__rate">
-              <span class="meter__label">Tasa verificada de acierto</span>
+              <span class="meter__label">${escapeHtml(t('srcAccuracy'))}</span>
               <span class="source-stats__pct" style="color: ${rateColor};">${acc}%</span>
             </div>
             <div class="meter__track">
               <div class="meter__fill" style="width: ${acc}%; background: ${rateColor};"></div>
             </div>
             <div class="source-stats__breakdown">
-              <div class="source-stats__cell"><strong>${src.verifiedHits}</strong>Aciertos</div>
-              <div class="source-stats__cell"><strong>${src.partialHits}</strong>Parciales</div>
-              <div class="source-stats__cell"><strong>${src.misses}</strong>Fallos</div>
-              <div class="source-stats__cell"><strong>${src.pending}</strong>En curso</div>
+              <div class="source-stats__cell"><strong>${src.verifiedHits}</strong>${escapeHtml(t('srcHits'))}</div>
+              <div class="source-stats__cell"><strong>${src.partialHits}</strong>${escapeHtml(t('srcPartial'))}</div>
+              <div class="source-stats__cell"><strong>${src.misses}</strong>${escapeHtml(t('srcMisses'))}</div>
+              <div class="source-stats__cell"><strong>${src.pending}</strong>${escapeHtml(t('srcPending'))}</div>
             </div>
           </div>
         </article>
@@ -1197,12 +1229,13 @@ function renderSourcesView() {
 
   els.sourcesList.querySelectorAll('[data-export-source]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const src = getSourceById(btn.dataset.exportSource);
-      if (!src) return;
+      const rawSrc = getSourceById(btn.dataset.exportSource);
+      if (!rawSrc) return;
+      const src = localizeSource(rawSrc);
       const offscreen = document.createElement('canvas');
       drawSourceCard(offscreen, src);
       downloadShareCard(offscreen, `track-record-${src.id}-tinfoilradar`);
-      showToast(`Tarjeta PNG de «${src.name.slice(0, 28)}» descargada`);
+      showToast(`PNG: ${src.name.slice(0, 28)}`);
     });
   });
 }
@@ -1221,35 +1254,36 @@ function initMethodologyCalculator() {
     const score = computeEvidenceScore(values);
     els.calcTotal.textContent = `${score}%`;
 
-    let label = 'Desmentida / Sin base documental';
+    let statusKey = 'desmentida';
     let badgeClass = 'stamp--desmentida';
     if (score >= 85) {
-      label = 'Confirmada documentalmente';
+      statusKey = 'confirmada';
       badgeClass = 'stamp--confirmada';
     } else if (score >= 55) {
-      label = 'Parcialmente cierta / Base verificable';
+      statusKey = 'parcial';
       badgeClass = 'stamp--parcial';
     } else if (score >= 25) {
-      label = 'Expediente abierto / Indicios insuficientes';
+      statusKey = 'abierto';
       badgeClass = 'stamp--abierto';
     }
 
     els.calcVerdict.className = `stamp ${badgeClass}`;
-    els.calcVerdict.textContent = label;
+    els.calcVerdict.textContent = getStatusText(statusKey, false);
   }
 
-  els.calcSliders.innerHTML = CRITERIA_META.map(
-    (c) => `
+  els.calcSliders.innerHTML = CRITERIA_META.map((c) => {
+    const cText = getCriteriaText(c.key);
+    return `
       <label class="field-label">
         <div class="criteria-item__head">
-          <span>${escapeHtml(c.label)}</span>
+          <span>${escapeHtml(cText.label)}</span>
           <span class="criteria-item__pts" id="calc-val-${c.key}">${values[c.key]} / ${c.max}</span>
         </div>
         <input type="range" min="0" max="${c.max}" value="${values[c.key]}" data-criteria="${c.key}" />
-        <span style="font-weight: 400; font-size: 0.78rem; color: var(--ink-muted);">${escapeHtml(c.help)}</span>
+        <span style="font-weight: 400; font-size: 0.78rem; color: var(--ink-muted);">${escapeHtml(cText.help)}</span>
       </label>
-    `
-  ).join('');
+    `;
+  }).join('');
 
   els.calcSliders.querySelectorAll('input[type="range"]').forEach((input) => {
     input.addEventListener('input', () => {
@@ -1438,10 +1472,11 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
   const ev = computeEvidenceScore(dossier.criteria);
   const userVote = state.votes[dossier.id] || null;
   const comm = getCommunityStats(dossier);
-  const status = STATUS_META[dossier.status] || STATUS_META.abierto;
-  const sourceObj = getSourceById(dossier.originSourceId);
-  const deadline = formatDeadlineInfo(dossier.deadline);
-  const quadrant = getQuadrantLabel(ev, comm.percent);
+  const statusLabel = getStatusText(dossier.status, false);
+  const rawSourceObj = getSourceById(dossier.originSourceId);
+  const sourceObj = rawSourceObj ? localizeSource(rawSourceObj) : null;
+  const deadline = fmtDeadline(dossier.deadline);
+  const quadrant = getQuadrantLabel(ev, comm.percent, t);
   const ascii = getAsciiArtForDossier(dossier.id);
   const isStar = state.watchlist.includes(dossier.id);
   const related = getRelatedDossiers(dossier);
@@ -1456,18 +1491,18 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
   container.innerHTML = `
     <div class="drawer__header">
       <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn btn--subtle btn--sm" data-act="prev-dossier" title="Expediente anterior (↑/K)">←</button>
-        <button type="button" class="btn btn--subtle btn--sm" data-act="next-dossier" title="Siguiente expediente (↓/J)">→</button>
+        <button type="button" class="btn btn--subtle btn--sm" data-act="prev-dossier" title="↑/K">←</button>
+        <button type="button" class="btn btn--subtle btn--sm" data-act="next-dossier" title="↓/J">→</button>
         <span class="dossier-code">${escapeHtml(dossier.id)}</span>
-        <span class="stamp stamp--${escapeHtml(dossier.status)} stamp--slam">${escapeHtml(status.label)}</span>
+        <span class="stamp stamp--${escapeHtml(dossier.status)} stamp--slam">${escapeHtml(statusLabel)}</span>
       </div>
       <div style="display: flex; gap: 6px; align-items:center;">
-        <button type="button" class="btn btn--subtle btn--sm" data-act="toggle-star" title="Guardar en Watchlist (S)">${isStar ? '★ Guardado' : '☆ Seguir'}</button>
-        <button type="button" class="btn btn--subtle btn--sm" data-act="copy-link">URL</button>
+        <button type="button" class="btn btn--subtle btn--sm" data-act="toggle-star" title="Watchlist (S)">${escapeHtml(isStar ? t('followingBtn') : t('followBtn'))}</button>
+        <button type="button" class="btn btn--subtle btn--sm" data-act="copy-link">${escapeHtml(t('copyUrlBtn'))}</button>
         ${
           isInline
-            ? `<button type="button" class="btn btn--subtle btn--sm" data-act="open-modal" title="Abrir a pantalla completa">↗</button>`
-            : `<button type="button" class="btn btn--sm" data-act="close" aria-label="Cerrar expediente">✕</button>`
+            ? `<button type="button" class="btn btn--subtle btn--sm" data-act="open-modal" title="${escapeHtml(t('openModalBtn'))}">↗</button>`
+            : `<button type="button" class="btn btn--sm" data-act="close" aria-label="Close">✕</button>`
         }
       </div>
     </div>
@@ -1478,8 +1513,8 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         <div class="ascii-panel__bar">
           <span>SIGIL // ${escapeHtml(ascii.code)}</span>
           <div class="ascii-actions">
-            <button type="button" class="ascii-mini-btn" data-act="copy-ascii" title="Copiar ASCII + veredicto (tecla C)">[COPY ASCII]</button>
-            <button type="button" class="ascii-mini-btn" data-act="png-ascii" title="Descargar póster PNG 1200x630 con este ASCII">[PNG ASCII]</button>
+            <button type="button" class="ascii-mini-btn" data-act="copy-ascii" title="(C)">${escapeHtml(t('copyAsciiBtn'))}</button>
+            <button type="button" class="ascii-mini-btn" data-act="png-ascii" title="PNG 1200x630">${escapeHtml(t('pngAsciiBtn'))}</button>
           </div>
         </div>
         <pre class="ascii-sigil" data-slot="ascii-pre">${escapeHtml(ascii.art)}</pre>
@@ -1489,14 +1524,14 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         <h2 class="drawer__title">${escapeHtml(dossier.title)}</h2>
         <p class="drawer__subtitle">${escapeHtml(dossier.subtitle)}</p>
         <div class="drawer__meta-line">
-          <span>Categoría: ${escapeHtml(dossier.category)}</span>
-          <span>Origen: ${escapeHtml(String(dossier.originYear))} (${escapeHtml(dossier.originPlace)})</span>
-          <span>Cuadrante: ${escapeHtml(quadrant)}</span>
+          <span>${escapeHtml(t('categoryLabel'))}: ${escapeHtml(getCategoryLabel(dossier.category))}</span>
+          <span>${escapeHtml(t('originLabel'))}: ${escapeHtml(String(dossier.originYear))} (${escapeHtml(dossier.originPlace)})</span>
+          <span>${escapeHtml(t('quadrantLabel'))}: ${escapeHtml(quadrant)}</span>
           ${deadline ? `<span class="deadline-tag">${escapeHtml(deadline.label)}</span>` : ''}
         </div>
         ${
           dossier.editorialNote
-            ? `<div class="verify-alert verify-alert--ok" style="margin-top:10px;"><strong>Actualización editorial:</strong> ${escapeHtml(dossier.editorialNote)}</div>`
+            ? `<div class="verify-alert verify-alert--ok" style="margin-top:10px;"><strong>Update:</strong> ${escapeHtml(dossier.editorialNote)}</div>`
             : ''
         }
       </div>
@@ -1504,11 +1539,11 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
       ${
         dossier.deadline && dossier.status === 'en_curso'
           ? `
-        <div class="countdown" aria-label="Cuenta atrás hasta fecha de revisión">
-          <div class="countdown__unit"><span class="countdown__num" data-cd="days">--</span><span class="countdown__lbl">Días</span></div>
-          <div class="countdown__unit"><span class="countdown__num" data-cd="hours">--</span><span class="countdown__lbl">Horas</span></div>
-          <div class="countdown__unit"><span class="countdown__num" data-cd="mins">--</span><span class="countdown__lbl">Min</span></div>
-          <div class="countdown__unit"><span class="countdown__num" data-cd="secs">--</span><span class="countdown__lbl">Seg</span></div>
+        <div class="countdown" aria-label="Countdown">
+          <div class="countdown__unit"><span class="countdown__num" data-cd="days">--</span><span class="countdown__lbl">${escapeHtml(t('daysUnit'))}</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-cd="hours">--</span><span class="countdown__lbl">${escapeHtml(t('hoursUnit'))}</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-cd="mins">--</span><span class="countdown__lbl">${escapeHtml(t('minUnit'))}</span></div>
+          <div class="countdown__unit"><span class="countdown__num" data-cd="secs">--</span><span class="countdown__lbl">${escapeHtml(t('secUnit'))}</span></div>
         </div>
       `
           : ''
@@ -1517,28 +1552,25 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
       <!-- Dual Verdict Panel -->
       <div class="verdict-panel">
         <div class="score-box">
-          <div class="score-box__label">Índice de evidencia documental</div>
+          <div class="score-box__label">${escapeHtml(t('evMeterTitle'))}</div>
           <div class="score-box__num score-box__num--ev">${ev}%</div>
           <div class="meter__track">
             <div class="meter__fill meter__fill--evidence" style="width: ${ev}%"></div>
           </div>
-          <p style="font-size: 0.76rem; color: var(--ink-muted); margin: 8px 0 0;">
-            ${escapeHtml(status.description)}
-          </p>
         </div>
 
         <div class="score-box">
-          <div class="score-box__label">Termómetro comunitario (${comm.total} votos)</div>
+          <div class="score-box__label">${escapeHtml(t('commMeterTitle', { n: comm.total }))}</div>
           <div class="score-box__num score-box__num--comm">${comm.percent}%</div>
           <div class="meter__track">
             <div class="meter__fill meter__fill--community" style="width: ${comm.percent}%"></div>
           </div>
           <div class="vote-actions">
             <button type="button" class="vote-btn ${userVote === 'yes' ? 'is-active-yes' : ''}" data-vote="yes">
-              ${dossier.status === 'en_curso' ? 'Ocurrirá' : 'Es real'} (${comm.yes})
+              ${escapeHtml(dossier.status === 'en_curso' ? t('voteRealShort') : t('voteRealConfirmed'))} (${comm.yes})
             </button>
             <button type="button" class="vote-btn ${userVote === 'no' ? 'is-active-no' : ''}" data-vote="no">
-              ${dossier.status === 'en_curso' ? 'Humo' : 'Es humo'} (${comm.no})
+              ${escapeHtml(t('voteSmoke'))} (${comm.no})
             </button>
           </div>
         </div>
@@ -1546,31 +1578,30 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
       <!-- Summary -->
       <div class="detail-block">
-        <h3 class="detail-block__title">Resumen del expediente</h3>
+        <h3 class="detail-block__title">${escapeHtml(dossier.id)} · ${escapeHtml(getCategoryLabel(dossier.category))}</h3>
         <p style="margin: 0; font-size: 0.88rem;">${escapeHtml(dossier.summary)}</p>
       </div>
 
       <!-- Live Audit Trigger -->
       <div class="detail-block">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-          <h3 class="detail-block__title" style="margin:0;">Auditoría en vivo (Fact Check · Wayback · Polymarket · Jev)</h3>
-          <button type="button" class="btn btn--sm" data-act="live-audit">Auditar fuentes ahora ↻</button>
+          <h3 class="detail-block__title" style="margin:0;">${escapeHtml(t('verifierTitle'))}</h3>
+          <button type="button" class="btn btn--sm" data-act="live-audit">${escapeHtml(t('verifierSubmitBtn'))}</button>
         </div>
         <div data-slot="live-audit-out"></div>
       </div>
 
       <!-- What was true vs false -->
       <div class="detail-block">
-        <h3 class="detail-block__title">Qué tiene base real frente a qué es mito</h3>
         <div class="split-compare">
           <div class="compare-col compare-col--true">
-            <h4>Base documentada / Cierto</h4>
+            <h4>${escapeHtml(t('whatTrueTitle'))}</h4>
             <ul>
               ${dossier.whatWasTrue.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
             </ul>
           </div>
           <div class="compare-col compare-col--false">
-            <h4>Exageración / Sin pruebas / Falso</h4>
+            <h4>${escapeHtml(t('whatFalseTitle'))}</h4>
             <ul>
               ${dossier.whatWasFalse.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
             </ul>
@@ -1580,15 +1611,16 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
       <!-- Auditable 5-criteria Breakdown -->
       <div class="detail-block">
-        <h3 class="detail-block__title">Desglose auditable del Índice de Evidencia (${ev} / 100)</h3>
+        <h3 class="detail-block__title">${escapeHtml(t('criteriaBreakdown', { score: ev }))}</h3>
         <div class="criteria-list">
           ${CRITERIA_META.map((c) => {
             const pts = dossier.criteria[c.key] ?? 0;
             const pct = Math.round((pts / c.max) * 100);
+            const cText = getCriteriaText(c.key);
             return `
               <div>
                 <div class="criteria-item__head">
-                  <span>${escapeHtml(c.label)}</span>
+                  <span>${escapeHtml(cText.label)}</span>
                   <span class="criteria-item__pts">${pts} / ${c.max}</span>
                 </div>
                 <div class="meter__track">
@@ -1605,9 +1637,9 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         sourceObj
           ? `
         <div class="detail-block">
-          <h3 class="detail-block__title">Historial de la fuente principal</h3>
+          <h3 class="detail-block__title">${escapeHtml(t('navSources'))} · ${escapeHtml(t('srcAccuracy'))}</h3>
           <div class="book-item">
-            <strong>${escapeHtml(sourceObj.name)} — Tasa verificada de acierto: ${computeSourceAccuracy(sourceObj)}%</strong>
+            <strong>${escapeHtml(sourceObj.name)} — ${computeSourceAccuracy(sourceObj)}%</strong>
             <span>${escapeHtml(sourceObj.reliabilityNote)}</span>
           </div>
         </div>
@@ -1617,7 +1649,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
       <!-- Timeline -->
       <div class="detail-block">
-        <h3 class="detail-block__title">Línea temporal</h3>
+        <h3 class="detail-block__title">${escapeHtml(t('timelineTitle'))}</h3>
         <ol class="timeline">
           ${dossier.timeline
             .map(
@@ -1634,26 +1666,26 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
       <!-- Viral Share Kit -->
       <div class="detail-block" data-share-section="1">
-        <h3 class="detail-block__title">Kit viral para compartir (X, Reddit, TikTok &amp; Stories)</h3>
+        <h3 class="detail-block__title">${escapeHtml(t('shareKitTitle'))}</h3>
         <div class="share-format-tabs">
-          <button type="button" class="status-pill" data-share-fmt="landscape" aria-pressed="${state.shareFormat === 'landscape'}">Horizontal 16:9</button>
-          <button type="button" class="status-pill" data-share-fmt="story" aria-pressed="${state.shareFormat === 'story'}">Vertical 9:16</button>
+          <button type="button" class="status-pill" data-share-fmt="landscape" aria-pressed="${state.shareFormat === 'landscape'}">${escapeHtml(t('shareLandscape'))}</button>
+          <button type="button" class="status-pill" data-share-fmt="story" aria-pressed="${state.shareFormat === 'story'}">${escapeHtml(t('shareStory'))}</button>
         </div>
         <div class="share-canvas-wrap">
-          <canvas data-slot="share-canvas" class="share-canvas-preview" aria-label="Vista previa de tarjeta viral"></canvas>
+          <canvas data-slot="share-canvas" class="share-canvas-preview" aria-label="Share card preview"></canvas>
         </div>
         <div class="share-actions-row">
-          <button type="button" class="btn btn--accent" data-act="download-card">Descargar PNG</button>
-          <button type="button" class="btn" data-act="png-ascii-2">Póster ASCII PNG</button>
-          <a class="btn" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">X ↗</a>
-          <a class="btn" href="${social.waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">WhatsApp ↗</a>
-          <button type="button" class="btn btn--subtle" data-act="copy-summary">Copiar texto</button>
+          <button type="button" class="btn btn--accent" data-act="download-card">${escapeHtml(t('downloadPng'))}</button>
+          <button type="button" class="btn" data-act="png-ascii-2">${escapeHtml(t('pngAsciiBtn'))}</button>
+          <a class="btn" href="${social.xUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">${escapeHtml(t('shareX'))}</a>
+          <a class="btn" href="${social.waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">${escapeHtml(t('shareWa'))}</a>
+          <button type="button" class="btn btn--subtle" data-act="copy-summary">${escapeHtml(t('vCopySummary'))}</button>
         </div>
       </div>
 
       <!-- Primary Sources & Books -->
       <div class="detail-block">
-        <h3 class="detail-block__title">Fuentes y lecturas de referencia</h3>
+        <h3 class="detail-block__title">${escapeHtml(t('sourcesRefsTitle'))}</h3>
         <ul class="ref-list">
           ${dossier.sources
             .map((s) => {
@@ -1672,7 +1704,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
               .map(
                 (b) => `
               <div class="book-item">
-                <strong>Lectura recomendada: ${escapeHtml(b.title)}</strong> — ${escapeHtml(b.author)}
+                <strong>${escapeHtml(t('booksTitle'))}: ${escapeHtml(b.title)}</strong> — ${escapeHtml(b.author)}
                 <span>${escapeHtml(b.note)}</span>
               </div>
             `
@@ -1684,9 +1716,9 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         }
       </div>
 
-      <!-- Related Dossiers ("Conexiones del archivo") -->
+      <!-- Related Dossiers -->
       <div class="detail-block">
-        <h3 class="detail-block__title">Conexiones del archivo (expedientes relacionados)</h3>
+        <h3 class="detail-block__title">${escapeHtml(t('relatedTitle'))}</h3>
         <div class="related-grid">
           ${related
             .map((r) => {
@@ -1696,7 +1728,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
                 <button type="button" class="related-chip" data-rel-id="${escapeHtml(r.id)}">
                   <span class="related-chip__top">
                     <span>${escapeHtml(r.id)} ${escapeHtml(rAscii.glyph)}</span>
-                    <span>EV ${rEv}%</span>
+                    <span>${escapeHtml(t('evLabelShort'))} ${rEv}%</span>
                   </span>
                   <span class="related-chip__title">${escapeHtml(r.title)}</span>
                 </button>
@@ -1708,15 +1740,12 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
       <!-- Structured Community Notes + Helpfulness Voting -->
       <div class="detail-block">
-        <h3 class="detail-block__title">Notas de la Comunidad con fuente (${allNotes.length})</h3>
-        <p style="font-size: 0.78rem; color: var(--ink-muted); margin: 0 0 12px;">
-          Cada nota exige URL verificable, pasa el guardrail de <strong>TypeSafe Jev</strong> y la comunidad vota si aporta contexto útil.
-        </p>
+        <h3 class="detail-block__title">${escapeHtml(t('notesTitle', { n: allNotes.length }))}</h3>
 
         <div class="notes-list">
           ${
             allNotes.length === 0
-              ? '<div class="note-card"><p style="color: var(--ink-muted); margin: 0;">Todavía no hay notas comunitarias en este expediente.</p></div>'
+              ? `<div class="note-card"><p style="color: var(--ink-muted); margin: 0;">${escapeHtml(t('notesEmpty'))}</p></div>`
               : allNotes
                   .map((n, idx) => {
                     const href = safeUrl(n.sourceUrl);
@@ -1728,7 +1757,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
                   <div class="note-card ${isFeatured ? 'note-card--featured' : ''}">
                     <div class="note-card__meta">
                       <span>
-                        ${isFeatured ? '<span class="note-featured-tag">★ NOTA DESTACADA</span> ' : ''}
+                        ${isFeatured ? `<span class="note-featured-tag">${escapeHtml(t('noteFeatured'))}</span> ` : ''}
                         ${escapeHtml(n.author)} · ${escapeHtml(String(n.stance || 'contexto').toUpperCase())}
                       </span>
                       <span>${escapeHtml(n.date)}</span>
@@ -1737,15 +1766,14 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
                     <div class="note-card__foot">
                       ${
                         href
-                          ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.76rem;">Fuente citada ↗</a>`
+                          ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.76rem;">URL ↗</a>`
                           : '<span></span>'
                       }
                       ${
                         canRemoteVote
                           ? `<div class="note-helpful-bar">
-                               <span>¿Útil?</span>
-                               <button type="button" class="note-vote-btn ${myVote === true ? 'is-yes' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="true">Útil (${n.helpfulYes || 0})</button>
-                               <button type="button" class="note-vote-btn ${myVote === false ? 'is-no' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="false">No útil (${n.helpfulNo || 0})</button>
+                               <button type="button" class="note-vote-btn ${myVote === true ? 'is-yes' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="true">${escapeHtml(t('noteHelpful'))} (${n.helpfulYes || 0})</button>
+                               <button type="button" class="note-vote-btn ${myVote === false ? 'is-no' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="false">${escapeHtml(t('noteNotHelpful'))} (${n.helpfulNo || 0})</button>
                              </div>`
                           : ''
                       }
@@ -1761,27 +1789,25 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           <div class="form-row-2">
             <label class="field-label">
               Alias
-              <input class="field-input" name="author" required maxlength="32" placeholder="Ej. Lector_99" />
+              <input class="field-input" name="author" required maxlength="32" placeholder="${escapeHtml(t('noteAuthorPh'))}" />
             </label>
             <label class="field-label">
-              Tipo de nota
+              Type
               <select class="field-select" name="stance">
-                <option value="contexto">Contexto histórico</option>
-                <option value="evidencia">Nueva evidencia</option>
-                <option value="refutacion">Desmentido / corrección</option>
+                <option value="contexto">Context</option>
+                <option value="evidencia">Evidence</option>
+                <option value="refutacion">Debunk / Correction</option>
               </select>
             </label>
           </div>
           <label class="field-label">
-            Aportación contrastable
-            <textarea class="field-textarea" name="text" required minlength="10" maxlength="360" placeholder="Resume qué aporta esta fuente sin acusaciones difamatorias..."></textarea>
+            <textarea class="field-textarea" name="text" required minlength="10" maxlength="360" placeholder="${escapeHtml(t('noteTextPh'))}"></textarea>
           </label>
           <label class="field-label">
-            Enlace a fuente verificable (https://...)
-            <input class="field-input" name="sourceUrl" type="url" required placeholder="https://es.wikipedia.org/..." />
+            <input class="field-input" name="sourceUrl" type="url" required placeholder="${escapeHtml(t('noteUrlPh'))}" />
           </label>
           <div>
-            <button type="submit" class="btn">Enviar nota (con guardrail Jev)</button>
+            <button type="submit" class="btn">${escapeHtml(t('noteSubmit'))}</button>
           </div>
         </form>
       </div>
@@ -1850,7 +1876,8 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           claim: dossier.title,
           sourceUrl: firstUrl,
           dossierId: dossier.id,
-          forceRefresh
+          forceRefresh,
+          lang: getLang()
         });
         auditBtn.disabled = false;
         auditBtn.textContent = 'Auditar fuentes ahora ↻';
@@ -2291,6 +2318,12 @@ function bindEvents() {
 
   els.resetFiltersBtn.addEventListener('click', resetFilters);
 
+  if (els.langSelect) {
+    els.langSelect.addEventListener('change', async (e) => {
+      await handleLanguageChange(e.target.value, true);
+    });
+  }
+
   els.themeToggle.addEventListener('click', () => {
     const idx = THEME_CYCLE.indexOf(state.theme);
     const next = THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
@@ -2395,7 +2428,64 @@ function bindEvents() {
   });
 }
 
-function init() {
+function syncMatrixLegendLabels() {
+  document.querySelectorAll('[data-status-legend]').forEach((el) => {
+    const key = el.getAttribute('data-status-legend');
+    el.textContent = getStatusText(key, true);
+  });
+}
+
+async function handleLanguageChange(nextLang, announce = false) {
+  const activeCode = await setLang(nextLang);
+  if (els.langSelect) els.langSelect.value = activeCode;
+  applyStaticTranslations();
+  syncMatrixLegendLabels();
+
+  // Actualizar etiqueta del botón de tema
+  if (els.themeToggle) {
+    const nextLabel =
+      state.theme === 'terminal'
+        ? t('btnThemePaper')
+        : state.theme === 'light'
+        ? t('btnThemeMicrofilm')
+        : t('btnThemeTerminal');
+    els.themeToggle.textContent = nextLabel;
+  }
+
+  populateCategoryFilter();
+  renderWireTicker();
+  renderSpotlight();
+  renderStatusPills();
+  renderDirectory();
+  renderTermRadar();
+  renderSourcesView();
+  initMethodologyCalculator();
+  if (state.backendHealth) renderEngineBadges(els.engineStatusStrip, state.backendHealth);
+  if (state.view === 'matriz') renderMatrixView();
+  if (quizController) quizController.render();
+
+  if (isTerminalSplitDesktop()) {
+    const sel = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
+    if (sel) renderTerminalInspector(sel, { skipScrollTop: true });
+  }
+  if (state.activeDossierId) {
+    const active = getDossierById(state.activeDossierId);
+    if (active) renderDossierDetailInto(els.drawerContent, active, { isInline: false });
+  }
+
+  if (announce) {
+    const langObj = SUPPORTED_LANGS.find((l) => l.code === activeCode);
+    showToast(t('toastLangChanged', { name: langObj ? langObj.name : activeCode.toUpperCase() }));
+  }
+}
+
+async function init() {
+  const initialLang = getLang();
+  await loadLocaleData(initialLang);
+  if (els.langSelect) els.langSelect.value = initialLang;
+  applyStaticTranslations();
+  syncMatrixLegendLabels();
+
   populateCategoryFilter();
   hydrateFiltersFromUrl();
   initTheme();
