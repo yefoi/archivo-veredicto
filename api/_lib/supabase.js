@@ -28,50 +28,81 @@ function getHeaders(extra = {}) {
     'Content-Type': 'application/json',
     ...extra
   };
-  // Las nuevas claves opacas (sb_secret_...) deben enviarse solo en `apikey`,
-  // mientras que los JWT legacy `service_role` requieren también Authorization Bearer.
   if (key && !key.startsWith('sb_secret_') && !key.startsWith('sb_publishable_')) {
     headers.Authorization = `Bearer ${key}`;
   }
   return headers;
 }
 
-export async function supabaseSelect(table, queryString = '') {
+export async function supabaseSelect(table, queryString = '', { timeoutMs = 6000 } = {}) {
   const url = `${getBaseUrl()}/rest/v1/${table}${queryString ? `?${queryString}` : ''}`;
-  const res = await fetchJsonWithTimeout(url, {
-    method: 'GET',
-    headers: getHeaders()
-  });
+  const res = await fetchJsonWithTimeout(
+    url,
+    {
+      method: 'GET',
+      headers: getHeaders()
+    },
+    timeoutMs
+  );
   if (!res.ok) {
     throw new Error(`Supabase SELECT ${table} failed (${res.status})`);
   }
   return res.data || [];
 }
 
-export async function supabaseInsert(table, row, { upsert = false, onConflict = '' } = {}) {
+export async function supabaseInsert(
+  table,
+  row,
+  { upsert = false, onConflict = '', timeoutMs = 6000 } = {}
+) {
   const qs = upsert && onConflict ? `?on_conflict=${encodeURIComponent(onConflict)}` : '';
   const url = `${getBaseUrl()}/rest/v1/${table}${qs}`;
   const prefer = upsert
     ? 'resolution=merge-duplicates,return=representation'
     : 'return=representation';
 
-  const res = await fetchJsonWithTimeout(url, {
-    method: 'POST',
-    headers: getHeaders({ Prefer: prefer }),
-    body: JSON.stringify(row)
-  });
+  const res = await fetchJsonWithTimeout(
+    url,
+    {
+      method: 'POST',
+      headers: getHeaders({ Prefer: prefer }),
+      body: JSON.stringify(row)
+    },
+    timeoutMs
+  );
   if (!res.ok) {
     throw new Error(`Supabase INSERT ${table} failed (${res.status})`);
   }
   return res.data;
 }
 
-export async function supabaseDelete(table, queryString) {
+export async function supabasePatch(table, queryString, patchObj, { timeoutMs = 6000 } = {}) {
   const url = `${getBaseUrl()}/rest/v1/${table}?${queryString}`;
-  const res = await fetchJsonWithTimeout(url, {
-    method: 'DELETE',
-    headers: getHeaders({ Prefer: 'return=minimal' })
-  });
+  const res = await fetchJsonWithTimeout(
+    url,
+    {
+      method: 'PATCH',
+      headers: getHeaders({ Prefer: 'return=representation' }),
+      body: JSON.stringify(patchObj)
+    },
+    timeoutMs
+  );
+  if (!res.ok) {
+    throw new Error(`Supabase PATCH ${table} failed (${res.status})`);
+  }
+  return res.data;
+}
+
+export async function supabaseDelete(table, queryString, { timeoutMs = 6000 } = {}) {
+  const url = `${getBaseUrl()}/rest/v1/${table}?${queryString}`;
+  const res = await fetchJsonWithTimeout(
+    url,
+    {
+      method: 'DELETE',
+      headers: getHeaders({ Prefer: 'return=minimal' })
+    },
+    timeoutMs
+  );
   if (!res.ok) {
     throw new Error(`Supabase DELETE ${table} failed (${res.status})`);
   }

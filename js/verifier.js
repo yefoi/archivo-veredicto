@@ -1,10 +1,13 @@
 /**
  * Archivo Veredicto — Interfaz del Verificador en Vivo (Fuentes + TypeSafe Jev)
+ * Incluye caché 12h, feed de últimas auditorías, congelación activa en Wayback,
+ * detección automática de fecha límite y descarga de tarjetas virales PNG.
  */
 
 import { STATUS_META } from '../data/dossiers.js';
 import { CRITERIA_META } from './scoring.js';
-import { runLiveVerification } from './api.js';
+import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js';
+import { drawVerifierCard, downloadShareCard } from './shareCard.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -53,7 +56,7 @@ export function renderEngineBadges(container, health) {
     .join('');
 }
 
-export function renderVerificationReportMarkup(payload, { showCreateButton = false } = {}) {
+export function renderVerificationReportMarkup(payload, { showCreateButton = false, showShareKit = false } = {}) {
   const ev = payload.evaluation;
   const src = payload.evidence;
   const status = STATUS_META[ev.classification.suggestedStatus] || STATUS_META.abierto;
@@ -74,12 +77,21 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
           <span class="dossier-code">
             MOTOR: ${escapeHtml(ev.engine === 'typesafe_jev' ? `TYPESAFE JEV (${ev.model})` : 'HEURÍSTICA LOCAL (SIN CLAVE JEV)')}
             · ${escapeHtml(String(payload.elapsedMs || 0))} ms
+            ${payload.cached ? ' · ⚡ CACHÉ 12H' : ''}
+            ${payload.detectedDeadline ? ` · FECHA LÍMITE DETECTADA: ${escapeHtml(payload.detectedDeadline)}` : ''}
           </span>
           <h3 class="verify-report__title">Auditoría en vivo: ${escapeHtml(payload.claim)}</h3>
         </div>
-        <span class="stamp stamp--${escapeHtml(ev.classification.suggestedStatus)} stamp--slam">
-          ${escapeHtml(status.label)}
-        </span>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          ${
+            payload.cached
+              ? `<button type="button" class="btn btn--subtle btn--sm" data-verify-refresh="1">Re-auditar en vivo ↻</button>`
+              : ''
+          }
+          <span class="stamp stamp--${escapeHtml(ev.classification.suggestedStatus)} stamp--slam">
+            ${escapeHtml(status.label)}
+          </span>
+        </div>
       </div>
 
       ${ev.note ? `<p class="verify-note">${escapeHtml(ev.note)}</p>` : ''}
@@ -142,7 +154,6 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
 
       <!-- Live Evidence Sources Grid -->
       <div class="verify-sources-grid">
-        <!-- Google Fact Check -->
         <div class="verify-source-box">
           <h4>Google Fact Check (ClaimReview)</h4>
           ${
@@ -162,21 +173,26 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
           }
         </div>
 
-        <!-- Wayback Machine -->
         <div class="verify-source-box">
           <h4>Wayback Machine (Archive.org)</h4>
           ${
             wb?.snapshot?.available
               ? `<p style="margin:0 0 8px; font-size:0.85rem;">Captura congelada encontrada (${escapeHtml(wb.snapshot.date)}):</p>
-                 <a href="${escapeHtml(safeUrl(wb.snapshot.url) || '#')}" target="_blank" rel="noopener noreferrer">Abrir copia archivada ↗</a>`
-              : wb?.saveUrl
-              ? `<p class="verify-muted">${escapeHtml(wb.note || 'Sin captura previa.')}</p>
-                 <a href="${escapeHtml(safeUrl(wb.saveUrl) || '#')}" target="_blank" rel="noopener noreferrer">Congelar esta URL en Wayback ahora ↗</a>`
-              : `<p class="verify-muted">${escapeHtml(wb?.note || 'Añade una URL para verificar su archivo histórico.')}</p>`
+                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                   <a href="${escapeHtml(safeUrl(wb.snapshot.url) || '#')}" target="_blank" rel="noopener noreferrer">Abrir copia archivada ↗</a>
+                   ${payload.sourceUrl ? `<button type="button" class="btn btn--subtle btn--sm" data-wayback-freeze="${escapeHtml(payload.sourceUrl)}">Congelar copia nueva ❄</button>` : ''}
+                 </div>`
+              : payload.sourceUrl
+              ? `<p class="verify-muted" style="margin-bottom:8px;">${escapeHtml(wb?.note || 'Sin captura previa.')}</p>
+                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                   <button type="button" class="btn btn--sm" data-wayback-freeze="${escapeHtml(payload.sourceUrl)}">Congelar prueba ahora ❄</button>
+                   ${wb?.saveUrl ? `<a href="${escapeHtml(safeUrl(wb.saveUrl) || '#')}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;">Enlace directo ↗</a>` : ''}
+                 </div>`
+              : `<p class="verify-muted">${escapeHtml(wb?.note || 'Añade una URL para verificar o congelar su archivo histórico.')}</p>`
           }
+          <div class="wayback-freeze-out" style="margin-top:8px; font-size:0.8rem;"></div>
         </div>
 
-        <!-- Wikipedia -->
         <div class="verify-source-box">
           <h4>Wikipedia (ES / EN)</h4>
           ${
@@ -195,7 +211,6 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
           }
         </div>
 
-        <!-- Polymarket -->
         <div class="verify-source-box">
           <h4>Polymarket (Probabilidad de mercado)</h4>
           ${
@@ -217,6 +232,20 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
       </div>
 
       ${
+        showShareKit && !ev.guardrails.blocked
+          ? `<div class="detail-block">
+               <h4 class="detail-block__title">Exportar tarjeta viral de esta auditoría (PNG)</h4>
+               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                 <button type="button" class="btn btn--sm" data-verify-png="landscape">Descargar 16:9 (X / Reddit)</button>
+                 <button type="button" class="btn btn--sm" data-verify-png="story">Descargar 9:16 (Stories / TikTok)</button>
+                 <button type="button" class="btn btn--subtle btn--sm" data-verify-copy="1">Copiar resumen viral</button>
+               </div>
+               <canvas id="verify-share-canvas" class="share-canvas-preview" style="max-height:240px;" aria-label="Vista previa tarjeta auditoría"></canvas>
+             </div>`
+          : ''
+      }
+
+      ${
         showCreateButton && !ev.guardrails.blocked
           ? `<div style="display:flex; justify-content:flex-end; margin-top:4px;">
                <button type="button" class="btn btn--primary" id="verify-to-propose-btn">
@@ -229,25 +258,131 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
   `;
 }
 
-export function initVerifierPanel({ formEl, resultEl, presetsEl, onPrefillProposal, onToast }) {
+export function bindReportInteractiveActions(container, payload, { onRefresh, onPrefillProposal, onToast } = {}) {
+  if (!container || !payload) return;
+
+  const refreshBtn = container.querySelector('[data-verify-refresh]');
+  if (refreshBtn && onRefresh) {
+    refreshBtn.addEventListener('click', () => onRefresh());
+  }
+
+  const freezeBtn = container.querySelector('[data-wayback-freeze]');
+  if (freezeBtn) {
+    freezeBtn.addEventListener('click', async () => {
+      const targetUrl = freezeBtn.dataset.waybackFreeze;
+      const out = container.querySelector('.wayback-freeze-out');
+      freezeBtn.disabled = true;
+      freezeBtn.textContent = 'Congelando...';
+      const res = await triggerWaybackFreeze(targetUrl);
+      freezeBtn.disabled = false;
+      freezeBtn.textContent = 'Congelar prueba ahora ❄';
+      if (out) {
+        const archived = safeUrl(res?.data?.archivedUrl);
+        const fallback = safeUrl(res?.data?.saveUrl);
+        out.innerHTML = archived
+          ? `<span style="color:var(--status-confirmada);font-weight:700;">✓ Congelada:</span> <a href="${escapeHtml(archived)}" target="_blank" rel="noopener noreferrer">${escapeHtml(archived)} ↗</a>`
+          : `<span>${escapeHtml(res?.data?.note || 'Solicitud enviada.')}</span> ${fallback ? `<a href="${escapeHtml(fallback)}" target="_blank" rel="noopener noreferrer">Abrir Wayback ↗</a>` : ''}`;
+      }
+      if (onToast) onToast('Solicitud de archivado enviada a Wayback Machine');
+    });
+  }
+
+  const canvas = container.querySelector('#verify-share-canvas');
+  if (canvas) {
+    drawVerifierCard(canvas, payload, 'landscape');
+    container.querySelectorAll('[data-verify-png]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fmt = btn.dataset.verifyPng || 'landscape';
+        drawVerifierCard(canvas, payload, fmt);
+        const slug = String(payload.claim || 'auditoria')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .slice(0, 32);
+        downloadShareCard(canvas, `verificador-${slug}-${fmt}`);
+        if (onToast) onToast(`Tarjeta ${fmt === 'story' ? '9:16' : '16:9'} descargada`);
+      });
+    });
+  }
+
+  const copyBtn = container.querySelector('[data-verify-copy]');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const ev = payload.evaluation;
+      const st = STATUS_META[ev.classification?.suggestedStatus]?.label || 'Auditado';
+      const txt = `Archivo Veredicto · Auditoría en vivo\n«${payload.claim}»\nVeredicto sugerido: ${st} (${ev.evidenceScore}% evidencia)\n${window.location.origin}/`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        if (onToast) onToast('Resumen de auditoría copiado');
+      } catch {
+        if (onToast) onToast('Resumen listo');
+      }
+    });
+  }
+
+  const prefillBtn = container.querySelector('#verify-to-propose-btn');
+  if (prefillBtn && onPrefillProposal) {
+    prefillBtn.addEventListener('click', () => onPrefillProposal(payload));
+  }
+}
+
+export async function renderRecentVerifications(container, onSelectItem) {
+  if (!container) return;
+  const res = await fetchRecentVerifications(8);
+  const items = res?.data?.recent || [];
+  if (!res?.ok || items.length === 0) {
+    container.innerHTML = '';
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="recent-audits">
+      <div class="recent-audits__head">
+        <h3>Últimas auditorías en vivo (Supabase)</h3>
+        <span>Haz clic para consultar o re-auditar</span>
+      </div>
+      <div class="recent-audits__list">
+        ${items
+          .map((item) => {
+            const st = STATUS_META[item.suggestedStatus] || STATUS_META.abierto;
+            const dateStr = String(item.createdAt || '').slice(0, 10);
+            return `
+              <button
+                type="button"
+                class="recent-audit-row"
+                data-recent-claim="${escapeHtml(item.claim)}"
+                data-recent-url="${escapeHtml(item.sourceUrl || '')}"
+              >
+                <span class="stamp stamp--${escapeHtml(item.suggestedStatus)}">${escapeHtml(st.shortLabel)}</span>
+                <span class="recent-audit-row__claim">${escapeHtml(item.claim)}</span>
+                <span class="dossier-code">${item.evidenceScore}% EV · ${escapeHtml(dateStr)}</span>
+              </button>
+            `;
+          })
+          .join('')}
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('.recent-audit-row').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (onSelectItem) {
+        onSelectItem({
+          claim: btn.dataset.recentClaim || '',
+          sourceUrl: btn.dataset.recentUrl || ''
+        });
+      }
+    });
+  });
+}
+
+export function initVerifierPanel({ formEl, resultEl, presetsEl, recentEl, onPrefillProposal, onToast }) {
   if (!formEl || !resultEl) return;
 
   const claimInput = formEl.querySelector('[name="claim"]');
   const urlInput = formEl.querySelector('[name="sourceUrl"]');
   const submitBtn = formEl.querySelector('button[type="submit"]');
 
-  if (presetsEl) {
-    presetsEl.querySelectorAll('[data-preset-claim]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        claimInput.value = btn.dataset.presetClaim || '';
-        urlInput.value = btn.dataset.presetUrl || '';
-        formEl.requestSubmit();
-      });
-    });
-  }
-
-  formEl.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  async function executeAudit(forceRefresh = false) {
     const claim = claimInput.value.trim();
     const sourceUrl = urlInput.value.trim();
     if (claim.length < 4) {
@@ -256,10 +391,10 @@ export function initVerifierPanel({ formEl, resultEl, presetsEl, onPrefillPropos
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Auditando fuentes + Jev...';
+    submitBtn.textContent = forceRefresh ? 'Re-auditando en vivo...' : 'Auditando fuentes + Jev...';
     resultEl.innerHTML = `<div class="verify-loading">Consultando Google Fact Check, Wayback Machine, Wikipedia, Polymarket y TypeSafe Jev...</div>`;
 
-    const res = await runLiveVerification({ claim, sourceUrl });
+    const res = await runLiveVerification({ claim, sourceUrl, forceRefresh });
 
     submitBtn.disabled = false;
     submitBtn.textContent = 'Auditar en vivo →';
@@ -268,7 +403,7 @@ export function initVerifierPanel({ formEl, resultEl, presetsEl, onPrefillPropos
       resultEl.innerHTML = `
         <div class="verify-alert verify-alert--warn">
           <strong>Endpoint <code>/api/verify</code> no disponible en servidor estático simple.</strong>
-          Despliega el repositorio en <strong>Vercel</strong> (o ejecuta <code>npx vercel dev</code>) para lanzar las consultas en vivo a Wayback Machine, Wikipedia, Polymarket, Google Fact Check y TypeSafe Jev.
+          Despliega el repositorio en <strong>Vercel</strong> para lanzar las consultas en vivo.
         </div>
       `;
       return;
@@ -283,10 +418,45 @@ export function initVerifierPanel({ formEl, resultEl, presetsEl, onPrefillPropos
       return;
     }
 
-    resultEl.innerHTML = renderVerificationReportMarkup(res.data, { showCreateButton: true });
-    const prefillBtn = document.getElementById('verify-to-propose-btn');
-    if (prefillBtn && onPrefillProposal) {
-      prefillBtn.addEventListener('click', () => onPrefillProposal(res.data));
+    resultEl.innerHTML = renderVerificationReportMarkup(res.data, {
+      showCreateButton: true,
+      showShareKit: true
+    });
+    bindReportInteractiveActions(resultEl, res.data, {
+      onRefresh: () => executeAudit(true),
+      onPrefillProposal,
+      onToast
+    });
+
+    if (recentEl) {
+      renderRecentVerifications(recentEl, ({ claim: c, sourceUrl: u }) => {
+        claimInput.value = c;
+        urlInput.value = u;
+        executeAudit(false);
+      });
     }
+  }
+
+  if (presetsEl) {
+    presetsEl.querySelectorAll('[data-preset-claim]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        claimInput.value = btn.dataset.presetClaim || '';
+        urlInput.value = btn.dataset.presetUrl || '';
+        executeAudit(false);
+      });
+    });
+  }
+
+  formEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    executeAudit(false);
   });
+
+  if (recentEl) {
+    renderRecentVerifications(recentEl, ({ claim: c, sourceUrl: u }) => {
+      claimInput.value = c;
+      urlInput.value = u;
+      executeAudit(false);
+    });
+  }
 }

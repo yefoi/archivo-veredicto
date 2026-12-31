@@ -1,5 +1,6 @@
 /**
- * Archivo Veredicto — Controlador principal (versión dinámica, viral + backend Vercel/Jev/Supabase)
+ * Archivo Veredicto — Controlador principal (v3: Supabase completo, SEO /expediente/:id,
+ * reto diario determinista, notas votables, propuestas moderadas, tarjetas IA/Fuentes y Matriz sincronizada).
  */
 
 import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js';
@@ -17,6 +18,8 @@ import {
   setVote,
   getCustomNotes,
   addCommunityNote,
+  getNoteVotes,
+  setNoteVote,
   getCustomDossiers,
   saveCustomDossier,
   getSavedTheme,
@@ -25,7 +28,13 @@ import {
   saveSubscribedEmail
 } from './storage.js';
 import { renderMatrixChart } from './matrix.js';
-import { drawShareCard, downloadShareCard, buildSocialShareLinks } from './shareCard.js';
+import {
+  drawShareCard,
+  drawSourceCard,
+  downloadShareCard,
+  buildSocialShareLinks,
+  getDossierShareUrl
+} from './shareCard.js';
 import { createQuizController } from './quiz.js';
 import {
   fetchBackendHealth,
@@ -33,32 +42,41 @@ import {
   pushVoteToBackend,
   fetchRemoteNotes,
   submitNoteToBackend,
-  runLiveVerification
+  voteCommunityNote,
+  runLiveVerification,
+  fetchPublicSubmissions,
+  submitNewDossier,
+  subscribeNewsletter
 } from './api.js';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
+  bindReportInteractiveActions,
   initVerifierPanel
 } from './verifier.js';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015'];
 
 const state = {
-  view: 'directorio', // directorio | reto | verificador | matriz | fuentes | metodologia
+  view: 'directorio',
   search: '',
   status: 'all',
   category: 'all',
   sort: 'featured',
   votes: getVotes(),
-  remoteVoteDeltas: {}, // { [dossierId]: { yes, no } } when Supabase is live
+  remoteVoteDeltas: {},
   remotePersistedVotes: false,
   customNotes: getCustomNotes(),
+  noteVotes: getNoteVotes(),
   remoteNotesByDossier: {},
   customDossiers: getCustomDossiers(),
+  remoteApprovedDossiers: [],
+  dossierOverrides: {},
   activeDossierId: null,
   shareFormat: 'landscape',
   spotlightIdx: 0,
-  backendHealth: null
+  backendHealth: null,
+  pendingPrefillCriteria: null
 };
 
 const els = {
@@ -81,6 +99,7 @@ const els = {
   verifyForm: document.getElementById('verify-form'),
   verifyPresets: document.getElementById('verify-presets'),
   verifyResult: document.getElementById('verify-result'),
+  verifyRecentFeed: document.getElementById('verify-recent-feed'),
   matrixContainer: document.getElementById('matrix-container'),
   gapsHighlights: document.getElementById('gaps-highlights'),
   sourcesList: document.getElementById('sources-list'),
@@ -142,15 +161,35 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     els.toast.classList.remove('is-visible');
-  }, 2800);
+  }, 3200);
+}
+
+function applyEditorialOverride(dossier) {
+  const ov = state.dossierOverrides[dossier.id];
+  if (!ov) return dossier;
+  return {
+    ...dossier,
+    status: ov.status || dossier.status,
+    criteria: ov.criteria || dossier.criteria,
+    editorialNote: ov.editorialNote || null
+  };
 }
 
 function getAllDossiers() {
-  return [...state.customDossiers, ...DOSSIERS];
+  const seen = new Set();
+  const merged = [];
+  for (const d of [...state.remoteApprovedDossiers, ...state.customDossiers, ...DOSSIERS]) {
+    if (!seen.has(d.id)) {
+      seen.add(d.id);
+      merged.push(applyEditorialOverride(d));
+    }
+  }
+  return merged;
 }
 
 function getDossierById(id) {
-  return getAllDossiers().find((d) => d.id === id) || null;
+  const target = String(id || '').trim().toUpperCase();
+  return getAllDossiers().find((d) => d.id.toUpperCase() === target) || null;
 }
 
 function getCommunityStats(dossier) {
@@ -170,13 +209,14 @@ function getCommunityStats(dossier) {
 }
 
 /* --------------------------------------------------------------------------
-   Backend Sync (Vercel /api/health + Supabase Votes)
+   Backend Sync (Health + Supabase Votes + Approved Submissions + Overrides)
    -------------------------------------------------------------------------- */
 
 async function hydrateBackend() {
-  const [health, remoteVotes] = await Promise.all([
+  const [health, remoteVotes, publicSubs] = await Promise.all([
     fetchBackendHealth(),
-    fetchRemoteVoteCounts()
+    fetchRemoteVoteCounts(),
+    fetchPublicSubmissions()
   ]);
 
   state.backendHealth = health;
@@ -196,13 +236,38 @@ async function hydrateBackend() {
     }
   }
 
+  let needsRerender = false;
+
+  if (publicSubs?.ok && publicSubs.data?.persisted) {
+    state.remoteApprovedDossiers = publicSubs.data.dossiers || [];
+    state.dossierOverrides = publicSubs.data.overrides || {};
+    needsRerender = true;
+  }
+
   if (remoteVotes?.ok && remoteVotes.data?.persisted) {
     state.remotePersistedVotes = true;
     state.remoteVoteDeltas = remoteVotes.data.counts || {};
+    needsRerender = true;
+  }
+
+  if (needsRerender) {
+    renderLedger();
+    renderStatusPills();
     renderSpotlight();
     renderDirectory();
     renderWireTicker();
     if (state.view === 'matriz') renderMatrixView();
+    if (state.activeDossierId) {
+      const active = getDossierById(state.activeDossierId);
+      if (active) renderDrawerContent(active);
+    }
+  }
+
+  // Si llegamos por /expediente/COM-xxxx (aprobado en Supabase), abrirlo ahora que ya cargó
+  const pendingInitial = detectInitialDossierId();
+  if (pendingInitial && !state.activeDossierId) {
+    const found = getDossierById(pendingInitial);
+    if (found) openDossierDrawer(found.id);
   }
 }
 
@@ -290,7 +355,7 @@ function renderSpotlight() {
   const comm = getCommunityStats(d);
   const gap = computeGap(ev, comm.percent);
   const status = STATUS_META[d.status];
-  const social = buildSocialShareLinks(d, userVote);
+  const social = buildSocialShareLinks(d, userVote, comm);
 
   els.spotlightCard.innerHTML = `
     <div class="spotlight__top">
@@ -379,11 +444,7 @@ function renderSpotlight() {
   });
 }
 
-async function castVote(dossierId, stance) {
-  state.votes = setVote(dossierId, stance);
-  const nextStance = state.votes[dossierId] || 'clear';
-
-  // Optimistic local refresh immediately
+function rerenderVoteDependentViews(dossierId) {
   renderSpotlight();
   renderDirectory();
   renderWireTicker();
@@ -392,21 +453,42 @@ async function castVote(dossierId, stance) {
     const d = getDossierById(dossierId);
     if (d) renderDrawerContent(d);
   }
+}
+
+async function castVote(dossierId, stance) {
+  const prevVote = state.votes[dossierId] || null;
+  const prevDeltaSnapshot = state.remoteVoteDeltas[dossierId]
+    ? { ...state.remoteVoteDeltas[dossierId] }
+    : null;
+
+  state.votes = setVote(dossierId, stance);
+  const nextStance = state.votes[dossierId] || 'clear';
+
+  // Actualización optimista sincronizada sin saltos visuales
+  if (state.remotePersistedVotes) {
+    const cur = state.remoteVoteDeltas[dossierId] || { yes: 0, no: 0 };
+    const next = { ...cur };
+    if (prevVote === 'yes') next.yes = Math.max(0, next.yes - 1);
+    if (prevVote === 'no') next.no = Math.max(0, next.no - 1);
+    if (nextStance === 'yes') next.yes += 1;
+    if (nextStance === 'no') next.no += 1;
+    state.remoteVoteDeltas[dossierId] = next;
+  }
+
+  rerenderVoteDependentViews(dossierId);
   showToast(state.votes[dossierId] ? 'Voto registrado en el termómetro comunitario' : 'Voto retirado');
 
-  // Best-effort sync to Supabase via Vercel Function
   const res = await pushVoteToBackend(dossierId, nextStance);
   if (res?.ok && res.data?.persisted) {
     state.remotePersistedVotes = true;
     state.remoteVoteDeltas[dossierId] = { yes: res.data.yes, no: res.data.no };
-    renderSpotlight();
-    renderDirectory();
-    renderWireTicker();
-    if (state.view === 'matriz') renderMatrixView();
-    if (state.activeDossierId === dossierId) {
-      const d = getDossierById(dossierId);
-      if (d) renderDrawerContent(d);
-    }
+    rerenderVoteDependentViews(dossierId);
+  } else if (!res.unavailable && !res.ok) {
+    // Revertir si el servidor bloqueó por rate limit o error
+    state.votes = setVote(dossierId, prevVote || nextStance);
+    if (prevDeltaSnapshot) state.remoteVoteDeltas[dossierId] = prevDeltaSnapshot;
+    rerenderVoteDependentViews(dossierId);
+    showToast(res.data?.error || 'No se pudo sincronizar el voto');
   }
 }
 
@@ -666,12 +748,18 @@ function resetFilters() {
 }
 
 /* --------------------------------------------------------------------------
-   View 3: Evidence vs Hype Matrix
+   View 3: Evidence vs Hype Matrix (synced with Supabase community stats)
    -------------------------------------------------------------------------- */
 
 function renderMatrixView() {
   const all = getAllDossiers();
-  renderMatrixChart(els.matrixContainer, all, state.votes, (id) => openDossierDrawer(id));
+  renderMatrixChart(
+    els.matrixContainer,
+    all,
+    state.votes,
+    (id) => openDossierDrawer(id),
+    (d) => getCommunityStats(d)
+  );
 
   const enriched = all.map((d) => {
     const ev = computeEvidenceScore(d.criteria);
@@ -722,7 +810,7 @@ function renderMatrixView() {
 }
 
 /* --------------------------------------------------------------------------
-   View 4: Sources Track Record
+   View 4: Sources Track Record + Exportable PNG Cards
    -------------------------------------------------------------------------- */
 
 function renderSourcesView() {
@@ -745,6 +833,11 @@ function renderSourcesView() {
             <h3 class="source-row__name">${escapeHtml(src.name)}</h3>
             <p class="source-row__desc">${escapeHtml(src.description)}</p>
             <p class="source-row__note">«${escapeHtml(src.reliabilityNote)}»</p>
+            <div style="margin-top: 10px;">
+              <button type="button" class="btn btn--subtle btn--sm" data-export-source="${escapeHtml(src.id)}">
+                Descargar ficha PNG ↗
+              </button>
+            </div>
           </div>
 
           <div class="source-stats">
@@ -778,6 +871,17 @@ function renderSourcesView() {
       `;
     })
     .join('');
+
+  els.sourcesList.querySelectorAll('[data-export-source]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = getSourceById(btn.dataset.exportSource);
+      if (!src) return;
+      const offscreen = document.createElement('canvas');
+      drawSourceCard(offscreen, src);
+      downloadShareCard(offscreen, `track-record-${src.id}-archivo-veredicto`);
+      showToast(`Tarjeta PNG de «${src.name.slice(0, 28)}» descargada`);
+    });
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -842,17 +946,30 @@ function initMethodologyCalculator() {
 }
 
 /* --------------------------------------------------------------------------
-   Dossier Detail Drawer + In-Drawer Live Verification + Jev-Screened Notes
+   Dossier Detail Drawer + Clean URL /expediente/:id + Community Notes Voting
    -------------------------------------------------------------------------- */
+
+function updateBrowserUrlForDossier(dossierId) {
+  if (!window.location.origin.startsWith('http')) {
+    if (dossierId) history.replaceState(null, '', `#${dossierId}`);
+    else history.replaceState(null, '', window.location.pathname + window.location.search);
+    return;
+  }
+  if (dossierId) {
+    const targetPath = `/expediente/${encodeURIComponent(dossierId)}`;
+    if (window.location.pathname !== targetPath) {
+      history.replaceState(null, '', targetPath);
+    }
+  } else if (window.location.pathname.startsWith('/expediente/') || window.location.hash) {
+    history.replaceState(null, '', '/');
+  }
+}
 
 async function openDossierDrawer(dossierId, opts = {}) {
   const dossier = getDossierById(dossierId);
   if (!dossier) return;
-  state.activeDossierId = dossierId;
-
-  if (window.location.hash !== `#${dossierId}`) {
-    history.replaceState(null, '', `#${dossierId}`);
-  }
+  state.activeDossierId = dossier.id;
+  updateBrowserUrlForDossier(dossier.id);
 
   renderDrawerContent(dossier);
   els.drawerBackdrop.classList.add('is-open');
@@ -868,10 +985,9 @@ async function openDossierDrawer(dossierId, opts = {}) {
     els.drawerContent.scrollTop = 0;
   }
 
-  // Hydrate shared Supabase notes for this dossier if available
-  const notesRes = await fetchRemoteNotes(dossierId);
-  if (notesRes?.ok && notesRes.data?.persisted && state.activeDossierId === dossierId) {
-    state.remoteNotesByDossier[dossierId] = notesRes.data.notes || [];
+  const notesRes = await fetchRemoteNotes(dossier.id);
+  if (notesRes?.ok && notesRes.data?.persisted && state.activeDossierId === dossier.id) {
+    state.remoteNotesByDossier[dossier.id] = notesRes.data.notes || [];
     renderDrawerContent(dossier);
   }
 }
@@ -881,9 +997,11 @@ function closeDossierDrawer() {
   els.drawerBackdrop.classList.remove('is-open');
   els.drawerBackdrop.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
-  if (window.location.hash) {
-    history.replaceState(null, '', window.location.pathname + window.location.search);
-  }
+  updateBrowserUrlForDossier(null);
+}
+
+function isUuid(id) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''));
 }
 
 function renderDrawerContent(dossier) {
@@ -896,8 +1014,11 @@ function renderDrawerContent(dossier) {
   const quadrant = getQuadrantLabel(ev, comm.percent);
   const remoteNotes = state.remoteNotesByDossier[dossier.id] || [];
   const localNotes = state.customNotes[dossier.id] || [];
-  const allNotes = [...remoteNotes, ...localNotes, ...(dossier.communityNotes || [])];
-  const social = buildSocialShareLinks(dossier, userVote);
+  const allNotes = [...remoteNotes, ...localNotes, ...(dossier.communityNotes || [])].sort(
+    (a, b) =>
+      ((b.helpfulYes || 0) - (b.helpfulNo || 0)) - ((a.helpfulYes || 0) - (a.helpfulNo || 0))
+  );
+  const social = buildSocialShareLinks(dossier, userVote, comm);
 
   els.drawerContent.innerHTML = `
     <div class="drawer__header">
@@ -921,6 +1042,11 @@ function renderDrawerContent(dossier) {
           <span>Cuadrante: ${escapeHtml(quadrant)}</span>
           ${deadline ? `<span class="deadline-tag">${escapeHtml(deadline.label)}</span>` : ''}
         </div>
+        ${
+          dossier.editorialNote
+            ? `<div class="verify-alert verify-alert--ok" style="margin-top:10px;"><strong>Actualización editorial:</strong> ${escapeHtml(dossier.editorialNote)}</div>`
+            : ''
+        }
       </div>
 
       <!-- Dual Verdict Panel -->
@@ -1120,11 +1246,11 @@ function renderDrawerContent(dossier) {
         }
       </div>
 
-      <!-- Structured Community Notes -->
+      <!-- Structured Community Notes + Helpfulness Voting -->
       <div class="detail-block">
         <h3 class="detail-block__title">Notas de la Comunidad con fuente (${allNotes.length})</h3>
         <p style="font-size: 0.82rem; color: var(--ink-muted); margin: 0 0 12px;">
-          Cada nota exige URL verificable y pasa por el guardrail de <strong>TypeSafe Jev</strong> contra difamación y spam.
+          Cada nota exige URL verificable, pasa el guardrail de <strong>TypeSafe Jev</strong> y la comunidad vota si aporta contexto útil.
         </p>
 
         <div class="notes-list">
@@ -1132,20 +1258,42 @@ function renderDrawerContent(dossier) {
             allNotes.length === 0
               ? '<div class="note-card"><p style="color: var(--ink-muted); margin: 0;">Todavía no hay notas comunitarias en este expediente. Aporta la primera con una fuente contrastable.</p></div>'
               : allNotes
-                  .map((n) => {
+                  .map((n, idx) => {
                     const href = safeUrl(n.sourceUrl);
+                    const score = (n.helpfulYes || 0) - (n.helpfulNo || 0);
+                    const isFeatured = idx === 0 && score >= 1;
+                    const myVote = state.noteVotes[n.id];
+                    const canRemoteVote = isUuid(n.id);
                     return `
-                  <div class="note-card">
+                  <div class="note-card ${isFeatured ? 'note-card--featured' : ''}">
                     <div class="note-card__meta">
-                      <span>${escapeHtml(n.author)} · ${escapeHtml(String(n.stance || 'contexto').toUpperCase())}</span>
+                      <span>
+                        ${isFeatured ? '<span class="note-featured-tag">★ NOTA DESTACADA</span> ' : ''}
+                        ${escapeHtml(n.author)} · ${escapeHtml(String(n.stance || 'contexto').toUpperCase())}
+                      </span>
                       <span>${escapeHtml(n.date)}</span>
                     </div>
                     <p>${escapeHtml(n.text)}</p>
-                    ${
-                      href
-                        ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem;">Fuente citada ↗</a>`
-                        : ''
-                    }
+                    <div class="note-card__foot">
+                      ${
+                        href
+                          ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.78rem;">Fuente citada ↗</a>`
+                          : '<span></span>'
+                      }
+                      ${
+                        canRemoteVote
+                          ? `<div class="note-helpful-bar">
+                               <span>¿Aporta contexto?</span>
+                               <button type="button" class="note-vote-btn ${myVote === true ? 'is-yes' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="true">
+                                 Útil (${n.helpfulYes || 0})
+                               </button>
+                               <button type="button" class="note-vote-btn ${myVote === false ? 'is-no' : ''}" data-note-vote="${escapeHtml(n.id)}" data-helpful="false">
+                                 No útil (${n.helpfulNo || 0})
+                               </button>
+                             </div>`
+                          : ''
+                      }
+                    </div>
                   </div>
                 `;
                   })
@@ -1186,7 +1334,7 @@ function renderDrawerContent(dossier) {
 
   const canvas = document.getElementById('share-card-canvas');
   if (canvas) {
-    drawShareCard(canvas, dossier, userVote, state.shareFormat);
+    drawShareCard(canvas, dossier, userVote, state.shareFormat, comm);
   }
 
   document.getElementById('close-drawer-btn').addEventListener('click', closeDossierDrawer);
@@ -1194,39 +1342,44 @@ function renderDrawerContent(dossier) {
   document.getElementById('drawer-live-audit-btn').addEventListener('click', async () => {
     const btn = document.getElementById('drawer-live-audit-btn');
     const out = document.getElementById('drawer-live-audit-result');
-    btn.disabled = true;
-    btn.textContent = 'Consultando...';
-    out.innerHTML = '<div class="verify-loading">Auditando fuentes y pasando guardrail Jev...</div>';
-
-    const firstUrl = dossier.sources?.[0]?.url || '';
-    const res = await runLiveVerification({
-      claim: dossier.title,
-      sourceUrl: firstUrl,
-      dossierId: dossier.id
-    });
-
-    btn.disabled = false;
-    btn.textContent = 'Auditar fuentes ahora ↻';
-
-    if (res.unavailable) {
-      out.innerHTML =
-        '<div class="verify-alert verify-alert--warn">API <code>/api/verify</code> no disponible en modo estático; despliega en Vercel para auditar en tiempo real.</div>';
-      return;
+    async function runDrawerAudit(forceRefresh = false) {
+      btn.disabled = true;
+      btn.textContent = 'Consultando...';
+      out.innerHTML = '<div class="verify-loading">Auditando fuentes y pasando guardrail Jev...</div>';
+      const firstUrl = dossier.sources?.[0]?.url || '';
+      const res = await runLiveVerification({
+        claim: dossier.title,
+        sourceUrl: firstUrl,
+        dossierId: dossier.id,
+        forceRefresh
+      });
+      btn.disabled = false;
+      btn.textContent = 'Auditar fuentes ahora ↻';
+      if (res.unavailable) {
+        out.innerHTML =
+          '<div class="verify-alert verify-alert--warn">API <code>/api/verify</code> no disponible en modo estático.</div>';
+        return;
+      }
+      if (!res.ok || !res.data?.ok) {
+        out.innerHTML = `<div class="verify-alert verify-alert--danger">${escapeHtml(res.data?.error || 'Error al auditar.')}</div>`;
+        return;
+      }
+      out.innerHTML = renderVerificationReportMarkup(res.data, { showCreateButton: false, showShareKit: false });
+      bindReportInteractiveActions(out, res.data, {
+        onRefresh: () => runDrawerAudit(true),
+        onToast: showToast
+      });
     }
-    if (!res.ok || !res.data?.ok) {
-      out.innerHTML = `<div class="verify-alert verify-alert--danger">${escapeHtml(res.data?.error || 'Error al auditar.')}</div>`;
-      return;
-    }
-    out.innerHTML = renderVerificationReportMarkup(res.data, { showCreateButton: false });
+    runDrawerAudit(false);
   });
 
   document.getElementById('copy-link-btn').addEventListener('click', async () => {
-    const url = `${window.location.origin}${window.location.pathname}#${dossier.id}`;
+    const url = getDossierShareUrl(dossier.id);
     try {
       await navigator.clipboard.writeText(url);
-      showToast(`Enlace copiado: #${dossier.id}`);
+      showToast(`Enlace SEO copiado: /expediente/${dossier.id}`);
     } catch {
-      showToast(`Referencia: #${dossier.id}`);
+      showToast(url);
     }
   });
 
@@ -1245,7 +1398,7 @@ function renderDrawerContent(dossier) {
       els.drawerContent.querySelectorAll('[data-share-fmt]').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.dataset.shareFmt === state.shareFormat));
       });
-      if (canvas) drawShareCard(canvas, dossier, userVote, state.shareFormat);
+      if (canvas) drawShareCard(canvas, dossier, userVote, state.shareFormat, comm);
     });
   });
 
@@ -1258,6 +1411,27 @@ function renderDrawerContent(dossier) {
 
   els.drawerContent.querySelectorAll('[data-vote]').forEach((btn) => {
     btn.addEventListener('click', () => castVote(dossier.id, btn.dataset.vote));
+  });
+
+  els.drawerContent.querySelectorAll('[data-note-vote]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const noteId = btn.dataset.noteVote;
+      const helpful = btn.dataset.helpful === 'true';
+      state.noteVotes = setNoteVote(noteId, helpful);
+      const res = await voteCommunityNote({ noteId, helpful });
+      if (res?.ok && res.data?.persisted) {
+        const list = state.remoteNotesByDossier[dossier.id] || [];
+        const target = list.find((item) => item.id === noteId);
+        if (target) {
+          target.helpfulYes = res.data.helpfulYes;
+          target.helpfulNo = res.data.helpfulNo;
+        }
+        renderDrawerContent(dossier);
+        showToast(helpful ? 'Valorada como nota útil' : 'Valoración registrada');
+      } else if (!res.unavailable && !res.ok) {
+        showToast(res.data?.error || 'No se pudo valorar la nota');
+      }
+    });
   });
 
   const noteForm = document.getElementById('note-form');
@@ -1308,6 +1482,8 @@ function renderDrawerContent(dossier) {
       stance: payload.stance,
       text: payload.text,
       sourceUrl: url,
+      helpfulYes: 0,
+      helpfulNo: 0,
       date: new Date().toISOString().slice(0, 10)
     };
     state.customNotes = addCommunityNote(dossier.id, note);
@@ -1317,10 +1493,11 @@ function renderDrawerContent(dossier) {
 }
 
 /* --------------------------------------------------------------------------
-   Propose New Dossier Modal (+ Pre-fill from Live Verifier)
+   Propose New Dossier Modal (Supabase moderation queue + Jev guardrail)
    -------------------------------------------------------------------------- */
 
 function openProposeModal(prefill = null) {
+  state.pendingPrefillCriteria = null;
   if (prefill && els.proposeForm) {
     const f = els.proposeForm;
     if (prefill.claim) f.querySelector('[name="title"]').value = prefill.claim.slice(0, 90);
@@ -1332,6 +1509,13 @@ function openProposeModal(prefill = null) {
     }
     if (prefill.sourceUrl) {
       f.querySelector('[name="sourceUrl"]').value = prefill.sourceUrl;
+    }
+    if (prefill.detectedDeadline) {
+      const deadlineInput = f.querySelector('[name="deadline"]');
+      if (deadlineInput) deadlineInput.value = prefill.detectedDeadline;
+    }
+    if (prefill.evaluation?.criteria) {
+      state.pendingPrefillCriteria = prefill.evaluation.criteria;
     }
   }
   els.proposeBackdrop.classList.add('is-open');
@@ -1345,7 +1529,7 @@ function closeProposeModal() {
   document.body.style.overflow = '';
 }
 
-function handleProposeSubmit(e) {
+async function handleProposeSubmit(e) {
   e.preventDefault();
   const fd = new FormData(els.proposeForm);
   const sourceLink = safeUrl(fd.get('sourceUrl'));
@@ -1354,45 +1538,64 @@ function handleProposeSubmit(e) {
     return;
   }
 
-  const nextNum = getAllDossiers().length + 1;
-  const id = `EXP-${String(nextNum).padStart(3, '0')}`;
-  const status = String(fd.get('status'));
-  const defaultScore =
-    status === 'confirmada'
-      ? { primaryDocs: 18, independentCorroboration: 18, falsifiability: 17, empiricalConsistency: 17, sourceTrackRecord: 16 }
-      : status === 'parcial'
-      ? { primaryDocs: 12, independentCorroboration: 12, falsifiability: 11, empiricalConsistency: 11, sourceTrackRecord: 10 }
-      : status === 'en_curso'
-      ? { primaryDocs: 2, independentCorroboration: 3, falsifiability: 6, empiricalConsistency: 4, sourceTrackRecord: 3 }
-      : status === 'desmentida'
-      ? { primaryDocs: 0, independentCorroboration: 0, falsifiability: 2, empiricalConsistency: 0, sourceTrackRecord: 2 }
-      : { primaryDocs: 5, independentCorroboration: 6, falsifiability: 6, empiricalConsistency: 6, sourceTrackRecord: 5 };
-
-  const newDossier = {
-    id,
+  const submitBtn = els.proposeForm.querySelector('button[type="submit"]');
+  const payload = {
     title: String(fd.get('title')).trim(),
     subtitle: String(fd.get('subtitle')).trim(),
-    status,
+    status: String(fd.get('status')),
     category: String(fd.get('category')),
     originYear: Number(fd.get('originYear')) || new Date().getFullYear(),
-    originSourceId: '4chan-x-pol',
+    originSourceId: String(fd.get('originSourceId') || '4chan-x-pol'),
     originPlace: String(fd.get('originPlace')).trim() || 'Internet / Comunidad',
     deadline: fd.get('deadline') ? String(fd.get('deadline')) : null,
+    summary: String(fd.get('summary')).trim(),
+    sourceUrl: sourceLink,
+    criteria: state.pendingPrefillCriteria || undefined
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Validando con Jev...';
+
+  const res = await submitNewDossier(payload);
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Registrar expediente';
+
+  if (!res.unavailable && !res.ok) {
+    showToast(res.data?.error || 'Propuesta rechazada por política editorial');
+    return;
+  }
+
+  if (res.ok && res.data?.persisted) {
+    els.proposeForm.reset();
+    state.pendingPrefillCriteria = null;
+    closeProposeModal();
+    showToast(res.data.message || 'Propuesta enviada a la cola editorial de Supabase');
+    return;
+  }
+
+  // Fallback local si no hay backend activo
+  const nextNum = getAllDossiers().length + 1;
+  const id = `EXP-${String(nextNum).padStart(3, '0')}`;
+  const newDossier = {
+    id,
+    ...payload,
     featured: true,
-    criteria: defaultScore,
+    criteria: payload.criteria || {
+      primaryDocs: 5,
+      independentCorroboration: 6,
+      falsifiability: 6,
+      empiricalConsistency: 6,
+      sourceTrackRecord: 5
+    },
     communityYes: 1,
     communityNo: 0,
-    summary: String(fd.get('summary')).trim(),
-    whatWasTrue: ['Propuesta comunitaria pendiente de auditoría editorial con fuentes primarias adicionales.'],
-    whatWasFalse: ['Nivel de evidencia provisional calculado a la espera de verificación independiente.'],
+    whatWasTrue: ['Propuesta comunitaria pendiente de auditoría editorial.'],
+    whatWasFalse: ['Nivel de evidencia provisional en espera de fuentes adicionales.'],
     timeline: [
-      {
-        year: String(fd.get('originYear') || new Date().getFullYear()),
-        label: 'Expediente registrado por un lector para seguimiento en el directorio.',
-        type: 'origen'
-      }
+      { year: String(payload.originYear), label: 'Expediente registrado en archivo local.', type: 'origen' }
     ],
-    sources: [{ label: 'Fuente inicial aportada por el proponente', url: sourceLink }],
+    sources: [{ label: 'Fuente aportada', url: sourceLink }],
     books: [],
     communityNotes: []
   };
@@ -1410,7 +1613,7 @@ function handleProposeSubmit(e) {
 }
 
 /* --------------------------------------------------------------------------
-   Navigation & Initialization
+   Navigation, Newsletter (Supabase real) & Initialization
    -------------------------------------------------------------------------- */
 
 function switchView(viewName) {
@@ -1437,18 +1640,48 @@ function openRandomDossier() {
 function initNewsletter() {
   const existing = getSubscribedEmail();
   if (existing && els.newsletterFeedback) {
-    els.newsletterFeedback.textContent = `Suscripción local guardada para ${existing}.`;
+    els.newsletterFeedback.textContent = `Suscripción activa registrada para ${existing}.`;
   }
 
-  els.newsletterForm.addEventListener('submit', (e) => {
+  els.newsletterForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = els.newsletterEmail.value.trim();
     if (!email || !email.includes('@')) return;
+
+    const btn = els.newsletterForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Guardando...';
+
+    const res = await subscribeNewsletter(email, 'web_footer');
+
+    btn.disabled = false;
+    btn.textContent = 'Suscribirme';
+
+    if (!res.unavailable && !res.ok) {
+      els.newsletterFeedback.textContent = res.data?.error || 'No se pudo completar la suscripción.';
+      showToast(res.data?.error || 'Error al suscribirse');
+      return;
+    }
+
     saveSubscribedEmail(email);
     els.newsletterEmail.value = '';
-    els.newsletterFeedback.textContent = `¡Listo! Guardamos ${email} en la demo local del boletín semanal.`;
-    showToast('Suscripción registrada en modo demo');
+    if (res.ok && res.data?.persisted) {
+      els.newsletterFeedback.textContent =
+        res.data.message || `¡Suscripción confirmada en Supabase para ${email}!`;
+      showToast('Suscripción guardada en El Parte Semanal');
+    } else {
+      els.newsletterFeedback.textContent = `Suscripción local guardada para ${email}.`;
+      showToast('Suscripción registrada en local');
+    }
   });
+}
+
+function detectInitialDossierId() {
+  if (window.__INITIAL_DOSSIER_ID__) return String(window.__INITIAL_DOSSIER_ID__).trim();
+  const pathMatch = window.location.pathname.match(/^\/expediente\/([^/?#]+)/i);
+  if (pathMatch) return decodeURIComponent(pathMatch[1]).trim();
+  const hashId = window.location.hash.replace('#', '').trim();
+  return hashId || null;
 }
 
 function bindEvents() {
@@ -1526,6 +1759,7 @@ function init() {
     formEl: els.verifyForm,
     resultEl: els.verifyResult,
     presetsEl: els.verifyPresets,
+    recentEl: els.verifyRecentFeed,
     onPrefillProposal: (data) => openProposeModal(data),
     onToast: showToast
   });
@@ -1536,9 +1770,9 @@ function init() {
   bindEvents();
   hydrateBackend();
 
-  const hashId = window.location.hash.replace('#', '').trim();
-  if (hashId && getDossierById(hashId)) {
-    openDossierDrawer(hashId);
+  const initialId = detectInitialDossierId();
+  if (initialId && getDossierById(initialId)) {
+    openDossierDrawer(initialId);
   }
 }
 

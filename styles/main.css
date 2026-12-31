@@ -1806,6 +1806,203 @@ textarea:focus-visible,
   margin-top: 2px;
 }
 
+/* Recent Audits Feed */
+.recent-audits {
+  margin-top: 24px;
+  background: var(--bg-surface-elevated);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-ink-sm);
+}
+
+.recent-audits__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.recent-audits__head h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.recent-audits__head span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.recent-audits__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recent-audit-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-default);
+  border-radius: var(--radius-xs);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.recent-audit-row:hover {
+  border-color: var(--rule-strong);
+  transform: translateX(2px);
+}
+
+.recent-audit-row__claim {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Community Notes Helpfulness Bar & Featured Badge */
+.note-card--featured {
+  border-color: var(--status-confirmada);
+  box-shadow: var(--shadow-ink-sm);
+}
+
+.note-featured-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--status-confirmada-bg);
+  color: var(--status-confirmada);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.note-card__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.note-helpful-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.note-vote-btn {
+  padding: 3px 8px;
+  border: 1px solid var(--rule-default);
+  background: var(--bg-surface-elevated);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.note-vote-btn:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink-primary);
+}
+
+.note-vote-btn.is-yes {
+  background: var(--status-confirmada-bg);
+  border-color: var(--status-confirmada);
+  color: var(--status-confirmada);
+}
+
+.note-vote-btn.is-no {
+  background: var(--status-desmentida-bg);
+  border-color: var(--status-desmentida);
+  color: var(--status-desmentida);
+}
+
+/* Daily Quiz Global Comparison */
+.quiz-global-stats {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--rule-default);
+  border-radius: var(--radius-xs);
+  padding: 14px 16px;
+}
+
+.quiz-global-stats__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+}
+
+.quiz-round-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quiz-round-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+/* Editorial Admin Dashboard */
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.admin-section-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}
+
+.admin-item {
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-default);
+  border-radius: var(--radius-xs);
+  margin-bottom: 10px;
+}
+
+.admin-item__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 960px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */

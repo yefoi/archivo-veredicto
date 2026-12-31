@@ -1,9 +1,10 @@
 /**
  * Archivo Veredicto — Generador de tarjetas virales PNG (1200x630 Horizontal y 1080x1920 Stories/TikTok)
- * + Tarjeta Diploma para el reto «¿Real o Humo?» + enlaces directos a X / WhatsApp.
+ * Incluye expedientes, diploma del reto diario, veredictos del Verificador IA y fichas de Fuentes.
  */
 
 import { STATUS_META } from '../data/dossiers.js';
+import { computeSourceAccuracy } from '../data/sources.js';
 import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js';
 
 const STAMP_COLORS = {
@@ -42,15 +43,15 @@ function wrapText(ctx, text, maxWidth, maxLines) {
   return lines;
 }
 
-export function drawShareCard(canvas, dossier, userVote, format = 'landscape') {
+export function drawShareCard(canvas, dossier, userVote, format = 'landscape', communityOverride = null) {
   if (format === 'story') {
-    drawStoryCard(canvas, dossier, userVote);
+    drawStoryCard(canvas, dossier, userVote, communityOverride);
     return;
   }
-  drawLandscapeCard(canvas, dossier, userVote);
+  drawLandscapeCard(canvas, dossier, userVote, communityOverride);
 }
 
-function drawLandscapeCard(canvas, dossier, userVote) {
+function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
   const ctx = canvas.getContext('2d');
   const W = 1200;
   const H = 630;
@@ -58,17 +59,15 @@ function drawLandscapeCard(canvas, dossier, userVote) {
   canvas.height = H;
 
   const ev = computeEvidenceScore(dossier.criteria);
-  const comm = computeCommunityScore(dossier, userVote);
+  const comm = communityOverride || computeCommunityScore(dossier, userVote);
   const gap = computeGap(ev, comm.percent);
   const status = STATUS_META[dossier.status] || STATUS_META.abierto;
   const stamp = STAMP_COLORS[dossier.status] || STAMP_COLORS.abierto;
   const deadline = formatDeadlineInfo(dossier.deadline);
 
-  // Archival paper background
   ctx.fillStyle = '#f3eee2';
   ctx.fillRect(0, 0, W, H);
 
-  // Bold ink shadow + main poster card
   ctx.fillStyle = '#121110';
   ctx.fillRect(42, 42, W - 72, H - 72);
   ctx.fillStyle = '#faf7f0';
@@ -77,7 +76,6 @@ function drawLandscapeCard(canvas, dossier, userVote) {
   ctx.lineWidth = 3;
   ctx.strokeRect(32, 32, W - 72, H - 72);
 
-  // Top black wire strip inside card
   ctx.fillStyle = '#121110';
   ctx.fillRect(32, 32, W - 72, 54);
   ctx.fillStyle = '#d9381e';
@@ -91,7 +89,6 @@ function drawLandscapeCard(canvas, dossier, userVote) {
   ctx.font = '600 17px "IBM Plex Mono", monospace';
   ctx.fillText(`${dossier.id}  ·  ${dossier.category.toUpperCase()}`, 294, 66);
 
-  // Status Stamp (angled print stamp)
   ctx.save();
   ctx.font = '700 17px "IBM Plex Mono", monospace';
   const stampText = status.label.toUpperCase();
@@ -109,7 +106,6 @@ function drawLandscapeCard(canvas, dossier, userVote) {
   ctx.restore();
   ctx.textAlign = 'left';
 
-  // Headline
   ctx.fillStyle = '#121110';
   ctx.font = '700 44px Georgia, serif';
   const titleLines = wrapText(ctx, dossier.title, W - 410, 2);
@@ -119,7 +115,6 @@ function drawLandscapeCard(canvas, dossier, userVote) {
     y += 52;
   }
 
-  // Subtitle
   ctx.fillStyle = '#3f3b35';
   ctx.font = '400 22px -apple-system, BlinkMacSystemFont, sans-serif';
   const subLines = wrapText(ctx, dossier.subtitle, W - 140, 2);
@@ -129,12 +124,10 @@ function drawLandscapeCard(canvas, dossier, userVote) {
     y += 30;
   }
 
-  // Dual Duel Boxes
   const boxY = 330;
   const boxH = 180;
   const boxW = (W - 136 - 24) / 2;
 
-  // Box 1: Evidence
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(68, boxY, boxW, boxH);
   ctx.strokeStyle = '#121110';
@@ -154,7 +147,6 @@ function drawLandscapeCard(canvas, dossier, userVote) {
   ctx.fillStyle = '#0f7a4a';
   ctx.fillRect(92, boxY + 140, ((boxW - 48) * ev) / 100, 14);
 
-  // Box 2: Community
   const box2X = 68 + boxW + 24;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(box2X, boxY, boxW, boxH);
@@ -175,7 +167,6 @@ function drawLandscapeCard(canvas, dossier, userVote) {
   ctx.fillStyle = '#d95b16';
   ctx.fillRect(box2X + 24, boxY + 140, ((boxW - 48) * comm.percent) / 100, 14);
 
-  // Footer strip
   ctx.fillStyle = '#d9381e';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
   const gapStr = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
@@ -188,7 +179,7 @@ function drawLandscapeCard(canvas, dossier, userVote) {
   ctx.fillText(cta, W - 68 - ctx.measureText(cta).width, 558);
 }
 
-function drawStoryCard(canvas, dossier, userVote) {
+function drawStoryCard(canvas, dossier, userVote, communityOverride) {
   const ctx = canvas.getContext('2d');
   const W = 1080;
   const H = 1920;
@@ -196,17 +187,15 @@ function drawStoryCard(canvas, dossier, userVote) {
   canvas.height = H;
 
   const ev = computeEvidenceScore(dossier.criteria);
-  const comm = computeCommunityScore(dossier, userVote);
+  const comm = communityOverride || computeCommunityScore(dossier, userVote);
   const gap = computeGap(ev, comm.percent);
   const status = STATUS_META[dossier.status] || STATUS_META.abierto;
   const stamp = STAMP_COLORS[dossier.status] || STAMP_COLORS.abierto;
   const deadline = formatDeadlineInfo(dossier.deadline);
 
-  // Warm paper canvas
   ctx.fillStyle = '#f3eee2';
   ctx.fillRect(0, 0, W, H);
 
-  // Top classified wire banner
   ctx.fillStyle = '#121110';
   ctx.fillRect(0, 0, W, 130);
   ctx.fillStyle = '#d9381e';
@@ -220,7 +209,6 @@ function drawStoryCard(canvas, dossier, userVote) {
   ctx.fillText(dossier.id, W - 64, 78);
   ctx.textAlign = 'left';
 
-  // Inner editorial frame
   ctx.fillStyle = '#121110';
   ctx.fillRect(68, 198, W - 120, H - 300);
   ctx.fillStyle = '#faf7f0';
@@ -229,12 +217,10 @@ function drawStoryCard(canvas, dossier, userVote) {
   ctx.lineWidth = 4;
   ctx.strokeRect(54, 184, W - 120, H - 300);
 
-  // Category & year
   ctx.fillStyle = '#696257';
   ctx.font = '700 26px "IBM Plex Mono", monospace';
   ctx.fillText(`${dossier.category.toUpperCase()}  ·  ${dossier.originYear}`, 106, 260);
 
-  // Large slanted stamp
   ctx.save();
   ctx.font = '700 32px "IBM Plex Mono", monospace';
   const stText = status.label.toUpperCase();
@@ -252,7 +238,6 @@ function drawStoryCard(canvas, dossier, userVote) {
   ctx.restore();
   ctx.textAlign = 'left';
 
-  // Giant serif title
   ctx.fillStyle = '#121110';
   ctx.font = '700 72px Georgia, serif';
   const tLines = wrapText(ctx, dossier.title, W - 216, 4);
@@ -262,7 +247,6 @@ function drawStoryCard(canvas, dossier, userVote) {
     y += 86;
   }
 
-  // Subtitle
   ctx.fillStyle = '#3f3b35';
   ctx.font = '400 34px -apple-system, BlinkMacSystemFont, sans-serif';
   const sLines = wrapText(ctx, dossier.subtitle, W - 216, 3);
@@ -272,7 +256,6 @@ function drawStoryCard(canvas, dossier, userVote) {
     y += 46;
   }
 
-  // Big Evidence Box
   const bY1 = 980;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(106, bY1, W - 212, 260);
@@ -293,7 +276,6 @@ function drawStoryCard(canvas, dossier, userVote) {
   ctx.fillStyle = '#0f7a4a';
   ctx.fillRect(146, bY1 + 206, ((W - 292) * ev) / 100, 24);
 
-  // Big Community Box
   const bY2 = 1280;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(106, bY2, W - 212, 260);
@@ -314,7 +296,6 @@ function drawStoryCard(canvas, dossier, userVote) {
   ctx.fillStyle = '#d95b16';
   ctx.fillRect(146, bY2 + 206, ((W - 292) * comm.percent) / 100, 24);
 
-  // Viral callout pill at bottom of poster
   const gapStr = gap > 0 ? `+${gap} PTS DE BRECHA HYPE` : `${gap} PTS DE BRECHA`;
   ctx.fillStyle = '#121110';
   ctx.fillRect(106, 1595, W - 212, 130);
@@ -325,7 +306,6 @@ function drawStoryCard(canvas, dossier, userVote) {
   ctx.font = '700 28px -apple-system, BlinkMacSystemFont, sans-serif';
   ctx.fillText('¿Tú qué votas: archivo real o puro humo?', 146, 1698);
 
-  // Bottom bar
   ctx.fillStyle = '#121110';
   ctx.font = '700 26px "IBM Plex Mono", monospace';
   ctx.textAlign = 'center';
@@ -333,7 +313,280 @@ function drawStoryCard(canvas, dossier, userVote) {
   ctx.textAlign = 'left';
 }
 
-export function drawQuizDiploma(canvas, { score, total, rankTitle, rankDesc, emojiStrip }) {
+export function drawVerifierCard(canvas, report, format = 'landscape') {
+  const ctx = canvas.getContext('2d');
+  const isStory = format === 'story';
+  const W = isStory ? 1080 : 1200;
+  const H = isStory ? 1920 : 630;
+  canvas.width = W;
+  canvas.height = H;
+
+  const ev = report.evaluation;
+  const src = report.evidence || {};
+  const statusKey = ev.classification?.suggestedStatus || 'abierto';
+  const status = STATUS_META[statusKey] || STATUS_META.abierto;
+  const stamp = STAMP_COLORS[statusKey] || STAMP_COLORS.abierto;
+  const score = Number(ev.evidenceScore || 0);
+  const confPct = Math.round((ev.averageConfidence || 0) * 100);
+  const defPct = Math.round((ev.guardrails?.defamationRisk || 0) * 100);
+  const engineTag =
+    ev.engine === 'typesafe_jev' ? `TYPESAFE JEV (${ev.model})` : 'AUDITORÍA MULTI-FUENTE';
+
+  ctx.fillStyle = '#f3eee2';
+  ctx.fillRect(0, 0, W, H);
+
+  if (!isStory) {
+    ctx.fillStyle = '#121110';
+    ctx.fillRect(42, 42, W - 72, H - 72);
+    ctx.fillStyle = '#faf7f0';
+    ctx.fillRect(32, 32, W - 72, H - 72);
+    ctx.strokeStyle = '#121110';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(32, 32, W - 72, H - 72);
+
+    ctx.fillStyle = '#121110';
+    ctx.fillRect(32, 32, W - 72, 54);
+    ctx.fillStyle = '#d9381e';
+    ctx.fillRect(32, 32, 310, 54);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 18px "IBM Plex Mono", monospace';
+    ctx.fillText('VERIFICADOR IA EN VIVO', 54, 66);
+    ctx.fillStyle = '#f4efe4';
+    ctx.font = '600 16px "IBM Plex Mono", monospace';
+    ctx.fillText(`${engineTag} · ${(ev.classification?.category || '').toUpperCase()}`, 364, 66);
+
+    ctx.save();
+    ctx.font = '700 17px "IBM Plex Mono", monospace';
+    const stampText = status.label.toUpperCase();
+    const stampW = ctx.measureText(stampText).width + 32;
+    ctx.translate(W - 68 - stampW / 2, 134);
+    ctx.rotate(-0.04);
+    ctx.fillStyle = stamp.bg;
+    ctx.fillRect(-stampW / 2, -20, stampW, 40);
+    ctx.strokeStyle = stamp.fg;
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(-stampW / 2, -20, stampW, 40);
+    ctx.fillStyle = stamp.fg;
+    ctx.textAlign = 'center';
+    ctx.fillText(stampText, 0, 6);
+    ctx.restore();
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#121110';
+    ctx.font = '700 40px Georgia, serif';
+    const lines = wrapText(ctx, report.claim, W - 430, 2);
+    let y = 148;
+    for (const l of lines) {
+      ctx.fillText(l, 68, y);
+      y += 48;
+    }
+
+    const statsY = 278;
+    const cardW = (W - 136 - 36) / 3;
+    const kpis = [
+      { label: 'EVIDENCIA SUGERIDA', val: `${score}%`, color: '#0f7a4a' },
+      { label: 'CONFIANZA CALIBRADA', val: `${confPct}%`, color: '#1d5d8c' },
+      { label: 'RIESGO DIFAMACIÓN', val: `${defPct}%`, color: defPct >= 35 ? '#991b1b' : '#0f7a4a' }
+    ];
+    kpis.forEach((k, i) => {
+      const bx = 68 + i * (cardW + 18);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(bx, statsY, cardW, 146);
+      ctx.strokeStyle = '#121110';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, statsY, cardW, 146);
+      ctx.fillStyle = '#696257';
+      ctx.font = '700 15px "IBM Plex Mono", monospace';
+      ctx.fillText(k.label, bx + 20, statsY + 34);
+      ctx.fillStyle = k.color;
+      ctx.font = '700 58px "IBM Plex Mono", monospace';
+      ctx.fillText(k.val, bx + 20, statsY + 108);
+    });
+
+    const sourcesSummary = [
+      `Wayback: ${src.wayback?.snapshot?.available ? src.wayback.snapshot.date : 'sin captura'}`,
+      `Wikipedia: ${(src.wikipedia?.items || []).length} entradas`,
+      `FactCheck: ${(src.factChecks?.items || []).length}`,
+      `Polymarket: ${(src.polymarket?.items || []).length}`
+    ].join('  ·  ');
+
+    ctx.fillStyle = '#3f3b35';
+    ctx.font = '600 17px "IBM Plex Mono", monospace';
+    ctx.fillText(sourcesSummary, 68, 476);
+
+    ctx.fillStyle = '#121110';
+    ctx.font = '700 18px "IBM Plex Mono", monospace';
+    ctx.fillText('AUDITADO EN ARCHIVO-VEREDICTO.VERCEL.APP', 68, 554);
+    return;
+  }
+
+  // Formato 9:16 Stories / TikTok
+  ctx.fillStyle = '#121110';
+  ctx.fillRect(0, 0, W, 130);
+  ctx.fillStyle = '#d9381e';
+  ctx.fillRect(0, 122, W, 8);
+  ctx.fillStyle = '#faf7f0';
+  ctx.font = '700 32px "IBM Plex Mono", monospace';
+  ctx.fillText('ARCHIVO VEREDICTO · IA', 64, 78);
+
+  ctx.fillStyle = '#121110';
+  ctx.fillRect(68, 198, W - 120, H - 300);
+  ctx.fillStyle = '#faf7f0';
+  ctx.fillRect(54, 184, W - 120, H - 300);
+  ctx.strokeStyle = '#121110';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(54, 184, W - 120, H - 300);
+
+  ctx.fillStyle = '#696257';
+  ctx.font = '700 24px "IBM Plex Mono", monospace';
+  ctx.fillText(engineTag, 106, 258);
+
+  ctx.save();
+  ctx.font = '700 30px "IBM Plex Mono", monospace';
+  const stText = status.label.toUpperCase();
+  const stW = ctx.measureText(stText).width + 52;
+  ctx.translate(106 + stW / 2, 342);
+  ctx.rotate(-0.03);
+  ctx.fillStyle = stamp.bg;
+  ctx.fillRect(-stW / 2, -32, stW, 64);
+  ctx.strokeStyle = stamp.fg;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(-stW / 2, -32, stW, 64);
+  ctx.fillStyle = stamp.fg;
+  ctx.textAlign = 'center';
+  ctx.fillText(stText, 0, 10);
+  ctx.restore();
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#121110';
+  ctx.font = '700 66px Georgia, serif';
+  const tLines = wrapText(ctx, report.claim, W - 216, 4);
+  let y = 480;
+  for (const l of tLines) {
+    ctx.fillText(l, 106, y);
+    y += 80;
+  }
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(106, 940, W - 212, 270);
+  ctx.strokeStyle = '#121110';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(106, 940, W - 212, 270);
+  ctx.fillStyle = '#696257';
+  ctx.font = '700 26px "IBM Plex Mono", monospace';
+  ctx.fillText('ÍNDICE DE EVIDENCIA AUDITADO', 146, 998);
+  ctx.fillStyle = '#0f7a4a';
+  ctx.font = '700 116px "IBM Plex Mono", monospace';
+  ctx.fillText(`${score}%`, 146, 1126);
+  ctx.fillStyle = '#e8e1d2';
+  ctx.fillRect(146, 1158, W - 292, 24);
+  ctx.fillStyle = '#0f7a4a';
+  ctx.fillRect(146, 1158, ((W - 292) * score) / 100, 24);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(106, 1255, W - 212, 240);
+  ctx.strokeStyle = '#121110';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(106, 1255, W - 212, 240);
+  ctx.fillStyle = '#121110';
+  ctx.font = '700 26px "IBM Plex Mono", monospace';
+  ctx.fillText(`CONFIANZA CALIBRADA: ${confPct}%`, 146, 1320);
+  ctx.fillText(`RIESGO DIFAMACIÓN: ${defPct}%`, 146, 1378);
+  ctx.fillText(`WIKIPEDIA: ${(src.wikipedia?.items || []).length} · FACT CHECK: ${(src.factChecks?.items || []).length}`, 146, 1436);
+
+  ctx.fillStyle = '#121110';
+  ctx.font = '700 26px "IBM Plex Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('VERIFICA TUS HILOS EN ARCHIVO-VEREDICTO.VERCEL.APP', W / 2, 1865);
+  ctx.textAlign = 'left';
+}
+
+export function drawSourceCard(canvas, source) {
+  const ctx = canvas.getContext('2d');
+  const W = 1200;
+  const H = 630;
+  canvas.width = W;
+  canvas.height = H;
+
+  const acc = computeSourceAccuracy(source);
+  const accentColor = acc >= 75 ? '#0f7a4a' : acc >= 30 ? '#b45309' : '#991b1b';
+
+  ctx.fillStyle = '#f3eee2';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#121110';
+  ctx.fillRect(42, 42, W - 72, H - 72);
+  ctx.fillStyle = '#faf7f0';
+  ctx.fillRect(32, 32, W - 72, H - 72);
+  ctx.strokeStyle = '#121110';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(32, 32, W - 72, H - 72);
+
+  ctx.fillStyle = '#121110';
+  ctx.fillRect(32, 32, W - 72, 54);
+  ctx.fillStyle = '#d9381e';
+  ctx.fillRect(32, 32, 300, 54);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 18px "IBM Plex Mono", monospace';
+  ctx.fillText('TRACK RECORD · FUENTES', 54, 66);
+  ctx.fillStyle = '#f4efe4';
+  ctx.font = '600 16px "IBM Plex Mono", monospace';
+  ctx.fillText(`${source.type.toUpperCase()} · ${source.origin.toUpperCase()}`, 356, 66);
+
+  ctx.fillStyle = '#121110';
+  ctx.font = '700 42px Georgia, serif';
+  const nameLines = wrapText(ctx, source.name, W - 380, 2);
+  let y = 148;
+  for (const l of nameLines) {
+    ctx.fillText(l, 68, y);
+    y += 50;
+  }
+
+  ctx.fillStyle = accentColor;
+  ctx.font = '700 92px "IBM Plex Mono", monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText(`${acc}%`, W - 68, 188);
+  ctx.fillStyle = '#696257';
+  ctx.font = '700 15px "IBM Plex Mono", monospace';
+  ctx.fillText('TASA DE ACIERTO VERIFICADA', W - 68, 218);
+  ctx.textAlign = 'left';
+
+  ctx.fillStyle = '#3f3b35';
+  ctx.font = 'italic 23px Georgia, serif';
+  const noteLines = wrapText(ctx, `«${source.reliabilityNote}»`, W - 140, 2);
+  y = 280;
+  for (const l of noteLines) {
+    ctx.fillText(l, 68, y);
+    y += 32;
+  }
+
+  const cells = [
+    { label: 'ACIERTOS', val: source.verifiedHits, color: '#0f7a4a' },
+    { label: 'PARCIALES', val: source.partialHits, color: '#b45309' },
+    { label: 'FALLOS', val: source.misses, color: '#991b1b' },
+    { label: 'EN CURSO', val: source.pending, color: '#1d5d8c' }
+  ];
+  const cellW = (W - 136 - 48) / 4;
+  cells.forEach((cell, i) => {
+    const cx = 68 + i * (cellW + 16);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(cx, 382, cellW, 126);
+    ctx.strokeStyle = '#121110';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cx, 382, cellW, 126);
+    ctx.fillStyle = cell.color;
+    ctx.font = '700 50px "IBM Plex Mono", monospace';
+    ctx.fillText(String(cell.val), cx + 22, 446);
+    ctx.fillStyle = '#696257';
+    ctx.font = '700 15px "IBM Plex Mono", monospace';
+    ctx.fillText(cell.label, cx + 22, 486);
+  });
+
+  ctx.fillStyle = '#121110';
+  ctx.font = '700 18px "IBM Plex Mono", monospace';
+  ctx.fillText('ANTÍDOTO CONTRA EL SESGO DE SUPERVIVENCIA · ARCHIVO-VEREDICTO.VERCEL.APP', 68, 558);
+}
+
+export function drawQuizDiploma(canvas, { score, total, rankTitle, rankDesc, emojiStrip, challengeLabel = 'RETO: ¿REAL O HUMO?' }) {
   const ctx = canvas.getContext('2d');
   const W = 1200;
   const H = 630;
@@ -354,17 +607,16 @@ export function drawQuizDiploma(canvas, { score, total, rankTitle, rankDesc, emo
   ctx.fillStyle = '#121110';
   ctx.fillRect(32, 32, W - 72, 62);
   ctx.fillStyle = '#d9381e';
-  ctx.fillRect(32, 32, 300, 62);
+  ctx.fillRect(32, 32, 340, 62);
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 20px "IBM Plex Mono", monospace';
-  ctx.fillText('RETO: ¿REAL O HUMO?', 58, 70);
+  ctx.font = '700 19px "IBM Plex Mono", monospace';
+  ctx.fillText(challengeLabel.toUpperCase().slice(0, 24), 54, 70);
 
   ctx.fillStyle = '#f4efe4';
   ctx.font = '600 18px "IBM Plex Mono", monospace';
-  ctx.fillText('ARCHIVO VEREDICTO · CERTIFICADO DE DETECTIVE DE BULOS', 360, 70);
+  ctx.fillText('ARCHIVO VEREDICTO · CERTIFICADO DE DETECTIVE DE BULOS', 392, 70);
 
-  // Score block
   ctx.fillStyle = '#0f7a4a';
   ctx.font = '700 104px "IBM Plex Mono", monospace';
   ctx.fillText(`${score}/${total}`, 72, 232);
@@ -386,7 +638,6 @@ export function drawQuizDiploma(canvas, { score, total, rankTitle, rankDesc, emo
     y += 34;
   }
 
-  // Visual pips instead of relying on system emoji rendering on canvas
   const pipStartX = 72;
   const pipY = 396;
   const results = Array.from(emojiStrip);
@@ -406,7 +657,7 @@ export function drawQuizDiploma(canvas, { score, total, rankTitle, rankDesc, emo
 
   ctx.fillStyle = '#121110';
   ctx.font = '700 20px "IBM Plex Mono", monospace';
-  ctx.fillText('¿CONSIGUES SUPERAR MI MARCA? · ARCHIVO VEREDICTO', 72, 548);
+  ctx.fillText('¿CONSIGUES SUPERAR MI MARCA? · ARCHIVO-VEREDICTO.VERCEL.APP', 72, 548);
 }
 
 export function downloadShareCard(canvas, filenameBase) {
@@ -416,13 +667,22 @@ export function downloadShareCard(canvas, filenameBase) {
   link.click();
 }
 
-export function buildSocialShareLinks(dossier, userVote) {
+export function getDossierShareUrl(dossierId) {
+  const origin = window.location.origin;
+  if (origin.startsWith('http://') || origin.startsWith('https://')) {
+    return `${origin}/expediente/${encodeURIComponent(dossierId)}`;
+  }
+  return `${origin}${window.location.pathname}#${dossierId}`;
+}
+
+export function buildSocialShareLinks(dossier, userVote, communityOverride = null) {
   const ev = computeEvidenceScore(dossier.criteria);
-  const comm = computeCommunityScore(dossier, userVote);
+  const comm = communityOverride || computeCommunityScore(dossier, userVote);
   const gap = computeGap(ev, comm.percent);
-  const pageUrl = `${window.location.origin}${window.location.pathname}#${dossier.id}`;
+  const pageUrl = getDossierShareUrl(dossier.id);
   const text = `${dossier.id} · ${dossier.title}\nEvidencia documental: ${ev}% | Comunidad: ${comm.percent}% (${gap > 0 ? '+' + gap : gap} pts brecha).\n¿Tú qué votas: real o humo?`;
   return {
+    pageUrl,
     xUrl: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`,
     waUrl: `https://wa.me/?text=${encodeURIComponent(`${text}\n${pageUrl}`)}`,
     copyText: `${text}\n${pageUrl}`

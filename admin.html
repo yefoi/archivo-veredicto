@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Editorial — Archivo Veredicto</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="container masthead__main">
+        <a href="/" class="brand">
+          <span class="brand__seal" aria-hidden="true">AV</span>
+          <span>
+            <span class="brand__title">Archivo Veredicto</span>
+            <span class="brand__tag">Consola Editorial (/admin)</span>
+          </span>
+        </a>
+        <div class="masthead__actions">
+          <a href="/" class="btn btn--subtle btn--sm" style="text-decoration:none;">← Volver al archivo</a>
+          <button type="button" class="btn btn--sm" id="admin-logout-btn" hidden>Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding: 32px 0 64px;">
+      <!-- Auth Gate -->
+      <section id="admin-login-box" class="verify-box" style="max-width: 520px; margin: 32px auto;">
+        <h1 style="font-family: var(--font-serif); margin: 0 0 8px;">Acceso editorial protegido</h1>
+        <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0 0 18px;">
+          Introduce el token configurado en la variable de entorno <code>ADMIN_SECRET</code> de Vercel para moderar propuestas, notas, alertas de caducidad y veredictos.
+        </p>
+        <form id="admin-login-form" class="form-stack">
+          <label class="field-label">
+            Token de administrador (ADMIN_SECRET)
+            <input class="field-input" type="password" id="admin-token-input" required autocomplete="current-password" placeholder="Pega tu ADMIN_SECRET..." />
+          </label>
+          <button type="submit" class="btn btn--primary">Entrar al panel →</button>
+          <div id="admin-login-error" style="color: var(--status-desmentida); font-size: 0.82rem;"></div>
+        </form>
+      </section>
+
+      <!-- Authenticated Dashboard -->
+      <section id="admin-dashboard" hidden>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+          <div>
+            <h1 style="font-family: var(--font-serif); margin:0;">Panel de Moderación y Veredictos</h1>
+            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--ink-muted);">Conectado en vivo a Supabase + Guardrails Jev + Cron de caducidades.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn--sm" id="admin-run-cron-btn">Ejecutar revisión de caducidades ↻</button>
+            <button type="button" class="btn btn--primary btn--sm" id="admin-refresh-btn">Refrescar datos</button>
+          </div>
+        </div>
+
+        <div class="verify-kpis" id="admin-kpis" style="margin-bottom:24px;"></div>
+
+        <div class="admin-grid">
+          <div class="verify-box">
+            <h2 class="admin-section-title">1. Propuestas de expedientes (<code>dossier_submissions</code>)</h2>
+            <div id="admin-submissions"></div>
+          </div>
+
+          <div class="verify-box">
+            <h2 class="admin-section-title">2. Alertas de caducidad (<code>deadline_alerts</code>)</h2>
+            <div id="admin-alerts"></div>
+          </div>
+
+          <div class="verify-box">
+            <h2 class="admin-section-title">3. Notas comunitarias y riesgo Jev (<code>community_notes</code>)</h2>
+            <div id="admin-notes"></div>
+          </div>
+
+          <div class="verify-box">
+            <h2 class="admin-section-title">4. Actualizar veredicto de un expediente (<code>dossier_overrides</code>)</h2>
+            <form id="admin-override-form" class="form-stack">
+              <div class="form-row-2">
+                <label class="field-label">
+                  Expediente
+                  <select class="field-select" name="dossierId" id="admin-override-select"></select>
+                </label>
+                <label class="field-label">
+                  Nuevo estado oficial
+                  <select class="field-select" name="status">
+                    <option value="confirmada">Confirmada documentalmente</option>
+                    <option value="parcial">Parcialmente cierta</option>
+                    <option value="abierto">Expediente abierto</option>
+                    <option value="en_curso">Predicción en curso</option>
+                    <option value="desmentida">Desmentida / Bulo / LARP</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row-2" style="grid-template-columns: repeat(5, 1fr);">
+                <label class="field-label">Docs <input class="field-input" type="number" name="primaryDocs" min="0" max="20" value="10" /></label>
+                <label class="field-label">Corrob <input class="field-input" type="number" name="independentCorroboration" min="0" max="20" value="10" /></label>
+                <label class="field-label">Falsab <input class="field-input" type="number" name="falsifiability" min="0" max="20" value="10" /></label>
+                <label class="field-label">Empír <input class="field-input" type="number" name="empiricalConsistency" min="0" max="20" value="10" /></label>
+                <label class="field-label">Fuente <input class="field-input" type="number" name="sourceTrackRecord" min="0" max="20" value="10" /></label>
+              </div>
+              <label class="field-label">
+                Nota editorial pública (opcional)
+                <input class="field-input" name="editorialNote" maxlength="400" placeholder="Ej. Revisión tras cierre de plazo sin evidencia documental..." />
+              </label>
+              <button type="submit" class="btn btn--accent">Guardar veredicto en Supabase</button>
+            </form>
+            <div id="admin-overrides-list" style="margin-top:16px;"></div>
+          </div>
+
+          <div class="verify-box" style="grid-column: 1 / -1;">
+            <h2 class="admin-section-title">5. Auditorías recientes y alertas Jev (<code>verification_logs</code>)</h2>
+            <div id="admin-logs"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

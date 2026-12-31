@@ -24,7 +24,7 @@ export function getOrCreateVoterHash() {
 
 async function apiFetch(path, options = {}) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 14000);
+  const timer = setTimeout(() => controller.abort(), 16000);
   try {
     const res = await fetch(path, {
       ...options,
@@ -78,9 +78,67 @@ export async function submitNoteToBackend({ dossierId, author, stance, text, sou
   });
 }
 
-export async function runLiveVerification({ claim, sourceUrl, dossierId = null }) {
+export async function voteCommunityNote({ noteId, helpful }) {
+  return apiFetch('/api/notes', {
+    method: 'POST',
+    body: JSON.stringify({
+      action: 'vote',
+      noteId,
+      helpful: Boolean(helpful),
+      voterHash: getOrCreateVoterHash()
+    })
+  });
+}
+
+export async function runLiveVerification({ claim, sourceUrl, dossierId = null, forceRefresh = false }) {
   return apiFetch('/api/verify', {
     method: 'POST',
-    body: JSON.stringify({ claim, sourceUrl, dossierId })
+    body: JSON.stringify({ claim, sourceUrl, dossierId, forceRefresh })
+  });
+}
+
+export async function fetchRecentVerifications(limit = 8) {
+  return apiFetch(`/api/verify?limit=${encodeURIComponent(String(limit))}`, { method: 'GET' });
+}
+
+export async function triggerWaybackFreeze(sourceUrl) {
+  return apiFetch('/api/verify', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'archive', sourceUrl })
+  });
+}
+
+export async function fetchPublicSubmissions() {
+  return apiFetch('/api/submissions', { method: 'GET' });
+}
+
+export async function submitNewDossier(payload) {
+  return apiFetch('/api/submissions', {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+}
+
+export async function subscribeNewsletter(email, source = 'web_footer') {
+  return apiFetch('/api/newsletter', {
+    method: 'POST',
+    body: JSON.stringify({ email, source })
+  });
+}
+
+export async function fetchDailyQuizStats(dateIso) {
+  return apiFetch(`/api/quiz?date=${encodeURIComponent(dateIso)}`, { method: 'GET' });
+}
+
+export async function submitDailyQuizAttempt({ challengeDate, score, total, results }) {
+  return apiFetch('/api/quiz', {
+    method: 'POST',
+    body: JSON.stringify({
+      challengeDate,
+      playerHash: getOrCreateVoterHash(),
+      score,
+      total,
+      results
+    })
   });
 }

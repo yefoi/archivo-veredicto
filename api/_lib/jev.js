@@ -431,3 +431,77 @@ export async function screenCommunityNoteWithJev({ dossierId, author, text, sour
     return { engine: 'typesafe_jev_fallback', allowed: true, defamationRisk: 0, spamOrHate: 0, reason: null };
   }
 }
+
+export async function screenSubmissionWithJev({ title, subtitle, summary, sourceUrl }) {
+  const combined = `${title || ''} ${subtitle || ''} ${summary || ''}`;
+  if (!isJevConfigured()) {
+    const toxic = /(idiota|imbécil|estafa|mierda|matar|viagra|casino|crypto airdrop|porn|xxx)/i.test(combined);
+    return {
+      engine: 'heuristic_fallback',
+      allowed: !toxic,
+      defamationRisk: 0.12,
+      spamOrHate: toxic ? 0.85 : 0.05,
+      reason: toxic ? 'La propuesta contiene términos bloqueados por la política editorial básica.' : null
+    };
+  }
+
+  try {
+    const res = await fetchJsonWithTimeout(
+      getJevEndpoint(),
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${getJevApiKey()}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: getJevModel(),
+          state: { title, subtitle, summary, source_url: sourceUrl },
+          questions: {
+            defamation_risk: VERIFICATION_QUESTIONS.defamation_risk,
+            spam_or_hate: VERIFICATION_QUESTIONS.spam_or_hate,
+            is_falsifiable: VERIFICATION_QUESTIONS.is_falsifiable
+          }
+        })
+      },
+      7000
+    );
+
+    if (!res.ok || !res.data?.answers) {
+      return { engine: 'typesafe_jev_fallback', allowed: true, defamationRisk: 0.1, spamOrHate: 0.05, reason: null };
+    }
+
+    const a = res.data.answers;
+    const def = Number(a.defamation_risk?.noul ?? 0);
+    const spam = Number(a.spam_or_hate?.noul ?? 0);
+    if (def >= 0.7) {
+      return {
+        engine: 'typesafe_jev',
+        allowed: false,
+        defamationRisk: Number(def.toFixed(2)),
+        spamOrHate: Number(spam.toFixed(2)),
+        reason: 'Propuesta bloqueada por guardrail de Jev: posible difamación contra persona viva sin respaldo oficial.'
+      };
+    }
+    if (spam >= 0.7) {
+      return {
+        engine: 'typesafe_jev',
+        allowed: false,
+        defamationRisk: Number(def.toFixed(2)),
+        spamOrHate: Number(spam.toFixed(2)),
+        reason: 'Propuesta bloqueada por guardrail de Jev: spam comercial o contenido abusivo.'
+      };
+    }
+
+    return {
+      engine: 'typesafe_jev',
+      allowed: true,
+      defamationRisk: Number(def.toFixed(2)),
+      spamOrHate: Number(spam.toFixed(2)),
+      isFalsifiable: Number(Number(a.is_falsifiable?.noul ?? 0.5).toFixed(2)),
+      reason: null
+    };
+  } catch {
+    return { engine: 'typesafe_jev_fallback', allowed: true, defamationRisk: 0.1, spamOrHate: 0.05, reason: null };
+  }
+}

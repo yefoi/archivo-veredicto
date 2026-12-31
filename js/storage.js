@@ -1,13 +1,16 @@
 /**
- * Archivo Veredicto — Persistencia local (votos, notas comunitarias, expedientes propuestos, tema)
+ * Archivo Veredicto — Persistencia local (votos, notas, propuestas, tema, votos de utilidad y reto diario)
  */
 
 const KEYS = {
   VOTES: 'av_votes_v1',
   NOTES: 'av_notes_v1',
+  NOTE_VOTES: 'av_note_votes_v1',
   CUSTOM_DOSSIERS: 'av_custom_dossiers_v1',
   THEME: 'av_theme_v1',
-  NEWSLETTER: 'av_newsletter_v1'
+  NEWSLETTER: 'av_newsletter_v1',
+  DAILY_QUIZ: 'av_daily_quiz_v1',
+  QUIZ_STREAK: 'av_quiz_streak_v1'
 };
 
 function safeRead(key, fallback) {
@@ -54,6 +57,17 @@ export function addCommunityNote(dossierId, note) {
   return notes;
 }
 
+export function getNoteVotes() {
+  return safeRead(KEYS.NOTE_VOTES, {});
+}
+
+export function setNoteVote(noteId, helpful) {
+  const map = getNoteVotes();
+  map[noteId] = Boolean(helpful);
+  safeWrite(KEYS.NOTE_VOTES, map);
+  return map;
+}
+
 export function getCustomDossiers() {
   return safeRead(KEYS.CUSTOM_DOSSIERS, []);
 }
@@ -95,4 +109,41 @@ export function saveSubscribedEmail(email) {
   } catch {
     // noop
   }
+}
+
+export function getDailyQuizRecord(dateIso) {
+  const all = safeRead(KEYS.DAILY_QUIZ, {});
+  return all[dateIso] || null;
+}
+
+export function saveDailyQuizRecord(dateIso, record) {
+  const all = safeRead(KEYS.DAILY_QUIZ, {});
+  all[dateIso] = record;
+  // Conservar únicamente los últimos 30 días
+  const keys = Object.keys(all).sort();
+  while (keys.length > 30) {
+    delete all[keys.shift()];
+  }
+  safeWrite(KEYS.DAILY_QUIZ, all);
+  return record;
+}
+
+export function getQuizStreak() {
+  return safeRead(KEYS.QUIZ_STREAK, { count: 0, lastDate: null });
+}
+
+export function recordQuizStreak(dateIso) {
+  const cur = getQuizStreak();
+  if (cur.lastDate === dateIso) return cur;
+
+  const prevDate = new Date(`${dateIso}T00:00:00Z`);
+  prevDate.setUTCDate(prevDate.getUTCDate() - 1);
+  const yesterdayIso = prevDate.toISOString().slice(0, 10);
+
+  const next = {
+    count: cur.lastDate === yesterdayIso ? (cur.count || 0) + 1 : 1,
+    lastDate: dateIso
+  };
+  safeWrite(KEYS.QUIZ_STREAK, next);
+  return next;
 }

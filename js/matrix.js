@@ -23,7 +23,7 @@ function boxesOverlap(a, b, margin = 3) {
   );
 }
 
-export function renderMatrixChart(container, dossiers, votes, onSelectDossier) {
+export function renderMatrixChart(container, dossiers, votes, onSelectDossier, getStatsFn = null) {
   if (!container) return;
 
   const width = 880;
@@ -37,7 +37,8 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier) {
 
   const points = dossiers.map((d) => {
     const ev = computeEvidenceScore(d.criteria);
-    const comm = computeCommunityScore(d, votes[d.id]).percent;
+    const stats = typeof getStatsFn === 'function' ? getStatsFn(d) : computeCommunityScore(d, votes[d.id]);
+    const comm = stats.percent;
     const gap = computeGap(ev, comm);
     return { dossier: d, ev, comm, gap };
   });

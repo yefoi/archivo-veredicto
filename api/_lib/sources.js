@@ -271,6 +271,58 @@ export async function queryPolymarketOdds(query) {
   }
 }
 
+export async function triggerWaybackArchive(sourceUrl) {
+  const safe = sanitizeHttpUrl(sourceUrl);
+  if (!safe) {
+    return { ok: false, error: 'URL inválida para archivar en Wayback Machine.' };
+  }
+  const manualSaveUrl = `https://web.archive.org/save/${encodeURIComponent(safe)}`;
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7500);
+    let response;
+    try {
+      response = await fetch(manualSaveUrl, {
+        method: 'GET',
+        redirect: 'follow',
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'text/html,application/xhtml+xml'
+        },
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+
+    const contentLocation = response.headers.get('content-location') || '';
+    let archivedUrl = null;
+    if (contentLocation && contentLocation.startsWith('/web/')) {
+      archivedUrl = `https://web.archive.org${contentLocation}`;
+    } else if (response.url && /web\.archive\.org\/web\/\d+\//.test(response.url)) {
+      archivedUrl = response.url;
+    }
+
+    return {
+      ok: response.ok || Boolean(archivedUrl),
+      status: response.status,
+      archivedUrl: sanitizeHttpUrl(archivedUrl) || null,
+      saveUrl: manualSaveUrl,
+      note: archivedUrl
+        ? 'Captura congelada correctamente en Internet Archive Wayback Machine.'
+        : 'Solicitud enviada a Wayback Machine; si tarda unos segundos, puedes verificarla en el enlace directo.'
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      archivedUrl: null,
+      saveUrl: manualSaveUrl,
+      note: `Wayback tardó en responder (${err.message}); usa el enlace directo para completar la captura.`
+    };
+  }
+}
+
 export async function gatherLiveEvidence({ claim, sourceUrl }) {
   const [factChecks, wayback, wikipedia, polymarket] = await Promise.all([
     queryGoogleFactCheck(claim),
