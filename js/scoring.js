@@ -1,0 +1,107 @@
+/**
+ * Archivo Veredicto — Motor transparente del Índice de Evidencia y métricas
+ */
+
+export const CRITERIA_META = [
+  {
+    key: 'primaryDocs',
+    label: 'Documentos primarios / desclasificados',
+    max: 20,
+    help: 'Existencia de archivos oficiales, memorandos autenticados o pruebas físicas verificables.'
+  },
+  {
+    key: 'independentCorroboration',
+    label: 'Confirmación independiente',
+    max: 20,
+    help: 'Corroboración por múltiples fuentes, investigaciones periodísticas o auditorías sin conflicto.'
+  },
+  {
+    key: 'falsifiability',
+    label: 'Falsabilidad y precisión',
+    max: 20,
+    help: 'Afirmaciones concretas, comprobables y con fechas o hechos medibles (no profecías vagas).'
+  },
+  {
+    key: 'empiricalConsistency',
+    label: 'Coherencia empírica',
+    max: 20,
+    help: 'Ausencia de contradicciones directas con hechos probados, fechas vencidas o evidencia científica.'
+  },
+  {
+    key: 'sourceTrackRecord',
+    label: 'Historial de la fuente',
+    max: 20,
+    help: 'Fiabilidad histórica documentada del canal o autor que origina el expediente.'
+  }
+];
+
+export function computeEvidenceScore(criteria) {
+  if (!criteria) return 0;
+  const total =
+    (criteria.primaryDocs || 0) +
+    (criteria.independentCorroboration || 0) +
+    (criteria.falsifiability || 0) +
+    (criteria.empiricalConsistency || 0) +
+    (criteria.sourceTrackRecord || 0);
+  return Math.max(0, Math.min(100, Math.round(total)));
+}
+
+export function computeCommunityScore(dossier, userVote) {
+  const yes = (dossier.communityYes || 0) + (userVote === 'yes' ? 1 : 0);
+  const no = (dossier.communityNo || 0) + (userVote === 'no' ? 1 : 0);
+  const total = yes + no;
+  if (total === 0) return { percent: 50, total: 0, yes: 0, no: 0 };
+  return {
+    percent: Math.round((yes / total) * 100),
+    total,
+    yes,
+    no
+  };
+}
+
+export function computeGap(evidenceScore, communityPercent) {
+  return communityPercent - evidenceScore;
+}
+
+export function formatDeadlineInfo(deadlineIso) {
+  if (!deadlineIso) return null;
+  const target = new Date(`${deadlineIso}T23:59:59Z`);
+  const now = new Date();
+  const diffMs = target.getTime() - now.getTime();
+  const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+  const formatted = target.toLocaleDateString('es-ES', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+
+  if (diffDays < 0) {
+    return {
+      expired: true,
+      days: Math.abs(diffDays),
+      label: `Venció el ${formatted}`,
+      shortLabel: `Vencida (${formatted})`
+    };
+  }
+  if (diffDays === 0) {
+    return {
+      expired: false,
+      days: 0,
+      label: `Revisión hoy (${formatted})`,
+      shortLabel: 'Vence hoy'
+    };
+  }
+  return {
+    expired: false,
+    days: diffDays,
+    label: `Revisión: ${formatted} (faltan ${diffDays} días)`,
+    shortLabel: `Faltan ${diffDays} d`
+  };
+}
+
+export function getQuadrantLabel(evidence, community) {
+  if (evidence >= 50 && community >= 50) return 'Verdad contrastada';
+  if (evidence < 50 && community >= 50) return 'Alto hype, baja evidencia';
+  if (evidence >= 50 && community < 50) return 'Hecho real subestimado';
+  return 'Bulo o ruido enterrado';
+}

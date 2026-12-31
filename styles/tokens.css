@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Archivo Veredicto — Design Tokens & Editorial Theme System
+   Warm archival paper (light) & archival microfilm (dark)
+   ========================================================================== */
+
+:root {
+  /* Surfaces — Warm archival paper */
+  --bg-page: #f5f1e8;
+  --bg-surface: #fbf9f4;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-muted: #ece6da;
+  --bg-inset: #eee8dc;
+
+  /* Ink / Typography */
+  --ink-primary: #181613;
+  --ink-secondary: #4a453e;
+  --ink-muted: #6f685e;
+  --ink-faint: #928a7e;
+  --ink-inverse: #faf8f3;
+
+  /* Hairlines & rules */
+  --rule-subtle: rgba(24, 22, 19, 0.1);
+  --rule-default: rgba(24, 22, 19, 0.16);
+  --rule-strong: rgba(24, 22, 19, 0.34);
+
+  /* Brand Accent — Archival ink rust / vermilion & deep charcoal */
+  --accent: #9c3823;
+  --accent-hover: #7f2b19;
+  --accent-soft: rgba(156, 56, 35, 0.1);
+
+  /* Verdict Semantic Palette (restrained print-ink tones) */
+  --status-confirmada: #1a6642;
+  --status-confirmada-bg: #e4f1ea;
+  --status-parcial: #965712;
+  --status-parcial-bg: #f9eedc;
+  --status-abierto: #295578;
+  --status-abierto-bg: #e6eff6;
+  --status-en-curso: #b34227;
+  --status-en-curso-bg: #f9e9e4;
+  --status-desmentida: #8f262a;
+  --status-desmentida-bg: #f6e4e5;
+
+  /* Evidence vs Community bar tones */
+  --meter-evidence: #1f4f46;
+  --meter-community: #b86620;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --max-width: 1240px;
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(24, 22, 19, 0.05), 0 1px 1px rgba(24, 22, 19, 0.03);
+  --shadow-md: 0 8px 24px rgba(24, 22, 19, 0.07), 0 2px 6px rgba(24, 22, 19, 0.04);
+  --shadow-lg: 0 22px 54px rgba(24, 22, 19, 0.16), 0 4px 12px rgba(24, 22, 19, 0.06);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  /* Surfaces — Warm microfilm charcoal (zero purple/violet) */
+  --bg-page: #141311;
+  --bg-surface: #1b1916;
+  --bg-surface-elevated: #23201c;
+  --bg-surface-muted: #26231e;
+  --bg-inset: #171512;
+
+  /* Ink */
+  --ink-primary: #efeae0;
+  --ink-secondary: #beb6a8;
+  --ink-muted: #938b7d;
+  --ink-faint: #6f685c;
+  --ink-inverse: #141311;
+
+  /* Rules */
+  --rule-subtle: rgba(239, 234, 224, 0.08);
+  --rule-default: rgba(239, 234, 224, 0.15);
+  --rule-strong: rgba(239, 234, 224, 0.3);
+
+  /* Brand Accent */
+  --accent: #d96b4d;
+  --accent-hover: #ea8063;
+  --accent-soft: rgba(217, 107, 77, 0.16);
+
+  /* Verdict Semantic Palette (dark-tuned) */
+  --status-confirmada: #5bc28c;
+  --status-confirmada-bg: rgba(91, 194, 140, 0.14);
+  --status-parcial: #e2a44c;
+  --status-parcial-bg: rgba(226, 164, 76, 0.14);
+  --status-abierto: #7ab3dc;
+  --status-abierto-bg: rgba(122, 179, 220, 0.14);
+  --status-en-curso: #e67c5c;
+  --status-en-curso-bg: rgba(230, 124, 92, 0.16);
+  --status-desmentida: #e26d70;
+  --status-desmentida-bg: rgba(226, 109, 112, 0.15);
+
+  /* Bars */
+  --meter-evidence: #53b89a;
+  --meter-community: #e29647;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+}

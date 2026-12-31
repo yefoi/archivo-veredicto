@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archivo Veredicto — Directorio de teorías conspirativas, archivos desclasificados y predicciones virales</title>
+  <meta
+    name="description"
+    content="Explora qué teorías de la conspiración acabaron confirmándose documentalmente, cuáles fueron bulos y qué porcentaje real de acierto tienen los hilos virales y profetas de internet."
+  />
+  <meta property="og:title" content="Archivo Veredicto — Directorio de teorías, archivos y predicciones" />
+  <meta
+    property="og:description"
+    content="Índice de Evidencia documental frente al Termómetro Comunitario: el archivo público para separar hechos desclasificados del hype viral."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f5f1e8'/%3E%3Crect x='5' y='5' width='54' height='54' rx='6' fill='none' stroke='%23181613' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23181613'%3EAV%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Editorial Masthead -->
+    <header class="masthead">
+      <div class="masthead__top">
+        <div class="container masthead__top-inner">
+          <span>HEMEROTECA VERIFICABLE DE TEORÍAS, DESCLASIFICACIONES Y PREDICCIONES VIRALES</span>
+          <span>METODOLOGÍA ABIERTA · SIN APUESTAS REALES · TOMAR CON PINZAS Y FUENTES</span>
+        </div>
+      </div>
+
+      <div class="container masthead__main">
+        <a href="#top" class="brand" aria-label="Inicio de Archivo Veredicto">
+          <span class="brand__seal" aria-hidden="true">AV</span>
+          <span>
+            <span class="brand__title">Archivo Veredicto</span>
+            <span class="brand__tag">Evidencia vs. Hype</span>
+          </span>
+        </a>
+
+        <nav class="nav-tabs" role="tablist" aria-label="Secciones principales">
+          <button type="button" class="nav-tab" role="tab" data-view="directorio" aria-selected="true" id="tab-directorio">
+            Directorio
+          </button>
+          <button type="button" class="nav-tab" role="tab" data-view="matriz" aria-selected="false" id="tab-matriz">
+            Matriz Evidencia vs. Hype
+          </button>
+          <button type="button" class="nav-tab" role="tab" data-view="fuentes" aria-selected="false" id="tab-fuentes">
+            Ranking de Fuentes
+          </button>
+          <button type="button" class="nav-tab" role="tab" data-view="metodologia" aria-selected="false" id="tab-metodologia">
+            Metodología
+          </button>
+        </nav>
+
+        <div class="masthead__actions">
+          <button type="button" class="btn btn--subtle" id="theme-toggle">Modo Microfilm</button>
+          <button type="button" class="btn btn--primary" id="open-propose-btn">+ Proponer expediente</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Editorial Lead -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div>
+          <p class="hero__eyebrow">Registro público de aciertos, bulos y cuentas atrás</p>
+          <h1 class="hero__title">¿Qué conspiraciones tenían razón y cuáles eran puro humo?</h1>
+          <p class="hero__lead">
+            Cada expediente separa el <strong>Índice de Evidencia Documental</strong> (fuentes primarias y archivos
+            desclasificados) del <strong>Termómetro Comunitario</strong>, y lleva la cuenta real de aciertos y fallos
+            de hilos virales, archivos estatales y «profetas» de internet.
+          </p>
+        </div>
+
+        <div class="ledger" aria-label="Resumen del archivo">
+          <div class="ledger__item">
+            <span class="ledger__value" id="ledger-total">0</span>
+            <span class="ledger__label">Expedientes auditados</span>
+          </div>
+          <div class="ledger__item">
+            <span class="ledger__value" id="ledger-confirmed">0</span>
+            <span class="ledger__label">Confirmados con documentos</span>
+          </div>
+          <div class="ledger__item">
+            <span class="ledger__value" id="ledger-pending">0</span>
+            <span class="ledger__label">Predicciones con fecha activa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- VIEW 1: Directory -->
+      <section class="view-section" id="view-directorio" aria-labelledby="tab-directorio">
+        <div class="toolbar">
+          <div class="toolbar__row">
+            <div class="search-field">
+              <span class="search-field__icon" aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                id="search-input"
+                class="search-field__input"
+                placeholder="Buscar por título, código (EXP-013), 4chan, MKUltra, MJ-12, Jiang..."
+                aria-label="Buscar expedientes"
+              />
+            </div>
+
+            <select id="category-select" class="select-control" aria-label="Filtrar por categoría"></select>
+
+            <select id="sort-select" class="select-control" aria-label="Ordenar expedientes">
+              <option value="featured">Ordenar: Destacados</option>
+              <option value="hype_gap">Mayor brecha Hype vs. Evidencia</option>
+              <option value="evidence_desc">Mayor índice de evidencia</option>
+              <option value="evidence_asc">Menor índice de evidencia</option>
+              <option value="deadline">Próxima fecha de caducidad</option>
+              <option value="newest">Origen más reciente</option>
+            </select>
+          </div>
+
+          <div class="status-pills" id="status-pills" role="group" aria-label="Filtrar por estado"></div>
+        </div>
+
+        <div class="results-bar">
+          <span id="results-count">Cargando expedientes...</span>
+          <button type="button" class="btn btn--subtle" id="reset-filters-btn" hidden>Limpiar filtros</button>
+        </div>
+
+        <div class="dossier-grid" id="dossier-grid"></div>
+      </section>
+
+      <!-- VIEW 2: Interactive Evidence vs Hype Matrix -->
+      <section class="view-section" id="view-matriz" aria-labelledby="tab-matriz" hidden>
+        <div class="section-header">
+          <div>
+            <h2 class="section-header__title">Matriz Evidencia vs. Hype</h2>
+            <p class="section-header__desc">
+              Cada punto representa un expediente. Cuanto más arriba a la izquierda aparece, mayor es la distancia
+              entre el revuelo viral y las pruebas reales. Haz clic en cualquier punto para abrir su ficha completa.
+            </p>
+          </div>
+        </div>
+
+        <div class="matrix-legend" aria-label="Leyenda de estados">
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-confirmada);"></span>Confirmada</span>
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-parcial);"></span>Parcialmente cierta</span>
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-abierto);"></span>Expediente abierto</span>
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-en-curso);"></span>En curso (con fecha)</span>
+          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-desmentida);"></span>Desmentida / LARP</span>
+        </div>
+
+        <div class="matrix-wrapper" id="matrix-container"></div>
+        <div class="gaps-grid" id="gaps-highlights"></div>
+      </section>
+
+      <!-- VIEW 3: Sources & Prophets Track Record -->
+      <section class="view-section" id="view-fuentes" aria-labelledby="tab-fuentes" hidden>
+        <div class="section-header">
+          <div>
+            <h2 class="section-header__title">Ranking de Fuentes y «Profetas» (Track Record)</h2>
+            <p class="section-header__desc">
+              El antídoto contra el sesgo de supervivencia: internet siempre recuerda el único clip en el que alguien
+              acertó y olvida las cuarenta predicciones fallidas. Aquí se registra la tasa histórica verificada de cada
+              tipo de fuente.
+            </p>
+          </div>
+        </div>
+
+        <div class="sources-list" id="sources-list"></div>
+      </section>
+
+      <!-- VIEW 4: Methodology & Editorial Policy -->
+      <section class="view-section" id="view-metodologia" aria-labelledby="tab-metodologia" hidden>
+        <div class="section-header">
+          <div>
+            <h2 class="section-header__title">Metodología del Índice y Política Editorial</h2>
+            <p class="section-header__desc">
+              Nadie debería fiarse de una nota opaca. El Índice de Evidencia (0–100 %) suma cinco criterios públicos de
+              20 puntos cada uno, completamente separados del voto comunitario.
+            </p>
+          </div>
+        </div>
+
+        <div class="methodology-grid">
+          <article class="method-card">
+            <h3>Prueba la calculadora de evidencia</h3>
+            <p>Evalúa cualquier hilo viral o teoría que hayas leído hoy para ver qué puntuación obtendría en el archivo:</p>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 18px; padding: 12px 14px; background: var(--bg-surface); border: 1px solid var(--rule-default); border-radius: var(--radius-sm);">
+              <span style="font-family: var(--font-mono); font-size: 1.7rem; font-weight: 700;" id="calc-total">42%</span>
+              <span class="stamp stamp--abierto" id="calc-verdict">Expediente abierto</span>
+            </div>
+            <div class="form-stack" id="calc-sliders"></div>
+          </article>
+
+          <article class="method-card">
+            <h3>Líneas rojas editoriales y legales</h3>
+            <ul class="method-list">
+              <li><strong>Cero difamación contra personas vivas:</strong> El archivo documenta hechos históricos, archivos desclasificados, fenómenos culturales anónimos y pronósticos públicos verificables; nunca atribuye delitos no probados a particulares.</li>
+              <li><strong>Separación estricta Hechos vs. Hype:</strong> Un expediente puede tener 90 % de interés comunitario y 2 % de evidencia documental; ambos datos se muestran a la par sin sermonear.</li>
+              <li><strong>Fechas de caducidad auditables:</strong> Toda predicción viral con ventana temporal pasa a revisión automática al vencer la fecha límite.</li>
+              <li><strong>Notas con fuente obligatoria:</strong> En lugar de comentarios libres tóxicos, las aportaciones comunitarias exigen cita verificable.</li>
+              <li><strong>Sin apuestas con dinero real:</strong> La participación comunitaria funciona únicamente como termómetro informativo.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Newsletter Band -->
+    <section class="newsletter-band" aria-label="Boletín semanal">
+      <div class="container newsletter-band__inner">
+        <div>
+          <h2>El Parte Semanal de Expedientes</h2>
+          <p>
+            Cada domingo: qué predicciones virales caducaron esta semana, qué hilo acaba de explotar en redes y un
+            expediente histórico desclasificado explicado en cinco minutos.
+          </p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <input
+            type="email"
+            id="newsletter-email"
+            required
+            placeholder="tu@correo.com"
+            aria-label="Correo electrónico para el boletín semanal"
+          />
+          <button type="submit" class="btn btn--primary">Suscribirme</button>
+          <div class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span><strong>Archivo Veredicto</strong> · Proyecto abierto de hemeroteca, evidencia y cultura digital.</span>
+        <span>Los votos, notas y propuestas locales se guardan en tu navegador (localStorage).</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Dossier Detail Drawer -->
+  <div class="modal-backdrop" id="drawer-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Detalle del expediente">
+    <div class="drawer" id="drawer-content"></div>
+  </div>
+
+  <!-- Propose New Dossier Modal -->
+  <div class="modal-backdrop modal-backdrop--center" id="propose-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="propose-modal-title">
+    <div class="modal-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h2 id="propose-modal-title" style="font-family: var(--font-serif); margin: 0;">Proponer nuevo expediente</h2>
+        <button type="button" class="btn btn--subtle" id="close-propose-btn" aria-label="Cerrar formulario">✕</button>
+      </div>
+      <p style="font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 18px;">
+        Registra una teoría histórica o una predicción viral con fecha límite para añadirla a tu directorio local.
+        Evita acusaciones no probadas contra particulares.
+      </p>
+
+      <form id="propose-form" class="form-stack">
+        <label class="field-label">
+          Título del expediente
+          <input class="field-input" name="title" required maxlength="90" placeholder="Ej. Hilo viral sobre anomalía lunar 2027" />
+        </label>
+
+        <label class="field-label">
+          Subtítulo breve (una línea)
+          <input class="field-input" name="subtitle" required maxlength="150" placeholder="Resumen claro de la afirmación central..." />
+        </label>
+
+        <div class="form-row-2">
+          <label class="field-label">
+            Categoría
+            <select class="field-select" name="category">
+              <option value="Internet Lore & 4chan">Internet Lore & 4chan</option>
+              <option value="Geopolítica y Predicción">Geopolítica y Predicción</option>
+              <option value="OVNI / UAP">OVNI / UAP</option>
+              <option value="Inteligencia y Estado">Inteligencia y Estado</option>
+              <option value="Tecnología y Economía">Tecnología y Economía</option>
+              <option value="Salud y Ciencia">Salud y Ciencia</option>
+            </select>
+          </label>
+
+          <label class="field-label">
+            Estado provisional
+            <select class="field-select" name="status">
+              <option value="en_curso">Predicción en curso</option>
+              <option value="abierto">Expediente abierto</option>
+              <option value="parcial">Parcialmente cierta</option>
+              <option value="confirmada">Confirmada documentalmente</option>
+              <option value="desmentida">Desmentida / Bulo / LARP</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field-label">
+            Año de origen
+            <input class="field-input" name="originYear" type="number" min="1800" max="2030" value="2026" required />
+          </label>
+
+          <label class="field-label">
+            Fecha límite de revisión (opcional)
+            <input class="field-input" name="deadline" type="date" />
+          </label>
+        </div>
+
+        <label class="field-label">
+          Origen / plataforma
+          <input class="field-input" name="originPlace" maxlength="80" placeholder="Ej. 4chan /x/, YouTube, Archivo FOIA..." />
+        </label>
+
+        <label class="field-label">
+          Resumen neutral y contexto
+          <textarea class="field-textarea" name="summary" required maxlength="500" placeholder="Describe qué afirma la teoría, cómo surgió y qué pruebas existen hoy..."></textarea>
+        </label>
+
+        <label class="field-label">
+          Enlace a fuente o archivo de referencia (https://...)
+          <input class="field-input" name="sourceUrl" type="url" required placeholder="https://es.wikipedia.org/..." />
+        </label>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+          <button type="submit" class="btn btn--primary">Registrar expediente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
