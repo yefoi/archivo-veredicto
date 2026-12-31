@@ -4,7 +4,7 @@
 
 ## Características principales (v3)
 
-- **Directorio filtrable y buscable** con 30 expedientes curados (más propuestas comunitarias aprobadas y sobrescrituras editoriales en Supabase) cubriendo los 5 estados del archivo.
+- **Directorio filtrable y buscable** con 50 expedientes curados (más propuestas comunitarias aprobadas y sobrescrituras editoriales en Supabase) cubriendo los 5 estados del archivo.
 - **Doble puntuación transparente (estilo *Rotten Tomatoes + Metaculus*):**
   - **Índice de Evidencia Documental (0–100 %):** 5 criterios públicos de 20 puntos.
   - **Termómetro Comunitario (0–100 %):** votos compartidos en Supabase con protección anti-granjas (`ip_hash`) y actualización optimista sincronizada con la Matriz SVG.
@@ -55,7 +55,7 @@ archivo-veredicto/
 ├── supabase/
 │   └── schema.sql              # Esquema completo de 10 tablas + índices + RLS
 ├── styles/                     # Sistema visual claro/oscuro de alto contraste
-├── data/                       # Catálogo curado (30 expedientes + 6 fuentes)
+├── data/                       # Catálogo curado (50 expedientes + 50 logos ASCII + 6 fuentes)
 ├── js/                         # Controlador, matriz SVG, reto diario, verificador, tarjetas y admin
 ├── vercel.json                 # Rewrites SEO, Cron diario, includeFiles y cabeceras de seguridad
 └── .env.example                # Plantilla completa de variables de entorno

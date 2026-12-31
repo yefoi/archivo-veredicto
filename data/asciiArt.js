@@ -319,6 +319,186 @@ export const ASCII_ART = {
       ===|=========|===   OPEN_HOUSE
       /  |  \   /  |  \   GAKONA_AK
     [PHYSICS::DEBUNKED]`
+  },
+  'EXP-031': {
+    code: 'NSA//TONKIN_64',
+    glyph: '~⚡~',
+    art: String.raw`      .---[RADAR::4_AUG]---.
+      |   .   ?   .    *   |  ATTACK_2:
+      |  ~~~~\_____/~~~~~  |   PHANTOM
+      |   USS MADDOX 1964  |  NSA_2005:
+      '--------------------'  NEVER_WAS`
+  },
+  'EXP-032': {
+    code: 'WH//WATERGATE',
+    glyph: '[●REC]',
+    art: String.raw`     +----[OVAL_TAPE]----+
+     |  (◉)=======(◉)    |  18.5_MIN
+     |  [SMOKING_GUN]    |  GAP_FOUND
+     |  >>> PLAYBACK <<< |  AUG_1974
+     +-------------------+  RESIGNED`
+  },
+  'EXP-033': {
+    code: 'USN//SEA_SPRAY',
+    glyph: '☁☠',
+    art: String.raw`       . . : : ░▒▓▒░ : :  SF_BAY_50
+     : : ░▒▓ AEROSOL ▓▒░  SERRATIA
+        ____|____         800K_EXPOSED
+      _/  NAVY   \__      SENATE_1977
+    ~~~~~~~~~~~~~~~~~~~~~ [CONFIRMED]`
+  },
+  'EXP-034': {
+    code: 'CIA//TPAJAX_53',
+    glyph: '[♜↓]',
+    art: String.raw`        [OIL::1953]
+         |  |  |        CIA + MI6
+      .--+--+--+--.     TEHRAN_COUP
+      |  MOSADDEGH | -> FOIA_2013:
+      '-----------'     ADMITTED`
+  },
+  'EXP-035': {
+    code: 'AEC//SUNSHINE',
+    glyph: '☢░',
+    art: String.raw`        \   |   /
+       -- ( ☢ ) --     SR-90_BONE
+        /   |   \      NO_CONSENT
+      +-----------+    RAND::1953
+      | [SAMPLES] |    EXPOSED_95`
+  },
+  'EXP-036': {
+    code: 'USN//HIGHJUMP',
+    glyph: '▲❄▲',
+    art: String.raw`       /\    /\    /\   BYRD::1946
+      /  \  /  \  /  \  4,700_MEN
+     /____\/____\/____\ COLD_WAR_OP
+    ~~~~ [ANTARCTICA] ~~~~ NO_SAUCERS
+     [BASE_211::MYTH]`
+  },
+  'EXP-037': {
+    code: 'ADTECH//MIC_0',
+    glyph: '[◉)]',
+    art: String.raw`        .---.
+       |  ░  |   MIC_STREAM: FALSE
+       |  ▓  |   GPS+WIFI:   TRUE
+        '---'    AD_MATCH:   99.4%
+         _|_     [DATA_BROKERS]`
+  },
+  'EXP-038': {
+    code: 'USAF//BLUEBOOK',
+    glyph: '[701]',
+    art: String.raw`    +---[BLUE_BOOK]---+
+    | TOTAL:   12,618 |  HYNEK_FILE
+    | SOLVED:  11,917 |  U2_COVER
+    | UNK:        701 |  1952-1969
+    +---[NARA_OPEN]---+`
+  },
+  'EXP-039': {
+    code: 'ENMOD//POPEYE',
+    glyph: '☁⚡',
+    art: String.raw`       .---.   .---.    AgI_SEED:OK
+      (  ☁  ) (  ☁  )   POPEYE_1967
+       '---'   '---'    CONTRAILS:
+       / / /   / / /    ICE_VAPOR
+    [CHEMTRAILS::FALSE]`
+  },
+  'EXP-040': {
+    code: 'EA//MANISES_79',
+    glyph: '((●))',
+    art: String.raw`      *     ((●))  ((●))  JK-297_TAE
+         \              VALENCIA_79
+      ====>  MIRAGE_F1  SCRAMBLE!
+      -----------------+  MOD_1994
+      [RADAR::OPEN_ES]`
+  },
+  'EXP-041': {
+    code: 'PGP//CICADA3301',
+    glyph: '}-Ψ-{',
+    art: String.raw`         \   |   /
+       ---\-(◉)-/---   3301::2012
+      /   / | | \   \  14_CITIES
+      \__/__|_|__\__/  LIBER_PRIMUS
+        /   / \   \    [UNSOLVED]`
+  },
+  'EXP-042': {
+    code: 'ATL//BERMUDA',
+    glyph: '/▼\\',
+    art: String.raw`          /\           FLIGHT_19
+         /  \          USS_CYCLOPS
+        / ?? \         LLOYDS_RATE:
+       /______\        NORMAL_RISK
+     ~~~~~~~~~~~~~~~ [ATLANTIC_OPEN]`
+  },
+  'EXP-043': {
+    code: 'BTC//SATOSHI',
+    glyph: '[₿?]',
+    art: String.raw`    +---[GENESIS_09]---+
+    |  000000000019d6  |  1M_BTC
+    |     ( ?_? )      |  UNMOVED
+    |  PGP_SIGN: NONE  |  SINCE_11
+    +---[ANONYMOUS]----+`
+  },
+  'EXP-044': {
+    code: 'NOAA//SOLAR_25',
+    glyph: '☼⚡',
+    art: String.raw`        \  |  /
+      ---( ☼ )---  CME::X-CLASS
+        /  |  \    CYCLE_25_MAX
+      ~~~~~~~~~~~~ CARRINGTON_1859
+      [WATCH::2027-09-30]`
+  },
+  'EXP-045': {
+    code: 'NIST//Q_DAY_28',
+    glyph: '|ψ⟩',
+    art: String.raw`      .---[QUBIT]---.
+     /   |0> + |1>   \  SHOR_ALGO
+    |   RSA // ECDSA  | NIST_PQC:OK
+     \  CRACK < 2029? /
+      '---------------' [2028-12-31]`
+  },
+  'EXP-046': {
+    code: 'JWST//K2_18B',
+    glyph: '◎~',
+    art: String.raw`        . - ~ - .      K2-18b_SPEC
+      .'  ░▒▓▒░  '.    CHEYAVA_MARS
+     |   DMS / O2? |   PEER_REVIEW
+      '.  ░▒▓▒░  .'
+        ' - _ - '     [CHECK::2028]`
+  },
+  'EXP-047': {
+    code: 'NASA//APOLLO_11',
+    glyph: '[☾✓]',
+    art: String.raw`         .---.         382KG_ROCKS
+       .'  ☾  '.       LASER_MIRROR
+      |   /|\   |      LRO+ISRO_IMG
+       './___\.'       USSR_TRACKED
+     [STUDIO_HOAX::0%]`
+  },
+  'EXP-048': {
+    code: 'USN//ELDRIDGE',
+    glyph: '░⚓░',
+    art: String.raw`      ░ ▒ ▓  DEGAUSS  ▓ ▒ ░
+      ░  __/___|___\__  ░   1943_LOG:
+      ░ \ USS ELDRIDGE /    BERMUDA!
+      ~~~~~~~~~~~~~~~~~~~~  NOT_PHILLY
+      [TELEPORT::DEBUNKED]`
+  },
+  'EXP-049': {
+    code: 'GEO//FLAT_0PCT',
+    glyph: '[═0═]',
+    art: String.raw`      .-----.          GYRO_TEST:
+    .' 15°/h '.  !===  15_DEG/HOUR
+    |  SPHERE |  |  |  ANTARCTIC_SUN
+    '._______.'  [==]  24H_LIVE_2024
+    [FLAT_EARTH::0%_EV]`
+  },
+  'EXP-050': {
+    code: 'CERN//MANDELA',
+    glyph: '(∞?)',
+    art: String.raw`       .---.   .---.   LHC::2012
+      (  ∞  )X(  ∞  )  MONOCLE:NO
+       '---'   '---'   PIKACHU:NO
+     [TIMELINE_SHIFT::FALSE]
+     [COGNITIVE_CONFAB::TRUE]`
   }
 };
 

@@ -1297,5 +1297,801 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-031',
+    title: 'Incidente del Golfo de Tonkín (Segundo ataque, 1964)',
+    subtitle: 'Informes desclasificados de la NSA confirmaron 40 años después que el segundo ataque que escaló la guerra de Vietnam nunca ocurrió.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 1964,
+    originSourceId: 'foia-senado',
+    originPlace: 'Golfo de Tonkín / NSA (Washington D. C.)',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 20,
+      falsifiability: 19,
+      empiricalConsistency: 19,
+      sourceTrackRecord: 18
+    },
+    communityYes: 1290,
+    communityNo: 148,
+    summary:
+      'En agosto de 1964 la administración Johnson informó al Congreso de dos ataques norvietnamitas contra destructores estadounidenses para aprobar la Resolución del Golfo de Tonkín. Aunque el 2 de agosto sí hubo un enfrentamiento real, en 2005 un estudio histórico desclasificado de la propia NSA confirmó que el supuesto segundo ataque del 4 de agosto jamás ocurrió y se basó en ecos de radar erróneos y traducciones sesgadas.',
+    whatWasTrue: [
+      'Los documentos desclasificados por la NSA en 2005 demuestran que el ataque del 4 de agosto de 1964 no existió y que hubo omisión deliberada de informes contradictorios.'
+    ],
+    whatWasFalse: [
+      'A veces se afirma que todo el incidente fue inventado de cero: el primer enfrentamiento del 2 de agosto sí existió, pero el segundo —clave para la escalada— fue inexistente.'
+    ],
+    timeline: [
+      { year: 'Ago 1964', label: 'El Congreso aprueba casi por unanimidad la Resolución del Golfo de Tonkín.', type: 'origen' },
+      { year: '1971', label: 'Los Papeles del Pentágono revelan las primeras dudas internas sobre el 4 de agosto.', type: 'evidencia' },
+      { year: 'Nov 2005', label: 'La NSA desclasifica el informe interno confirmando que el segundo ataque nunca ocurrió.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'National Security Archive — Skunks, Bogies, Silent Hounds and the Flying Fish (NSA 2005)', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB132/' },
+      { label: 'Wikipedia — Incidente del golfo de Tonkín', url: 'https://es.wikipedia.org/wiki/Incidente_del_golfo_de_Tonk%C3%ADn' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-032',
+    title: 'Escándalo Watergate (Espionaje político, 1972)',
+    subtitle: 'El arquetipo histórico de conspiración gubernamental demostrada con cintas grabadas y condenas judiciales.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 1972,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Complejo Watergate, Washington D. C.',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 20,
+      falsifiability: 20,
+      empiricalConsistency: 20,
+      sourceTrackRecord: 19
+    },
+    communityYes: 1980,
+    communityNo: 92,
+    summary:
+      'Lo que la Casa Blanca descartó inicialmente como un «robo de tercera categoría» en la sede del Comité Nacional Demócrata resultó ser una operación financiada y encubierta desde el entorno presidencial de Richard Nixon. La investigación de Bob Woodward y Carl Bernstein (The Washington Post), las audiencias del Senado y la cinta «Smoking Gun» forzaron la única dimisión presidencial en la historia de EE. UU.',
+    whatWasTrue: [
+      'Confirmado mediante grabaciones del Despacho Oval, condenas penales firmes contra altos cargos y la dimisión de Richard Nixon en agosto de 1974.'
+    ],
+    whatWasFalse: [
+      'No fue obra de «sociedades ocultas esotéricas», sino una trama concreta y documentada de espionaje electoral y obstrucción a la justicia.'
+    ],
+    timeline: [
+      { year: 'Jun 1972', label: 'Detención de cinco asaltantes colocando micrófonos en el complejo Watergate.', type: 'origen' },
+      { year: '1973–1974', label: 'Audiencias televisadas del Senado y orden del Tribunal Supremo para entregar las cintas.', type: 'evidencia' },
+      { year: 'Ago 1974', label: 'Dimisión oficial del presidente Richard Nixon.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'National Archives (NARA) — Watergate Investigation Records', url: 'https://www.archives.gov/research/investigations/watergate' },
+      { label: 'Wikipedia — Escándalo Watergate', url: 'https://es.wikipedia.org/wiki/Esc%C3%A1ndalo_Watergate' }
+    ],
+    books: [
+      { title: 'Todos los hombres del presidente', author: 'Carl Bernstein & Bob Woodward', note: 'Crónica periodística clásica de la investigación.' }
+    ],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-033',
+    title: 'Operación Sea-Spray (Prueba biológica en San Francisco, 1950)',
+    subtitle: 'La Marina de EE. UU. roció bacterias sobre la bahía de San Francisco en secreto para simular un ataque biológico.',
+    status: 'confirmada',
+    category: 'Salud y Ciencia',
+    originYear: 1950,
+    originSourceId: 'foia-senado',
+    originPlace: 'Bahía de San Francisco, California',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 19,
+      falsifiability: 19,
+      empiricalConsistency: 19,
+      sourceTrackRecord: 18
+    },
+    communityYes: 1180,
+    communityNo: 164,
+    summary:
+      'En septiembre de 1950 un buque de la Marina estadounidense dispersó aerosoles de Serratia marcescens y Bacillus globigii frente a la costa de San Francisco sin informar a sus 800.000 habitantes, creyendo entonces que eran inofensivas. Días después un hospital local registró un brote inusual de infecciones urinarias con un fallecido; el Ejército reconoció el experimento ante el Senado en 1977.',
+    whatWasTrue: [
+      'El experimento secreto está plenamente confirmado en actas del Subcomité de Salud del Senado de EE. UU. (1977) y registros militares desclasificados.'
+    ],
+    whatWasFalse: [
+      'Los militares no buscaban exterminar a la población civil, sino medir la dispersión atmosférica con bacterias que erróneamente consideraban inocuas en 1950.'
+    ],
+    timeline: [
+      { year: 'Sep 1950', label: 'Liberación encubierta de aerosoles biológicos desde un buque frente a San Francisco.', type: 'origen' },
+      { year: '1976–1977', label: 'Investigación periodística y admisión oficial del Ejército ante el Senado de EE. UU.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Operation Sea-Spray', url: 'https://en.wikipedia.org/wiki/Operation_Sea-Spray' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-034',
+    title: 'Operación Ajax (Golpe en Irán de 1953)',
+    subtitle: 'Negada oficialmente durante décadas hasta que la CIA desclasificó en 2013 su papel directo junto al MI6 en el derrocamiento de Mosaddegh.',
+    status: 'confirmada',
+    category: 'Geopolítica y Predicción',
+    originYear: 1953,
+    originSourceId: 'foia-senado',
+    originPlace: 'Teherán / Washington D. C. / Londres',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 20,
+      falsifiability: 19,
+      empiricalConsistency: 20,
+      sourceTrackRecord: 18
+    },
+    communityYes: 1490,
+    communityNo: 140,
+    summary:
+      'Tras la nacionalización del petróleo iraní en 1951, la CIA y el servicio secreto británico MI6 organizaron en agosto de 1953 la Operación Ajax (TPAJAX) para financiar protestas, campañas de prensa y un golpe contra el primer ministro Mohammad Mosaddegh. La CIA confirmó formalmente su autoría al desclasificar archivos en el 60.º aniversario (2013).',
+    whatWasTrue: [
+      'Archivos desclasificados de la CIA y del Departamento de Estado confirman financiación encubierta, propaganda y coordinación operativa del golpe de 1953.'
+    ],
+    whatWasFalse: [
+      'No actuó en el vacío absoluto: se apoyó también en facciones militares, clericales y políticas internas iraníes ya enfrentadas con Mosaddegh.'
+    ],
+    timeline: [
+      { year: 'Ago 1953', label: 'Ejecución de TPAJAX y caída del gobierno de Mosaddegh.', type: 'origen' },
+      { year: '2000', label: 'The New York Times publica la historia interna filtrada de la CIA.', type: 'evidencia' },
+      { year: 'Ago 2013', label: 'La CIA desclasifica oficialmente los documentos reconociendo la operación.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'National Security Archive — CIA Confirms Role in 1953 Iran Coup', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/' },
+      { label: 'Wikipedia — Operación Ajax', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Ajax' }
+    ],
+    books: [
+      { title: 'All the Shah’s Men', author: 'Stephen Kinzer', note: 'Relato histórico documentado sobre la operación de 1953.' }
+    ],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-035',
+    title: 'Proyecto Sunshine (Muestras secretas de radiación, 1953)',
+    subtitle: 'La Comisión de Energía Atómica recogió tejidos humanos sin consentimiento en varios países para medir el estroncio-90 nuclear.',
+    status: 'confirmada',
+    category: 'Salud y Ciencia',
+    originYear: 1953,
+    originSourceId: 'foia-senado',
+    originPlace: 'Estados Unidos / Reino Unido / Australia',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 19,
+      independentCorroboration: 19,
+      falsifiability: 18,
+      empiricalConsistency: 19,
+      sourceTrackRecord: 18
+    },
+    communityYes: 940,
+    communityNo: 190,
+    summary:
+      'Iniciado en 1953 en secreto tras las pruebas termonucleares en el Pacífico, el Proyecto Sunshine evaluó cuánto estroncio-90 radiactivo se acumulaba en los huesos humanos. En 1995 el Comité Asesor sobre Experimentos de Radiación Humana del Gobierno de EE. UU. confirmó que hospitales colaboradores enviaron muestras sin informar ni pedir permiso a las familias.',
+    whatWasTrue: [
+      'Confirmado por informes oficiales del Departamento de Energía de EE. UU. y el Comité Asesor de 1995, además de comisiones británicas posteriores.'
+    ],
+    whatWasFalse: [
+      'No implicó asesinatos para obtener tejidos, sino obtención sin consentimiento informado a partir de fallecimientos hospitalarios previos.'
+    ],
+    timeline: [
+      { year: '1953', label: 'Lanzamiento confidencial del Proyecto Sunshine por la AEC y la RAND Corporation.', type: 'origen' },
+      { year: '1995', label: 'Desclasificación y confirmación oficial de la obtención de muestras sin consentimiento.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Project SUNSHINE', url: 'https://en.wikipedia.org/wiki/Project_SUNSHINE' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-036',
+    title: 'Operación Highjump y bases nazis en la Antártida (1946)',
+    subtitle: 'La flota de 4.700 militares del almirante Byrd existió de verdad, pero fue entrenamiento polar de Guerra Fría, no batalla contra platillos.',
+    status: 'parcial',
+    category: 'Inteligencia y Estado',
+    originYear: 1946,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Antártida / Neuschwabenland',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 14,
+      independentCorroboration: 14,
+      falsifiability: 10,
+      empiricalConsistency: 9,
+      sourceTrackRecord: 9
+    },
+    communityYes: 890,
+    communityNo: 610,
+    summary:
+      'Entre diciembre de 1946 y febrero de 1947, Estados Unidos envió 13 barcos, un portaaviones y 4.700 hombres a la Antártida en la Operación Highjump, mientras en 1938 Alemania había realizado una expedición antártica (Nueva Suabia). La literatura conspiranoica conectó ambos hechos inventando batallas aéreas contra ovnis nazis y entradas a la Tierra Hueca.',
+    whatWasTrue: [
+      'Tanto la expedición alemana de 1938–39 como la gigantesca Operación Highjump estadounidense de 1946–47 fueron reales y cartografiaron amplias zonas polares.'
+    ],
+    whatWasFalse: [
+      'No existe ningún documento ni testimonio creíble de bases subterráneas nazis ni ataques de platillos volantes; las tres bajas de Highjump ocurrieron en un accidente aéreo meteorológico documentado.'
+    ],
+    timeline: [
+      { year: '1938–1939', label: 'Expedición antártica alemana del buque Schwabenland.', type: 'origen' },
+      { year: '1946–1947', label: 'Operación Highjump dirigida por el almirante Richard E. Byrd.', type: 'evidencia' },
+      { year: '1990s–2026', label: 'Mitología viral sobre la «Base 211» reciclada en documentales y TikTok.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Operación Highjump', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Highjump' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-037',
+    title: '¿Tu móvil te escucha por el micrófono para ponerte anuncios?',
+    subtitle: 'Auditorías técnicas no hallan grabación continua secreta, pero el perfilado cruzado de ubicación y datos es tan preciso que lo parece.',
+    status: 'parcial',
+    category: 'Tecnología y Economía',
+    originYear: 2016,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Smartphones / Industria AdTech global',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 13,
+      independentCorroboration: 15,
+      falsifiability: 13,
+      empiricalConsistency: 10,
+      sourceTrackRecord: 11
+    },
+    communityYes: 1890,
+    communityNo: 310,
+    summary:
+      'Casi todo el mundo ha sentido que habló de un producto en voz alta y minutos después vio su anuncio en redes. Un estudio automatizado de la Universidad Northeastern sobre 17.000 apps Android (2018) no encontró evidencia de envío oculto de audio continuo, pero sí detectó capturas de pantalla en apps concretas y un ecosistema de rastreo por proximidad Wi-Fi, GPS compartido entre amigos y brókeres de datos capaz de anticipar deseos sin usar el micrófono.',
+    whatWasTrue: [
+      'La industria publicitaria cruza ubicación física con las personas con las que te reúnes, búsquedas, historial web y miles de señales que producen coincidencias pasmosas.'
+    ],
+    whatWasFalse: [
+      'Subir audio continuo de miles de millones de teléfonos consumiría batería y datos fácilmente detectables en auditorías de red, y no se ha probado en grandes plataformas.'
+    ],
+    timeline: [
+      { year: '2016–2018', label: 'Explosión viral de anécdotas sobre anuncios «telepáticos».', type: 'viral' },
+      { year: 'Jul 2018', label: 'Northeastern University analiza 17.260 apps sin hallar espionaje masivo de micrófono.', type: 'evidencia' },
+      { year: '2024–2026', label: 'Debate regulatorio sobre brókeres de datos y permisos de privacidad en iOS/Android.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'BBC News — Is your phone really listening to your conversations?', url: 'https://www.bbc.com/news/technology-49585682' },
+      { label: 'Wikipedia — Publicidad dirigida', url: 'https://es.wikipedia.org/wiki/Publicidad_dirigida' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-038',
+    title: 'Proyecto Libro Azul (Project Blue Book, USAF 1952–1969)',
+    subtitle: 'La Fuerza Aérea catalogó 12.618 avistamientos OVNI dejando 701 sin resolver y ocultó vuelos espía U-2 tras explicaciones de portada.',
+    status: 'parcial',
+    category: 'OVNI / UAP',
+    originYear: 1952,
+    originSourceId: 'foia-senado',
+    originPlace: 'Base Aérea Wright-Patterson, Ohio',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 18,
+      independentCorroboration: 17,
+      falsifiability: 13,
+      empiricalConsistency: 12,
+      sourceTrackRecord: 14
+    },
+    communityYes: 1240,
+    communityNo: 380,
+    summary:
+      'Durante diecisiete años la Fuerza Aérea estadounidense investigó miles de reportes OVNI con asesoría científica del astrónomo J. Allen Hynek. Al cerrar en 1969 tras el Informe Condon concluyó que no había amenaza ni evidencia extraterrestre, aunque décadas después la CIA admitió que parte de las «explicaciones naturales» de Libro Azul se usaron para encubrir vuelos clasificados del avión espía U-2.',
+    whatWasTrue: [
+      'El archivo completo (12.618 casos, 701 clasificados como «sin identificar») es público y la CIA confirmó el uso de coberturas para proteger aviones espía.'
+    ],
+    whatWasFalse: [
+      'No existe documento en el archivo que pruebe naves extraterrestres recuperadas ni pactos secretos con visitantes.'
+    ],
+    timeline: [
+      { year: '1952', label: 'Inicio formal de Project Blue Book en Wright-Patterson.', type: 'origen' },
+      { year: 'Dic 1969', label: 'Cierre oficial tras el Informe Condon.', type: 'evidencia' },
+      { year: '1997–2013', label: 'La CIA desclasifica el vínculo real entre reportes OVNI y pruebas del U-2.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'National Archives (NARA) — Project Blue Book Records', url: 'https://www.archives.gov/research/military/air-force/ufos' },
+      { label: 'Wikipedia — Proyecto Libro Azul', url: 'https://es.wikipedia.org/wiki/Proyecto_Libro_Azul' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-039',
+    title: 'Geoingeniería y siembra de nubes (Operación Popeye vs. Chemtrails)',
+    subtitle: 'La siembra de nubes militar en Vietnam (1967) y actual en Emiratos es 100 % real; las estelas comerciales tóxicas («chemtrails»), no.',
+    status: 'parcial',
+    category: 'Salud y Ciencia',
+    originYear: 1967,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Vietnam / Emiratos Árabes / Aviación civil',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 17,
+      independentCorroboration: 17,
+      falsifiability: 14,
+      empiricalConsistency: 9,
+      sourceTrackRecord: 11
+    },
+    communityYes: 1090,
+    communityNo: 620,
+    summary:
+      'La confusión entre realidad documentada y bulo viral en estado puro: entre 1967 y 1972 EE. UU. ejecutó la Operación Popeye sembrando nubes con yoduro de plata para prolongar el monzón en Vietnam (lo que llevó a la Convención ENMOD de la ONU en 1977), y hoy más de 50 países usan siembra de nubes pública. Sin embargo, las estelas blancas de los vuelos comerciales a 10 km de altura son simples cristales de hielo por condensación.',
+    whatWasTrue: [
+      'La Operación Popeye desclasificada y los programas civiles públicos de siembra de nubes (Emiratos, China, EE. UU., España histórica) son hechos verificados.'
+    ],
+    whatWasFalse: [
+      'No existe una conspiración secreta de aerolíneas comerciales fumigando venenos o control mental a escala planetaria mediante estelas de condensación.'
+    ],
+    timeline: [
+      { year: '1967–1972', label: 'Operación Popeye sobre la ruta Ho Chi Minh, desclasificada en 1974.', type: 'origen' },
+      { year: '1977', label: 'La ONU adopta la Convención ENMOD prohibiendo uso militar de modificación ambiental.', type: 'evidencia' },
+      { year: '2016', label: 'Encuesta científica de 77 expertos atmosféricos en Environmental Research Letters descarta chemtrails.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Operación Popeye', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Popeye' },
+      { label: 'Wikipedia — Teoría conspirativa de las estelas químicas', url: 'https://es.wikipedia.org/wiki/Teor%C3%ADa_conspirativa_de_las_estelas_qu%C3%ADmicas' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-040',
+    title: 'Expediente Manises (OVNI sobre Valencia, 1979)',
+    subtitle: 'El primer avión comercial obligado a desviarse de emergencia por un OVNI en España, con persecución de un Mirage F-1 y debate abierto.',
+    status: 'abierto',
+    category: 'OVNI / UAP',
+    originYear: 1979,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Valencia / Aeropuerto de Manises, España',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 15,
+      independentCorroboration: 13,
+      falsifiability: 8,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 8
+    },
+    communityYes: 1460,
+    communityNo: 420,
+    summary:
+      'La noche del 11 de noviembre de 1979 el vuelo JK-297 de TAE (Palma–Tenerife) con 109 pasajeros solicitó desvío de emergencia al aeropuerto de Manises tras avistar el comandante Francisco Javier Lerdo de Tejada dos potentes luces rojas aparentemente en rumbo de colisión. Un Mirage F-1 del Ejército del Aire despegó desde Los Llanos y el piloto Fernando Cámara también reportó contacto visual y alertas de radar.',
+    whatWasTrue: [
+      'El desvío de emergencia, las comunicaciones de control aéreo y el despegue real del Mirage F-1 figuran en el expediente oficial desclasificado por el Ejército del Aire en 1994.'
+    ],
+    whatWasFalse: [
+      'Investigadores escépticos propusieron llamaradas de la refinería de Escombreras y fenómenos ópticos como explicación parcial, sin que exista prueba física de nave extraterrestre.'
+    ],
+    timeline: [
+      { year: '11 Nov 1979', label: 'Aterrizaje de emergencia en Manises y salida en scramble del Mirage F-1.', type: 'origen' },
+      { year: 'Ago 1994', label: 'El Ministerio de Defensa desclasifica el dossier oficial del incidente.', type: 'evidencia' },
+      { year: '1994–2026', label: 'Referente absoluto de la hemeroteca ufológica española y de Espacio en Blanco.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Incidente ovni de Manises', url: 'https://es.wikipedia.org/wiki/Incidente_ovni_de_Manises' },
+      { label: 'Biblioteca Virtual de Defensa — Expedientes Ovni desclasificados', url: 'https://bibliotecavirtual.defensa.gob.es/' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-041',
+    title: 'Cicada 3301 (El enigma criptográfico de 4chan, 2012)',
+    subtitle: 'Tres rondas de acertijos imposibles, carteles físicos en 14 ciudades y el manuscrito sin descifrar «Liber Primus».',
+    status: 'abierto',
+    category: 'Internet Lore & 4chan',
+    originYear: 2012,
+    originSourceId: '4chan-x-pol',
+    originPlace: '4chan /b/ → 14 ciudades del mundo / Tor',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 14,
+      independentCorroboration: 14,
+      falsifiability: 9,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 4
+    },
+    communityYes: 1210,
+    communityNo: 380,
+    summary:
+      'El 4 de enero de 2012 apareció en 4chan una imagen firmada con clave PGP verificable convocando a «individuos altamente inteligentes». Los retos de 2012, 2013 y 2014 combinaron esteganografía, teoría de números, código maya, teléfonos en Texas y códigos QR pegados en farolas desde Varsovia hasta Sídney. A día de hoy la mayoría de páginas de su libro rúnico Liber Primus siguen sin descifrarse y nadie ha demostrado quién estuvo detrás.',
+    whatWasTrue: [
+      'Las tres campañas, las firmas criptográficas PGP auténticas y los carteles físicos repartidos por varios continentes están completamente verificados.'
+    ],
+    whatWasFalse: [
+      'No existe prueba oficial de que fuera un reclutamiento de la CIA/NSA/MI6: testimonios de finalistas apuntan más bien a un colectivo independiente centrado en privacidad y software libre.'
+    ],
+    timeline: [
+      { year: 'Ene 2012', label: 'Primera imagen publicada en 4chan y aparición de códigos QR físicos en 14 ciudades.', type: 'origen' },
+      { year: 'Ene 2014', label: 'Tercera ronda y publicación del libro encriptado Liber Primus.', type: 'evidencia' },
+      { year: '2017–2026', label: 'Último mensaje firmado con PGP advirtiendo contra imitadores; misterio aún abierto.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Cicada 3301', url: 'https://es.wikipedia.org/wiki/Cicada_3301' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-042',
+    title: 'El Triángulo de las Bermudas',
+    subtitle: 'Naufragios reales como el Vuelo 19 en una de las rutas más transitadas y tormentosas del Atlántico, sin anomalía estadística probada.',
+    status: 'abierto',
+    category: 'Salud y Ciencia',
+    originYear: 1945,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Atlántico Occidental (Miami–Bermudas–Puerto Rico)',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 9,
+      independentCorroboration: 8,
+      falsifiability: 5,
+      empiricalConsistency: 5,
+      sourceTrackRecord: 5
+    },
+    communityYes: 780,
+    communityNo: 890,
+    summary:
+      'Popularizado en 1974 por el bestseller de Charles Berlitz, el mito agrupa desapariciones reales como la escuadrilla naval del Vuelo 19 (1945) o el carguero USS Cyclops (1918). Aunque la Guardia Costera de EE. UU. y aseguradoras marítimas como Lloyd’s confirman que la zona no registra mayor proporción de siniestros que otras rutas equivalentes con huracanes y Corriente del Golfo, varios restos concretos nunca se localizaron.',
+    whatWasTrue: [
+      'Los accidentes del Vuelo 19 y del USS Cyclops fueron reales y nunca se recuperaron sus restos principales en las profundidades del Atlántico.'
+    ],
+    whatWasFalse: [
+      'No existen portales dimensionales, cristales de la Atlántida ni una tasa sobrenatural de desapariciones superior al tráfico real de la zona.'
+    ],
+    timeline: [
+      { year: 'Dic 1945', label: 'Desaparición de los cinco bombarderos Avenger del Vuelo 19.', type: 'origen' },
+      { year: '1974', label: 'Charles Berlitz publica el bestseller mundial «El Triángulo de las Bermudas».', type: 'viral' },
+      { year: '1975–2026', label: 'Larry Kusche y la NOAA demuestran que la siniestralidad es estadísticamente normal.', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'NOAA — What is the Bermuda Triangle?', url: 'https://oceanservice.noaa.gov/facts/bermudatri.html' },
+      { label: 'Wikipedia — Triángulo de las Bermudas', url: 'https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_las_Bermudas' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-043',
+    title: 'Identidad de Satoshi Nakamoto (Creador de Bitcoin, 2008)',
+    subtitle: 'El creador anónimo del sistema financiero alternativo más influyente del siglo XXI sigue sin prueba criptográfica de identidad.',
+    status: 'abierto',
+    category: 'Tecnología y Economía',
+    originYear: 2008,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Lista de correo Cryptography / Internet',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 16,
+      independentCorroboration: 14,
+      falsifiability: 9,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 7
+    },
+    communityYes: 1320,
+    communityNo: 490,
+    summary:
+      'En octubre de 2008 alguien bajo el seudónimo Satoshi Nakamoto publicó el whitepaper de Bitcoin, lanzó el bloque génesis en enero de 2009 y desapareció por completo en 2011 dejando intactos cerca de un millón de bitcoins. Ningún candidato señalado por prensa o documentales ha movido jamás fondos ni firmado con las claves PGP originales, manteniendo abierto si fue un programador solitario, un pequeño equipo cypherpunk o algo más.',
+    whatWasTrue: [
+      'El seudónimo, los correos originales, el código de 2009 y el patrón de minado temprano («Patoshi») son verificables en la cadena de bloques pública.'
+    ],
+    whatWasFalse: [
+      'Todas las «revelaciones definitivas» mediáticas hasta la fecha (incluyendo documentales recientes y autoproclamados creadores) han carecido de firma criptográfica válida.'
+    ],
+    timeline: [
+      { year: 'Oct 2008', label: 'Publicación del whitepaper «Bitcoin: A Peer-to-Peer Electronic Cash System».', type: 'origen' },
+      { year: 'Abr 2011', label: 'Último mensaje conocido de Satoshi: «He pasado a otras cosas».', type: 'evidencia' },
+      { year: '2014–2026', label: 'Múltiples investigaciones periodísticas y documentales sin prueba criptográfica concluyente.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Satoshi Nakamoto', url: 'https://es.wikipedia.org/wiki/Satoshi_Nakamoto' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-044',
+    title: 'Apagón global de internet por supertormenta solar (Ciclo 25)',
+    subtitle: 'Virales recurrentes anuncian un nuevo «Evento Carrington» que tumbaría la red mundial antes de otoño de 2027.',
+    status: 'en_curso',
+    category: 'Salud y Ciencia',
+    originYear: 2023,
+    originSourceId: 'profecias-virales',
+    originPlace: 'TikTok / Prensa viral / Monitorización NOAA',
+    deadline: '2027-09-30',
+    featured: false,
+    criteria: {
+      primaryDocs: 7,
+      independentCorroboration: 6,
+      falsifiability: 7,
+      empiricalConsistency: 4,
+      sourceTrackRecord: 2
+    },
+    communityYes: 610,
+    communityNo: 840,
+    summary:
+      'El máximo del Ciclo Solar 25 (2024–2026) generó espectaculares auroras boreales y reavivó titulares virales prometiendo un «apagón total de internet durante meses» antes del final del ciclo activo. Aunque un estudio académico de 2021 advirtió sobre vulnerabilidad teórica de repetidores submarinos ante un evento extremo tipo 1859, las agencias espaciales señalan que la probabilidad en una ventana de dos años es muy reducida.',
+    whatWasTrue: [
+      'Las tormentas geomagnéticas severas pueden dañar satélites, degradar GPS y afectar transformadores eléctricos si no se mitigan.'
+    ],
+    whatWasFalse: [
+      'La NASA y la NOAA nunca han emitido una «alerta oficial de apagón global de internet en fecha concreta» como afirman los vídeos virales.'
+    ],
+    timeline: [
+      { year: 'May 2024', label: 'Tormenta geomagnética G5 produce auroras hasta latitudes bajas sin colapso de internet.', type: 'evidencia' },
+      { year: '2025–2026', label: 'Nuevos picos solares reactivan predicciones virales de apagón total.', type: 'viral' },
+      { year: 'Sep 2027', label: 'Cierre de ventana del máximo del Ciclo Solar 25 para auditoría final.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'NOAA Space Weather Prediction Center', url: 'https://www.swpc.noaa.gov/' },
+      { label: 'Wikipedia — Tormenta solar de 1859', url: 'https://es.wikipedia.org/wiki/Tormenta_solar_de_1859' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-045',
+    title: '«Q-Day»: ruptura cuántica de RSA o Bitcoin antes de 2029',
+    subtitle: '¿Romperá un ordenador cuántico claves criptográficas reales antes de finalizar 2028 o seguirá siendo amenaza de la década de 2030?',
+    status: 'en_curso',
+    category: 'Tecnología y Economía',
+    originYear: 2024,
+    originSourceId: 'profesor-jiang',
+    originPlace: 'Criptografía / Laboratorios cuánticos / Mercados',
+    deadline: '2028-12-31',
+    featured: false,
+    criteria: {
+      primaryDocs: 5,
+      independentCorroboration: 5,
+      falsifiability: 7,
+      empiricalConsistency: 3,
+      sourceTrackRecord: 2
+    },
+    communityYes: 460,
+    communityNo: 890,
+    summary:
+      'Cada avance en chips cuánticos (corrección de errores, decenas de cúbits lógicos) dispara hilos asegurando que el «Q-Day» —la ruptura práctica de RSA-2048 o ECDSA de Bitcoin mediante el algoritmo de Shor— ocurrirá antes de 2029. El NIST ya publicó estándares post-cuánticos preventivos en 2024 para evitar el riesgo «cosechar ahora, descifrar después», aunque el consenso físico sigue exigiendo órdenes de magnitud más de cúbits estables.',
+    whatWasTrue: [
+      'El riesgo a largo plazo («harvest now, decrypt later») es real y gobiernos y tecnológicas ya migran a criptografía post-cuántica estándar NIST.'
+    ],
+    whatWasFalse: [
+      'Ningún procesador cuántico actual se acerca a factorizar claves RSA-2048 ni a derivar claves privadas activas de Bitcoin.'
+    ],
+    timeline: [
+      { year: 'Ago 2024', label: 'El NIST finaliza los primeros estándares oficiales de criptografía post-cuántica.', type: 'origen' },
+      { year: '2025–2026', label: 'Anuncios de nuevos chips cuánticos reavivan el debate en cripto y ciberseguridad.', type: 'viral' },
+      { year: 'Dic 2028', label: 'Fecha auditable para comprobar si alguna clave pública estándar ha sido rota.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'NIST — Post-Quantum Cryptography Standardization', url: 'https://csrc.nist.gov/projects/post-quantum-cryptography' },
+      { label: 'Wikipedia — Criptografía poscuántica', url: 'https://es.wikipedia.org/wiki/Criptograf%C3%ADa_poscu%C3%A1ntica' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-046',
+    title: 'Confirmación oficial de biofirma extraterrestre (K2-18b / Marte)',
+    subtitle: 'Tras los espectros del James Webb y la roca marciana Cheyava Falls, ¿habrá confirmación científica de vida microbiana antes de julio de 2028?',
+    status: 'en_curso',
+    category: 'OVNI / UAP',
+    originYear: 2024,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Telescopio James Webb / NASA Perseverance',
+    deadline: '2028-06-30',
+    featured: false,
+    criteria: {
+      primaryDocs: 10,
+      independentCorroboration: 9,
+      falsifiability: 9,
+      empiricalConsistency: 5,
+      sourceTrackRecord: 5
+    },
+    communityYes: 680,
+    communityNo: 620,
+    summary:
+      'Los indicios espectroscópicos tentativos en el exoplaneta K2-18b y las peculiares manchas minerales observadas por el rover Perseverance en Marte (roca Cheyava Falls) han generado una oleada de titulares anunciando «la prueba definitiva de vida fuera de la Tierra en los próximos meses». La astrobiología exige descartar todos los procesos abióticos antes de validar una biofirma.',
+    whatWasTrue: [
+      'Tanto los datos del telescopio James Webb sobre K2-18b como las observaciones de Perseverance en el cráter Jezero son reales y publicados en revistas revisadas por pares.'
+    ],
+    whatWasFalse: [
+      'Ningún equipo oficial de NASA ni ESA ha confirmado todavía que esas señales tengan origen biológico inequívoco.'
+    ],
+    timeline: [
+      { year: '2023–2025', label: 'Publicaciones del James Webb sobre K2-18b y hallazgo de Cheyava Falls en Marte.', type: 'origen' },
+      { year: '2026', label: 'Campañas de observación independientes contrastan posibles explicaciones abióticas.', type: 'evidencia' },
+      { year: 'Jun 2028', label: 'Revisión del consenso científico sobre confirmación de biofirma.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — K2-18b', url: 'https://es.wikipedia.org/wiki/K2-18b' },
+      { label: 'NASA — Perseverance Rover Science', url: 'https://science.nasa.gov/mission/mars-2020-perseverance/' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-047',
+    title: 'El alunizaje del Apolo 11 fue rodado en un estudio (1969)',
+    subtitle: 'La madre de todas las teorías conspirativas espaciales: refutada por 382 kg de rocas, espejos láser y sondas de 4 países.',
+    status: 'desmentida',
+    category: 'OVNI / UAP',
+    originYear: 1976,
+    originSourceId: 'profecias-virales',
+    originPlace: 'Estados Unidos / Mar de la Tranquilidad',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 0,
+      independentCorroboration: 0,
+      falsifiability: 2,
+      empiricalConsistency: 0,
+      sourceTrackRecord: 0
+    },
+    communityYes: 410,
+    communityNo: 1840,
+    summary:
+      'Popularizada en 1976 por el libro autoeditado de Bill Kaysing, la teoría afirma que la NASA falsificó los seis alunizajes tripulados entre 1969 y 1972 con ayuda de Hollywood. Se derrumba ante montañas de pruebas independientes: 382 kg de muestras lunares estudiadas globalmente (incluida la URSS), retrorreflectores láser medibles hoy desde observatorios terrestres y fotografías orbitales recientes de sondas de EE. UU., India (Chandrayaan-2), Japón y China.',
+    whatWasTrue: [
+      'La presión geopolítica de la Guerra Fría era real y el público percibió efectos ópticos genuinos (sombras no paralelas en terreno irregular, ausencia de estrellas por exposición diurna).'
+    ],
+    whatWasFalse: [
+      'La bandera no ondeaba al viento sino por inercia en vacío con una varilla superior, y más de 400.000 trabajadores más la inteligencia soviética verificaron las misiones reales.'
+    ],
+    timeline: [
+      { year: 'Jul 1969', label: 'Alunizaje real del Apolo 11 seguido por radares de todo el planeta.', type: 'evidencia' },
+      { year: '1976', label: 'Bill Kaysing publica «We Never Went to the Moon», detonando el mito moderno.', type: 'origen' },
+      { year: '2009–2024', label: 'Sondas LRO (NASA) y Chandrayaan-2 (India) fotografían los módulos y huellas lunares.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Teorías de la conspiración de los alunizajes del Programa Apolo', url: 'https://es.wikipedia.org/wiki/Teor%C3%ADas_de_la_conspiraci%C3%B3n_de_los_alunizajes_del_Programa_Apolo' },
+      { label: 'NASA — Lunar Reconnaissance Orbiter Apollo Sites', url: 'https://www.nasa.gov/' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-048',
+    title: 'El Experimento Filadelfia (Destructor USS Eldridge invisible, 1943)',
+    subtitle: 'Leyenda naval de teletransporte y marineros fusionados al casco que nació de cartas excéntricas en 1955 y chocó con los cuadernos de bitácora.',
+    status: 'desmentida',
+    category: 'Inteligencia y Estado',
+    originYear: 1955,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Astillero Naval de Filadelfia, EE. UU.',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 1,
+      independentCorroboration: 0,
+      falsifiability: 3,
+      empiricalConsistency: 1,
+      sourceTrackRecord: 2
+    },
+    communityYes: 520,
+    communityNo: 910,
+    summary:
+      'En 1955 Carl Meredith Allen envió cartas al astrónomo Morris Jessup afirmando que en octubre de 1943 la Marina había vuelto invisible al destructor de escolta USS Eldridge mediante bobinas electromagnéticas basadas en teorías de Einstein, teletransportándolo a Norfolk con resultados horripilantes. La Marina probó que existía la desmagnetización rutinaria contra minas («degaussing»), pero el Eldridge ni siquiera estuvo en Filadelfia en las fechas citadas.',
+    whatWasTrue: [
+      'Durante la Segunda Guerra Mundial la Marina envolvía buques con cables eléctricos para desmagnetizar el casco frente a minas magnéticas alemanas.'
+    ],
+    whatWasFalse: [
+      'Los cuadernos de bitácora oficiales y la reunión de veteranos del USS Eldridge en 1999 desmintieron por completo cualquier invisibilidad o teletransporte.'
+    ],
+    timeline: [
+      { year: '1943', label: 'El USS Eldridge realiza pruebas de mar reales en Bermudas, no en Filadelfia.', type: 'evidencia' },
+      { year: '1955', label: 'Carl Allen escribe a Morris Jessup iniciando la leyenda del Experimento Filadelfia.', type: 'origen' },
+      { year: '1999', label: 'Veteranos de la tripulación original niegan públicamente el relato.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Naval History and Heritage Command — Philadelphia Experiment FAQ', url: 'https://www.history.navy.mil/' },
+      { label: 'Wikipedia — Experimento Filadelfia', url: 'https://es.wikipedia.org/wiki/Experimento_Filadelfia' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-049',
+    title: 'La Tierra Plana (Renacimiento algorítmico en redes)',
+    subtitle: 'Cómo los algoritmos de recomendación resucitaron en el siglo XXI una creencia refutada desde Eratóstenes hace más de 2.200 años.',
+    status: 'desmentida',
+    category: 'Salud y Ciencia',
+    originYear: 2015,
+    originSourceId: 'profecias-virales',
+    originPlace: 'YouTube / TikTok / Congresos virales',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 0,
+      independentCorroboration: 0,
+      falsifiability: 0,
+      empiricalConsistency: 0,
+      sourceTrackRecord: 0
+    },
+    communityYes: 115,
+    communityNo: 2140,
+    summary:
+      'Aunque la esfericidad terrestre está demostrada desde la Antigüedad clásica y confirmada a diario por la navegación, los husos horarios, el GPS, los eclipses y miles de satélites, entre 2015 y 2020 los vídeos conspiranoicos sobre un «muro de hielo antártico» acumularon cientos de millones de visualizaciones, sirviendo como caso de estudio de cómo los algoritmos amplifican el sesgo de confirmación.',
+    whatWasTrue: [
+      'A escala humana local el horizonte parece plano, y las comunidades terraplanistas crecieron de forma real gracias a redes sociales.'
+    ],
+    whatWasFalse: [
+      'Todas las mediciones geométricas, astronómicas, espaciales e incluso el giroscopio láser de 20.000 dólares comprado por los propios terraplanistas en 2018 midieron la rotación esférica real (15° por hora).'
+    ],
+    timeline: [
+      { year: '~240 a. C.', label: 'Eratóstenes mide con notable precisión la circunferencia de la Tierra esférica.', type: 'evidencia' },
+      { year: '2015–2019', label: 'Auge viral en YouTube y estreno del documental «Behind the Curve».', type: 'viral' },
+      { year: '2024', label: 'Expedición «The Final Experiment» en la Antártida registra el sol de 24 horas en directo.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia — Creencias modernas de la Tierra plana', url: 'https://es.wikipedia.org/wiki/Creencias_modernas_de_la_Tierra_plana' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-050',
+    title: 'El CERN nos cambió de línea temporal (Efecto Mandela)',
+    subtitle: 'El meme-conspiración de Reddit y 4chan que culpa al Gran Colisionador de Hadrones de que recuerdes el monóculo de Monopoly.',
+    status: 'desmentida',
+    category: 'Internet Lore & 4chan',
+    originYear: 2012,
+    originSourceId: '4chan-x-pol',
+    originPlace: 'Ginebra (CERN) / Reddit r/MandelaEffect / 4chan',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 0,
+      independentCorroboration: 0,
+      falsifiability: 2,
+      empiricalConsistency: 0,
+      sourceTrackRecord: 1
+    },
+    communityYes: 460,
+    communityNo: 1120,
+    summary:
+      'Tras el descubrimiento del bosón de Higgs en el CERN en julio de 2012, hilos virales aseguraron que el acelerador LHC destruyó nuestra realidad y nos desplazó a un universo paralelo, citando falsos recuerdos masivos («Efecto Mandela»: la cola negra de Pikachu, el monóculo de Monopoly o la muerte de Nelson Mandela en prisión). En realidad la memoria humana reconstruye patrones por asociación y la Tierra sufre colisiones de rayos cósmicos millones de veces más energéticas cada segundo.',
+    whatWasTrue: [
+      'El «Efecto Mandela» como fenómeno psicológico de falsos recuerdos compartidos es real y fue demostrado experimentalmente en estudios de memoria visual (Universidad de Chicago, 2022).'
+    ],
+    whatWasFalse: [
+      'El LHC del CERN no crea agujeros negros destructivos ni cambia líneas temporales; opera a energías diminutas comparadas con los rayos cósmicos naturales.'
+    ],
+    timeline: [
+      { year: 'Jul 2012', label: 'El CERN anuncia el hallazgo del bosón de Higgs.', type: 'origen' },
+      { year: '2016–2025', label: 'Explosión viral en Reddit y TikTok vinculando CERN con el Efecto Mandela.', type: 'viral' },
+      { year: '2022', label: 'Estudio en Psychological Science demuestra los mecanismos cognitivos de los falsos recuerdos icónicos.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'CERN — The safety of the LHC', url: 'https://home.cern/science/accelerators/large-hadron-collider/safety-lhc' },
+      { label: 'Wikipedia — Efecto Mandela', url: 'https://es.wikipedia.org/wiki/Efecto_Mandela' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

@@ -30,13 +30,26 @@ const QUIZ_POOL_IDS = [
   'EXP-022', // Lobby azucarero 1967 — base real
   'EXP-023', // Área 51 — base real
   'EXP-024', // Teoría del Internet Muerto — base real parcial
+  'EXP-031', // Golfo de Tonkín — real
+  'EXP-032', // Watergate — real
+  'EXP-033', // Operación Sea-Spray — real
+  'EXP-034', // Operación Ajax — real
+  'EXP-035', // Proyecto Sunshine — real
+  'EXP-036', // Operación Highjump — base real parcial
+  'EXP-037', // Móvil escucha / AdTech — base real parcial
+  'EXP-038', // Proyecto Libro Azul — base real parcial
+  'EXP-039', // Operación Popeye / siembra de nubes — base real parcial
   'EXP-013', // 4chan Trantaloids — humo
   'EXP-016', // Alien 4chan 2017 — humo
   'EXP-017', // Blue Beam — humo
   'EXP-018', // Fin del mundo 2012 — humo
   'EXP-028', // Objeto interestelar nave nodriza — humo
   'EXP-029', // John Titor — humo/LARP
-  'EXP-030'  // HAARP arma climática — humo
+  'EXP-030', // HAARP arma climática — humo
+  'EXP-047', // Alunizaje en plató — humo
+  'EXP-048', // Experimento Filadelfia — humo
+  'EXP-049', // Tierra Plana — humo
+  'EXP-050'  // CERN / Efecto Mandela — humo
 ];
 
 const EPOCH_MS = Date.UTC(2026, 11, 1); // 1 dic 2026 -> Edición #001
