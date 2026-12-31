@@ -37,6 +37,7 @@ archivo-veredicto/
 │   ├── storage.js              # Persistencia en localStorage
 │   ├── matrix.js               # Visualización SVG interactiva Evidencia vs. Hype
 │   └── shareCard.js            # Generador de tarjetas PNG en HTML5 Canvas
+├── vercel.json                 # Configuración de cabeceras y URLs limpias para Vercel
 └── .github/workflows/pages.yml # Despliegue automático a GitHub Pages
 ```
 
@@ -55,6 +56,24 @@ npx serve .
 ```
 
 Abre `http://localhost:8080` en tu navegador. También admite enlaces directos a cualquier expediente mediante hash (por ejemplo, `#EXP-013`).
+
+## Despliegue en Vercel (recomendado)
+
+El proyecto es 100 % estático y ya incluye [`vercel.json`](vercel.json) y [`.vercelignore`](.vercelignore):
+
+1. Entra en [vercel.com/new](https://vercel.com/new) e importa el repositorio **`yefoi/archivo-veredicto`**.
+2. Deja la configuración por defecto:
+   - **Framework Preset:** `Other`
+   - **Root Directory:** `./`
+   - **Build Command:** *(vacío)*
+   - **Output Directory:** *(vacío / `.`)*
+3. Pulsa **Deploy**. Cada `git push` a `main` redesplegará automáticamente la web.
+
+Si prefieres desplegar desde terminal con la CLI de Vercel:
+
+```bash
+npx vercel --prod
+```
 
 ## Despliegue en GitHub Pages
 
