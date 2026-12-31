@@ -179,16 +179,34 @@ export async function queryWikipediaContext(query) {
   }
 }
 
+const POLYMARKET_STOPWORDS = new Set([
+  'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'en', 'con', 'por', 'para', 'sobre',
+  'que', 'como', 'esto', 'esta', 'proyecto', 'operacion', 'operación', 'hilo', 'teoria', 'teoría',
+  'prediccion', 'predicción', 'predicciones', 'falsa', 'falso', 'real', 'humo', 'viral', 'internet',
+  'the', 'and', 'for', 'with', 'from', 'that', 'this', 'project', 'operation', 'fake', 'thread', 'theory', 'vs'
+]);
+
+function extractSignificantTerms(text) {
+  return String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 3 && !POLYMARKET_STOPWORDS.has(w));
+}
+
 export async function queryPolymarketOdds(query) {
-  const cleaned = query.trim().slice(0, 100);
-  if (!cleaned) {
+  const terms = extractSignificantTerms(query);
+  if (terms.length === 0) {
     return { provider: 'polymarket', configured: true, status: 'skipped', items: [] };
   }
 
+  const searchQ = terms.slice(0, 5).join(' ');
+
   try {
     const params = new URLSearchParams({
-      q: cleaned,
-      limit_per_type: '3',
+      q: searchQ,
+      limit_per_type: '6',
       keep_closed_markets: '1'
     });
     const url = `https://gamma-api.polymarket.com/public-search?${params.toString()}`;
@@ -201,8 +219,18 @@ export async function queryPolymarketOdds(query) {
     const events = Array.isArray(res.data.events) ? res.data.events : [];
     const items = [];
 
-    for (const ev of events.slice(0, 3)) {
+    for (const ev of events) {
       const m = Array.isArray(ev.markets) ? ev.markets[0] : null;
+      const title = ev.title || m?.question || '';
+      const haystack = `${title} ${ev.description || ''}`
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+      // Require a genuine whole-word match on at least one distinctive term (avoid sports/esports noise)
+      const matched = terms.some((t) => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(haystack));
+      if (!matched) continue;
+
       let yesProb = null;
       if (m?.outcomePrices) {
         try {
@@ -217,12 +245,13 @@ export async function queryPolymarketOdds(query) {
         }
       }
       items.push({
-        title: ev.title || m?.question || 'Mercado de predicción',
+        title: title || 'Mercado de predicción',
         probabilityYes: yesProb,
         volumeUsd: Number(ev.volume || m?.volumeNum || 0) || 0,
         active: Boolean(ev.active && !ev.closed),
         url: ev.slug ? `https://polymarket.com/event/${encodeURIComponent(ev.slug)}` : 'https://polymarket.com/'
       });
+      if (items.length >= 3) break;
     }
 
     return {
