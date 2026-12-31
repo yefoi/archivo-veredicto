@@ -56,16 +56,18 @@ export async function queryGoogleFactCheck(query, languageCode = '') {
   }
 
   try {
-    const params = new URLSearchParams({
-      query: query.slice(0, 180),
-      pageSize: '6',
-      key: apiKey
-    });
-    if (languageCode) params.set('languageCode', languageCode);
+    const runSearch = async (q) => {
+      const params = new URLSearchParams({
+        query: q.slice(0, 160),
+        pageSize: '6',
+        key: apiKey
+      });
+      if (languageCode) params.set('languageCode', languageCode);
+      const url = `https://factchecktools.googleapis.com/v1alpha1/claims:search?${params.toString()}`;
+      return fetchJsonWithTimeout(url, { headers: { 'User-Agent': USER_AGENT } }, 5500);
+    };
 
-    const url = `https://factchecktools.googleapis.com/v1alpha1/claims:search?${params.toString()}`;
-    const res = await fetchJsonWithTimeout(url, { headers: { 'User-Agent': USER_AGENT } }, 6000);
-
+    let res = await runSearch(query);
     if (!res.ok) {
       return {
         provider: 'google_fact_check',
@@ -76,7 +78,16 @@ export async function queryGoogleFactCheck(query, languageCode = '') {
       };
     }
 
-    const claims = Array.isArray(res.data?.claims) ? res.data.claims : [];
+    let claims = Array.isArray(res.data?.claims) ? res.data.claims : [];
+    if (claims.length === 0) {
+      const compactTerms = extractSignificantTerms(query).slice(0, 4).join(' ');
+      if (compactTerms && compactTerms.toLowerCase() !== String(query || '').trim().toLowerCase()) {
+        const retry = await runSearch(compactTerms);
+        if (retry.ok && Array.isArray(retry.data?.claims)) {
+          claims = retry.data.claims;
+        }
+      }
+    }
     const items = claims.slice(0, 6).map((c) => {
       const review = Array.isArray(c.claimReview) ? c.claimReview[0] : null;
       return {
@@ -223,23 +234,43 @@ export async function queryInternetArchiveDocs(query) {
   }
 
   try {
-    const searchExpr = `${terms.slice(0, 4).join(' ')} AND mediatype:texts`;
-    const params = new URLSearchParams({
-      q: searchExpr,
-      rows: '3',
-      page: '1',
-      output: 'json'
+    const runArchive = async (selectedTerms) => {
+      const clause = selectedTerms.map((t) => `"${t}"`).join(' AND ');
+      const searchExpr = `(${clause}) AND mediatype:texts`;
+      const params = new URLSearchParams({
+        q: searchExpr,
+        rows: '8',
+        page: '1',
+        output: 'json'
+      });
+      params.append('fl[]', 'identifier');
+      params.append('fl[]', 'title');
+      params.append('fl[]', 'year');
+      params.append('fl[]', 'creator');
+      params.append('sort[]', 'downloads desc');
+
+      const url = `https://archive.org/advancedsearch.php?${params.toString()}`;
+      return fetchJsonWithTimeout(url, { headers: { 'User-Agent': USER_AGENT } }, 5000);
+    };
+
+    const primaryTerms = terms.slice(0, 3);
+    let res = await runArchive(primaryTerms);
+    let docs = Array.isArray(res.data?.response?.docs) ? res.data.response.docs : [];
+
+    if (docs.length === 0 && primaryTerms.length > 2) {
+      res = await runArchive(terms.slice(0, 2));
+      docs = Array.isArray(res.data?.response?.docs) ? res.data.response.docs : [];
+    }
+
+    // Prioriza documentos cuyo título contiene el primer término clave
+    const firstTermRe = new RegExp(primaryTerms[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    const ranked = [...docs].sort((a, b) => {
+      const ta = Array.isArray(a.title) ? a.title[0] : String(a.title || '');
+      const tb = Array.isArray(b.title) ? b.title[0] : String(b.title || '');
+      return Number(firstTermRe.test(tb)) - Number(firstTermRe.test(ta));
     });
-    params.append('fl[]', 'identifier');
-    params.append('fl[]', 'title');
-    params.append('fl[]', 'year');
-    params.append('fl[]', 'creator');
 
-    const url = `https://archive.org/advancedsearch.php?${params.toString()}`;
-    const res = await fetchJsonWithTimeout(url, { headers: { 'User-Agent': USER_AGENT } }, 5500);
-    const docs = Array.isArray(res.data?.response?.docs) ? res.data.response.docs : [];
-
-    const items = docs.slice(0, 3).map((d) => ({
+    const items = ranked.slice(0, 3).map((d) => ({
       title: Array.isArray(d.title) ? d.title[0] : String(d.title || d.identifier),
       year: d.year ? String(d.year) : null,
       creator: Array.isArray(d.creator) ? d.creator[0] : d.creator || null,
