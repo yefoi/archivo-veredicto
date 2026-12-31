@@ -6,7 +6,7 @@
 
 import { handleOptions, sendJson } from './_lib/http.js';
 import { isSupabaseConfigured } from './_lib/supabase.js';
-import { isJevConfigured } from './_lib/jev.js';
+import { isJevConfigured, getJevModel } from './_lib/jev.js';
 
 export default async function handler(req, res) {
   if (handleOptions(req, res)) return;
@@ -21,8 +21,8 @@ export default async function handler(req, res) {
     engines: {
       supabase: isSupabaseConfigured(),
       jev: isJevConfigured(),
-      jevModel: isJevConfigured() ? process.env.TYPESAFE_MODEL || 'jev-latest' : null,
-      googleFactCheck: Boolean(process.env.GOOGLE_FACT_CHECK_API_KEY),
+      jevModel: isJevConfigured() ? getJevModel() : null,
+      googleFactCheck: Boolean(String(process.env.GOOGLE_FACT_CHECK_API_KEY || '').trim()),
       waybackMachine: true,
       wikipedia: true,
       polymarket: true

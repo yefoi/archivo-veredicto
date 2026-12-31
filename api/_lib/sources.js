@@ -11,7 +11,7 @@ import { fetchJsonWithTimeout, sanitizeHttpUrl } from './http.js';
 const USER_AGENT = 'ArchivoVeredicto/2.0 (+https://github.com/yefoi/archivo-veredicto)';
 
 export async function queryGoogleFactCheck(query, languageCode = '') {
-  const apiKey = process.env.GOOGLE_FACT_CHECK_API_KEY;
+  const apiKey = String(process.env.GOOGLE_FACT_CHECK_API_KEY || '').trim();
   if (!apiKey) {
     return {
       provider: 'google_fact_check',

@@ -1,26 +1,39 @@
 /**
  * Cliente ligero para Supabase PostgREST sin dependencias npm externas.
- * Usa SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY (configurados en Vercel Env Vars).
+ * Soporta tanto las nuevas claves (`SUPABASE_SECRET_KEY`, prefijo `sb_secret_`)
+ * como la clave legacy (`SUPABASE_SERVICE_ROLE_KEY`), además de `SUPABASE_URL`
+ * o `NEXT_PUBLIC_SUPABASE_URL` inyectadas por la integración de Vercel.
  */
 
 import { fetchJsonWithTimeout } from './http.js';
 
-export function isSupabaseConfigured() {
-  return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+function getBaseUrl() {
+  return String(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '')
+    .trim()
+    .replace(/\/+$/, '');
 }
 
-function getBaseUrl() {
-  return String(process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+function getApiKey() {
+  return String(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+}
+
+export function isSupabaseConfigured() {
+  return Boolean(getBaseUrl() && getApiKey());
 }
 
 function getHeaders(extra = {}) {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  return {
+  const key = getApiKey();
+  const headers = {
     apikey: key,
-    Authorization: `Bearer ${key}`,
     'Content-Type': 'application/json',
     ...extra
   };
+  // Las nuevas claves opacas (sb_secret_...) deben enviarse solo en `apikey`,
+  // mientras que los JWT legacy `service_role` requieren también Authorization Bearer.
+  if (key && !key.startsWith('sb_secret_') && !key.startsWith('sb_publishable_')) {
+    headers.Authorization = `Bearer ${key}`;
+  }
+  return headers;
 }
 
 export async function supabaseSelect(table, queryString = '') {

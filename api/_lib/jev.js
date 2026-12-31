@@ -13,11 +13,20 @@
 
 import { fetchJsonWithTimeout } from './http.js';
 
-const JEV_ENDPOINT = process.env.TYPESAFE_API_URL || 'https://api.typesafe.ai/v1/systemone';
-const JEV_MODEL = process.env.TYPESAFE_MODEL || 'jev-latest';
+function getJevEndpoint() {
+  return String(process.env.TYPESAFE_API_URL || 'https://api.typesafe.ai/v1/systemone').trim();
+}
+
+export function getJevModel() {
+  return String(process.env.TYPESAFE_MODEL || 'jev-latest').trim() || 'jev-latest';
+}
+
+function getJevApiKey() {
+  return String(process.env.TYPESAFE_API_KEY || '').trim();
+}
 
 export function isJevConfigured() {
-  return Boolean(process.env.TYPESAFE_API_KEY);
+  return Boolean(getJevApiKey());
 }
 
 const VERIFICATION_QUESTIONS = {
@@ -242,16 +251,17 @@ export async function evaluateWithJev({ claim, sourceUrl, evidence }) {
   };
 
   try {
+    const model = getJevModel();
     const res = await fetchJsonWithTimeout(
-      JEV_ENDPOINT,
+      getJevEndpoint(),
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${process.env.TYPESAFE_API_KEY}`,
+          Authorization: `Bearer ${getJevApiKey()}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          model: JEV_MODEL,
+          model,
           state: statePayload,
           questions: VERIFICATION_QUESTIONS
         })
@@ -306,7 +316,7 @@ export async function evaluateWithJev({ claim, sourceUrl, evidence }) {
 
     return {
       engine: 'typesafe_jev',
-      model: res.data.model || JEV_MODEL,
+      model: res.data.model || model,
       configured: true,
       usage: res.data.usage || null,
       guardrails: {
@@ -349,15 +359,15 @@ export async function screenCommunityNoteWithJev({ dossierId, author, text, sour
 
   try {
     const res = await fetchJsonWithTimeout(
-      JEV_ENDPOINT,
+      getJevEndpoint(),
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${process.env.TYPESAFE_API_KEY}`,
+          Authorization: `Bearer ${getJevApiKey()}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          model: JEV_MODEL,
+          model: getJevModel(),
           state: { dossier_id: dossierId, author, note_text: text, source_url: sourceUrl },
           questions: {
             defamation_risk: VERIFICATION_QUESTIONS.defamation_risk,

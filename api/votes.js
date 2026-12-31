@@ -52,7 +52,7 @@ export default async function handler(req, res) {
       } else {
         await supabaseInsert(
           'dossier_votes',
-          { dossier_id: dossierId, voter_hash: voterHash, stance },
+          { dossier_id: dossierId, voter_hash: voterHash, stance, updated_at: new Date().toISOString() },
           { upsert: true, onConflict: 'dossier_id,voter_hash' }
         );
       }
