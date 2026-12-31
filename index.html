@@ -57,11 +57,14 @@
           <button type="button" class="nav-tab nav-tab--quiz" role="tab" data-view="reto" aria-selected="false" id="tab-reto">
             Reto: ¿Real o Humo?
           </button>
+          <button type="button" class="nav-tab" role="tab" data-view="verificador" aria-selected="false" id="tab-verificador">
+            Verificador IA
+          </button>
           <button type="button" class="nav-tab" role="tab" data-view="matriz" aria-selected="false" id="tab-matriz">
-            Matriz Evidencia vs. Hype
+            Matriz
           </button>
           <button type="button" class="nav-tab" role="tab" data-view="fuentes" aria-selected="false" id="tab-fuentes">
-            Ranking de Fuentes
+            Fuentes
           </button>
           <button type="button" class="nav-tab" role="tab" data-view="metodologia" aria-selected="false" id="tab-metodologia">
             Metodología
@@ -170,6 +173,61 @@
         <div id="quiz-container"></div>
       </section>
 
+      <!-- VIEW 2B: Live Multi-Source + TypeSafe Jev Verifier -->
+      <section class="view-section" id="view-verificador" aria-labelledby="tab-verificador" hidden>
+        <div class="section-header">
+          <div>
+            <h2 class="section-header__title">Verificador en Vivo (Fuentes + TypeSafe Jev)</h2>
+            <p class="section-header__desc">
+              Introduce cualquier teoría, predicción o hilo viral y su enlace de origen. El backend en Vercel consulta
+              en paralelo <strong>Google Fact Check</strong>, <strong>Wayback Machine</strong>, <strong>Wikipedia</strong>
+              y <strong>Polymarket</strong>, y pasa el expediente por los guardrails y puntuaciones calibradas de
+              <strong>TypeSafe Jev (Sistema 1)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="engine-strip" id="engine-status-strip" aria-label="Estado de los motores de verificación"></div>
+
+        <div class="verify-box">
+          <form id="verify-form" class="form-stack">
+            <div class="form-row-2">
+              <label class="field-label">
+                Afirmación, teoría o hilo viral a auditar
+                <input
+                  class="field-input"
+                  name="claim"
+                  required
+                  minlength="4"
+                  maxlength="500"
+                  placeholder="Ej. Proyecto Blue Beam NASA hologramas o Hilo 4chan Trantaloids MJ-12..."
+                />
+              </label>
+              <label class="field-label">
+                URL de origen (opcional, para comprobar en Wayback Machine)
+                <input
+                  class="field-input"
+                  name="sourceUrl"
+                  type="url"
+                  placeholder="https://es.wikipedia.org/wiki/Majestic_12"
+                />
+              </label>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+              <div class="verify-presets" id="verify-presets" style="margin-top: 0;">
+                <span>Pruebas rápidas:</span>
+                <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Proyecto MKUltra CIA" data-preset-url="https://es.wikipedia.org/wiki/Proyecto_MK_Ultra">MKUltra</button>
+                <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Majestic 12 MJ-12 fake alien invasion 4chan Trantaloids" data-preset-url="https://es.wikipedia.org/wiki/Majestic_12">MJ-12 / Trantaloids</button>
+                <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Project Blue Beam NASA" data-preset-url="https://rationalwiki.org/wiki/Project_Blue_Beam">Blue Beam</button>
+              </div>
+              <button type="submit" class="btn btn--accent">Auditar en vivo →</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="verify-result"></div>
+      </section>
+
       <!-- VIEW 3: Interactive Evidence vs Hype Matrix -->
       <section class="view-section" id="view-matriz" aria-labelledby="tab-matriz" hidden>
         <div class="section-header">
@@ -239,7 +297,7 @@
               <li><strong>Cero difamación contra personas vivas:</strong> El archivo documenta hechos históricos, archivos desclasificados, fenómenos culturales anónimos y pronósticos públicos verificables; nunca atribuye delitos no probados a particulares.</li>
               <li><strong>Separación estricta Hechos vs. Hype:</strong> Un expediente puede tener 90 % de interés comunitario y 2 % de evidencia documental; ambos datos se muestran a la par sin sermonear.</li>
               <li><strong>Fechas de caducidad auditables:</strong> Toda predicción viral con ventana temporal pasa a revisión automática al vencer la fecha límite.</li>
-              <li><strong>Notas con fuente obligatoria:</strong> En lugar de comentarios libres tóxicos, las aportaciones comunitarias exigen cita verificable.</li>
+              <li><strong>Notas con fuente obligatoria:</strong> En lugar de comentarios libres tóxicos, las aportaciones comunitarias exigen cita verificable y pasan el guardrail de Jev.</li>
               <li><strong>Sin apuestas con dinero real:</strong> La participación comunitaria funciona únicamente como termómetro informativo.</li>
             </ul>
           </article>
@@ -275,7 +333,7 @@
     <footer class="site-footer">
       <div class="container site-footer__inner">
         <span><strong>Archivo Veredicto</strong> · Proyecto abierto de hemeroteca, evidencia y cultura digital.</span>
-        <span>Los votos, notas y propuestas locales se guardan en tu navegador (localStorage).</span>
+        <span id="backend-status-foot">Comprobando motores de verificación...</span>
       </div>
     </footer>
   </div>

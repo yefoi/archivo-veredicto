@@ -1,0 +1,86 @@
+/**
+ * Cliente frontend para las Vercel Serverless Functions (/api/*)
+ * Degrada con elegancia cuando la app corre en modo estático sin servidor API.
+ */
+
+const VOTER_KEY = 'av_voter_hash_v1';
+
+export function getOrCreateVoterHash() {
+  try {
+    let id = localStorage.getItem(VOTER_KEY);
+    if (!id) {
+      const rand =
+        typeof crypto !== 'undefined' && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `v-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+      id = rand;
+      localStorage.setItem(VOTER_KEY, id);
+    }
+    return id;
+  } catch {
+    return `anon-${Date.now()}`;
+  }
+}
+
+async function apiFetch(path, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 14000);
+  try {
+    const res = await fetch(path, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      },
+      signal: controller.signal
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return { ok: false, unavailable: true, status: res.status, data: null };
+    }
+    const data = await res.json();
+    return { ok: res.ok, unavailable: false, status: res.status, data };
+  } catch (err) {
+    return { ok: false, unavailable: true, status: 0, error: err.message, data: null };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function fetchBackendHealth() {
+  return apiFetch('/api/health', { method: 'GET' });
+}
+
+export async function fetchRemoteVoteCounts() {
+  return apiFetch('/api/votes', { method: 'GET' });
+}
+
+export async function pushVoteToBackend(dossierId, stance) {
+  return apiFetch('/api/votes', {
+    method: 'POST',
+    body: JSON.stringify({
+      dossierId,
+      stance: stance || 'clear',
+      voterHash: getOrCreateVoterHash()
+    })
+  });
+}
+
+export async function fetchRemoteNotes(dossierId) {
+  const qs = dossierId ? `?dossierId=${encodeURIComponent(dossierId)}` : '';
+  return apiFetch(`/api/notes${qs}`, { method: 'GET' });
+}
+
+export async function submitNoteToBackend({ dossierId, author, stance, text, sourceUrl }) {
+  return apiFetch('/api/notes', {
+    method: 'POST',
+    body: JSON.stringify({ dossierId, author, stance, text, sourceUrl })
+  });
+}
+
+export async function runLiveVerification({ claim, sourceUrl, dossierId = null }) {
+  return apiFetch('/api/verify', {
+    method: 'POST',
+    body: JSON.stringify({ claim, sourceUrl, dossierId })
+  });
+}

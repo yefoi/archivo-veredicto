@@ -1,0 +1,254 @@
+/**
+ * Recolectores de evidencia en vivo:
+ * 1. Google Fact Check Tools API (ClaimReview: Maldita, Newtral, Chequeado, Snopes, AFP...)
+ * 2. Internet Archive Wayback Machine (prueba inmutable de origen)
+ * 3. Wikipedia REST / Action API (contexto enciclopédico contrastado ES + EN)
+ * 4. Polymarket Gamma API (probabilidad real de mercados de predicción para casos en curso)
+ */
+
+import { fetchJsonWithTimeout, sanitizeHttpUrl } from './http.js';
+
+const USER_AGENT = 'ArchivoVeredicto/2.0 (+https://github.com/yefoi/archivo-veredicto)';
+
+export async function queryGoogleFactCheck(query, languageCode = '') {
+  const apiKey = process.env.GOOGLE_FACT_CHECK_API_KEY;
+  if (!apiKey) {
+    return {
+      provider: 'google_fact_check',
+      configured: false,
+      status: 'unconfigured',
+      items: [],
+      note: 'Añade GOOGLE_FACT_CHECK_API_KEY en Vercel para consultar Maldita, Newtral, Snopes y AFP en vivo.'
+    };
+  }
+
+  try {
+    const params = new URLSearchParams({
+      query: query.slice(0, 180),
+      pageSize: '6',
+      key: apiKey
+    });
+    if (languageCode) params.set('languageCode', languageCode);
+
+    const url = `https://factchecktools.googleapis.com/v1alpha1/claims:search?${params.toString()}`;
+    const res = await fetchJsonWithTimeout(url, { headers: { 'User-Agent': USER_AGENT } }, 6500);
+
+    if (!res.ok) {
+      return {
+        provider: 'google_fact_check',
+        configured: true,
+        status: 'error',
+        httpStatus: res.status,
+        items: []
+      };
+    }
+
+    const claims = Array.isArray(res.data?.claims) ? res.data.claims : [];
+    const items = claims.slice(0, 6).map((c) => {
+      const review = Array.isArray(c.claimReview) ? c.claimReview[0] : null;
+      return {
+        claimText: c.text || '',
+        claimant: c.claimant || null,
+        claimDate: c.claimDate || null,
+        publisher: review?.publisher?.name || review?.publisher?.site || 'Verificador',
+        rating: review?.textualRating || 'Sin veredicto textual',
+        title: review?.title || c.text || '',
+        url: sanitizeHttpUrl(review?.url) || null,
+        languageCode: review?.languageCode || null
+      };
+    });
+
+    return {
+      provider: 'google_fact_check',
+      configured: true,
+      status: 'ok',
+      items
+    };
+  } catch (err) {
+    return {
+      provider: 'google_fact_check',
+      configured: true,
+      status: 'error',
+      error: err.message,
+      items: []
+    };
+  }
+}
+
+export async function queryWaybackMachine(sourceUrl) {
+  const safe = sanitizeHttpUrl(sourceUrl);
+  if (!safe) {
+    return {
+      provider: 'wayback_machine',
+      configured: true,
+      status: 'skipped',
+      snapshot: null,
+      saveUrl: null,
+      note: 'Incluye una URL de origen para comprobar si existe captura archivada en Wayback Machine.'
+    };
+  }
+
+  const saveUrl = `https://web.archive.org/save/${encodeURIComponent(safe)}`;
+
+  try {
+    const apiUrl = `https://archive.org/wayback/available?url=${encodeURIComponent(safe)}`;
+    const res = await fetchJsonWithTimeout(apiUrl, { headers: { 'User-Agent': USER_AGENT } }, 6500);
+
+    const closest = res.ok ? res.data?.archived_snapshots?.closest : null;
+    if (closest && closest.available && closest.url) {
+      const ts = String(closest.timestamp || '');
+      const formattedDate =
+        ts.length >= 8 ? `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}` : ts;
+      return {
+        provider: 'wayback_machine',
+        configured: true,
+        status: 'ok',
+        snapshot: {
+          available: true,
+          url: sanitizeHttpUrl(closest.url.replace(/^http:\/\//, 'https://')),
+          timestamp: ts,
+          date: formattedDate
+        },
+        saveUrl
+      };
+    }
+
+    return {
+      provider: 'wayback_machine',
+      configured: true,
+      status: 'ok',
+      snapshot: { available: false },
+      saveUrl,
+      note: 'No aparece captura previa en Wayback Machine; puedes congelarla ahora con el enlace directo.'
+    };
+  } catch (err) {
+    return {
+      provider: 'wayback_machine',
+      configured: true,
+      status: 'error',
+      error: err.message,
+      snapshot: null,
+      saveUrl
+    };
+  }
+}
+
+export async function queryWikipediaContext(query) {
+  const cleaned = query.trim().slice(0, 140);
+  if (!cleaned) {
+    return { provider: 'wikipedia', configured: true, status: 'skipped', items: [] };
+  }
+
+  async function searchLang(lang) {
+    const params = new URLSearchParams({
+      action: 'query',
+      list: 'search',
+      srsearch: cleaned,
+      srlimit: '3',
+      utf8: '1',
+      format: 'json'
+    });
+    const url = `https://${lang}.wikipedia.org/w/api.php?${params.toString()}`;
+    const res = await fetchJsonWithTimeout(url, { headers: { 'User-Agent': USER_AGENT } }, 5500);
+    if (!res.ok || !Array.isArray(res.data?.query?.search)) return [];
+    return res.data.query.search.map((hit) => ({
+      lang,
+      title: hit.title,
+      snippet: String(hit.snippet || '').replace(/<[^>]+>/g, ''),
+      url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`
+    }));
+  }
+
+  try {
+    const [esHits, enHits] = await Promise.all([searchLang('es'), searchLang('en')]);
+    const merged = [...esHits, ...enHits].slice(0, 4);
+    return {
+      provider: 'wikipedia',
+      configured: true,
+      status: 'ok',
+      items: merged
+    };
+  } catch (err) {
+    return {
+      provider: 'wikipedia',
+      configured: true,
+      status: 'error',
+      error: err.message,
+      items: []
+    };
+  }
+}
+
+export async function queryPolymarketOdds(query) {
+  const cleaned = query.trim().slice(0, 100);
+  if (!cleaned) {
+    return { provider: 'polymarket', configured: true, status: 'skipped', items: [] };
+  }
+
+  try {
+    const params = new URLSearchParams({
+      q: cleaned,
+      limit_per_type: '3',
+      keep_closed_markets: '1'
+    });
+    const url = `https://gamma-api.polymarket.com/public-search?${params.toString()}`;
+    const res = await fetchJsonWithTimeout(url, { headers: { 'User-Agent': USER_AGENT } }, 5500);
+
+    if (!res.ok || !res.data) {
+      return { provider: 'polymarket', configured: true, status: 'ok', items: [] };
+    }
+
+    const events = Array.isArray(res.data.events) ? res.data.events : [];
+    const items = [];
+
+    for (const ev of events.slice(0, 3)) {
+      const m = Array.isArray(ev.markets) ? ev.markets[0] : null;
+      let yesProb = null;
+      if (m?.outcomePrices) {
+        try {
+          const prices =
+            typeof m.outcomePrices === 'string' ? JSON.parse(m.outcomePrices) : m.outcomePrices;
+          if (Array.isArray(prices) && prices.length > 0) {
+            const p = Number(prices[0]);
+            if (Number.isFinite(p)) yesProb = Math.round(p * 100);
+          }
+        } catch {
+          // ignore malformed price array
+        }
+      }
+      items.push({
+        title: ev.title || m?.question || 'Mercado de predicción',
+        probabilityYes: yesProb,
+        volumeUsd: Number(ev.volume || m?.volumeNum || 0) || 0,
+        active: Boolean(ev.active && !ev.closed),
+        url: ev.slug ? `https://polymarket.com/event/${encodeURIComponent(ev.slug)}` : 'https://polymarket.com/'
+      });
+    }
+
+    return {
+      provider: 'polymarket',
+      configured: true,
+      status: 'ok',
+      items
+    };
+  } catch (err) {
+    return {
+      provider: 'polymarket',
+      configured: true,
+      status: 'error',
+      error: err.message,
+      items: []
+    };
+  }
+}
+
+export async function gatherLiveEvidence({ claim, sourceUrl }) {
+  const [factChecks, wayback, wikipedia, polymarket] = await Promise.all([
+    queryGoogleFactCheck(claim),
+    queryWaybackMachine(sourceUrl),
+    queryWikipediaContext(claim),
+    queryPolymarketOdds(claim)
+  ]);
+
+  return { factChecks, wayback, wikipedia, polymarket };
+}

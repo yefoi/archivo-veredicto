@@ -1621,14 +1621,205 @@ textarea:focus-visible,
 .toast.is-visible { opacity: 1; transform: translateY(0); }
 
 /* --------------------------------------------------------------------------
+   Live Verifier Panel (Fuentes + TypeSafe Jev)
+   -------------------------------------------------------------------------- */
+
+.engine-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.engine-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: 1.5px solid var(--rule-default);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+}
+
+.engine-chip--on {
+  border-color: var(--status-confirmada);
+  background: var(--status-confirmada-bg);
+  color: var(--status-confirmada);
+}
+
+.engine-chip--off {
+  opacity: 0.85;
+}
+
+.engine-chip--warn {
+  border-color: var(--status-parcial);
+  background: var(--status-parcial-bg);
+  color: var(--status-parcial);
+}
+
+.verify-box {
+  background: var(--bg-surface-elevated);
+  border: 2px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-ink-md);
+  margin-bottom: 20px;
+}
+
+.verify-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.verify-loading {
+  padding: 26px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  background: var(--bg-surface);
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: var(--radius-sm);
+}
+
+.verify-report {
+  background: var(--bg-surface-elevated);
+  border: 2px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-ink-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: cardRise 260ms var(--ease-out);
+}
+
+.verify-report__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.verify-report__title {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  margin: 6px 0 0;
+  line-height: 1.2;
+}
+
+.verify-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.verify-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.verify-kpi {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--rule-default);
+  border-radius: var(--radius-xs);
+  padding: 12px;
+}
+
+.verify-kpi__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.verify-kpi__val {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.verify-alert {
+  padding: 12px 14px;
+  border-radius: var(--radius-xs);
+  border: 1.5px solid currentColor;
+  font-size: 0.84rem;
+}
+
+.verify-alert--ok {
+  color: var(--status-confirmada);
+  background: var(--status-confirmada-bg);
+}
+
+.verify-alert--warn {
+  color: var(--status-parcial);
+  background: var(--status-parcial-bg);
+}
+
+.verify-alert--danger {
+  color: var(--status-desmentida);
+  background: var(--status-desmentida-bg);
+}
+
+.verify-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.verify-source-box {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--rule-default);
+  border-radius: var(--radius-xs);
+  padding: 14px 16px;
+}
+
+.verify-source-box h4 {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 10px;
+}
+
+.verify-muted {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.verify-snippet {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
 
 @media (max-width: 960px) {
   .hero__grid,
   .source-row,
-  .newsletter-band__inner {
+  .newsletter-band__inner,
+  .verify-sources-grid {
     grid-template-columns: 1fr;
+  }
+
+  .verify-kpis {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .source-stats {

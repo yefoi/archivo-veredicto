@@ -1,5 +1,9 @@
 .git
 .github
 .gitignore
+.env
+.env.local
+.env.example
+supabase
 README.md
 LICENSE

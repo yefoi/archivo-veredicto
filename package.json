@@ -1,0 +1,10 @@
+{
+  "name": "archivo-veredicto",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Directorio público de teorías conspirativas, archivos desclasificados y predicciones virales con verificación multi-fuente y Jev System One.",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

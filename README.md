@@ -28,55 +28,51 @@
 ```text
 archivo-veredicto/
 ├── index.html                  # Aplicación principal (SEO + estructura semántica)
-├── styles/
-│   ├── tokens.css              # Sistema de diseño y variables de tema claro/oscuro
-│   └── main.css                # Estilos editoriales responsivos
-├── data/
-│   ├── dossiers.js             # Catálogo curado de expedientes con criterios y cronologías
-│   └── sources.js              # Historial verificable (track record) de fuentes
-├── js/
-│   ├── app.js                  # Controlador principal, filtros, drawer, modales y calculadora
-│   ├── scoring.js              # Motor del Índice de Evidencia, brecha de hype y fechas límite
-│   ├── storage.js              # Persistencia en localStorage
-│   ├── matrix.js               # Visualización SVG interactiva Evidencia vs. Hype
-│   └── shareCard.js            # Generador de tarjetas PNG en HTML5 Canvas
-├── vercel.json                 # Configuración de cabeceras y URLs limpias para Vercel
-└── .github/workflows/pages.yml # Despliegue automático a GitHub Pages
+├── package.json                # Node 20+ ESM sin dependencias npm externas
+├── api/                        # Vercel Serverless Functions
+│   ├── _lib/
+│   │   ├── http.js             # Helpers HTTP, CORS y validación anti-SSRF
+│   │   ├── sources.js          # Conectores: Google Fact Check, Wayback, Wikipedia y Polymarket
+│   │   ├── jev.js              # Integración TypeSafe AI Jev (/v1/systemone) + fallback
+│   │   └── supabase.js         # Cliente PostgREST ligero para Supabase
+│   ├── health.js               # GET  /api/health (estado de motores)
+│   ├── verify.js               # POST /api/verify (auditoría multi-fuente + Jev)
+│   ├── votes.js                # GET/POST /api/votes (votos compartidos)
+│   └── notes.js                # GET/POST /api/notes (notas filtradas por Jev)
+├── supabase/
+│   └── schema.sql              # Tablas PostgreSQL + políticas RLS para Supabase
+├── styles/                     # Sistema visual claro/oscuro de alto contraste
+├── data/                       # Catálogo semilla (18 expedientes + 6 fuentes)
+├── js/                         # Controlador, matriz SVG, reto viral, verificador y tarjetas PNG
+├── vercel.json                 # Cabeceras de seguridad, no-store en /api y URLs limpias
+└── .env.example                # Plantilla de variables de entorno para Vercel
 ```
 
 ## Cómo ejecutar en local
 
-No requiere paso de compilación ni instalación de dependencias. Basta con servir la carpeta con cualquier servidor estático:
-
 ```bash
+# Modo completo (frontend + Vercel Serverless Functions):
+npx vercel dev
+
+# O solo frontend estático:
 python3 -m http.server 8080
 ```
 
-O con Node.js:
+## Despliegue en Vercel y variables de entorno
 
-```bash
-npx serve .
-```
+Sin añadir ninguna clave, **`/api/verify`** ya consulta en vivo **Wayback Machine**, **Wikipedia (ES/EN)** y **Polymarket**. Añade estas variables opcionales en **Vercel → Settings → Environment Variables** para activar el resto de motores:
 
-Abre `http://localhost:8080` en tu navegador. También admite enlaces directos a cualquier expediente mediante hash (por ejemplo, `#EXP-013`).
+| Variable | Obligatoria | Qué activa |
+| :--- | :--- | :--- |
+| `TYPESAFE_API_KEY` | Opcional | **TypeSafe AI Jev** (`POST /v1/systemone`): guardrails de difamación/spam y puntuación calibrada en ~0,4 s. |
+| `TYPESAFE_MODEL` | Opcional | Modelo Jev a usar (por defecto `jev-latest`). |
+| `GOOGLE_FACT_CHECK_API_KEY` | Opcional | **Google Fact Check Tools API** (*ClaimReview*: Maldita, Newtral, Chequeado, Snopes, AFP). |
+| `SUPABASE_URL` | Opcional | Base de datos compartida (ejecuta [`supabase/schema.sql`](supabase/schema.sql) en tu proyecto). |
+| `SUPABASE_SERVICE_ROLE_KEY` | Opcional | Permite a `/api/votes`, `/api/notes` y `/api/verify` guardar votos, notas y logs en Supabase. |
 
-## Despliegue en Vercel (recomendado)
-
-El proyecto es 100 % estático y ya incluye [`vercel.json`](vercel.json) y [`.vercelignore`](.vercelignore):
-
-1. Entra en [vercel.com/new](https://vercel.com/new) e importa el repositorio **`yefoi/archivo-veredicto`**.
-2. Deja la configuración por defecto:
-   - **Framework Preset:** `Other`
-   - **Root Directory:** `./`
-   - **Build Command:** *(vacío)*
-   - **Output Directory:** *(vacío / `.`)*
-3. Pulsa **Deploy**. Cada `git push` a `main` redesplegará automáticamente la web.
-
-Si prefieres desplegar desde terminal con la CLI de Vercel:
-
-```bash
-npx vercel --prod
-```
+1. Entra en [vercel.com/new](https://vercel.com/new) e importa **`yefoi/archivo-veredicto`**.
+2. **Framework Preset:** `Other` · **Build Command:** *(vacío)* · **Output Directory:** *(vacío)*.
+3. Pulsa **Deploy**. Cada `git push` a `main` redesplegará automáticamente la web y las funciones `/api/*`.
 
 ## Despliegue en GitHub Pages
 
