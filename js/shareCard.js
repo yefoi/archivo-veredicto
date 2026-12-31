@@ -79,15 +79,15 @@ function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
   ctx.fillStyle = '#121110';
   ctx.fillRect(32, 32, W - 72, 54);
   ctx.fillStyle = '#d9381e';
-  ctx.fillRect(32, 32, 240, 54);
+  ctx.fillRect(32, 32, 204, 54);
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
-  ctx.fillText('ARCHIVO VEREDICTO', 54, 66);
+  ctx.fillText('TINFOILRADAR', 54, 66);
 
   ctx.fillStyle = '#f4efe4';
   ctx.font = '600 17px "IBM Plex Mono", monospace';
-  ctx.fillText(`${dossier.id}  ·  ${dossier.category.toUpperCase()}`, 294, 66);
+  ctx.fillText(`${dossier.id}  ·  ${dossier.category.toUpperCase()}`, 258, 66);
 
   ctx.save();
   ctx.font = '700 17px "IBM Plex Mono", monospace';
@@ -175,7 +175,7 @@ function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
 
   ctx.fillStyle = '#121110';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
-  const cta = '¿REAL O HUMO? · ARCHIVOVEREDICTO';
+  const cta = '¿REAL O HUMO? · TINFOILRADAR';
   ctx.fillText(cta, W - 68 - ctx.measureText(cta).width, 558);
 }
 
@@ -203,7 +203,7 @@ function drawStoryCard(canvas, dossier, userVote, communityOverride) {
 
   ctx.fillStyle = '#faf7f0';
   ctx.font = '700 32px "IBM Plex Mono", monospace';
-  ctx.fillText('ARCHIVO VEREDICTO', 64, 78);
+  ctx.fillText('TINFOILRADAR', 64, 78);
   ctx.fillStyle = '#f59e0b';
   ctx.textAlign = 'right';
   ctx.fillText(dossier.id, W - 64, 78);
@@ -309,7 +309,7 @@ function drawStoryCard(canvas, dossier, userVote, communityOverride) {
   ctx.fillStyle = '#121110';
   ctx.font = '700 26px "IBM Plex Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('ARCHIVO VEREDICTO · DIRECTORIO PÚBLICO DE EXPEDIENTES', W / 2, 1865);
+  ctx.fillText('TINFOILRADAR · RADAR PÚBLICO DE EXPEDIENTES', W / 2, 1865);
   ctx.textAlign = 'left';
 }
 
@@ -416,7 +416,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
 
     ctx.fillStyle = '#121110';
     ctx.font = '700 18px "IBM Plex Mono", monospace';
-    ctx.fillText('AUDITADO EN ARCHIVO-VEREDICTO.VERCEL.APP', 68, 554);
+    ctx.fillText('AUDITADO EN TINFOILRADAR', 68, 554);
     return;
   }
 
@@ -427,7 +427,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
   ctx.fillRect(0, 122, W, 8);
   ctx.fillStyle = '#faf7f0';
   ctx.font = '700 32px "IBM Plex Mono", monospace';
-  ctx.fillText('ARCHIVO VEREDICTO · IA', 64, 78);
+  ctx.fillText('TINFOILRADAR · IA', 64, 78);
 
   ctx.fillStyle = '#121110';
   ctx.fillRect(68, 198, W - 120, H - 300);
@@ -497,7 +497,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
   ctx.fillStyle = '#121110';
   ctx.font = '700 26px "IBM Plex Mono", monospace';
   ctx.textAlign = 'center';
-  ctx.fillText('VERIFICA TUS HILOS EN ARCHIVO-VEREDICTO.VERCEL.APP', W / 2, 1865);
+  ctx.fillText('VERIFICA TUS HILOS EN TINFOILRADAR', W / 2, 1865);
   ctx.textAlign = 'left';
 }
 
@@ -583,7 +583,7 @@ export function drawSourceCard(canvas, source) {
 
   ctx.fillStyle = '#121110';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
-  ctx.fillText('ANTÍDOTO CONTRA EL SESGO DE SUPERVIVENCIA · ARCHIVO-VEREDICTO.VERCEL.APP', 68, 558);
+  ctx.fillText('ANTÍDOTO CONTRA EL SESGO DE SUPERVIVENCIA · TINFOILRADAR', 68, 558);
 }
 
 export function drawQuizDiploma(canvas, { score, total, rankTitle, rankDesc, emojiStrip, challengeLabel = 'RETO: ¿REAL O HUMO?' }) {
@@ -615,7 +615,7 @@ export function drawQuizDiploma(canvas, { score, total, rankTitle, rankDesc, emo
 
   ctx.fillStyle = '#f4efe4';
   ctx.font = '600 18px "IBM Plex Mono", monospace';
-  ctx.fillText('ARCHIVO VEREDICTO · CERTIFICADO DE DETECTIVE DE BULOS', 392, 70);
+  ctx.fillText('TINFOILRADAR · CERTIFICADO DE DETECTIVE DE BULOS', 392, 70);
 
   ctx.fillStyle = '#0f7a4a';
   ctx.font = '700 104px "IBM Plex Mono", monospace';
@@ -657,7 +657,7 @@ export function drawQuizDiploma(canvas, { score, total, rankTitle, rankDesc, emo
 
   ctx.fillStyle = '#121110';
   ctx.font = '700 20px "IBM Plex Mono", monospace';
-  ctx.fillText('¿CONSIGUES SUPERAR MI MARCA? · ARCHIVO-VEREDICTO.VERCEL.APP', 72, 548);
+  ctx.fillText('¿CONSIGUES SUPERAR MI MARCA? · TINFOILRADAR', 72, 548);
 }
 
 export function downloadShareCard(canvas, filenameBase) {
@@ -698,14 +698,14 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
   ctx.fillStyle = '#111418';
   ctx.fillRect(26, 26, W - 52, 48);
   ctx.fillStyle = '#f7931a';
-  ctx.fillRect(26, 26, 268, 48);
+  ctx.fillRect(26, 26, 212, 48);
   ctx.fillStyle = '#000000';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
-  ctx.fillText('ARCHIVO VEREDICTO', 48, 56);
+  ctx.fillText('TINFOILRADAR', 48, 56);
 
   ctx.fillStyle = '#f7931a';
   ctx.font = '700 16px "IBM Plex Mono", monospace';
-  ctx.fillText(`SIGIL // ${asciiObj?.code || dossier.id}  ·  ${dossier.originYear}`, 314, 56);
+  ctx.fillText(`SIGIL // ${asciiObj?.code || dossier.id}  ·  ${dossier.originYear}`, 258, 56);
 
   ctx.fillStyle = '#ff5a1f';
   ctx.textAlign = 'right';
@@ -781,7 +781,7 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
 
   ctx.fillStyle = '#e4e9ef';
   ctx.textAlign = 'right';
-  ctx.fillText(`ARCHIVO-VEREDICTO.VERCEL.APP/EXPEDIENTE/${dossier.id}`, W - 48, H - 45);
+  ctx.fillText(`TINFOILRADAR · /EXPEDIENTE/${dossier.id}`, W - 48, H - 45);
   ctx.textAlign = 'left';
 }
 
@@ -792,7 +792,7 @@ export function buildAsciiShareText(dossier, asciiObj, communityOverride = null)
   const pageUrl = getDossierShareUrl(dossier.id);
   return [
     '```',
-    `[ARCHIVO VEREDICTO // ${dossier.id} // ${asciiObj?.code || 'FILE'}]`,
+    `[TINFOILRADAR // ${dossier.id} // ${asciiObj?.code || 'FILE'}]`,
     asciiObj?.art || '',
     '```',
     `${dossier.title} — ${status.label}`,

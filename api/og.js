@@ -41,11 +41,12 @@ async function loadDossierForOg(id) {
 
   if (!base) {
     return {
-      id: 'ARCHIVO',
+      id: 'RADAR',
       title: 'Que conspiraciones tenian razon y cuales eran humo?',
-      subtitle: 'Hemeroteca publica de archivos desclasificados, bulos y cuentas atras.',
+      subtitle: 'Radar publico de archivos desclasificados, bulos y cuentas atras.',
       category: 'EVIDENCIA VS. HYPE',
       status: 'abierto',
+      sigilCode: 'TERMINAL//TR',
       evidenceScore: 62,
       communityPercent: 54,
       totalVotes: 0,

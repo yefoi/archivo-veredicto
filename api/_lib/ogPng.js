@@ -258,12 +258,12 @@ function encodePngRgb(width, height, rgbData) {
 }
 
 export function renderOgPngBuffer({
-  id = 'ARCHIVO',
-  title = 'ARCHIVO VEREDICTO',
+  id = 'RADAR',
+  title = 'TINFOILRADAR',
   subtitle = 'EVIDENCIA DOCUMENTAL VS. HYPE VIRAL',
-  category = 'HEMEROTECA PUBLICA',
+  category = 'RADAR PUBLICO',
   status = 'abierto',
-  sigilCode = 'TERMINAL//AV',
+  sigilCode = 'TERMINAL//TR',
   evidenceScore = 50,
   communityPercent = 50,
   totalVotes = 0,
@@ -294,9 +294,9 @@ export function renderOgPngBuffer({
 
   // Barra superior estilo CryptoPanic (bloque naranja + sigilo)
   c.fillRect(28, 28, W - 56, 56, CARD);
-  c.fillRect(28, 28, 286, 56, ORANGE);
-  c.drawText('ARCHIVO VEREDICTO', 48, 47, 18, BLACK, { weight: 0.17, tracking: 0.22 });
-  c.drawText(`${id} · ${sigilCode} · ${category}`, 334, 48, 15, ORANGE, { weight: 0.14, tracking: 0.2 });
+  c.fillRect(28, 28, 232, 56, ORANGE);
+  c.drawText('TINFOILRADAR', 48, 47, 18, BLACK, { weight: 0.17, tracking: 0.22 });
+  c.drawText(`${id} · ${sigilCode} · ${category}`, 280, 48, 15, ORANGE, { weight: 0.14, tracking: 0.2 });
 
   // Sello de estado a la derecha
   const stampText = st.label;
@@ -353,7 +353,7 @@ export function renderOgPngBuffer({
   // Pie de tarjeta
   const gapStr = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
   c.drawText(`${gapStr} · ORIGEN ${originYear}`, 62, 540, 16, SIGNAL, { weight: 0.16, tracking: 0.2 });
-  c.drawText(`ARCHIVO-VEREDICTO.VERCEL.APP/EXPEDIENTE/${id}`, W - 62, 540, 14, WHITE, {
+  c.drawText(`TINFOILRADAR · /EXPEDIENTE/${id}`, W - 62, 540, 14, WHITE, {
     weight: 0.14,
     tracking: 0.18,
     align: 'right'
@@ -372,8 +372,8 @@ function escapeXml(str) {
 }
 
 export function renderOgSvg({
-  id = 'ARCHIVO',
-  title = 'Archivo Veredicto',
+  id = 'RADAR',
+  title = 'TinfoilRadar',
   subtitle = 'Evidencia documental vs. Hype viral',
   category = 'Hemeroteca pública',
   status = 'abierto',
@@ -393,7 +393,7 @@ export function renderOgSvg({
   <rect x="32" y="32" width="1128" height="558" fill="#faf7f0" stroke="#121110" stroke-width="3"/>
   <rect x="32" y="32" width="1128" height="58" fill="#121110"/>
   <rect x="32" y="32" width="276" height="58" fill="#d9381e"/>
-  <text x="54" y="68" fill="#ffffff" font-family="monospace" font-size="20" font-weight="700">ARCHIVO VEREDICTO</text>
+  <text x="54" y="68" fill="#ffffff" font-family="monospace" font-size="20" font-weight="700">TINFOILRADAR</text>
   <text x="330" y="68" fill="#f4efe4" font-family="monospace" font-size="18" font-weight="600">${escapeXml(id)} · ${escapeXml(category.toUpperCase())}</text>
 
   <rect x="770" y="114" width="360" height="42" fill="${st.hexBg}" stroke="${st.hexFg}" stroke-width="2.5"/>
@@ -415,6 +415,6 @@ export function renderOgSvg({
   <rect x="636" y="466" width="${Math.round((474 * communityPercent) / 100)}" height="16" fill="#d95b16"/>
 
   <text x="66" y="556" fill="#d9381e" font-family="monospace" font-size="18" font-weight="700">${escapeXml(gapLabel)} · ORIGEN ${escapeXml(String(originYear))}</text>
-  <text x="1134" y="556" text-anchor="end" fill="#121110" font-family="monospace" font-size="17" font-weight="700">¿REAL O HUMO? · ARCHIVO-VEREDICTO.VERCEL.APP</text>
+  <text x="1134" y="556" text-anchor="end" fill="#121110" font-family="monospace" font-size="17" font-weight="700">¿REAL O HUMO? · TINFOILRADAR</text>
 </svg>`;
 }

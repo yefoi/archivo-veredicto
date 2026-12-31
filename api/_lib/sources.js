@@ -12,7 +12,7 @@
 
 import { fetchJsonWithTimeout, sanitizeHttpUrl } from './http.js';
 
-const USER_AGENT = 'ArchivoVeredicto/3.5 (+https://github.com/yefoi/archivo-veredicto)';
+const USER_AGENT = 'TinfoilRadar/3.6 (+https://github.com/yefoi/archivo-veredicto)';
 
 const QUERY_STOPWORDS = new Set([
   'el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'en', 'con', 'por', 'para', 'sobre',

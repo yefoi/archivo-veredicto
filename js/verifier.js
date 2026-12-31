@@ -388,7 +388,7 @@ export function bindReportInteractiveActions(container, payload, { onRefresh, on
     copyBtn.addEventListener('click', async () => {
       const ev = payload.evaluation;
       const st = STATUS_META[ev.classification?.suggestedStatus]?.label || 'Auditado';
-      const txt = `Archivo Veredicto · Auditoría en vivo\n«${payload.claim}»\nVeredicto sugerido: ${st} (${ev.evidenceScore}% evidencia)\n${window.location.origin}/`;
+      const txt = `TinfoilRadar · Auditoría en vivo\n«${payload.claim}»\nVeredicto sugerido: ${st} (${ev.evidenceScore}% evidencia)\n${window.location.origin}/`;
       try {
         await navigator.clipboard.writeText(txt);
         if (onToast) onToast('Resumen de auditoría copiado');

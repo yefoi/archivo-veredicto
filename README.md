@@ -1,6 +1,6 @@
-# Archivo Veredicto
+# TinfoilRadar
 
-**Directorio público de teorías conspirativas, archivos desclasificados y predicciones virales** — diseñado para separar la evidencia documental del *hype* de internet y combatir el sesgo de supervivencia mediante un *track record* auditable de fuentes.
+**Radar público de teorías conspirativas, archivos desclasificados y predicciones virales** — diseñado en estética terminal negro/naranja para separar la evidencia documental del *hype* de internet y combatir el sesgo de supervivencia mediante un *track record* auditable de fuentes.
 
 ## Características principales (v3)
 
@@ -14,7 +14,7 @@
   - `/sitemap.xml` dinámico y `/robots.txt`.
 - **Reto Diario determinista «¿Real o Humo?» (tipo Wordle):** misma tanda de 6 rondas cada día UTC para todos los jugadores, racha diaria, comparativa mundial en Supabase (`/api/quiz`) y diploma PNG.
 - **Verificador IA en vivo (`/api/verify`):**
-  - Consultas en paralelo a **Wayback Machine** (con botón de congelación activa), **Wikipedia ES/EN**, **Polymarket**, **Google Fact Check** y **TypeSafe AI Jev**.
+  - Consultas en paralelo a **8 fuentes** (**Google Fact Check**, **Prensa en vivo Google News**, **Wayback Machine** con congelación activa, **Archive.org FOIA**, **Wikipedia ES/EN**, **OpenAlex Papers**, **Polymarket** y **Manifold Markets**) + guardrails y puntuación calibrada de **TypeSafe AI Jev (`jev-latest`)**.
   - Caché de 12 h, feed público de **Últimas auditorías en vivo**, detección automática de fechas límite futuras y descarga de tarjetas virales PNG (`16:9` y `9:16`).
 - **Comunidad con guardrails y utilidad:**
   - **Notas comunitarias** con URL obligatoria, filtro de Jev y voto de utilidad («¿Aporta contexto? Útil / No útil») destacando automáticamente la nota mejor valorada.

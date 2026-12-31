@@ -321,7 +321,7 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
       mode === 'daily'
         ? `Reto Diario #${String(editionNum).padStart(3, '0')}`
         : 'Reto Práctica';
-    const shareText = `Archivo Veredicto · ${challengeTitle} ¿Real o Humo?\n${emojiStrip} (${score}/${total})\nRango: ${rank.title}\n¿Cuántas conspiraciones sabes distinguir tú?`;
+    const shareText = `TinfoilRadar · ${challengeTitle} ¿Real o Humo?\n${emojiStrip} (${score}/${total})\nRango: ${rank.title}\n¿Cuántas conspiraciones sabes distinguir tú?`;
     const pageUrl = `${window.location.origin}/`;
     const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
     const waUrl = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${pageUrl}`)}`;
@@ -421,7 +421,7 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
 
     document.getElementById('quiz-download-diploma').addEventListener('click', () => {
       if (canvas) {
-        downloadShareCard(canvas, `reto-${editionNum}-archivo-veredicto-${score}de${total}`);
+        downloadShareCard(canvas, `reto-${editionNum}-tinfoilradar-${score}de${total}`);
         onToast('Diploma PNG descargado');
       }
     });

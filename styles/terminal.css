@@ -919,16 +919,26 @@
   box-shadow: none;
 }
 
-[data-theme="terminal"] .btn--primary,
-[data-theme="terminal"] .btn--accent {
+[data-theme="terminal"] .btn--primary {
   background: transparent;
   color: #f7931a;
   border: 1px solid #f7931a;
 }
 
-[data-theme="terminal"] .btn--primary:hover,
-[data-theme="terminal"] .btn--accent:hover {
+[data-theme="terminal"] .btn--primary:hover {
   background: #f7931a;
+  color: #000000;
+}
+
+[data-theme="terminal"] .btn--accent {
+  background: #f7931a;
+  color: #050607;
+  border: 1px solid #ffaa3b;
+  font-weight: 800;
+}
+
+[data-theme="terminal"] .btn--accent:hover {
+  background: #ffaa3b;
   color: #000000;
 }
 

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archivo Veredicto — ¿Qué conspiraciones tenían razón y cuáles eran humo?</title>
+  <title>TinfoilRadar — ¿Qué conspiraciones tenían razón y cuáles eran humo?</title>
   <meta
     name="description"
-    content="Directorio interactivo de teorías conspirativas, archivos desclasificados y predicciones virales. Pon a prueba tu radar en el reto ¿Real o Humo?, vota expedientes y descarga tarjetas virales."
+    content="Radar interactivo de teorías conspirativas, archivos desclasificados y predicciones virales. Pon a prueba tu criterio en el reto ¿Real o Humo?, vota expedientes y audita hilos con IA."
   />
-  <meta property="og:title" content="Archivo Veredicto — Evidencia documental vs. Hype viral" />
+  <meta property="og:title" content="TinfoilRadar — Evidencia documental vs. Hype viral" />
   <meta
     property="og:description"
     content="Separamos hechos desclasificados del humo de internet. Incluye reto ¿Real o Humo?, matriz Evidencia vs. Hype y ranking de aciertos de fuentes."
@@ -19,7 +19,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Archivo Veredicto — Evidencia documental vs. Hype viral" />
+  <meta name="twitter:title" content="TinfoilRadar — Evidencia documental vs. Hype viral" />
   <meta name="twitter:description" content="Separamos hechos desclasificados del humo de internet. Reto diario ¿Real o Humo?, matriz Evidencia vs. Hype y Verificador IA." />
   <meta name="twitter:image" content="https://archivo-veredicto.vercel.app/api/og" />
   <link rel="canonical" href="https://archivo-veredicto.vercel.app/" />
@@ -27,7 +27,7 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Archivo Veredicto",
+      "name": "TinfoilRadar",
       "url": "https://archivo-veredicto.vercel.app/",
       "description": "Directorio interactivo de teorías conspirativas, archivos desclasificados y predicciones virales."
     }
@@ -35,7 +35,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121110'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23d9381e' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23faf7f0'%3EAV%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23050607'/%3E%3Crect x='3' y='3' width='58' height='58' rx='6' fill='none' stroke='%23f7931a' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-weight='800' font-size='28' fill='%23f7931a'%3ETR%3C/text%3E%3C/svg%3E"
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,9 +44,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=3.4" />
-  <link rel="stylesheet" href="./styles/main.css?v=3.4" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=3.4" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=3.6" />
+  <link rel="stylesheet" href="./styles/main.css?v=3.6" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=3.6" />
 </head>
 <body>
   <div class="app-shell">
@@ -61,10 +61,10 @@
     <!-- Sticky Masthead -->
     <header class="masthead">
       <div class="container masthead__main">
-        <a href="#top" class="brand" aria-label="Inicio de Archivo Veredicto">
-          <span class="brand__seal" aria-hidden="true">AV</span>
+        <a href="#top" class="brand" aria-label="Inicio de TinfoilRadar">
+          <span class="brand__seal" aria-hidden="true">TR</span>
           <span>
-            <span class="brand__title">Archivo Veredicto</span>
+            <span class="brand__title">TinfoilRadar</span>
             <span class="brand__tag">Evidencia vs. Hype</span>
           </span>
         </a>
@@ -380,7 +380,7 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <span><strong>Archivo Veredicto</strong> · Proyecto abierto de hemeroteca, evidencia y cultura digital · <a href="/admin" style="color: inherit; text-decoration: underline;">Panel editorial</a></span>
+        <span><strong>TinfoilRadar</strong> · Radar abierto de expedientes desclasificados, evidencia y cultura digital · <a href="/admin" style="color: inherit; text-decoration: underline;">Panel editorial</a></span>
         <span id="backend-status-foot">Comprobando motores de verificación...</span>
       </div>
     </footer>
@@ -509,7 +509,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=3.5"></script>
+  <script type="module" src="./js/app.js?v=3.6"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

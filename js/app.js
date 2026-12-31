@@ -1201,7 +1201,7 @@ function renderSourcesView() {
       if (!src) return;
       const offscreen = document.createElement('canvas');
       drawSourceCard(offscreen, src);
-      downloadShareCard(offscreen, `track-record-${src.id}-archivo-veredicto`);
+      downloadShareCard(offscreen, `track-record-${src.id}-tinfoilradar`);
       showToast(`Tarjeta PNG de «${src.name.slice(0, 28)}» descargada`);
     });
   });
@@ -1360,7 +1360,7 @@ function downloadActiveAsciiPng(dossier) {
   const comm = getCommunityStats(dossier);
   const offscreen = document.createElement('canvas');
   drawAsciiPosterCard(offscreen, dossier, ascii, comm);
-  downloadShareCard(offscreen, `${dossier.id.toLowerCase()}-ascii-terminal-archivo-veredicto`);
+  downloadShareCard(offscreen, `${dossier.id.toLowerCase()}-ascii-terminal-tinfoilradar`);
   showToast(`Póster ASCII PNG de ${dossier.id} descargado`);
 }
 
@@ -1912,7 +1912,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
   if (dlBtn) {
     dlBtn.addEventListener('click', () => {
       if (canvas) {
-        downloadShareCard(canvas, `${dossier.id.toLowerCase()}-${state.shareFormat}-archivo-veredicto`);
+        downloadShareCard(canvas, `${dossier.id.toLowerCase()}-${state.shareFormat}-tinfoilradar`);
         showToast(`Tarjeta ${state.shareFormat === 'story' ? '9:16' : '16:9'} descargada`);
       }
     });

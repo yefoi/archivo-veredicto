@@ -19,7 +19,7 @@ export default async function handler(req, res) {
     200,
     {
       ok: true,
-      service: 'archivo-veredicto-api',
+      service: 'tinfoilradar-api',
       timestamp: new Date().toISOString(),
       engines: {
         supabase: isSupabaseConfigured(),

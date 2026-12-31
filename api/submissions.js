@@ -58,7 +58,7 @@ function mapSubmissionToDossier(row) {
     communityYes: 1,
     communityNo: 0,
     summary: row.summary,
-    whatWasTrue: ['Propuesta comunitaria revisada y aprobada por el equipo editorial de Archivo Veredicto.'],
+    whatWasTrue: ['Propuesta comunitaria revisada y aprobada por el equipo editorial de TinfoilRadar.'],
     whatWasFalse: ['Veredicto abierto a actualización si surgen nuevas fuentes primarias verificables.'],
     timeline: [
       {

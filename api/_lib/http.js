@@ -6,6 +6,7 @@
 import crypto from 'node:crypto';
 
 const DEFAULT_ALLOWED_ORIGINS = [
+  'https://tinfoilradar.vercel.app',
   'https://archivo-veredicto.vercel.app',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
@@ -30,7 +31,7 @@ export function resolveCorsOrigin(req) {
   const allowed = getAllowedOrigins();
   if (allowed.has(origin)) return origin;
   // Permitir despliegues preview oficiales del proyecto en Vercel
-  if (/^https:\/\/archivo-veredicto-[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+  if (/^https:\/\/(tinfoilradar|archivo-veredicto)-[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
     return origin;
   }
   return null;

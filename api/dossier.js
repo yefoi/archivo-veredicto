@@ -64,7 +64,7 @@ function buildClaimReviewJsonLd(dossier, baseUrl) {
     datePublished: `${dossier.originYear}-01-01`,
     author: {
       '@type': 'Organization',
-      name: 'Archivo Veredicto',
+      name: 'TinfoilRadar',
       url: baseUrl
     },
     itemReviewed: {
@@ -230,7 +230,7 @@ export default async function handler(req, res) {
   const status = STATUS_META[dossier.status] || STATUS_META.abierto;
   const canonicalUrl = `${baseUrl}/expediente/${encodeURIComponent(dossier.id)}`;
   const ogImageUrl = `${baseUrl}/api/og?id=${encodeURIComponent(dossier.id)}`;
-  const pageTitle = `${dossier.id}: ${dossier.title} (${ev}% evidencia) — Archivo Veredicto`;
+  const pageTitle = `${dossier.id}: ${dossier.title} (${ev}% evidencia) — TinfoilRadar`;
   const pageDesc = `[${status.label} · Evidencia ${ev}%] ${dossier.subtitle}`;
   const jsonLd = JSON.stringify(buildClaimReviewJsonLd(dossier, baseUrl)).replace(/<\//g, '<\\/');
 
