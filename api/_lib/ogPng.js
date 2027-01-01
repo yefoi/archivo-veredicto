@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 
 const STATUS_STYLE = {
   confirmada: { label: 'CONFIRMADA DOCUMENTALMENTE', fg: [34, 197, 94], bg: [14, 42, 24], hexFg: '#22c55e', hexBg: '#0e2a18' },
-  parcial: { label: 'PARCIALMENTE CIERTA', fg: [247, 147, 26], bg: [45, 28, 8], hexFg: '#f7931a', hexBg: '#2d1c08' },
+  parcial: { label: 'PARCIALMENTE CIERTA', fg: [254, 167, 54], bg: [46, 30, 10], hexFg: '#fea736', hexBg: '#2e1e0a' },
   abierto: { label: 'EXPEDIENTE ABIERTO', fg: [56, 189, 248], bg: [10, 34, 48], hexFg: '#38bdf8', hexBg: '#0a2230' },
   en_curso: { label: 'PREDICCION EN CURSO', fg: [255, 90, 31], bg: [48, 17, 9], hexFg: '#ff5a1f', hexBg: '#301109' },
   desmentida: { label: 'DESMENTIDA / LARP', fg: [239, 68, 68], bg: [46, 13, 13], hexFg: '#ef4444', hexBg: '#2e0d0d' }
@@ -347,16 +347,16 @@ export function renderOgPngBuffer({
   const H = 630;
   const c = makeCanvas(W, H);
 
-  const PITCH = [4, 5, 7];
-  const SURFACE = [11, 13, 16];
-  const CARD = [17, 20, 24];
-  const WHITE = [230, 235, 241];
-  const MUTED = [142, 154, 168];
-  const BORDER = [38, 44, 52];
-  const TRACK = [26, 31, 38];
-  const ORANGE = [247, 147, 26];
-  const SIGNAL = [255, 90, 31];
-  const BLACK = [4, 5, 7];
+  const PITCH = [6, 19, 32];
+  const SURFACE = [10, 26, 43];
+  const CARD = [15, 36, 57];
+  const WHITE = [234, 241, 248];
+  const MUTED = [142, 166, 190];
+  const BORDER = [30, 56, 82];
+  const TRACK = [21, 46, 71];
+  const ORANGE = [254, 167, 54];
+  const SIGNAL = [255, 107, 43];
+  const BLACK = [6, 19, 32];
 
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;
   const L = STATUS_LABELS_I18N[lang] || STATUS_LABELS_I18N.es;

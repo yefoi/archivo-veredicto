@@ -6,7 +6,7 @@
 
 import { CRITERIA_META } from './scoring.js?v=4.3';
 import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=4.3';
-import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=4.3';
+import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=4.4';
 import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=4.3';
 
 function escapeHtml(str) {

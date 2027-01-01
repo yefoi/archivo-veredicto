@@ -244,20 +244,25 @@ textarea:focus-visible,
 }
 
 .brand__seal {
-  width: 38px;
-  height: 38px;
-  border: 2px solid var(--rule-strong);
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  border-radius: var(--radius-xs);
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid #fea736;
+  background: #061320;
+  color: #fea736;
+  border-radius: 7px;
   display: grid;
   place-items: center;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
+  overflow: hidden;
+  padding: 0;
   flex-shrink: 0;
   box-shadow: var(--shadow-ink-sm);
+}
+
+.brand__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .brand__title {

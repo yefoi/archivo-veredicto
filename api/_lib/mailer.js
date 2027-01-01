@@ -137,20 +137,20 @@ function wrapEmailLayout({ preheader, title, bodyHtml, unsubUrl, lang, baseUrl }
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(title)}</title>
 </head>
-<body style="margin:0; padding:0; background-color:#0b0d10; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#e4e9ef;">
+<body style="margin:0; padding:0; background-color:#061320; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#eaf1f8;">
   <div style="display:none; max-height:0; overflow:hidden; opacity:0;">${escapeHtml(preheader)}</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#0b0d10; padding:24px 12px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#061320; padding:24px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background-color:#111418; border:1px solid #262c34; border-radius:4px; overflow:hidden;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background-color:#0a1a2b; border:1px solid #1e3852; border-radius:4px; overflow:hidden;">
           <tr>
-            <td style="background-color:#07090b; padding:18px 24px; border-bottom:2px solid #f7931a;">
+            <td style="background-color:#040d16; padding:18px 24px; border-bottom:2px solid #fea736;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td style="font-family:'Courier New', Courier, monospace; font-size:15px; font-weight:700; letter-spacing:1.2px; color:#f7931a;">
-                    [TR] TINFOILRADAR
+                  <td style="font-family:'Courier New', Courier, monospace; font-size:15px; font-weight:700; letter-spacing:1.2px; color:#fea736;">
+                    <img src="${escapeHtml(baseUrl)}/assets/logo-radar.png" alt="TR" width="24" height="24" style="vertical-align:middle; border-radius:4px; border:1px solid #fea736; margin-right:8px;" />TINFOILRADAR
                   </td>
-                  <td align="right" style="font-family:'Courier New', Courier, monospace; font-size:11px; color:#8b95a1;">
+                  <td align="right" style="font-family:'Courier New', Courier, monospace; font-size:11px; color:#6f879f;">
                     EVIDENCE VS. HYPE
                   </td>
                 </tr>
@@ -158,19 +158,19 @@ function wrapEmailLayout({ preheader, title, bodyHtml, unsubUrl, lang, baseUrl }
             </td>
           </tr>
           <tr>
-            <td style="padding:26px 24px 22px; font-size:15px; line-height:1.6; color:#dce2e8;">
+            <td style="padding:26px 24px 22px; font-size:15px; line-height:1.6; color:#dce6f0;">
               ${bodyHtml}
             </td>
           </tr>
           <tr>
-            <td style="background-color:#07090b; padding:18px 24px; border-top:1px solid #22262c; font-size:12px; line-height:1.55; color:#8b95a1;">
+            <td style="background-color:#040d16; padding:18px 24px; border-top:1px solid #162f47; font-size:12px; line-height:1.55; color:#6f879f;">
               <p style="margin:0 0 8px;">${escapeHtml(footerLine)}</p>
               <p style="margin:0;">
-                <a href="${escapeHtml(baseUrl)}" style="color:#f7931a; text-decoration:underline;">${escapeHtml(siteLabel)}</a>
+                <a href="${escapeHtml(baseUrl)}" style="color:#fea736; text-decoration:underline;">${escapeHtml(siteLabel)}</a>
                 &nbsp;·&nbsp;
-                <a href="https://x.com/TinfoilRadar" style="color:#a8b2bd; text-decoration:underline;">@TinfoilRadar</a>
+                <a href="https://x.com/TinfoilRadar" style="color:#a8bacd; text-decoration:underline;">@TinfoilRadar</a>
                 &nbsp;·&nbsp;
-                <a href="${escapeHtml(unsubUrl)}" style="color:#a8b2bd; text-decoration:underline;">${escapeHtml(unsubLabel)}</a>
+                <a href="${escapeHtml(unsubUrl)}" style="color:#a8bacd; text-decoration:underline;">${escapeHtml(unsubLabel)}</a>
               </p>
             </td>
           </tr>
@@ -202,17 +202,17 @@ export function buildWelcomeEmail({ email, lang = 'es', watchedDossierId = null,
 
   const watchedBlock = watched
     ? `
-      <div style="margin:18px 0; padding:16px; background-color:#07090b; border:1px solid #f7931a; border-radius:3px;">
-        <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#f7931a; letter-spacing:0.8px; margin-bottom:6px;">
+      <div style="margin:18px 0; padding:16px; background-color:#061320; border:1px solid #fea736; border-radius:3px;">
+        <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#fea736; letter-spacing:0.8px; margin-bottom:6px;">
           ${es ? 'EXPEDIENTE EN SEGUIMIENTO' : 'TRACKED COUNTDOWN'} · ${escapeHtml(watched.id)}
         </div>
         <div style="font-size:16px; font-weight:700; color:#ffffff; margin-bottom:6px;">${escapeHtml(watched.title)}</div>
-        <div style="font-size:13px; color:#a8b2bd; margin-bottom:10px;">${escapeHtml(watched.subtitle)}</div>
-        <div style="font-family:'Courier New', Courier, monospace; font-size:12px; color:#e4e9ef; margin-bottom:12px;">
-          ${es ? 'Evidencia documental' : 'Documentary evidence'}: <strong style="color:#f7931a;">${watchedEv}%</strong>
+        <div style="font-size:13px; color:#a8bacd; margin-bottom:10px;">${escapeHtml(watched.subtitle)}</div>
+        <div style="font-family:'Courier New', Courier, monospace; font-size:12px; color:#eaf1f8; margin-bottom:12px;">
+          ${es ? 'Evidencia documental' : 'Documentary evidence'}: <strong style="color:#fea736;">${watchedEv}%</strong>
           ${watched.deadline ? ` &nbsp;|&nbsp; ${es ? 'Fecha límite' : 'Deadline'}: <strong>${escapeHtml(watched.deadline)}</strong>` : ''}
         </div>
-        <a href="${escapeHtml(`${baseUrl}/expediente/${encodeURIComponent(watched.id)}${langQs}`)}" style="display:inline-block; padding:9px 14px; background-color:#f7931a; color:#050607; font-family:'Courier New', Courier, monospace; font-size:12px; font-weight:700; text-decoration:none; border-radius:2px;">
+        <a href="${escapeHtml(`${baseUrl}/expediente/${encodeURIComponent(watched.id)}${langQs}`)}" style="display:inline-block; padding:9px 14px; background-color:#fea736; color:#061320; font-family:'Courier New', Courier, monospace; font-size:12px; font-weight:700; text-decoration:none; border-radius:2px;">
           ${es ? `Abrir ${watched.id}` : `Open ${watched.id}`}
         </a>
       </div>
@@ -229,7 +229,7 @@ export function buildWelcomeEmail({ email, lang = 'es', watchedDossierId = null,
         <li>Enlace directo al reto diario <em>¿Real o Humo?</em></li>
       </ul>
       ${watchedBlock}
-      <p style="margin:14px 0 0; font-size:13px; color:#a8b2bd;">Si quieres proponer un expediente o señalar una corrección con fuente verificable, responde directamente o abre cualquier ficha en el archivo.</p>
+      <p style="margin:14px 0 0; font-size:13px; color:#a8bacd;">Si quieres proponer un expediente o señalar una corrección con fuente verificable, responde directamente o abre cualquier ficha en el archivo.</p>
     `
     : `
       <h1 style="margin:0 0 12px; font-size:21px; line-height:1.25; color:#ffffff;">You are subscribed</h1>
@@ -240,7 +240,7 @@ export function buildWelcomeEmail({ email, lang = 'es', watchedDossierId = null,
         <li>Quick access to the daily 6-round <em>Real or Smoke?</em> challenge.</li>
       </ul>
       ${watchedBlock}
-      <p style="margin:14px 0 0; font-size:13px; color:#a8b2bd;">Spotted a missing primary document or disagree with a score? Every dossier includes a "Report error or source" link.</p>
+      <p style="margin:14px 0 0; font-size:13px; color:#a8bacd;">Spotted a missing primary document or disagree with a score? Every dossier includes a "Report error or source" link.</p>
     `;
 
   const text = es
@@ -303,8 +303,8 @@ export function buildWeeklyDispatchEmail({
   const expiredHtml =
     expired.length > 0
       ? `
-        <div style="margin:0 0 18px; padding:14px 16px; background-color:#26120c; border:1px solid #ff5a1f; border-radius:3px;">
-          <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#ff5a1f; margin-bottom:6px;">
+        <div style="margin:0 0 18px; padding:14px 16px; background-color:#26120c; border:1px solid #ff6b2b; border-radius:3px;">
+          <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#ff6b2b; margin-bottom:6px;">
             ${es ? 'PLAZOS VENCIDOS EN REVISIÓN' : 'EXPIRED DEADLINES UNDER REVIEW'}
           </div>
           <ul style="margin:0; padding-left:18px; font-size:13px; color:#f4efe4;">
@@ -323,8 +323,8 @@ export function buildWeeklyDispatchEmail({
     .map(
       (c) => `
       <tr>
-        <td style="padding:10px 0; border-bottom:1px solid #22262c;">
-          <div style="font-family:'Courier New', Courier, monospace; font-size:11px; color:#f7931a;">
+        <td style="padding:10px 0; border-bottom:1px solid #162f47;">
+          <div style="font-family:'Courier New', Courier, monospace; font-size:11px; color:#fea736;">
             ${escapeHtml(c.id)} · ${es ? 'EV' : 'EV'} ${c.ev}% · ${
               c.daysLeft < 0
                 ? es
@@ -345,7 +345,7 @@ export function buildWeeklyDispatchEmail({
     .join('');
 
   const bodyHtml = `
-    <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#f7931a; letter-spacing:0.8px; margin-bottom:6px;">
+    <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#fea736; letter-spacing:0.8px; margin-bottom:6px;">
       ${es ? `PARTE SEMANAL · ${dateIso}` : `WEEKLY DISPATCH · ${dateIso}`}
     </div>
     <h1 style="margin:0 0 14px; font-size:21px; line-height:1.25; color:#ffffff;">
@@ -353,14 +353,14 @@ export function buildWeeklyDispatchEmail({
     </h1>
     ${expiredHtml}
 
-    <h2 style="margin:18px 0 8px; font-family:'Courier New', Courier, monospace; font-size:12px; letter-spacing:0.8px; color:#8b95a1; text-transform:uppercase;">
+    <h2 style="margin:18px 0 8px; font-family:'Courier New', Courier, monospace; font-size:12px; letter-spacing:0.8px; color:#6f879f; text-transform:uppercase;">
       ${es ? 'Próximas fechas límite en seguimiento' : 'Closest active countdowns'}
     </h2>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:22px;">
       ${countdownRowsHtml}
     </table>
 
-    <div style="padding:18px; background-color:#07090b; border:1px solid #22c55e; border-radius:3px; margin-bottom:20px;">
+    <div style="padding:18px; background-color:#061320; border:1px solid #22c55e; border-radius:3px; margin-bottom:20px;">
       <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#22c55e; letter-spacing:0.8px; margin-bottom:6px;">
         ${es ? 'EXPEDIENTE DESCLASIFICADO DE LA SEMANA' : 'DECLASSIFIED FILE OF THE WEEK'} · ${escapeHtml(featured.id)} · ${featuredEv}%
       </div>
@@ -368,19 +368,19 @@ export function buildWeeklyDispatchEmail({
       <p style="margin:0 0 12px; font-size:14px; line-height:1.55; color:#c8d0d8;">${escapeHtml(featured.summary)}</p>
       ${
         firstSource
-          ? `<p style="margin:0 0 14px; font-size:12px; color:#8b95a1;">${es ? 'Fuente primaria' : 'Primary source'}: <a href="${escapeHtml(firstSource.url)}" style="color:#f7931a;">${escapeHtml(firstSource.label)}</a></p>`
+          ? `<p style="margin:0 0 14px; font-size:12px; color:#6f879f;">${es ? 'Fuente primaria' : 'Primary source'}: <a href="${escapeHtml(firstSource.url)}" style="color:#fea736;">${escapeHtml(firstSource.label)}</a></p>`
           : ''
       }
-      <a href="${escapeHtml(`${baseUrl}/expediente/${encodeURIComponent(featured.id)}${langQs}`)}" style="display:inline-block; padding:9px 14px; background-color:#f7931a; color:#050607; font-family:'Courier New', Courier, monospace; font-size:12px; font-weight:700; text-decoration:none; border-radius:2px;">
+      <a href="${escapeHtml(`${baseUrl}/expediente/${encodeURIComponent(featured.id)}${langQs}`)}" style="display:inline-block; padding:9px 14px; background-color:#fea736; color:#061320; font-family:'Courier New', Courier, monospace; font-size:12px; font-weight:700; text-decoration:none; border-radius:2px;">
         ${es ? 'Leer expediente completo' : 'Read full dossier'}
       </a>
     </div>
 
-    <p style="margin:0; font-size:13px; color:#a8b2bd;">
+    <p style="margin:0; font-size:13px; color:#a8bacd;">
       ${
         es
-          ? `¿Quieres poner a prueba tu criterio en 2 minutos? <a href="${escapeHtml(baseUrl)}" style="color:#f7931a;">Juega el reto diario ¿Real o Humo?</a>`
-          : `Got 2 minutes? <a href="${escapeHtml(`${baseUrl}/?lang=en`)}" style="color:#f7931a;">Play today’s 6-round Real or Smoke? challenge</a>`
+          ? `¿Quieres poner a prueba tu criterio en 2 minutos? <a href="${escapeHtml(baseUrl)}" style="color:#fea736;">Juega el reto diario ¿Real o Humo?</a>`
+          : `Got 2 minutes? <a href="${escapeHtml(`${baseUrl}/?lang=en`)}" style="color:#fea736;">Play today’s 6-round Real or Smoke? challenge</a>`
       }
     </p>
   `;
@@ -453,32 +453,32 @@ export function buildDossierUpdateEmail({
     : `TinfoilRadar | Update on ${loc.id}: ${statusLabel} (${ev}%)`;
 
   const noteHtml = editorialNote
-    ? `<div style="margin:14px 0; padding:12px 14px; background-color:#15191f; border-left:3px solid #f7931a; font-size:14px; color:#e4e9ef;">
-         <div style="font-family:'Courier New', Courier, monospace; font-size:11px; color:#f7931a; margin-bottom:4px;">${es ? 'NOTA DE REVISIÓN' : 'EDITORIAL REVISION NOTE'}</div>
+    ? `<div style="margin:14px 0; padding:12px 14px; background-color:#0e2236; border-left:3px solid #fea736; font-size:14px; color:#eaf1f8;">
+         <div style="font-family:'Courier New', Courier, monospace; font-size:11px; color:#fea736; margin-bottom:4px;">${es ? 'NOTA DE REVISIÓN' : 'EDITORIAL REVISION NOTE'}</div>
          ${escapeHtml(editorialNote)}
        </div>`
     : '';
 
   const bodyHtml = `
-    <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#f7931a; letter-spacing:0.8px; margin-bottom:6px;">
+    <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#fea736; letter-spacing:0.8px; margin-bottom:6px;">
       ${es ? 'ALERTA DE EXPEDIENTE EN SEGUIMIENTO' : 'TRACKED DOSSIER ALERT'} · ${escapeHtml(loc.id)}
     </div>
     <h1 style="margin:0 0 10px; font-size:21px; line-height:1.25; color:#ffffff;">${escapeHtml(loc.title)}</h1>
-    <p style="margin:0 0 14px; font-size:14px; color:#a8b2bd;">${escapeHtml(loc.subtitle)}</p>
+    <p style="margin:0 0 14px; font-size:14px; color:#a8bacd;">${escapeHtml(loc.subtitle)}</p>
 
-    <div style="padding:16px; background-color:#07090b; border:1px solid #f7931a; border-radius:3px; margin-bottom:16px;">
-      <div style="font-family:'Courier New', Courier, monospace; font-size:12px; color:#8b95a1; margin-bottom:6px;">
+    <div style="padding:16px; background-color:#061320; border:1px solid #fea736; border-radius:3px; margin-bottom:16px;">
+      <div style="font-family:'Courier New', Courier, monospace; font-size:12px; color:#6f879f; margin-bottom:6px;">
         ${es ? 'VEREDICTO ACTUALIZADO' : 'UPDATED VERDICT'}
       </div>
-      <div style="font-size:17px; font-weight:700; color:#f7931a; margin-bottom:6px;">${escapeHtml(statusLabel)}</div>
-      <div style="font-family:'Courier New', Courier, monospace; font-size:13px; color:#e4e9ef;">
+      <div style="font-size:17px; font-weight:700; color:#fea736; margin-bottom:6px;">${escapeHtml(statusLabel)}</div>
+      <div style="font-family:'Courier New', Courier, monospace; font-size:13px; color:#eaf1f8;">
         ${es ? 'Índice de Evidencia Documental' : 'Documentary Evidence Index'}: <strong>${ev}%</strong>
       </div>
     </div>
 
     ${noteHtml}
 
-    <a href="${escapeHtml(dossierUrl)}" style="display:inline-block; padding:10px 16px; background-color:#f7931a; color:#050607; font-family:'Courier New', Courier, monospace; font-size:12px; font-weight:700; text-decoration:none; border-radius:2px;">
+    <a href="${escapeHtml(dossierUrl)}" style="display:inline-block; padding:10px 16px; background-color:#fea736; color:#061320; font-family:'Courier New', Courier, monospace; font-size:12px; font-weight:700; text-decoration:none; border-radius:2px;">
       ${es ? `Ver ficha completa (${loc.id})` : `Open full dossier (${loc.id})`}
     </a>
   `;

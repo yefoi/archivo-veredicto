@@ -318,15 +318,15 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #07090b;
-      color: #e4e9ef;
+      background: #061320;
+      color: #eaf1f8;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       padding: 0;
     }
     .card {
-      background: #0b0e12;
-      border: 1px solid #262c34;
-      border-top: 2px solid #f7931a;
+      background: #0a1a2b;
+      border: 1px solid #1e3852;
+      border-top: 2px solid #fea736;
       border-radius: 4px;
       padding: 14px 16px;
       display: flex;
@@ -341,7 +341,8 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
     }
-    .brand { color: #f7931a; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; }
+    .brand { display: inline-flex; align-items: center; gap: 7px; color: #fea736; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; }
+    .brand-icon { width: 18px; height: 18px; border-radius: 3px; border: 1px solid rgba(254, 167, 54, 0.55); display: block; }
     .badge {
       padding: 2px 7px;
       border-radius: 2px;
@@ -359,16 +360,16 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
       color: #ffffff;
     }
     .title a { color: inherit; text-decoration: none; }
-    .title a:hover { color: #f7931a; }
-    .sub { font-size: 12.5px; line-height: 1.4; color: #9ba5b0; }
+    .title a:hover { color: #fea736; }
+    .sub { font-size: 12.5px; line-height: 1.4; color: #a8bacd; }
     .meters {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
     .meter {
-      background: #06080a;
-      border: 1px solid #1e242c;
+      background: #061320;
+      border: 1px solid #162f47;
       border-radius: 3px;
       padding: 8px 10px;
     }
@@ -377,26 +378,26 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
       justify-content: space-between;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10px;
-      color: #8b95a1;
+      color: #6f879f;
       margin-bottom: 5px;
     }
     .meter-val { font-size: 18px; font-weight: 700; font-family: ui-monospace, monospace; margin-bottom: 6px; }
-    .ev { color: #f7931a; }
-    .hp { color: #ff5a1f; }
-    .track { height: 5px; background: #1a2028; border-radius: 2px; overflow: hidden; }
-    .fill-ev { height: 100%; background: #f7931a; width: ${ev}%; }
-    .fill-hp { height: 100%; background: #ff5a1f; width: ${votes.percent ?? 0}%; }
+    .ev { color: #fea736; }
+    .hp { color: #ff6b2b; }
+    .track { height: 5px; background: #142b42; border-radius: 2px; overflow: hidden; }
+    .fill-ev { height: 100%; background: #fea736; width: ${ev}%; }
+    .fill-hp { height: 100%; background: #ff6b2b; width: ${votes.percent ?? 0}%; }
     .cd {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 6px 10px;
-      background: rgba(255, 90, 31, 0.08);
-      border: 1px solid rgba(255, 90, 31, 0.35);
+      background: rgba(254, 167, 54, 0.09);
+      border: 1px solid rgba(254, 167, 54, 0.35);
       border-radius: 3px;
       font-family: ui-monospace, monospace;
       font-size: 11px;
-      color: #ffb28f;
+      color: #ffd089;
     }
     .foot {
       display: flex;
@@ -404,13 +405,13 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
       justify-content: space-between;
       gap: 8px;
       padding-top: 6px;
-      border-top: 1px solid #1d232b;
+      border-top: 1px solid #162f47;
       font-family: ui-monospace, monospace;
       font-size: 11px;
-      color: #8b95a1;
+      color: #6f879f;
     }
     .cta {
-      color: #f7931a;
+      color: #fea736;
       font-weight: 700;
       text-decoration: none;
     }
@@ -420,7 +421,7 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
 <body>
   <div class="card">
     <div class="top">
-      <a class="brand" href="${escapeAttr(baseUrl)}" target="_blank" rel="noopener noreferrer">[TR] TINFOILRADAR · ${escapeAttr(dossier.id)}</a>
+      <a class="brand" href="${escapeAttr(baseUrl)}" target="_blank" rel="noopener noreferrer"><img class="brand-icon" src="${escapeAttr(baseUrl)}/assets/logo-radar.png" alt="" />TINFOILRADAR · ${escapeAttr(dossier.id)}</a>
       <span class="badge">${escapeAttr(statusLabel)}</span>
     </div>
     <div>

@@ -683,47 +683,47 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
   const gap = computeGap(ev, comm.percent);
   const statusLabel = getStatusText(dossier.status, false);
 
-  // Pitch black terminal base
-  ctx.fillStyle = '#030405';
+  // Corporate Radar Navy base (#061320)
+  ctx.fillStyle = '#061320';
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle CRT horizontal scanlines
-  ctx.fillStyle = 'rgba(247, 147, 26, 0.035)';
+  // Subtle radar horizontal scanlines
+  ctx.fillStyle = 'rgba(254, 167, 54, 0.035)';
   for (let sy = 0; sy < H; sy += 4) {
     ctx.fillRect(0, sy, W, 1);
   }
 
-  // Crisp orange terminal outer frame
-  ctx.strokeStyle = '#f7931a';
+  // Crisp corporate amber outer frame
+  ctx.strokeStyle = '#fea736';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(24, 24, W - 48, H - 48);
 
   // Header strip
-  ctx.fillStyle = '#111418';
+  ctx.fillStyle = '#0a1a2b';
   ctx.fillRect(26, 26, W - 52, 48);
-  ctx.fillStyle = '#f7931a';
+  ctx.fillStyle = '#fea736';
   ctx.fillRect(26, 26, 212, 48);
-  ctx.fillStyle = '#000000';
+  ctx.fillStyle = '#061320';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
   ctx.fillText('TINFOILRADAR', 48, 56);
 
-  ctx.fillStyle = '#f7931a';
+  ctx.fillStyle = '#fea736';
   ctx.font = '700 16px "IBM Plex Mono", monospace';
   ctx.fillText(`SIGIL // ${asciiObj?.code || dossier.id}  ·  ${dossier.originYear}`, 258, 56);
 
-  ctx.fillStyle = '#ff5a1f';
+  ctx.fillStyle = '#ff6b2b';
   ctx.textAlign = 'right';
   ctx.fillText(`[${statusLabel.toUpperCase()}]`, W - 46, 56);
   ctx.textAlign = 'left';
 
   // Left ASCII Console Box
-  ctx.fillStyle = '#07090b';
+  ctx.fillStyle = '#040d16';
   ctx.fillRect(48, 98, 560, 354);
-  ctx.strokeStyle = 'rgba(247, 147, 26, 0.55)';
+  ctx.strokeStyle = 'rgba(254, 167, 54, 0.55)';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(48, 98, 560, 354);
 
-  ctx.fillStyle = '#ff9f2e';
+  ctx.fillStyle = '#fea736';
   ctx.font = '600 19px "IBM Plex Mono", monospace';
   const asciiLines = String(asciiObj?.art || '').split('\n');
   let ay = 160;
@@ -736,11 +736,11 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
   const rx = 640;
   const rw = W - rx - 48;
 
-  ctx.fillStyle = '#6c7682';
+  ctx.fillStyle = '#6f879f';
   ctx.font = '700 15px "IBM Plex Mono", monospace';
   ctx.fillText(`${dossier.id} · ${getCategoryLabel(dossier.category).toUpperCase()}`, rx, 126);
 
-  ctx.fillStyle = '#f7931a';
+  ctx.fillStyle = '#fea736';
   ctx.font = '700 32px "IBM Plex Mono", monospace';
   const tLines = wrapText(ctx, dossier.title, rw, 3);
   let ty = 172;
@@ -749,7 +749,7 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
     ty += 40;
   }
 
-  ctx.fillStyle = '#b5bfc9';
+  ctx.fillStyle = '#b6c7d8';
   ctx.font = '400 17px "IBM Plex Mono", monospace';
   const sLines = wrapText(ctx, dossier.subtitle, rw, 3);
   ty += 10;
@@ -760,33 +760,33 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
 
   // Segmented Terminal Duel Bars
   const barY = 358;
-  ctx.fillStyle = '#8b95a1';
+  ctx.fillStyle = '#839bb2';
   ctx.font = '700 14px "IBM Plex Mono", monospace';
   ctx.fillText(`${t('evMeterTitle')}: ${ev}%`, rx, barY);
-  ctx.fillStyle = '#1a1f26';
+  ctx.fillStyle = '#152d46';
   ctx.fillRect(rx, barY + 10, rw, 16);
-  ctx.fillStyle = '#f7931a';
+  ctx.fillStyle = '#fea736';
   ctx.fillRect(rx, barY + 10, Math.round((rw * ev) / 100), 16);
 
   const commPct = comm.total > 0 && comm.percent !== null ? comm.percent : null;
-  ctx.fillStyle = '#8b95a1';
+  ctx.fillStyle = '#839bb2';
   ctx.fillText(`${t('commMeterTitle', { n: comm.total })}: ${commPct !== null ? `${commPct}%` : '--'}`, rx, barY + 56);
-  ctx.fillStyle = '#1a1f26';
+  ctx.fillStyle = '#152d46';
   ctx.fillRect(rx, barY + 66, rw, 16);
   if (commPct !== null) {
-    ctx.fillStyle = '#ff5a1f';
+    ctx.fillStyle = '#ff6b2b';
     ctx.fillRect(rx, barY + 66, Math.round((rw * commPct) / 100), 16);
   }
 
   // Footer strip
-  ctx.fillStyle = '#111418';
+  ctx.fillStyle = '#0a1a2b';
   ctx.fillRect(26, H - 76, W - 52, 50);
-  ctx.fillStyle = '#ff5a1f';
+  ctx.fillStyle = '#ff6b2b';
   ctx.font = '700 16px "IBM Plex Mono", monospace';
   const gapStr = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
   ctx.fillText(`${gapStr}  ·  ${dossier.originPlace.toUpperCase().slice(0, 32)}`, 48, H - 45);
 
-  ctx.fillStyle = '#e4e9ef';
+  ctx.fillStyle = '#eaf1f8';
   ctx.textAlign = 'right';
   ctx.fillText(`TINFOILRADAR · /EXPEDIENTE/${dossier.id}`, W - 48, H - 45);
   ctx.textAlign = 'left';
@@ -849,33 +849,33 @@ export function drawCompareCard(canvas, dossierA, dossierB) {
   const stA = getStatusText(dossierA.status, true).toUpperCase();
   const stB = getStatusText(dossierB.status, true).toUpperCase();
 
-  ctx.fillStyle = '#050608';
+  ctx.fillStyle = '#061320';
   ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = '#f7931a';
+  ctx.strokeStyle = '#fea736';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(24, 24, W - 48, H - 48);
 
   // Header
-  ctx.fillStyle = '#111418';
+  ctx.fillStyle = '#0a1a2b';
   ctx.fillRect(26, 26, W - 52, 52);
-  ctx.fillStyle = '#f7931a';
+  ctx.fillStyle = '#fea736';
   ctx.fillRect(26, 26, 224, 52);
-  ctx.fillStyle = '#050608';
+  ctx.fillStyle = '#061320';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
   ctx.fillText('TINFOILRADAR', 48, 58);
 
-  ctx.fillStyle = '#e4e9ef';
+  ctx.fillStyle = '#eaf1f8';
   ctx.font = '700 16px "IBM Plex Mono", monospace';
   ctx.fillText(`HEAD-TO-HEAD // ${dossierA.id} VS ${dossierB.id}`, 272, 58);
 
   const drawSide = (d, ev, st, x, w, isHigher) => {
-    ctx.fillStyle = '#0c1015';
+    ctx.fillStyle = '#0a1a2b';
     ctx.fillRect(x, 102, w, 434);
-    ctx.strokeStyle = isHigher ? '#f7931a' : '#262c34';
+    ctx.strokeStyle = isHigher ? '#fea736' : '#1e3852';
     ctx.lineWidth = isHigher ? 2 : 1.5;
     ctx.strokeRect(x, 102, w, 434);
 
-    ctx.fillStyle = '#f7931a';
+    ctx.fillStyle = '#fea736';
     ctx.font = '700 15px "IBM Plex Mono", monospace';
     ctx.fillText(`${d.id} · ${d.originYear} · ${st}`, x + 24, 138);
 
@@ -888,28 +888,28 @@ export function drawCompareCard(canvas, dossierA, dossierB) {
       ty += 34;
     }
 
-    ctx.fillStyle = isHigher ? '#22c55e' : '#f7931a';
+    ctx.fillStyle = isHigher ? '#22c55e' : '#fea736';
     ctx.font = '700 84px "IBM Plex Mono", monospace';
     ctx.fillText(`${ev}%`, x + 24, 378);
 
-    ctx.fillStyle = '#8b95a1';
+    ctx.fillStyle = '#6f879f';
     ctx.font = '700 13px "IBM Plex Mono", monospace';
     ctx.fillText(t('evMeterTitle'), x + 24, 408);
 
-    ctx.fillStyle = '#1b2129';
+    ctx.fillStyle = '#152d46';
     ctx.fillRect(x + 24, 424, w - 48, 16);
-    ctx.fillStyle = isHigher ? '#22c55e' : '#f7931a';
+    ctx.fillStyle = isHigher ? '#22c55e' : '#fea736';
     ctx.fillRect(x + 24, 424, Math.round(((w - 48) * ev) / 100), 16);
 
     const c = d.criteria || {};
-    ctx.fillStyle = '#9ba5b0';
+    ctx.fillStyle = '#a8bacd';
     ctx.font = '600 13px "IBM Plex Mono", monospace';
     ctx.fillText(
       `DOC:${c.primaryDocs ?? 0}  COR:${c.independentCorroboration ?? 0}  SPC:${c.falsifiability ?? 0}  EMP:${c.empiricalConsistency ?? 0}  SRC:${c.sourceTrackRecord ?? 0}`,
       x + 24,
       482
     );
-    ctx.fillStyle = '#6c7682';
+    ctx.fillStyle = '#6f879f';
     ctx.fillText(getCategoryLabel(d.category).toUpperCase(), x + 24, 512);
   };
 
@@ -918,20 +918,20 @@ export function drawCompareCard(canvas, dossierA, dossierB) {
   drawSide(dossierB, evB, stB, W - 48 - sideW, sideW, evB > evA);
 
   // Center VS badge
-  ctx.fillStyle = '#f7931a';
+  ctx.fillStyle = '#fea736';
   ctx.beginPath();
   ctx.arc(W / 2, 318, 36, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#050608';
+  ctx.fillStyle = '#061320';
   ctx.font = '800 24px "IBM Plex Mono", monospace';
   ctx.textAlign = 'center';
   ctx.fillText('VS', W / 2, 326);
   ctx.textAlign = 'left';
 
   // Footer
-  ctx.fillStyle = '#111418';
+  ctx.fillStyle = '#0a1a2b';
   ctx.fillRect(26, H - 72, W - 52, 46);
-  ctx.fillStyle = '#f7931a';
+  ctx.fillStyle = '#fea736';
   ctx.font = '700 15px "IBM Plex Mono", monospace';
   const delta = Math.abs(evA - evB);
   ctx.fillText(`DELTA: ${delta} PTS  ·  TINFOILRADAR.VERCEL.APP`, 48, H - 43);

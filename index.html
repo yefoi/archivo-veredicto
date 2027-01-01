@@ -33,11 +33,9 @@
       "description": "Directorio interactivo de teorías conspirativas, archivos desclasificados y predicciones virales."
     }
   </script>
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23050607'/%3E%3Crect x='3' y='3' width='58' height='58' rx='6' fill='none' stroke='%23f7931a' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-weight='800' font-size='28' fill='%23f7931a'%3ETR%3C/text%3E%3C/svg%3E"
-  />
+  <meta name="theme-color" content="#061320" />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-radar.svg?v=4.4" />
+  <link rel="apple-touch-icon" href="/assets/logo-radar.png?v=4.4" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,9 +43,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=4.3" />
-  <link rel="stylesheet" href="./styles/main.css?v=4.3" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=4.3" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=4.4" />
+  <link rel="stylesheet" href="./styles/main.css?v=4.4" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=4.4" />
 </head>
 <body>
   <div class="app-shell">
@@ -71,7 +69,9 @@
     <header class="masthead">
       <div class="container masthead__main">
         <a href="#top" class="brand" aria-label="Inicio de TinfoilRadar">
-          <span class="brand__seal" aria-hidden="true">TR</span>
+          <span class="brand__seal">
+            <img src="/assets/logo-radar.png?v=4.4" alt="TinfoilRadar" class="brand__logo" width="46" height="46" />
+          </span>
           <span>
             <span class="brand__title">TinfoilRadar</span>
             <span class="brand__tag" data-i18n="brandTag">Evidencia vs. Hype</span>
@@ -551,7 +551,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=4.3"></script>
+  <script type="module" src="./js/app.js?v=4.4"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

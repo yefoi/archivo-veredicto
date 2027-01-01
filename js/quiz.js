@@ -5,7 +5,7 @@
 
 import { DOSSIERS } from '../data/dossiers.js?v=4.3';
 import { computeEvidenceScore } from './scoring.js?v=4.3';
-import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=4.3';
+import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=4.4';
 import {
   getDailyQuizRecord,
   saveDailyQuizRecord,

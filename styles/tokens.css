@@ -1,7 +1,6 @@
 /* ==========================================================================
-   Archivo Veredicto — High-Contrast Kinetic Archival Design System
-   Bold zine-editorial paper (light) & tactical microfilm (dark)
-   Zero purple-on-dark, zero neon glows, crisp print-ink shadows.
+   TinfoilRadar | Brand & Archival Design System
+   Corporate Radar Navy (#061320) & Signal Amber (#FEA736) + Paper & Microfilm
    ========================================================================== */
 
 :root {
@@ -10,24 +9,24 @@
   --bg-surface: #faf7f0;
   --bg-surface-elevated: #ffffff;
   --bg-surface-muted: #e8e1d2;
-  --bg-ink-bar: #121110;
+  --bg-ink-bar: #061320;
 
   /* Ink */
-  --ink-primary: #121110;
-  --ink-secondary: #3f3b35;
-  --ink-muted: #696257;
-  --ink-faint: #8e8679;
+  --ink-primary: #061320;
+  --ink-secondary: #2e3d4c;
+  --ink-muted: #5a6b7c;
+  --ink-faint: #8495a5;
   --ink-inverse: #faf7f0;
 
   /* Structural Rules */
-  --rule-subtle: rgba(18, 17, 16, 0.11);
-  --rule-default: rgba(18, 17, 16, 0.22);
-  --rule-strong: #121110;
+  --rule-subtle: rgba(6, 19, 32, 0.11);
+  --rule-default: rgba(6, 19, 32, 0.22);
+  --rule-strong: #061320;
 
-  /* Signal Accent — Editorial Vermilion */
-  --accent: #d9381e;
-  --accent-hover: #b82c15;
-  --accent-soft: rgba(217, 56, 30, 0.12);
+  /* Brand Signal Accent (Paper contrast-tuned Amber-Ochre) */
+  --accent: #c96f00;
+  --accent-hover: #a85a00;
+  --accent-soft: rgba(254, 167, 54, 0.18);
 
   /* High-Punch Print Verdict Palette */
   --status-confirmada: #0f7a4a;
@@ -36,14 +35,14 @@
   --status-parcial-bg: #fef0d6;
   --status-abierto: #1d5d8c;
   --status-abierto-bg: #e0eef9;
-  --status-en-curso: #d9381e;
-  --status-en-curso-bg: #fde7e3;
+  --status-en-curso: #d94e1f;
+  --status-en-curso-bg: #fde9e2;
   --status-desmentida: #991b1b;
   --status-desmentida-bg: #fce2e2;
 
   /* Dual Meter Tones */
   --meter-evidence: #0f7a4a;
-  --meter-community: #d95b16;
+  --meter-community: #d96b16;
 
   /* Typography */
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
@@ -58,10 +57,10 @@
   --radius-lg: 14px;
 
   /* Crisp Print Offset Shadows */
-  --shadow-ink-sm: 2px 2px 0 rgba(18, 17, 16, 0.9);
-  --shadow-ink-md: 4px 4px 0 rgba(18, 17, 16, 0.92);
-  --shadow-ink-lg: 6px 6px 0 rgba(18, 17, 16, 0.95);
-  --shadow-modal: 0 26px 64px rgba(18, 17, 16, 0.28);
+  --shadow-ink-sm: 2px 2px 0 rgba(6, 19, 32, 0.88);
+  --shadow-ink-md: 4px 4px 0 rgba(6, 19, 32, 0.9);
+  --shadow-ink-lg: 6px 6px 0 rgba(6, 19, 32, 0.94);
+  --shadow-modal: 0 26px 64px rgba(6, 19, 32, 0.3);
 
   /* Spring Motion */
   --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1);
@@ -69,93 +68,93 @@
 }
 
 [data-theme="dark"] {
-  /* Tactical Microfilm Charcoal (zero purple) */
-  --bg-page: #11100e;
-  --bg-surface: #191815;
-  --bg-surface-elevated: #211f1b;
-  --bg-surface-muted: #292621;
-  --bg-ink-bar: #080807;
+  /* Tactical Microfilm Navy (harmonized with #061320 + #FEA736 brand) */
+  --bg-page: #061320;
+  --bg-surface: #0b1b2c;
+  --bg-surface-elevated: #11253a;
+  --bg-surface-muted: #173049;
+  --bg-ink-bar: #040c15;
 
   /* Ink */
-  --ink-primary: #f4efe4;
-  --ink-secondary: #c7bfb1;
-  --ink-muted: #978f81;
-  --ink-faint: #6e675b;
-  --ink-inverse: #11100e;
+  --ink-primary: #edf3f9;
+  --ink-secondary: #b4c4d4;
+  --ink-muted: #7b93aa;
+  --ink-faint: #4d667e;
+  --ink-inverse: #061320;
 
   /* Rules */
-  --rule-subtle: rgba(244, 239, 228, 0.1);
-  --rule-default: rgba(244, 239, 228, 0.2);
-  --rule-strong: #f4efe4;
+  --rule-subtle: rgba(237, 243, 249, 0.1);
+  --rule-default: rgba(237, 243, 249, 0.2);
+  --rule-strong: #fea736;
 
-  /* Accent */
-  --accent: #f05438;
-  --accent-hover: #ff6e54;
-  --accent-soft: rgba(240, 84, 56, 0.18);
+  /* Brand Accent */
+  --accent: #fea736;
+  --accent-hover: #ffbe63;
+  --accent-soft: rgba(254, 167, 54, 0.16);
 
   /* Verdict Palette (dark-tuned) */
   --status-confirmada: #34d399;
   --status-confirmada-bg: rgba(52, 211, 153, 0.15);
-  --status-parcial: #f59e0b;
-  --status-parcial-bg: rgba(245, 158, 11, 0.15);
+  --status-parcial: #fea736;
+  --status-parcial-bg: rgba(254, 167, 54, 0.16);
   --status-abierto: #60a5fa;
   --status-abierto-bg: rgba(96, 165, 250, 0.15);
-  --status-en-curso: #f05438;
-  --status-en-curso-bg: rgba(240, 84, 56, 0.17);
+  --status-en-curso: #ff6b2b;
+  --status-en-curso-bg: rgba(255, 107, 43, 0.18);
   --status-desmentida: #f87171;
   --status-desmentida-bg: rgba(248, 113, 113, 0.16);
 
   /* Dual Meters */
-  --meter-evidence: #34d399;
-  --meter-community: #fb923c;
+  --meter-evidence: #fea736;
+  --meter-community: #ff6b2b;
 
   /* Print Offset Shadows */
-  --shadow-ink-sm: 2px 2px 0 rgba(0, 0, 0, 0.85);
-  --shadow-ink-md: 4px 4px 0 rgba(0, 0, 0, 0.9);
-  --shadow-ink-lg: 6px 6px 0 rgba(0, 0, 0, 0.95);
-  --shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.72);
+  --shadow-ink-sm: 2px 2px 0 rgba(2, 8, 14, 0.85);
+  --shadow-ink-md: 4px 4px 0 rgba(2, 8, 14, 0.9);
+  --shadow-ink-lg: 6px 6px 0 rgba(2, 8, 14, 0.95);
+  --shadow-modal: 0 28px 70px rgba(2, 8, 14, 0.78);
 }
 
 [data-theme="terminal"] {
-  /* CryptoPanic-inspired Pitch Black + Signal Orange Terminal */
-  --bg-page: #000000;
-  --bg-surface: #0a0c0e;
-  --bg-surface-elevated: #121519;
-  --bg-surface-muted: #191e24;
-  --bg-ink-bar: #07090b;
+  /* TinfoilRadar Corporate Palette: Deep Radar Navy (#061320) + Signal Amber (#FEA736) */
+  --bg-page: #061320;
+  --bg-surface: #0a1a2b;
+  --bg-surface-elevated: #0f2338;
+  --bg-surface-muted: #152d46;
+  --bg-ink-bar: #040d16;
 
-  /* Crisp Terminal Silver-White Text + Amber/Orange Accents */
-  --ink-primary: #e4e9ef;
-  --ink-secondary: #a8b2bd;
-  --ink-muted: #6c7682;
-  --ink-faint: #424a53;
-  --ink-inverse: #050607;
+  /* Crisp Ice-White Text + Corporate Radar Amber */
+  --ink-primary: #eaf1f8;
+  --ink-secondary: #a8bacd;
+  --ink-muted: #6f879f;
+  --ink-faint: #425b73;
+  --ink-inverse: #061320;
 
-  /* Razor-thin 1px CryptoPanic Dividers + Signal Orange Keyline */
-  --rule-subtle: #1a1e23;
-  --rule-default: #262c34;
-  --rule-strong: #f7931a;
+  /* Razor-thin 1px Navy Dividers + Brand Amber Keyline */
+  --rule-subtle: #112438;
+  --rule-default: #1d3650;
+  --rule-strong: #fea736;
 
-  /* Signal Orange (CryptoPanic Amber-Orange) */
-  --accent: #f7931a;
-  --accent-hover: #ffaa3b;
-  --accent-soft: rgba(247, 147, 26, 0.14);
+  /* Corporate Signal Amber (#FEA736 sampled directly from brand emblem) */
+  --accent: #fea736;
+  --accent-hover: #ffbe63;
+  --accent-soft: rgba(254, 167, 54, 0.15);
 
   /* High-Contrast Terminal Verdict Tickers */
   --status-confirmada: #22c55e;
-  --status-confirmada-bg: rgba(34, 197, 94, 0.12);
-  --status-parcial: #f7931a;
-  --status-parcial-bg: rgba(247, 147, 26, 0.14);
+  --status-confirmada-bg: rgba(34, 197, 94, 0.13);
+  --status-parcial: #fea736;
+  --status-parcial-bg: rgba(254, 167, 54, 0.15);
   --status-abierto: #38bdf8;
-  --status-abierto-bg: rgba(56, 189, 248, 0.12);
-  --status-en-curso: #ff5a1f;
-  --status-en-curso-bg: rgba(255, 90, 31, 0.16);
+  --status-abierto-bg: rgba(56, 189, 248, 0.13);
+  --status-en-curso: #ff6b2b;
+  --status-en-curso-bg: rgba(255, 107, 43, 0.17);
   --status-desmentida: #ef4444;
-  --status-desmentida-bg: rgba(239, 68, 68, 0.14);
+  --status-desmentida-bg: rgba(239, 68, 68, 0.15);
 
   /* Dual Meters */
-  --meter-evidence: #f7931a;
-  --meter-community: #ff5a1f;
+  --meter-evidence: #fea736;
+  --meter-community: #ff6b2b;
 
   /* Editorial Sans-Serif Headlines/Prose + Monospace Data/Codes/ASCII */
   --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -168,7 +167,7 @@
   --radius-md: 4px;
   --radius-lg: 6px;
   --shadow-ink-sm: none;
-  --shadow-ink-md: 0 0 0 1px rgba(247, 147, 26, 0.28);
-  --shadow-ink-lg: 0 0 22px rgba(247, 147, 26, 0.16);
-  --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.92);
+  --shadow-ink-md: 0 0 0 1px rgba(254, 167, 54, 0.3);
+  --shadow-ink-lg: 0 0 22px rgba(254, 167, 54, 0.18);
+  --shadow-modal: 0 24px 70px rgba(2, 8, 16, 0.92);
 }

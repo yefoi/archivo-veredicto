@@ -48,7 +48,7 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=4.3';
+} from './shareCard.js?v=4.4';
 import { createQuizController } from './quiz.js?v=4.3';
 import { createCompareController } from './compare.js?v=4.3';
 import { createHigherLowerController } from './higherLower.js?v=4.3';

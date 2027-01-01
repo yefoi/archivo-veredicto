@@ -4,7 +4,7 @@
  */
 
 import { CRITERIA_META, computeEvidenceScore } from './scoring.js?v=4.3';
-import { drawCompareCard, downloadShareCard } from './shareCard.js?v=4.3';
+import { drawCompareCard, downloadShareCard } from './shareCard.js?v=4.4';
 import { t, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=4.3';
 
 const COMPARE_PRESETS = [
