@@ -1,5 +1,5 @@
 /**
- * TinfoilRadar — English Locale (50 dossiers + 6 sources)
+ * TinfoilRadar | English Locale (50 dossiers + 6 sources)
  */
 export default {
   sources: {
@@ -16,7 +16,7 @@ export default {
       reliabilityNote: 'Very high accuracy when original documents are published for independent third-party review.'
     },
     'profesor-jiang': {
-      name: '«Professor Jiang» (Predictive History)',
+      name: '"Professor Jiang" (Predictive History)',
       type: 'Analyst / YouTube Channel',
       origin: 'YouTube / Substack',
       reliabilityNote: 'Classic case of two memorable hits skyrocketing fame while more extreme theses remain unfulfilled or hard to falsify.'
@@ -57,13 +57,13 @@ export default {
       title: 'Operation Northwoods',
       subtitle: 'Official 1962 Pentagon proposal to stage false-flag attacks to justify invading Cuba.',
       originPlace: 'The Pentagon, Washington D.C.',
-      summary: 'A real memo signed by the U.S. Joint Chiefs of Staff in March 1962 proposing fabricated pretexts—including staged bombings and drone aircraft—to justify military intervention in Cuba. Rejected by President JFK and declassified in 1997.'
+      summary: 'A real memo signed by the U.S. Joint Chiefs of Staff in March 1962 proposing fabricated pretexts (including staged bombings and drone aircraft) to justify military intervention in Cuba. Rejected by President JFK and declassified in 1997.'
     },
     'EXP-004': {
       title: 'Operation Paperclip',
       subtitle: 'Secret U.S. recruitment of over 1,600 Nazi German scientists and rocket engineers.',
       originPlace: 'Germany / United States',
-      summary: 'After WWII, U.S. intelligence agencies recruited and whitewashed records of Nazi aerospace engineers, physicians and technicians—including Wernher von Braun—to keep them out of Soviet hands.'
+      summary: 'After WWII, U.S. intelligence agencies recruited and whitewashed records of Nazi aerospace engineers, physicians and technicians (including Wernher von Braun) to keep them out of Soviet hands.'
     },
     'EXP-005': {
       title: 'Tuskegee Syphilis Study',
@@ -102,7 +102,7 @@ export default {
       summary: 'In 1984 a film producer received an anonymous film roll showing alleged 1947–1952 memos about a secret "Majestic 12" Roswell cover-up committee. The FBI concluded in 1988 the papers were bogus, though debate continues over hobbyist hoax vs. counterintelligence disinformation.'
     },
     'EXP-011': {
-      title: 'USS Nimitz Incident («Tic-Tac» UAP, 2004)',
+      title: 'USS Nimitz Incident ("Tic-Tac" UAP, 2004)',
       subtitle: 'Authentic Navy videos and multi-radar tracks confirmed by the Pentagon, origin still unidentified.',
       originPlace: 'San Diego Coast, Pacific Ocean',
       summary: 'In November 2004 F/A-18 pilots from USS Nimitz (including Cmdr. David Fravor) intercepted a white oblong object also tracked by USS Princeton radar and captured on FLIR1 infrared. The Pentagon confirmed video authenticity in 2020; the case remains unresolved.'
@@ -120,19 +120,19 @@ export default {
       summary: 'Born in /x/ and /pol/ threads in June 2025 and revived in March 2026 with satirical framing, the lore claims Majestic 12 will stage a fake alien invasion ("PLF") to shock humanity into joining a Galactic Federation against "real" invaders called Trantaloids.'
     },
     'EXP-014': {
-      title: '«Professor Jiang» Geopolitical Forecasts',
+      title: '"Professor Jiang" Geopolitical Forecasts',
       subtitle: 'The Predictive History viral phenomenon: two striking hits alongside extreme Middle East theses.',
       originPlace: 'YouTube (Predictive History) / Substack',
-      summary: 'Jiang Xueqin—a Canadian teacher in Beijing—went viral with Asimov-inspired "predictive history" lectures. After gaining fame for calling Trump’s return and U.S.–Iran escalation, his far more radical forecasts began circulating widely online.'
+      summary: 'Jiang Xueqin, a Canadian teacher in Beijing, went viral with Asimov-inspired "predictive history" lectures. After gaining fame for calling Trump’s return and U.S.-Iran escalation, his far more radical forecasts began circulating widely online.'
     },
     'EXP-015': {
-      title: 'Full UAP Disclosure («Imminent Confirmation»)',
+      title: 'Full UAP Disclosure ("Imminent Confirmation")',
       subtitle: 'The recurring podcast promise of presidential confirmation of non-human tech before 2028.',
       originPlace: 'U.S. Congress / UAP Podcasts',
       summary: 'Following David Grusch’s 2023 congressional hearings and UAP transparency bills, commentators promise definitive disclosure "within 6 months" every quarter. This dossier tracks whether physical proof or official admission arrives before end of 2027.'
     },
     'EXP-016': {
-      title: 'The «4chan Alien Photo» That Crashed the Site',
+      title: 'The "4chan Alien Photo" That Crashed the Site',
       subtitle: 'The classic 2017 myth of a crisp alien selfie allegedly scrubbed off the internet in 45 seconds.',
       originPlace: '4chan (/pol/)',
       summary: 'Urban legend claims someone posted a crisp grey alien photo on 4chan, the site went down within a minute, and the file vanished forever. It actually coincided with routine Cloudflare downtime; no original ever existed and Discord users admitted the troll.'
@@ -181,12 +181,12 @@ export default {
     },
     'EXP-024': {
       title: 'Dead Internet Theory',
-      subtitle: 'False as a secret 2016 government plot that «killed» the web, eerily real in the surge of bots and AI slop.',
+      subtitle: 'False as a secret 2016 government plot that "killed" the web, eerily real in the surge of bots and AI slop.',
       originPlace: 'Agora Road Forum / Social Media',
       summary: 'Popularized on Agora Road in 2021, the original claim held that a coordinated conspiracy replaced humans online in 2016. While no single cabal shut down human users, Imperva’s 2024–2025 Bad Bot Reports confirm roughly half of global web traffic is now automated.'
     },
     'EXP-025': {
-      title: 'The «Wow!» Signal (Big Ear Observatory, 1977)',
+      title: 'The "Wow!" Signal (Big Ear Observatory, 1977)',
       subtitle: 'A 72-second narrowband radio signal at the hydrogen line that never repeated and remains open.',
       originPlace: 'Ohio State University (Big Ear)',
       summary: 'On August 15, 1977 the Big Ear telescope detected a 1420 MHz signal 30x above background from Sagittarius. Astronomer Jerry Ehman circled "6EQUJ5" and wrote "Wow!" Satellites and comets were ruled out; a 2024 Arecibo Wow! study proposed a natural hydrogen maser flare.'
@@ -204,14 +204,14 @@ export default {
       summary: 'Tech executives and viral pundits have predicted since 2024 that AGI matching or beating human experts across nearly all cognitive tasks will arrive before 2028. Prediction markets and academic researchers remain far more cautious due to disputed definitions.'
     },
     'EXP-028': {
-      title: 'Artificial Interstellar Object («Mothership Before April 2027»)',
+      title: 'Artificial Interstellar Object ("Mothership Before April 2027")',
       subtitle: 'The TikTok and 4chan cycle turning every newly spotted interstellar comet into a braking alien probe.',
       originPlace: 'TikTok / X / 4chan /x/',
       summary: 'Following 1I/ʻOumuamua (2017), every new interstellar object catalogued by automated sky surveys sparks viral claims it will artificially alter orbit or deploy micro-probes before spring 2027. Tracked here against Minor Planet Center ephemerides.'
     },
     'EXP-029': {
-      title: 'John Titor, «Time Traveler» from 2036',
-      subtitle: 'The foundational internet LARP (2000): predicted U.S. civil war in 2008 and nuclear war in 2015—all missed.',
+      title: 'John Titor, "Time Traveler" from 2036',
+      subtitle: 'The foundational internet LARP (2000): predicted U.S. civil war in 2008 and nuclear war in 2015. Every forecast missed.',
       originPlace: 'Time Travel Institute / Art Bell BBS',
       summary: 'Between Nov 2000 and Mar 2001 an anonymous poster called John Titor claimed to be a soldier from 2036 sent back for an IBM 5100. His faux technical manuals captivated the web, yet every testable forecast (2008 civil war, no Olympics after 2004, WW3 in 2015) failed.'
     },
@@ -253,7 +253,7 @@ export default {
     },
     'EXP-036': {
       title: 'Operation Highjump & Nazi Antarctic Bases (1946)',
-      subtitle: 'Admiral Byrd’s 4,700-troop fleet was real Cold War polar training—not a battle with Nazi flying saucers.',
+      subtitle: 'Admiral Byrd’s 4,700-troop fleet was real Cold War polar training, not a battle with Nazi flying saucers.',
       originPlace: 'Antarctica / Neuschwabenland',
       summary: 'In 1946–47 the U.S. sent 13 ships and 4,700 personnel to Antarctica under Operation Highjump, while Germany had run a 1938 expedition (New Swabia). Conspiracy lore stitched the two together into air battles with UFOs and Hollow Earth portals.'
     },
@@ -267,11 +267,11 @@ export default {
       title: 'Project Blue Book (USAF, 1952–1969)',
       subtitle: 'The Air Force logged 12,618 UFO sightings leaving 701 unidentified, and used cover stories to hide U-2 spy flights.',
       originPlace: 'Wright-Patterson AFB, Ohio',
-      summary: 'For 17 years the USAF investigated thousands of UFO reports advised by astronomer J. Allen Hynek. Closing in 1969 after the Condon Report, it concluded no alien threat existed—though the CIA later admitted Blue Book cover stories masked classified U-2 flights.'
+      summary: 'For 17 years the USAF investigated thousands of UFO reports advised by astronomer J. Allen Hynek. Closing in 1969 after the Condon Report, it concluded no alien threat existed, though the CIA later admitted Blue Book cover stories masked classified U-2 flights.'
     },
     'EXP-039': {
       title: 'Geoengineering & Cloud Seeding (Op. Popeye vs. Chemtrails)',
-      subtitle: 'Military cloud seeding in Vietnam (1967) and modern UAE is 100% real; toxic commercial «chemtrails» are not.',
+      subtitle: 'Military cloud seeding in Vietnam (1967) and modern UAE is 100% real; toxic commercial "chemtrails" are not.',
       originPlace: 'Vietnam / UAE / Civil Aviation',
       summary: 'Real history blurred into viral myth: from 1967–72 the U.S. ran Operation Popeye seeding clouds over Vietnam (prompting the 1977 UN ENMOD treaty), and 50+ nations use cloud seeding today. High-altitude commercial jet trails, however, are ordinary ice-crystal contrails.'
     },
@@ -283,7 +283,7 @@ export default {
     },
     'EXP-041': {
       title: 'Cicada 3301 (4chan Cryptographic Puzzle, 2012)',
-      subtitle: 'Three rounds of brutal puzzles, physical posters in 14 cities and the still-undeciphered «Liber Primus».',
+      subtitle: 'Three rounds of brutal puzzles, physical posters in 14 cities and the still-undeciphered "Liber Primus".',
       originPlace: '4chan /b/ → 14 cities worldwide / Tor',
       summary: 'On Jan 4, 2012 a PGP-signed image on 4chan sought "highly intelligent individuals." Puzzles in 2012–2014 blended steganography, number theory, Mayan code and QR posters from Warsaw to Sydney. Most pages of its runic book Liber Primus remain unsolved.'
     },
@@ -301,15 +301,15 @@ export default {
     },
     'EXP-044': {
       title: 'Global Internet Blackout from Solar Superstorm (Cycle 25)',
-      subtitle: 'Recurring viral alerts predict a new «Carrington Event» knocking out the web before autumn 2027.',
+      subtitle: 'Recurring viral alerts predict a new "Carrington Event" knocking out the web before autumn 2027.',
       originPlace: 'TikTok / Viral Press / NOAA Monitoring',
       summary: 'Solar Cycle 25’s peak (2024–2026) triggered vivid auroras and viral claims of a "months-long global internet apocalypse." While a 2021 paper flagged theoretical submarine-cable risks from an extreme 1859-class event, space agencies rate near-term odds very low.'
     },
     'EXP-045': {
-      title: '«Q-Day»: Quantum Break of RSA or Bitcoin Before 2029',
+      title: '"Q-Day": Quantum Break of RSA or Bitcoin Before 2029',
       subtitle: 'Will a quantum computer crack live cryptography before 2029 or remain a 2030s threat?',
       originPlace: 'Cryptography / Quantum Labs / Markets',
-      summary: 'Every logical-qubit milestone fuels viral claims that "Q-Day"—breaking RSA-2048 or Bitcoin ECDSA via Shor’s algorithm—will hit before 2029. NIST published post-quantum standards in 2024 against "harvest now, decrypt later," yet physics consensus still requires orders of magnitude more qubits.'
+      summary: 'Every logical-qubit milestone fuels viral claims that "Q-Day" (breaking RSA-2048 or Bitcoin ECDSA via Shor’s algorithm) will hit before 2029. NIST published post-quantum standards in 2024 against "harvest now, decrypt later," yet physics consensus still requires orders of magnitude more qubits.'
     },
     'EXP-046': {
       title: 'Official Extraterrestrial Biosignature Confirmation (K2-18b / Mars)',
@@ -319,13 +319,13 @@ export default {
     },
     'EXP-047': {
       title: 'Apollo 11 Moon Landing Filmed on a Soundstage (1969)',
-      subtitle: 'The mother of all space conspiracies—refuted by 382 kg of Moon rocks, laser reflectors and 4 nations’ orbiters.',
+      subtitle: 'The classic space conspiracy, refuted by 382 kg of Moon rocks, laser reflectors and orbiters from 4 nations.',
       originPlace: 'United States / Sea of Tranquility',
       summary: 'Popularized by Bill Kaysing’s 1976 pamphlet, the hoax claim collapses against overwhelming independent proof: 382 kg of lunar samples studied worldwide (including by the USSR), laser retroreflectors still pinged from Earth, and orbiter photos from the U.S., India, Japan and China.'
     },
     'EXP-048': {
       title: 'The Philadelphia Experiment (Invisible USS Eldridge, 1943)',
-      subtitle: 'Naval legend of teleportation and crew fused into steel hulls—born from eccentric 1955 letters contradicted by ship logs.',
+      subtitle: 'Naval legend of teleportation and crew fused into steel hulls, born from eccentric 1955 letters contradicted by ship logs.',
       originPlace: 'Philadelphia Naval Shipyard, USA',
       summary: 'In 1955 Carl Meredith Allen wrote astronomer Morris Jessup claiming the Navy rendered USS Eldridge invisible and teleported it to Norfolk in Oct 1943. Routine anti-mine degaussing existed, yet Navy logs prove the Eldridge was not even in Philadelphia on those dates.'
     },
@@ -333,7 +333,7 @@ export default {
       title: 'Flat Earth (Algorithmic Revival on Social Media)',
       subtitle: 'How recommendation engines revived a belief refuted since Eratosthenes over 2,200 years ago.',
       originPlace: 'YouTube / TikTok / Viral Conventions',
-      summary: 'Despite Earth’s sphericity being proven since antiquity and verified daily by GPS, navigation, time zones, eclipses and satellites, 2015–2020 videos on an "Antarctic ice wall" racked up hundreds of millions of views—a textbook case of algorithmic confirmation bias.'
+      summary: 'Despite Earth’s sphericity being proven since antiquity and verified daily by GPS, navigation, time zones, eclipses and satellites, 2015-2020 videos on an "Antarctic ice wall" racked up hundreds of millions of views, showing how recommendation algorithms amplify confirmation bias.'
     },
     'EXP-050': {
       title: 'CERN Shifted Our Timeline (Mandela Effect)',

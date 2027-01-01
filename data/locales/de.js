@@ -1,5 +1,5 @@
 /**
- * TinfoilRadar — Deutsch Locale (50 dossiers + 6 sources)
+ * TinfoilRadar | Deutsch Locale (50 dossiers + 6 sources)
  */
 export default {
   sources: {

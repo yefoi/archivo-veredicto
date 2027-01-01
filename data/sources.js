@@ -1,6 +1,6 @@
 /**
- * Archivo Veredicto — Registro de Fuentes, Archivos y "Profetas" (Track Record)
- * Combate el sesgo de supervivencia midiendo aciertos vs. fallos acumulados.
+ * TinfoilRadar | Registro de Fuentes y "Profetas" (Track Record)
+ * Registra aciertos frente a fallos acumulados para medir la fiabilidad histórica real.
  */
 
 export const SOURCES = [

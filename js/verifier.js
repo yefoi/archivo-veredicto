@@ -1,13 +1,13 @@
 /**
- * Archivo Veredicto — Interfaz del Verificador en Vivo (Fuentes + TypeSafe Jev)
- * Incluye caché 12h, feed de últimas auditorías, congelación activa en Wayback,
- * detección automática de fecha límite y descarga de tarjetas virales PNG.
+ * TinfoilRadar | Interfaz del Verificador en Vivo (8 fuentes públicas)
+ * Incluye caché, últimas comprobaciones, archivado en Wayback,
+ * detección automática de fecha límite y exportación PNG.
  */
 
-import { CRITERIA_META } from './scoring.js?v=3.8';
-import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=3.8';
-import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=3.8';
-import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=3.8';
+import { CRITERIA_META } from './scoring.js?v=3.9';
+import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=3.9';
+import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=3.9';
+import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=3.9';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -39,15 +39,13 @@ export function renderEngineBadges(container, health) {
 
   const list = [
     { label: 'Google News', on: engines.pressNews !== false },
+    { label: 'Google Fact Check', on: engines.googleFactCheck },
     { label: 'Wayback Machine', on: engines.waybackMachine },
-    { label: 'Archive FOIA/Docs', on: engines.archiveDocs !== false },
+    { label: 'Archive.org FOIA', on: engines.archiveDocs !== false },
     { label: `Wikipedia (${getLang().toUpperCase()}/EN)`, on: engines.wikipedia },
     { label: 'OpenAlex Papers', on: engines.openAlex !== false },
     { label: 'Polymarket', on: engines.polymarket },
-    { label: 'Manifold Markets', on: engines.manifold !== false },
-    { label: engines.googleFactCheck ? 'Google Fact Check' : 'Google Fact Check (OFF)', on: engines.googleFactCheck },
-    { label: engines.jev ? `TypeSafe Jev (${engines.jevModel})` : 'Jev (fallback)', on: engines.jev },
-    { label: engines.supabase ? 'Supabase Live' : 'Local storage', on: engines.supabase }
+    { label: 'Manifold Markets', on: engines.manifold !== false }
   ];
 
   container.innerHTML = list
@@ -83,10 +81,10 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
       <div class="verify-report__head">
         <div>
           <span class="dossier-code">
-            ${escapeHtml(ev.engine === 'typesafe_jev' ? `${t('vEngineJev')} (${ev.model})` : t('vEngineFallback'))}
+            ${escapeHtml(ev.engine === 'typesafe_jev' ? t('vEngineJev') : t('vEngineFallback'))}
             · ${escapeHtml(String(payload.elapsedMs || 0))} ms
-            ${payload.cached ? ` · ⚡ ${t('vCacheHit')}` : ''}
-            ${payload.detectedDeadline ? ` · ⏱ ${escapeHtml(payload.detectedDeadline)}` : ''}
+            ${payload.cached ? ` · ${t('vCacheHit')}` : ''}
+            ${payload.detectedDeadline ? ` · ${escapeHtml(payload.detectedDeadline)}` : ''}
           </span>
           <h3 class="verify-report__title">${escapeHtml(t('vAuditHeading'))} ${escapeHtml(payload.claim)}</h3>
         </div>
@@ -174,7 +172,7 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
                   .map((f) => {
                     const href = safeUrl(f.url);
                     return `<li>
-                      <strong>${escapeHtml(f.publisher)}</strong> — <em>${escapeHtml(f.rating)}</em><br/>
+                      <strong>${escapeHtml(f.publisher)}</strong>: <em>${escapeHtml(f.rating)}</em><br/>
                       ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.title || f.claimText)} ↗</a>` : escapeHtml(f.title || f.claimText)}
                     </li>`;
                   })
@@ -280,7 +278,7 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
               : `<ul class="ref-list">${manifoldItems
                   .map((m) => {
                     const href = safeUrl(m.url);
-                    const prob = m.probabilityYes !== null ? `${m.probabilityYes}% ${t('vYes')}` : m.resolution || '—';
+                    const prob = m.probabilityYes !== null ? `${m.probabilityYes}% ${t('vYes')}` : m.resolution || '--';
                     return `<li>
                       <strong>${escapeHtml(prob)}</strong> · ${
                         href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.title)} ↗</a>` : escapeHtml(m.title)
@@ -299,7 +297,7 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
               : `<ul class="ref-list">${polyItems
                   .map((m) => {
                     const href = safeUrl(m.url);
-                    const prob = m.probabilityYes !== null ? `${m.probabilityYes}% ${t('vYes')}` : '—';
+                    const prob = m.probabilityYes !== null ? `${m.probabilityYes}% ${t('vYes')}` : '--';
                     return `<li>
                       <strong>${escapeHtml(prob)}</strong> · ${
                         href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.title)} ↗</a>` : escapeHtml(m.title)
@@ -355,13 +353,13 @@ export function bindReportInteractiveActions(container, payload, { onRefresh, on
       freezeBtn.textContent = 'Congelando...';
       const res = await triggerWaybackFreeze(targetUrl);
       freezeBtn.disabled = false;
-      freezeBtn.textContent = 'Congelar prueba ahora ❄';
+      freezeBtn.textContent = t('vWaybackFreeze');
       if (out) {
         const archived = safeUrl(res?.data?.archivedUrl);
         const fallback = safeUrl(res?.data?.saveUrl);
         out.innerHTML = archived
-          ? `<span style="color:var(--status-confirmada);font-weight:700;">✓ Congelada:</span> <a href="${escapeHtml(archived)}" target="_blank" rel="noopener noreferrer">${escapeHtml(archived)} ↗</a>`
-          : `<span>${escapeHtml(res?.data?.note || 'Solicitud enviada.')}</span> ${fallback ? `<a href="${escapeHtml(fallback)}" target="_blank" rel="noopener noreferrer">Abrir Wayback ↗</a>` : ''}`;
+          ? `<span style="color:var(--status-confirmada);font-weight:700;">OK:</span> <a href="${escapeHtml(archived)}" target="_blank" rel="noopener noreferrer">${escapeHtml(archived)} ↗</a>`
+          : `<span>${escapeHtml(res?.data?.note || 'Solicitud enviada.')}</span> ${fallback ? `<a href="${escapeHtml(fallback)}" target="_blank" rel="noopener noreferrer">Wayback ↗</a>` : ''}`;
       }
       if (onToast) onToast('Solicitud de archivado enviada a Wayback Machine');
     });
@@ -389,7 +387,7 @@ export function bindReportInteractiveActions(container, payload, { onRefresh, on
     copyBtn.addEventListener('click', async () => {
       const ev = payload.evaluation;
       const st = getStatusText(ev.classification?.suggestedStatus, false);
-      const txt = `TinfoilRadar · ${t('vAuditHeading')}\n«${payload.claim}»\n${st} (${ev.evidenceScore}% ${t('evLabelShort')})\n${window.location.origin}/`;
+      const txt = `TinfoilRadar · ${t('vAuditHeading')}\n"${payload.claim}"\n${st} (${ev.evidenceScore}% ${t('evLabelShort')})\n${window.location.origin}/`;
       try {
         await navigator.clipboard.writeText(txt);
         if (onToast) onToast('Resumen de auditoría copiado');
@@ -418,7 +416,6 @@ export async function renderRecentVerifications(container, onSelectItem) {
     <div class="recent-audits">
       <div class="recent-audits__head">
         <h3>${escapeHtml(t('vRecentTitle'))}</h3>
-        <span>↻</span>
       </div>
       <div class="recent-audits__list">
         ${items

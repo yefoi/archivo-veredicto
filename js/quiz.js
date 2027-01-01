@@ -1,19 +1,21 @@
 /**
- * Archivo Veredicto — Reto Diario Determinista «¿Real o Humo?» (tipo Wordle + estadísticas globales)
+ * TinfoilRadar | Reto Diario Determinista: ¿Real o Humo?
  * Todos los jugadores reciben exactamente las mismas 6 rondas cada día UTC, con modo práctica extra.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=3.8';
-import { computeEvidenceScore } from './scoring.js?v=3.8';
-import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=3.8';
+import { DOSSIERS } from '../data/dossiers.js?v=3.9';
+import { computeEvidenceScore } from './scoring.js?v=3.9';
+import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=3.9';
 import {
   getDailyQuizRecord,
   saveDailyQuizRecord,
   getQuizStreak,
-  recordQuizStreak
-} from './storage.js?v=3.8';
-import { fetchDailyQuizStats, submitDailyQuizAttempt } from './api.js?v=3.8';
-import { t, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=3.8';
+  recordQuizStreak,
+  getSubscribedEmail,
+  saveSubscribedEmail
+} from './storage.js?v=3.9';
+import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=3.9';
+import { t, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=3.9';
 
 const QUIZ_POOL_IDS = [
   'EXP-001', // MKUltra — real
@@ -324,7 +326,7 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
                   return `
                     <div class="quiz-round-row">
                       <span>${ans?.correct ? '🟩' : '🟥'} <strong>${r.id}</strong> ${r.title.slice(0, 34)}</span>
-                      <span class="dossier-code">${pct !== null ? t('quizPctCorrect', { pct }) : '—'}</span>
+                      <span class="dossier-code">${pct !== null ? t('quizPctCorrect', { pct }) : '--'}</span>
                     </div>
                   `;
                 })
@@ -375,6 +377,20 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
               ${t('quizPlayPractice')}
             </button>
           </div>
+
+          ${
+            !getSubscribedEmail()
+              ? `
+            <div class="inline-digest-box">
+              <p>${t('newsDesc')}</p>
+              <form id="quiz-digest-form" class="inline-digest-form">
+                <input type="email" name="email" required placeholder="${t('newsPlaceholder')}" aria-label="Email" />
+                <button type="submit" class="btn btn--primary btn--sm">${t('newsSubmit')}</button>
+              </form>
+            </div>
+          `
+              : ''
+          }
         </article>
       </div>
     `;
@@ -415,6 +431,27 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
       revealed = false;
       render();
     });
+
+    const digestForm = document.getElementById('quiz-digest-form');
+    if (digestForm) {
+      digestForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = digestForm.querySelector('input[name="email"]');
+        const btn = digestForm.querySelector('button[type="submit"]');
+        const email = String(input?.value || '').trim();
+        if (!email || !email.includes('@')) return;
+        btn.disabled = true;
+        const res = await subscribeNewsletter(email, 'quiz_summary');
+        btn.disabled = false;
+        if (!res.unavailable && !res.ok) {
+          onToast(res.data?.error || 'Error');
+          return;
+        }
+        saveSubscribedEmail(email);
+        digestForm.closest('.inline-digest-box')?.remove();
+        onToast(`${t('newsTitle')}: ${email}`);
+      });
+    }
   }
 
   hydrateStats();

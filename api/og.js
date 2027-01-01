@@ -9,7 +9,7 @@ import { getAsciiArtForDossier } from '../data/asciiArt.js';
 import { computeEvidenceScore } from '../js/scoring.js';
 import { isSupabaseConfigured, supabaseSelect } from './_lib/supabase.js';
 import { renderOgPngBuffer, renderOgSvg } from './_lib/ogPng.js';
-import { VALID_LANGS, getServerLocale } from './_lib/locales.js';
+import { VALID_LANGS, getServerLocale, getServerCategory } from './_lib/locales.js';
 
 async function loadDossierForOg(id, lang = 'es') {
   let base = DOSSIERS.find((d) => d.id.toUpperCase() === String(id || '').toUpperCase()) || null;
@@ -103,7 +103,7 @@ async function loadDossierForOg(id, lang = 'es') {
     id: base.id,
     title: tr?.title || base.title,
     subtitle: tr?.subtitle || base.subtitle,
-    category: base.category,
+    category: getServerCategory(base.category, lang),
     status,
     sigilCode: getAsciiArtForDossier(base.id).code,
     evidenceScore,

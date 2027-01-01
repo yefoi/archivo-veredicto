@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TinfoilRadar — ¿Qué conspiraciones tenían razón y cuáles eran humo?</title>
+  <title>TinfoilRadar | Archivos desclasificados vs. hype de internet</title>
   <meta
     name="description"
-    content="Radar interactivo de teorías conspirativas, archivos desclasificados y predicciones virales. Pon a prueba tu criterio en el reto ¿Real o Humo?, vota expedientes y audita hilos con IA."
+    content="Archivo interactivo de teorías conspirativas, documentos desclasificados y predicciones virales. Compara el Índice de Evidencia frente al voto comunitario y consulta 8 fuentes públicas."
   />
-  <meta property="og:title" content="TinfoilRadar — Evidencia documental vs. Hype viral" />
+  <meta property="og:title" content="TinfoilRadar | Evidencia documental vs. Hype" />
   <meta
     property="og:description"
-    content="Separamos hechos desclasificados del humo de internet. Incluye reto ¿Real o Humo?, matriz Evidencia vs. Hype y ranking de aciertos de fuentes."
+    content="Separamos hechos desclasificados del ruido de internet. Incluye reto diario Real o Humo, matriz Evidencia vs. Hype e historial de fuentes."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tinfoilradar.vercel.app/" />
@@ -19,8 +19,8 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="TinfoilRadar — Evidencia documental vs. Hype viral" />
-  <meta name="twitter:description" content="Separamos hechos desclasificados del humo de internet. Reto diario ¿Real o Humo?, matriz Evidencia vs. Hype y Verificador IA." />
+  <meta name="twitter:title" content="TinfoilRadar | Evidencia documental vs. Hype" />
+  <meta name="twitter:description" content="Separamos hechos desclasificados del ruido de internet. Reto diario Real o Humo, matriz Evidencia vs. Hype y verificador de 8 fuentes." />
   <meta name="twitter:image" content="https://tinfoilradar.vercel.app/api/og" />
   <link rel="canonical" href="https://tinfoilradar.vercel.app/" />
   <script type="application/ld+json">
@@ -44,9 +44,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=3.8" />
-  <link rel="stylesheet" href="./styles/main.css?v=3.8" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=3.8" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=3.9" />
+  <link rel="stylesheet" href="./styles/main.css?v=3.9" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=3.9" />
 </head>
 <body>
   <div class="app-shell">
@@ -58,11 +58,11 @@
       </div>
       <div class="live-counter-strip" id="live-counter-bar" aria-label="Contador de visitantes en vivo">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>ONLINE <strong>—</strong></span>
+        <span>ONLINE <strong>--</strong></span>
         <span class="live-sep">·</span>
-        <span>24H <strong>—</strong></span>
+        <span>24H <strong>--</strong></span>
         <span class="live-sep">·</span>
-        <span>TOTAL <strong>—</strong></span>
+        <span>TOTAL <strong>--</strong></span>
       </div>
     </div>
 
@@ -82,10 +82,10 @@
             Directorio
           </button>
           <button type="button" class="nav-tab nav-tab--quiz" role="tab" data-view="reto" aria-selected="false" id="tab-reto" data-i18n="navQuiz">
-            Reto: ¿Real o Humo?
+            Real o Humo
           </button>
           <button type="button" class="nav-tab" role="tab" data-view="verificador" aria-selected="false" id="tab-verificador" data-i18n="navVerifier">
-            Verificador IA
+            Verificador
           </button>
           <button type="button" class="nav-tab" role="tab" data-view="matriz" aria-selected="false" id="tab-matriz" data-i18n="navMatrix">
             Matriz
@@ -104,11 +104,11 @@
         <div class="masthead__actions">
           <div class="term-telemetry" id="term-telemetry" aria-label="Estado del sistema">SYS::OK<br />UTC --:--:--</div>
           <select id="lang-select" class="lang-select" aria-label="Language / Idioma" title="Idioma / Language">
-            <option value="es">🌐 ES</option>
-            <option value="en">🌐 EN</option>
-            <option value="pt">🌐 PT</option>
-            <option value="fr">🌐 FR</option>
-            <option value="de">🌐 DE</option>
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+            <option value="pt">PT</option>
+            <option value="fr">FR</option>
+            <option value="de">DE</option>
           </select>
           <button type="button" class="btn btn--subtle btn--sm" id="shortcuts-btn" title="Atajos de teclado (?)" data-i18n="btnShortcuts">? Atajos</button>
           <button type="button" class="btn btn--subtle btn--sm" id="theme-toggle" data-i18n="btnThemePaper">Modo Papel</button>
@@ -130,10 +130,10 @@
             </p>
             <div class="hero__cta-row">
               <button type="button" class="btn btn--accent" id="hero-quiz-btn" data-i18n="heroQuizBtn">
-                Jugar reto «¿Real o Humo?» →
+                Jugar: ¿Real o Humo?
               </button>
               <button type="button" class="btn" id="hero-random-btn" data-i18n="heroRandomBtn">
-                Expediente aleatorio ↻
+                Expediente aleatorio
               </button>
             </div>
           </div>
@@ -194,7 +194,7 @@
               <label class="cp-switch" title="Filtrar solo expedientes con brecha de hype >= 25 puntos">
                 <input type="checkbox" id="hype-only-toggle" />
                 <span class="cp-switch__track"></span>
-                <span data-i18n="switchHighHype">🔥 Alto Hype</span>
+                <span data-i18n="switchHighHype">Alto Hype</span>
               </label>
               <button type="button" class="status-pill" id="watchlist-only-btn" aria-pressed="false" title="Ver expedientes guardados (★)">
                 <span data-i18n="btnWatchlist">★ Guardados</span> <span class="status-pill__count" id="watchlist-count">0</span>
@@ -212,7 +212,7 @@
         <div class="results-bar">
           <span id="results-count" data-i18n="loadingDossiers">Cargando expedientes...</span>
           <div style="display:flex; gap:8px; align-items:center;">
-            <button type="button" class="btn btn--subtle btn--sm" id="term-random-btn" data-i18n="btnRandomShort">Aleatorio ↻</button>
+            <button type="button" class="btn btn--subtle btn--sm" id="term-random-btn" data-i18n="btnRandomShort">Aleatorio</button>
             <button type="button" class="btn btn--subtle btn--sm" id="reset-filters-btn" hidden data-i18n="btnResetFilters">Limpiar filtros</button>
           </div>
         </div>
@@ -242,13 +242,12 @@
       <section class="view-section" id="view-verificador" aria-labelledby="tab-verificador" hidden>
         <div class="section-header">
           <div>
-            <h2 class="section-header__title" data-i18n="verifierTitle">Verificador en Vivo (Fuentes + TypeSafe Jev)</h2>
+            <h2 class="section-header__title" data-i18n="verifierTitle">Verificador en vivo (8 fuentes)</h2>
             <p class="section-header__desc" data-i18n-html="verifierDescHtml">
-              Introduce cualquier teoría, predicción o hilo viral y su enlace de origen. El backend en Vercel consulta
-              en paralelo <strong>8 fuentes</strong> (<strong>Prensa en vivo</strong>, <strong>Google Fact Check</strong>,
-              <strong>Wayback Machine</strong>, <strong>Archivos FOIA</strong>, <strong>Wikipedia</strong>,
-              <strong>OpenAlex</strong>, <strong>Polymarket</strong> y <strong>Manifold Markets</strong>) y pasa el
-              expediente por los guardrails y puntuaciones calibradas de <strong>TypeSafe Jev (Sistema 1)</strong>.
+              Introduce una teoría, predicción o hilo y su enlace opcional. El servidor consulta en paralelo
+              <strong>8 fuentes públicas</strong> (<strong>Google News</strong>, <strong>Google Fact Check</strong>,
+              <strong>Wayback Machine</strong>, <strong>Archive.org FOIA</strong>, <strong>Wikipedia</strong>,
+              <strong>OpenAlex</strong>, <strong>Polymarket</strong> y <strong>Manifold Markets</strong>) y calcula una puntuación preliminar sobre los 5 criterios.
             </p>
           </div>
         </div>
@@ -287,7 +286,7 @@
                 <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Majestic 12 MJ-12 fake alien invasion 4chan Trantaloids" data-preset-url="https://en.wikipedia.org/wiki/Majestic_12">MJ-12 / Trantaloids</button>
                 <button type="button" class="btn btn--subtle btn--sm" data-preset-claim="Project Blue Beam NASA" data-preset-url="https://en.wikipedia.org/wiki/Serge_Monast">Blue Beam</button>
               </div>
-              <button type="submit" class="btn btn--accent" data-i18n="verifierSubmitBtn">Auditar en vivo →</button>
+              <button type="submit" class="btn btn--accent" data-i18n="verifierSubmitBtn">Comprobar ahora</button>
             </div>
           </form>
         </div>
@@ -324,11 +323,9 @@
       <section class="view-section" id="view-fuentes" aria-labelledby="tab-fuentes" hidden>
         <div class="section-header">
           <div>
-            <h2 class="section-header__title" data-i18n="sourcesTitle">Ranking de Fuentes y «Profetas» (Track Record)</h2>
+            <h2 class="section-header__title" data-i18n="sourcesTitle">Historial de fuentes (Track Record)</h2>
             <p class="section-header__desc" data-i18n="sourcesDesc">
-              El antídoto contra el sesgo de supervivencia: internet siempre recuerda el único clip en el que alguien
-              acertó y olvida las cuarenta predicciones fallidas. Aquí se registra la tasa histórica verificada de cada
-              tipo de fuente.
+              Internet recuerda el único clip que acertó y olvida cuarenta pronósticos fallidos. Aquí registramos la tasa histórica verificada de cada tipo de fuente.
             </p>
           </div>
         </div>
@@ -362,14 +359,17 @@
           <article class="method-card">
             <h3 data-i18n="redLinesTitle">Líneas rojas editoriales y legales</h3>
             <ul class="method-list">
-              <li data-i18n-html="redLine1Html"><strong>Cero difamación contra personas vivas:</strong> El archivo documenta hechos históricos, archivos desclasificados, fenómenos culturales anónimos y pronósticos públicos verificables; nunca atribuye delitos no probados a particulares.</li>
-              <li data-i18n-html="redLine2Html"><strong>Separación estricta Hechos vs. Hype:</strong> Un expediente puede tener 90 % de interés comunitario y 2 % de evidencia documental; ambos datos se muestran a la par sin sermonear.</li>
-              <li data-i18n-html="redLine3Html"><strong>Fechas de caducidad auditables:</strong> Toda predicción viral con ventana temporal pasa a revisión automática al vencer la fecha límite.</li>
-              <li data-i18n-html="redLine4Html"><strong>Notas con fuente obligatoria:</strong> En lugar de comentarios libres tóxicos, las aportaciones comunitarias exigen cita verificable y pasan el guardrail de Jev.</li>
-              <li data-i18n-html="redLine5Html"><strong>Sin apuestas con dinero real:</strong> La participación comunitaria funciona únicamente como termómetro informativo.</li>
+              <li data-i18n-html="redLine1Html"><strong>Cero difamación contra personas vivas:</strong> Documentamos archivos desclasificados, hechos históricos, fenómenos culturales anónimos y pronósticos públicos verificables; nunca delitos no probados contra particulares.</li>
+              <li data-i18n-html="redLine2Html"><strong>Separación estricta Hechos vs. Hype:</strong> Un expediente puede reunir 90 % de voto comunitario y 2 % de prueba documental; ambos datos se muestran separados.</li>
+              <li data-i18n-html="redLine3Html"><strong>Fechas de caducidad revisables:</strong> Toda predicción con plazo concreto entra en revisión al vencer su fecha límite.</li>
+              <li data-i18n-html="redLine4Html"><strong>Notas comunitarias con enlace obligatorio:</strong> Cada aportación exige una URL verificable y pasa revisión antispam y legal.</li>
+              <li data-i18n-html="redLine5Html"><strong>Sin apuestas con dinero real:</strong> La participación funciona solo como termómetro informativo.</li>
             </ul>
+            <p class="method-tech-note" data-i18n="rubricTechNote"></p>
           </article>
         </div>
+
+        <div id="methodology-rubric" class="rubric-block"></div>
       </section>
 
       <!-- VIEW 6: Visual Guide «Cómo funciona» -->
@@ -406,8 +406,8 @@
     <!-- Footer -->
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <span data-i18n-html="footerBrandHtml"><strong>TinfoilRadar</strong> · Radar abierto de expedientes desclasificados, evidencia y cultura digital · <a href="/admin" style="color: inherit; text-decoration: underline;">Panel editorial</a></span>
-        <span id="backend-status-foot" data-i18n="footerChecking">Comprobando motores de verificación...</span>
+        <span data-i18n-html="footerBrandHtml"><strong>TinfoilRadar</strong> · Archivo de fuentes primarias, predicciones y cultura de internet · <a href="https://x.com/TinfoilRadar" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">@TinfoilRadar</a> · <a href="#report-error" id="footer-report-link" style="color: inherit; text-decoration: underline;">Reportar error o fuente</a></span>
+        <span id="backend-status-foot" data-i18n="footerChecking">Comprobando fuentes...</span>
       </div>
     </footer>
   </div>
@@ -425,7 +425,7 @@
         <button type="button" class="btn btn--subtle btn--sm" id="close-propose-btn" aria-label="Cerrar formulario">✕</button>
       </div>
       <p style="font-size: 0.86rem; color: var(--ink-secondary); margin: 0 0 18px;" data-i18n-html="proposeDescHtml">
-        Registra una teoría histórica o predicción viral con fecha límite. Tu propuesta pasa el guardrail de <strong>TypeSafe Jev</strong> y entra en la cola editorial de Supabase para publicación pública.
+        Envía una teoría histórica, una predicción con fecha límite o una corrección con enlace primario. Se revisa antes de publicarse.
       </p>
 
       <form id="propose-form" class="form-stack">
@@ -535,7 +535,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=3.8"></script>
+  <script type="module" src="./js/app.js?v=3.9"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

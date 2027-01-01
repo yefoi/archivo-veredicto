@@ -1,5 +1,5 @@
 /**
- * TinfoilRadar — Français Locale (50 dossiers + 6 sources)
+ * TinfoilRadar | Français Locale (50 dossiers + 6 sources)
  */
 export default {
   sources: {
@@ -63,7 +63,7 @@ export default {
       title: 'Opération Paperclip',
       subtitle: 'Recrutement secret de plus de 1 600 scientifiques et ingénieurs de l’Allemagne nazie par les États-Unis.',
       originPlace: 'Allemagne / États-Unis',
-      summary: 'À la fin de la Seconde Guerre mondiale, les services américains recrutèrent et blanchirent les dossiers d’ingénieurs nazis — dont Wernher von Braun — pour devancer l’URSS.'
+      summary: 'À la fin de la Seconde Guerre mondiale, les services américains recrutèrent et blanchirent les dossiers d’ingénieurs nazis (dont Wernher von Braun) pour devancer l’URSS.'
     },
     'EXP-005': {
       title: 'Étude sur la syphilis de Tuskegee',
@@ -211,7 +211,7 @@ export default {
     },
     'EXP-029': {
       title: 'John Titor, le « voyageur temporel » de 2036',
-      subtitle: 'Le LARP fondateur d’internet (2000) : guerre civile US en 2008 et guerre nucléaire en 2015 — tout a échoué.',
+      subtitle: 'Le LARP fondateur d’internet (2000) : guerre civile US en 2008 et guerre nucléaire en 2015. Tout a échoué.',
       originPlace: 'Forums Time Travel Institute / Art Bell BBS',
       summary: 'En 2000–2001 un anonyme nommé John Titor prétendit venir de 2036 chercher un IBM 5100. Toutes ses prédictions vérifiables (guerre civile 2008, fin des JO, guerre nucléaire 2015) ont échoué.'
     },
@@ -253,7 +253,7 @@ export default {
     },
     'EXP-036': {
       title: 'Opération Highjump et bases nazies en Antarctique (1946)',
-      subtitle: 'La flotte de 4 700 militaires de l’amiral Byrd fut réelle — entraînement polaire, pas bataille contre soucoupes.',
+      subtitle: 'La flotte de 4 700 militaires de l’amiral Byrd fut réelle : entraînement polaire, pas bataille contre soucoupes.',
       originPlace: 'Antarctique / Nouvelle-Souabe',
       summary: 'En 1946–47 les États-Unis envoyèrent 13 navires en Antarctique, tandis que l’Allemagne y avait mené une expédition en 1938. La littérature complotiste fusionna les deux en combats contre des OVNI nazis.'
     },

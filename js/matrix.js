@@ -1,10 +1,10 @@
 /**
- * Archivo Veredicto — Matriz interactiva Evidencia vs. Hype (SVG puro)
+ * TinfoilRadar | Matriz interactiva Evidencia vs. Hype (SVG)
  * Incluye detección de colisiones para etiquetas y colocación limpia de cuadrantes.
  */
 
-import { computeEvidenceScore, computeCommunityScore, computeGap } from './scoring.js?v=3.8';
-import { t, getStatusText } from './i18n.js?v=3.8';
+import { computeEvidenceScore, computeCommunityScore, computeGap } from './scoring.js?v=3.9';
+import { t, getStatusText } from './i18n.js?v=3.9';
 
 const STATUS_COLORS = {
   confirmada: 'var(--status-confirmada)',
@@ -199,7 +199,7 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
           text-anchor="middle"
           transform="rotate(${diagAngleDeg.toFixed(1)}, ${diagLabelX}, ${diagLabelY})"
         >
-          Calibración ideal (Evidencia = Comunidad)
+          ${t('matrixDiagLabel')}
         </text>
 
         <!-- Median crosshairs -->

@@ -1,37 +1,81 @@
 /**
- * Archivo Veredicto — Motor transparente del Índice de Evidencia y métricas
+ * TinfoilRadar | Motor del Índice de Evidencia y métricas (compatible con navegador y Node)
  */
+
+export const ARCHIVE_LAST_REVIEWED = '2026-12-31';
+
+export const SCORE_BANDS = [
+  { key: 'confirmada', min: 85, max: 100 },
+  { key: 'parcial', min: 55, max: 84 },
+  { key: 'abierto', min: 20, max: 54 },
+  { key: 'desmentida', min: 0, max: 19 }
+];
 
 export const CRITERIA_META = [
   {
     key: 'primaryDocs',
     label: 'Documentos primarios / desclasificados',
     max: 20,
-    help: 'Existencia de archivos oficiales, memorandos autenticados o pruebas físicas verificables.'
+    help: 'Existencia de archivos oficiales, memorandos autenticados, registros físicos o FOIA verificables.',
+    anchors: [
+      { pts: 0, ref: 'EXP-013, EXP-049' },
+      { pts: 5, ref: 'EXP-014, EXP-045' },
+      { pts: 10, ref: 'EXP-012, EXP-046' },
+      { pts: 15, ref: 'EXP-011, EXP-025' },
+      { pts: 20, ref: 'EXP-001, EXP-002' }
+    ]
   },
   {
     key: 'independentCorroboration',
     label: 'Confirmación independiente',
     max: 20,
-    help: 'Corroboración por múltiples fuentes, investigaciones periodísticas o auditorías sin conflicto.'
+    help: 'Corroboración por múltiples fuentes, investigaciones periodísticas, tribunales o auditorías sin conflicto.',
+    anchors: [
+      { pts: 0, ref: 'EXP-016, EXP-017' },
+      { pts: 5, ref: 'EXP-010, EXP-028' },
+      { pts: 10, ref: 'EXP-012, EXP-025' },
+      { pts: 15, ref: 'EXP-006, EXP-037' },
+      { pts: 20, ref: 'EXP-001, EXP-032' }
+    ]
   },
   {
     key: 'falsifiability',
-    label: 'Falsabilidad y precisión',
+    label: 'Precisión verificable y pruebas superadas',
     max: 20,
-    help: 'Afirmaciones concretas, comprobables y con fechas o hechos medibles (no profecías vagas).'
+    help: 'Afirmaciones concretas, fechables y comprobables. Si sus plazos o pruebas clave ya fallaron, queda acotado a 0-4 pts.',
+    anchors: [
+      { pts: 0, ref: 'EXP-018, EXP-049' },
+      { pts: 5, ref: 'EXP-015, EXP-028' },
+      { pts: 10, ref: 'EXP-006, EXP-036' },
+      { pts: 15, ref: 'EXP-009, EXP-022' },
+      { pts: 20, ref: 'EXP-002, EXP-032' }
+    ]
   },
   {
     key: 'empiricalConsistency',
     label: 'Coherencia empírica',
     max: 20,
-    help: 'Ausencia de contradicciones directas con hechos probados, fechas vencidas o evidencia científica.'
+    help: 'Ausencia de contradicciones directas con hechos probados, fechas vencidas o evidencia científica.',
+    anchors: [
+      { pts: 0, ref: 'EXP-018, EXP-047' },
+      { pts: 5, ref: 'EXP-027, EXP-046' },
+      { pts: 10, ref: 'EXP-006, EXP-023' },
+      { pts: 15, ref: 'EXP-009, EXP-021' },
+      { pts: 20, ref: 'EXP-002, EXP-005' }
+    ]
   },
   {
     key: 'sourceTrackRecord',
     label: 'Historial de la fuente',
     max: 20,
-    help: 'Fiabilidad histórica documentada del canal o autor que origina el expediente.'
+    help: 'Fiabilidad histórica documentada del archivo, medio, foro o autor que origina el expediente.',
+    anchors: [
+      { pts: 0, ref: 'EXP-018, EXP-047' },
+      { pts: 5, ref: 'EXP-027, EXP-046' },
+      { pts: 10, ref: 'EXP-007, EXP-023' },
+      { pts: 15, ref: 'EXP-009, EXP-021' },
+      { pts: 20, ref: 'EXP-005, EXP-032' }
+    ]
   }
 ];
 

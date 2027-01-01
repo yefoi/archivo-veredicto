@@ -1,5 +1,5 @@
 /**
- * Archivo Veredicto — Base de datos curada de expedientes
+ * TinfoilRadar | Base de datos curada de expedientes
  * Cada expediente incluye desglose auditable de 5 criterios (0-20 pts c/u = 100 pts),
  * termómetro comunitario, cronología, fuentes primarias y notas estructuradas.
  */
@@ -84,8 +84,8 @@ export const DOSSIERS = [
       { year: 'Jun 2027', label: 'Fecha límite de revisión para pasar automáticamente a «Desmentida / LARP» si no ocurre.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Majestic 12 (contexto histórico del documento original)', url: 'https://es.wikipedia.org/wiki/Majestic_12' },
-      { label: 'FBI Vault — Archivos sobre los documentos MJ-12 («Bogus»)', url: 'https://vault.fbi.gov/Majestic%2012' }
+      { label: 'Wikipedia: Majestic 12 (contexto histórico del documento original)', url: 'https://es.wikipedia.org/wiki/Majestic_12' },
+      { label: 'FBI Vault: Archivos sobre los documentos MJ-12 («Bogus»)', url: 'https://vault.fbi.gov/Majestic%2012' }
     ],
     books: [
       { title: 'Mirage Men', author: 'Mark Pilkington', note: 'Cómo la desinformación y la ufología se retroalimentaron desde los años 80.' }
@@ -122,7 +122,7 @@ export const DOSSIERS = [
     communityYes: 0,
     communityNo: 0,
     summary:
-      'Jiang Xueqin —docente canadiense residente en Pekín— viralizó sus clases grabadas aplicando «historia predictiva» inspirada en Asimov. Al hacerse famoso por anticipar el regreso de Trump y la escalada EE. UU.–Irán, sus predicciones más radicales (como ataques a sitios sagrados en Jerusalén o relatos ocultistas sobre élites) comenzaron a circular masivamente.',
+      'Jiang Xueqin, docente canadiense residente en Pekín, viralizó sus clases grabadas aplicando «historia predictiva» inspirada en Asimov. Al hacerse famoso por anticipar el regreso de Trump y la escalada EE. UU.-Irán, sus predicciones más radicales (como ataques a sitios sagrados en Jerusalén o relatos ocultistas sobre élites) comenzaron a circular masivamente.',
     whatWasTrue: [
       'En 2024 publicó efectivamente escenarios sobre la victoria de Trump y una escalada militar directa con Irán que coincidieron con eventos posteriores.',
       'Emplea marcos históricos y de teoría de juegos atractivos que explican su enorme tracción mediática.'
@@ -138,7 +138,7 @@ export const DOSSIERS = [
       { year: 'Abr 2027', label: 'Revisión anual del marcador completo de aciertos y fallos comprobables.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Jiang Xueqin (Predictive History)', url: 'https://en.wikipedia.org/wiki/Jiang_Xueqin' }
+      { label: 'Wikipedia: Jiang Xueqin (Predictive History)', url: 'https://en.wikipedia.org/wiki/Jiang_Xueqin' }
     ],
     books: [
       { title: 'Superforecasting: El arte y la ciencia de la predicción', author: 'Philip E. Tetlock & Dan Gardner', note: 'Cómo medir realmente si un «profeta» acierta mejor que el azar.' }
@@ -190,8 +190,8 @@ export const DOSSIERS = [
       { year: '1977', label: 'Confirmado oficialmente ante el Congreso de Estados Unidos.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Senado de EE. UU. — Informe conjunto sobre MKUltra (1977)', url: 'https://www.intelligence.senate.gov/' },
-      { label: 'Wikipedia — Proyecto MKUltra', url: 'https://es.wikipedia.org/wiki/Proyecto_MK_Ultra' }
+      { label: 'Senado de EE. UU.: Informe conjunto sobre MKUltra (1977)', url: 'https://www.intelligence.senate.gov/' },
+      { label: 'Wikipedia: Proyecto MKUltra', url: 'https://es.wikipedia.org/wiki/Proyecto_MK_Ultra' }
     ],
     books: [
       { title: 'Poisoner in Chief', author: 'Stephen Kinzer', note: 'Biografía documentada de Sidney Gottlieb y los archivos FOIA del programa.' }
@@ -242,7 +242,7 @@ export const DOSSIERS = [
       { year: '2015', label: 'Aprobación de la USA Freedom Act limitando la recogida masiva de metadatos telefónicos.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Revelaciones sobre la red de vigilancia mundial (2013-2015)', url: 'https://es.wikipedia.org/wiki/Revelaciones_sobre_la_red_de_vigilancia_mundial_(2013-2015)' }
+      { label: 'Wikipedia: Revelaciones sobre la red de vigilancia mundial (2013-2015)', url: 'https://es.wikipedia.org/wiki/Revelaciones_sobre_la_red_de_vigilancia_mundial_(2013-2015)' }
     ],
     books: [
       { title: 'Vigilancia permanente', author: 'Edward Snowden', note: 'Relato en primera persona sobre la arquitectura técnica de la recolección de datos.' }
@@ -283,7 +283,7 @@ export const DOSSIERS = [
       { year: 'Nov 1997', label: 'Desclasificación pública del documento completo.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'National Security Archive — Documento desclasificado Operation Northwoods', url: 'https://nsarchive2.gwu.edu/news/20010430/' }
+      { label: 'National Security Archive: Documento desclasificado Operation Northwoods', url: 'https://nsarchive2.gwu.edu/news/20010430/' }
     ],
     books: [
       { title: 'Body of Secrets', author: 'James Bamford', note: 'Libro que popularizó en 2001 el análisis de los documentos desclasificados.' }
@@ -311,7 +311,7 @@ export const DOSSIERS = [
     communityYes: 0,
     communityNo: 0,
     summary:
-      'Al finalizar la Segunda Guerra Mundial, agencias de inteligencia estadounidenses reclutaron y blanquearon historiales de ingenieros aeroespaciales, médicos y técnicos nazis —entre ellos Wernher von Braun— para evitar que acabaran en la Unión Soviética.',
+      'Al finalizar la Segunda Guerra Mundial, agencias de inteligencia estadounidenses reclutaron y blanquearon historiales de ingenieros aeroespaciales, médicos y técnicos nazis (entre ellos Wernher von Braun) para evitar que acabaran en la Unión Soviética.',
     whatWasTrue: [
       'Se reclutaron más de 1.600 especialistas y en varios casos se alteraron expedientes para sortear la prohibición oficial del presidente Truman.'
     ],
@@ -324,7 +324,7 @@ export const DOSSIERS = [
       { year: '1973–1998', label: 'Desclasificación progresiva de expedientes y archivos de inteligencia.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'CIA FOIA Reading Room — Operation Paperclip', url: 'https://www.cia.gov/readingroom/' }
+      { label: 'CIA FOIA Reading Room: Operation Paperclip', url: 'https://www.cia.gov/readingroom/' }
     ],
     books: [
       { title: 'Operation Paperclip', author: 'Annie Jacobsen', note: 'Investigación histórica con archivos desclasificados y entrevistas.' }
@@ -365,7 +365,7 @@ export const DOSSIERS = [
       { year: 'Jul 1972', label: 'Jean Heller destapa el escándalo en Associated Press; el estudio se cierra de inmediato.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'CDC — Historia oficial del estudio de Tuskegee', url: 'https://www.cdc.gov/tuskegee/index.html' }
+      { label: 'CDC: Historia oficial del estudio de Tuskegee', url: 'https://www.cdc.gov/tuskegee/index.html' }
     ],
     books: [
       { title: 'Bad Blood', author: 'James H. Jones', note: 'La obra histórica de referencia sobre el caso Tuskegee.' }
@@ -406,7 +406,7 @@ export const DOSSIERS = [
       { year: 'Mar 2024', label: 'La oficina AARO publica su informe histórico sin hallar pruebas de origen extraterrestre.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'AARO — Informe histórico del Departamento de Defensa de EE. UU.', url: 'https://www.aaro.mil/' }
+      { label: 'AARO: Informe histórico del Departamento de Defensa de EE. UU.', url: 'https://www.aaro.mil/' }
     ],
     books: [
       { title: 'UFOs: Generals, Pilots, and Government Officials Go on the Record', author: 'Leslie Kean', note: 'Recopilación periodística de testimonios oficiales previos al boom UAP.' }
@@ -446,7 +446,7 @@ export const DOSSIERS = [
       { year: '1995', label: 'Auditoría encargada por la CIA concluye falta de utilidad operativa y se cierra y desclasifica.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'CIA FOIA — Colección desclasificada Stargate', url: 'https://www.cia.gov/readingroom/collection/stargate' }
+      { label: 'CIA FOIA: Colección desclasificada Stargate', url: 'https://www.cia.gov/readingroom/collection/stargate' }
     ],
     books: [
       { title: 'The Men Who Stare at Goats', author: 'Jon Ronson', note: 'Crónica periodística e irónica sobre los programas psicológicos excéntricos del Ejército.' }
@@ -488,7 +488,7 @@ export const DOSSIERS = [
       { year: '2018–2020', label: 'Sanciones regulatorias europeas reabren el debate sobre el «derecho a reparar».', type: 'veredicto' }
     ],
     sources: [
-      { label: 'IEEE Spectrum — The Great Lightbulb Conspiracy', url: 'https://spectrum.ieee.org/the-great-lightbulb-conspiracy' }
+      { label: 'IEEE Spectrum: The Great Lightbulb Conspiracy', url: 'https://spectrum.ieee.org/the-great-lightbulb-conspiracy' }
     ],
     books: [
       { title: 'Comprar, tirar, comprar (documental / ensayo)', author: 'Cosima Dannoritzer', note: 'Investigación audiovisual que recuperó los archivos de Phoebus.' }
@@ -528,7 +528,7 @@ export const DOSSIERS = [
       { year: '2001', label: 'El Parlamento Europeo aprueba el informe oficial confirmando la red.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Parlamento Europeo — Informe de la Comisión Temporal sobre ECHELON (2001)', url: 'https://www.europarl.europa.eu/' }
+      { label: 'Parlamento Europeo: Informe de la Comisión Temporal sobre ECHELON (2001)', url: 'https://www.europarl.europa.eu/' }
     ],
     books: [],
     communityNotes: []
@@ -567,8 +567,8 @@ export const DOSSIERS = [
       { year: '1990s–2026', label: 'Clásico inmortal de Espacio en Blanco, Expediente X y reciclado en hilos de 4chan.', type: 'viral' }
     ],
     sources: [
-      { label: 'FBI Vault — Majestic 12', url: 'https://vault.fbi.gov/Majestic%2012' },
-      { label: 'Wikipedia — Majestic 12', url: 'https://es.wikipedia.org/wiki/Majestic_12' }
+      { label: 'FBI Vault: Majestic 12', url: 'https://vault.fbi.gov/Majestic%2012' },
+      { label: 'Wikipedia: Majestic 12', url: 'https://es.wikipedia.org/wiki/Majestic_12' }
     ],
     books: [
       { title: 'Project Beta', author: 'Greg Bishop', note: 'Cómo los servicios de contrainteligencia alimentaron mitos ufológicos reales.' }
@@ -609,7 +609,7 @@ export const DOSSIERS = [
       { year: 'Abr 2020', label: 'El Pentágono libera oficialmente los vídeos confirmando que son genuinos.', type: 'evidencia' }
     ],
     sources: [
-      { label: 'Departamento de Defensa EE. UU. — Comunicado de liberación de vídeos (2020)', url: 'https://www.defense.gov/' }
+      { label: 'Departamento de Defensa EE. UU.: Comunicado de liberación de vídeos (2020)', url: 'https://www.defense.gov/' }
     ],
     books: [],
     communityNotes: []
@@ -648,7 +648,7 @@ export const DOSSIERS = [
       { year: '2024–2026', label: 'Reportajes de investigación y audiencias legislativas mantienen el expediente abierto.', type: 'viral' }
     ],
     sources: [
-      { label: 'ODNI — Evaluación desclasificada sobre Incidentes de Salud Anómalos (2023)', url: 'https://www.dni.gov/' }
+      { label: 'ODNI: Evaluación desclasificada sobre Incidentes de Salud Anómalos (2023)', url: 'https://www.dni.gov/' }
     ],
     books: [],
     communityNotes: []
@@ -687,7 +687,7 @@ export const DOSSIERS = [
       { year: 'Dic 2027', label: 'Cierre de ventana para evaluar si hubo revelación oficial real.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'National Archives (NARA) — Colección de registros UAP', url: 'https://www.archives.gov/research/topics/uaps' }
+      { label: 'National Archives (NARA): Colección de registros UAP', url: 'https://www.archives.gov/research/topics/uaps' }
     ],
     books: [],
     communityNotes: []
@@ -726,7 +726,7 @@ export const DOSSIERS = [
       { year: '2025', label: 'Verificado como engaño coordinado y mito de mantenimiento.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Know Your Meme — Contexto de bulos virales de 4chan', url: 'https://knowyourmeme.com/' }
+      { label: 'Know Your Meme: Contexto de bulos virales de 4chan', url: 'https://knowyourmeme.com/' }
     ],
     books: [],
     communityNotes: []
@@ -765,7 +765,7 @@ export const DOSSIERS = [
       { year: '2020–2026', label: 'Reciclado periódicamente cada vez que aparecen drones o satélites Starlink en el cielo.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'RationalWiki — Project Blue Beam (análisis de paralelismos con Star Trek)', url: 'https://rationalwiki.org/wiki/Project_Blue_Beam' }
+      { label: 'RationalWiki: Project Blue Beam (análisis de paralelismos con Star Trek)', url: 'https://rationalwiki.org/wiki/Project_Blue_Beam' }
     ],
     books: [],
     communityNotes: []
@@ -803,7 +803,7 @@ export const DOSSIERS = [
       { year: '21 Dic 2012', label: 'Fecha límite cumplida sin cataclismo planetario.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'NASA — Archivo FAQ sobre el fenómeno 2012', url: 'https://www.nasa.gov/' }
+      { label: 'NASA: Archivo FAQ sobre el fenómeno 2012', url: 'https://www.nasa.gov/' }
     ],
     books: [],
     communityNotes: []
@@ -843,8 +843,8 @@ export const DOSSIERS = [
       { year: '1975–1976', label: 'El Comité Church del Senado confirma el programa y exige reformas legales.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'FBI Vault — Archivos desclasificados COINTELPRO', url: 'https://vault.fbi.gov/cointel-pro' },
-      { label: 'Wikipedia — COINTELPRO', url: 'https://es.wikipedia.org/wiki/COINTELPRO' }
+      { label: 'FBI Vault: Archivos desclasificados COINTELPRO', url: 'https://vault.fbi.gov/cointel-pro' },
+      { label: 'Wikipedia: COINTELPRO', url: 'https://es.wikipedia.org/wiki/COINTELPRO' }
     ],
     books: [
       { title: 'The Burglary', author: 'Betty Medsger', note: 'Crónica documental sobre cómo se descubrió COINTELPRO en 1971.' }
@@ -886,8 +886,8 @@ export const DOSSIERS = [
       { year: 'Nov 1990', label: 'El Parlamento Europeo aprueba una resolución exigiendo la disolución de redes clandestinas.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Operación Gladio', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Gladio' },
-      { label: 'Parlamento Europeo — Resolución sobre el asunto Gladio (1990)', url: 'https://www.europarl.europa.eu/' }
+      { label: 'Wikipedia: Operación Gladio', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Gladio' },
+      { label: 'Parlamento Europeo: Resolución sobre el asunto Gladio (1990)', url: 'https://www.europarl.europa.eu/' }
     ],
     books: [
       { title: 'NATO’s Secret Armies', author: 'Daniele Ganser', note: 'Investigación académica sobre las redes stay-behind en Europa Occidental.' }
@@ -929,8 +929,8 @@ export const DOSSIERS = [
       { year: 'Oct 1977', label: 'Carl Bernstein publica «The CIA and the Media» en Rolling Stone.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Operación Mockingbird', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Mockingbird' },
-      { label: 'CIA FOIA Reading Room — Family Jewels & Media Directives', url: 'https://www.cia.gov/readingroom/' }
+      { label: 'Wikipedia: Operación Mockingbird', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Mockingbird' },
+      { label: 'CIA FOIA Reading Room: Family Jewels & Media Directives', url: 'https://www.cia.gov/readingroom/' }
     ],
     books: [],
     communityNotes: []
@@ -969,8 +969,8 @@ export const DOSSIERS = [
       { year: 'Sep 2016', label: 'JAMA Internal Medicine publica el análisis de los documentos históricos recuperados.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'JAMA Internal Medicine — Sugar Industry and Coronary Heart Disease Research (2016)', url: 'https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2548255' },
-      { label: 'Wikipedia — Sugar Research Foundation', url: 'https://en.wikipedia.org/wiki/Sugar_Research_Foundation' }
+      { label: 'JAMA Internal Medicine: Sugar Industry and Coronary Heart Disease Research (2016)', url: 'https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2548255' },
+      { label: 'Wikipedia: Sugar Research Foundation', url: 'https://en.wikipedia.org/wiki/Sugar_Research_Foundation' }
     ],
     books: [],
     communityNotes: []
@@ -1010,8 +1010,8 @@ export const DOSSIERS = [
       { year: 'Ago 2013', label: 'La CIA desclasifica oficialmente la existencia e historia del Área 51 tras petición FOIA.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'National Security Archive — The CIA’s Secret History of Area 51', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB434/' },
-      { label: 'Wikipedia — Área 51', url: 'https://es.wikipedia.org/wiki/%C3%81rea_51' }
+      { label: 'National Security Archive: The CIA’s Secret History of Area 51', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB434/' },
+      { label: 'Wikipedia: Área 51', url: 'https://es.wikipedia.org/wiki/%C3%81rea_51' }
     ],
     books: [
       { title: 'Area 51: An Uncensored History of America’s Top Secret Military Base', author: 'Annie Jacobsen', note: 'Historia basada en archivos desclasificados y testimonios de ingenieros del programa.' }
@@ -1053,8 +1053,8 @@ export const DOSSIERS = [
       { year: '2024–2025', label: 'Informes de Imperva/Thales sitúan el tráfico automatizado en torno al 50 % del total global.', type: 'evidencia' }
     ],
     sources: [
-      { label: 'Wikipedia — Teoría del internet muerto', url: 'https://es.wikipedia.org/wiki/Teor%C3%ADa_del_internet_muerto' },
-      { label: 'The Atlantic — Maybe You Missed It, but the Internet "Died" Five Years Ago', url: 'https://www.theatlantic.com/' }
+      { label: 'Wikipedia: Teoría del internet muerto', url: 'https://es.wikipedia.org/wiki/Teor%C3%ADa_del_internet_muerto' },
+      { label: 'The Atlantic: Maybe You Missed It, but the Internet "Died" Five Years Ago', url: 'https://www.theatlantic.com/' }
     ],
     books: [],
     communityNotes: []
@@ -1093,7 +1093,7 @@ export const DOSSIERS = [
       { year: 'Ago 2024', label: 'El proyecto Arecibo Wow! propone una llamarada máser natural de nube fría de hidrógeno.', type: 'viral' }
     ],
     sources: [
-      { label: 'Wikipedia — Señal Wow!', url: 'https://es.wikipedia.org/wiki/Se%C3%B1al_Wow!' }
+      { label: 'Wikipedia: Señal Wow!', url: 'https://es.wikipedia.org/wiki/Se%C3%B1al_Wow!' }
     ],
     books: [],
     communityNotes: []
@@ -1133,8 +1133,8 @@ export const DOSSIERS = [
       { year: 'Ene 2021', label: 'Estudio en Nature Communications Earth & Environment modela la avalancha retardada de placa.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Nature Communications Earth & Environment — Mecanismo de avalancha en el Paso Diátlov (2021)', url: 'https://www.nature.com/articles/s43247-020-00081-8' },
-      { label: 'Wikipedia — Incidente del paso Diátlov', url: 'https://es.wikipedia.org/wiki/Incidente_del_paso_Di%C3%A1tlov' }
+      { label: 'Nature Communications Earth & Environment: Mecanismo de avalancha en el Paso Diátlov (2021)', url: 'https://www.nature.com/articles/s43247-020-00081-8' },
+      { label: 'Wikipedia: Incidente del paso Diátlov', url: 'https://es.wikipedia.org/wiki/Incidente_del_paso_Di%C3%A1tlov' }
     ],
     books: [],
     communityNotes: []
@@ -1173,8 +1173,8 @@ export const DOSSIERS = [
       { year: 'Dic 2027', label: 'Fecha de auditoría frente a benchmarks independientes (ARC-AGI y consenso científico).', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Inteligencia artificial general (AGI)', url: 'https://es.wikipedia.org/wiki/Inteligencia_artificial_general' },
-      { label: 'ARC Prize — Benchmark público de razonamiento hacia AGI', url: 'https://arcprize.org/' }
+      { label: 'Wikipedia: Inteligencia artificial general (AGI)', url: 'https://es.wikipedia.org/wiki/Inteligencia_artificial_general' },
+      { label: 'ARC Prize: Benchmark público de razonamiento hacia AGI', url: 'https://arcprize.org/' }
     ],
     books: [],
     communityNotes: []
@@ -1213,8 +1213,8 @@ export const DOSSIERS = [
       { year: 'Mar 2027', label: 'Cierre de ventana para auditar efemérides oficiales frente a las profecías de redes.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'NASA — Objetos interestelares en el Sistema Solar', url: 'https://science.nasa.gov/' },
-      { label: 'Minor Planet Center (IAU) — Catálogo orbital público', url: 'https://minorplanetcenter.net/' }
+      { label: 'NASA: Objetos interestelares en el Sistema Solar', url: 'https://science.nasa.gov/' },
+      { label: 'Minor Planet Center (IAU): Catálogo orbital público', url: 'https://minorplanetcenter.net/' }
     ],
     books: [],
     communityNotes: []
@@ -1253,7 +1253,7 @@ export const DOSSIERS = [
       { year: '2015', label: 'Vence sin cumplirse la supuesta guerra nuclear global; consolidado como LARP clásico.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — John Titor', url: 'https://es.wikipedia.org/wiki/John_Titor' }
+      { label: 'Wikipedia: John Titor', url: 'https://es.wikipedia.org/wiki/John_Titor' }
     ],
     books: [],
     communityNotes: []
@@ -1292,8 +1292,8 @@ export const DOSSIERS = [
       { year: '2020–2026', label: 'Verificadores internacionales y geofísicos desmienten reiteradamente su vínculo con terremotos y tormentas.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Universidad de Alaska Fairbanks — FAQ oficial de HAARP', url: 'https://haarp.gi.alaska.edu/faq' },
-      { label: 'Wikipedia — HAARP', url: 'https://es.wikipedia.org/wiki/High_Frequency_Active_Auroral_Research_Program' }
+      { label: 'Universidad de Alaska Fairbanks: FAQ oficial de HAARP', url: 'https://haarp.gi.alaska.edu/faq' },
+      { label: 'Wikipedia: HAARP', url: 'https://es.wikipedia.org/wiki/High_Frequency_Active_Auroral_Research_Program' }
     ],
     books: [],
     communityNotes: []
@@ -1324,7 +1324,7 @@ export const DOSSIERS = [
       'Los documentos desclasificados por la NSA en 2005 demuestran que el ataque del 4 de agosto de 1964 no existió y que hubo omisión deliberada de informes contradictorios.'
     ],
     whatWasFalse: [
-      'A veces se afirma que todo el incidente fue inventado de cero: el primer enfrentamiento del 2 de agosto sí existió, pero el segundo —clave para la escalada— fue inexistente.'
+      'A veces se afirma que todo el incidente fue inventado de cero: el primer enfrentamiento del 2 de agosto sí existió, pero el segundo (clave para la escalada) fue inexistente.'
     ],
     timeline: [
       { year: 'Ago 1964', label: 'El Congreso aprueba casi por unanimidad la Resolución del Golfo de Tonkín.', type: 'origen' },
@@ -1332,8 +1332,8 @@ export const DOSSIERS = [
       { year: 'Nov 2005', label: 'La NSA desclasifica el informe interno confirmando que el segundo ataque nunca ocurrió.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'National Security Archive — Skunks, Bogies, Silent Hounds and the Flying Fish (NSA 2005)', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB132/' },
-      { label: 'Wikipedia — Incidente del golfo de Tonkín', url: 'https://es.wikipedia.org/wiki/Incidente_del_golfo_de_Tonk%C3%ADn' }
+      { label: 'National Security Archive: Skunks, Bogies, Silent Hounds and the Flying Fish (NSA 2005)', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB132/' },
+      { label: 'Wikipedia: Incidente del golfo de Tonkín', url: 'https://es.wikipedia.org/wiki/Incidente_del_golfo_de_Tonk%C3%ADn' }
     ],
     books: [],
     communityNotes: []
@@ -1372,8 +1372,8 @@ export const DOSSIERS = [
       { year: 'Ago 1974', label: 'Dimisión oficial del presidente Richard Nixon.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'National Archives (NARA) — Watergate Investigation Records', url: 'https://www.archives.gov/research/investigations/watergate' },
-      { label: 'Wikipedia — Escándalo Watergate', url: 'https://es.wikipedia.org/wiki/Esc%C3%A1ndalo_Watergate' }
+      { label: 'National Archives (NARA): Watergate Investigation Records', url: 'https://www.archives.gov/research/investigations/watergate' },
+      { label: 'Wikipedia: Escándalo Watergate', url: 'https://es.wikipedia.org/wiki/Esc%C3%A1ndalo_Watergate' }
     ],
     books: [
       { title: 'Todos los hombres del presidente', author: 'Carl Bernstein & Bob Woodward', note: 'Crónica periodística clásica de la investigación.' }
@@ -1413,7 +1413,7 @@ export const DOSSIERS = [
       { year: '1976–1977', label: 'Investigación periodística y admisión oficial del Ejército ante el Senado de EE. UU.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Operation Sea-Spray', url: 'https://en.wikipedia.org/wiki/Operation_Sea-Spray' }
+      { label: 'Wikipedia: Operation Sea-Spray', url: 'https://en.wikipedia.org/wiki/Operation_Sea-Spray' }
     ],
     books: [],
     communityNotes: []
@@ -1452,8 +1452,8 @@ export const DOSSIERS = [
       { year: 'Ago 2013', label: 'La CIA desclasifica oficialmente los documentos reconociendo la operación.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'National Security Archive — CIA Confirms Role in 1953 Iran Coup', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/' },
-      { label: 'Wikipedia — Operación Ajax', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Ajax' }
+      { label: 'National Security Archive: CIA Confirms Role in 1953 Iran Coup', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/' },
+      { label: 'Wikipedia: Operación Ajax', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Ajax' }
     ],
     books: [
       { title: 'All the Shah’s Men', author: 'Stephen Kinzer', note: 'Relato histórico documentado sobre la operación de 1953.' }
@@ -1493,7 +1493,7 @@ export const DOSSIERS = [
       { year: '1995', label: 'Desclasificación y confirmación oficial de la obtención de muestras sin consentimiento.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Project SUNSHINE', url: 'https://en.wikipedia.org/wiki/Project_SUNSHINE' }
+      { label: 'Wikipedia: Project SUNSHINE', url: 'https://en.wikipedia.org/wiki/Project_SUNSHINE' }
     ],
     books: [],
     communityNotes: []
@@ -1532,7 +1532,7 @@ export const DOSSIERS = [
       { year: '1990s–2026', label: 'Mitología viral sobre la «Base 211» reciclada en documentales y TikTok.', type: 'viral' }
     ],
     sources: [
-      { label: 'Wikipedia — Operación Highjump', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Highjump' }
+      { label: 'Wikipedia: Operación Highjump', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Highjump' }
     ],
     books: [],
     communityNotes: []
@@ -1571,8 +1571,8 @@ export const DOSSIERS = [
       { year: '2024–2026', label: 'Debate regulatorio sobre brókeres de datos y permisos de privacidad en iOS/Android.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'BBC News — Is your phone really listening to your conversations?', url: 'https://www.bbc.com/news/technology-49585682' },
-      { label: 'Wikipedia — Publicidad dirigida', url: 'https://es.wikipedia.org/wiki/Publicidad_dirigida' }
+      { label: 'BBC News: Is your phone really listening to your conversations?', url: 'https://www.bbc.com/news/technology-49585682' },
+      { label: 'Wikipedia: Publicidad dirigida', url: 'https://es.wikipedia.org/wiki/Publicidad_dirigida' }
     ],
     books: [],
     communityNotes: []
@@ -1611,8 +1611,8 @@ export const DOSSIERS = [
       { year: '1997–2013', label: 'La CIA desclasifica el vínculo real entre reportes OVNI y pruebas del U-2.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'National Archives (NARA) — Project Blue Book Records', url: 'https://www.archives.gov/research/military/air-force/ufos' },
-      { label: 'Wikipedia — Proyecto Libro Azul', url: 'https://es.wikipedia.org/wiki/Proyecto_Libro_Azul' }
+      { label: 'National Archives (NARA): Project Blue Book Records', url: 'https://www.archives.gov/research/military/air-force/ufos' },
+      { label: 'Wikipedia: Proyecto Libro Azul', url: 'https://es.wikipedia.org/wiki/Proyecto_Libro_Azul' }
     ],
     books: [],
     communityNotes: []
@@ -1651,8 +1651,8 @@ export const DOSSIERS = [
       { year: '2016', label: 'Encuesta científica de 77 expertos atmosféricos en Environmental Research Letters descarta chemtrails.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Operación Popeye', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Popeye' },
-      { label: 'Wikipedia — Teoría conspirativa de las estelas químicas', url: 'https://es.wikipedia.org/wiki/Teor%C3%ADa_conspirativa_de_las_estelas_qu%C3%ADmicas' }
+      { label: 'Wikipedia: Operación Popeye', url: 'https://es.wikipedia.org/wiki/Operaci%C3%B3n_Popeye' },
+      { label: 'Wikipedia: Teoría conspirativa de las estelas químicas', url: 'https://es.wikipedia.org/wiki/Teor%C3%ADa_conspirativa_de_las_estelas_qu%C3%ADmicas' }
     ],
     books: [],
     communityNotes: []
@@ -1691,8 +1691,8 @@ export const DOSSIERS = [
       { year: '1994–2026', label: 'Referente absoluto de la hemeroteca ufológica española y de Espacio en Blanco.', type: 'viral' }
     ],
     sources: [
-      { label: 'Wikipedia — Incidente ovni de Manises', url: 'https://es.wikipedia.org/wiki/Incidente_ovni_de_Manises' },
-      { label: 'Biblioteca Virtual de Defensa — Expedientes Ovni desclasificados', url: 'https://bibliotecavirtual.defensa.gob.es/' }
+      { label: 'Wikipedia: Incidente ovni de Manises', url: 'https://es.wikipedia.org/wiki/Incidente_ovni_de_Manises' },
+      { label: 'Biblioteca Virtual de Defensa: Expedientes Ovni desclasificados', url: 'https://bibliotecavirtual.defensa.gob.es/' }
     ],
     books: [],
     communityNotes: []
@@ -1731,7 +1731,7 @@ export const DOSSIERS = [
       { year: '2017–2026', label: 'Último mensaje firmado con PGP advirtiendo contra imitadores; misterio aún abierto.', type: 'viral' }
     ],
     sources: [
-      { label: 'Wikipedia — Cicada 3301', url: 'https://es.wikipedia.org/wiki/Cicada_3301' }
+      { label: 'Wikipedia: Cicada 3301', url: 'https://es.wikipedia.org/wiki/Cicada_3301' }
     ],
     books: [],
     communityNotes: []
@@ -1744,15 +1744,15 @@ export const DOSSIERS = [
     category: 'Salud y Ciencia',
     originYear: 1945,
     originSourceId: 'divulgacion-misterio',
-    originPlace: 'Atlántico Occidental (Miami–Bermudas–Puerto Rico)',
+    originPlace: 'Atlántico Occidental (Miami-Bermudas-Puerto Rico)',
     deadline: null,
     featured: false,
     criteria: {
-      primaryDocs: 9,
-      independentCorroboration: 8,
-      falsifiability: 5,
-      empiricalConsistency: 5,
-      sourceTrackRecord: 5
+      primaryDocs: 6,
+      independentCorroboration: 6,
+      falsifiability: 4,
+      empiricalConsistency: 3,
+      sourceTrackRecord: 3
     },
     communityYes: 0,
     communityNo: 0,
@@ -1770,8 +1770,8 @@ export const DOSSIERS = [
       { year: '1975–2026', label: 'Larry Kusche y la NOAA demuestran que la siniestralidad es estadísticamente normal.', type: 'evidencia' }
     ],
     sources: [
-      { label: 'NOAA — What is the Bermuda Triangle?', url: 'https://oceanservice.noaa.gov/facts/bermudatri.html' },
-      { label: 'Wikipedia — Triángulo de las Bermudas', url: 'https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_las_Bermudas' }
+      { label: 'NOAA: What is the Bermuda Triangle?', url: 'https://oceanservice.noaa.gov/facts/bermudatri.html' },
+      { label: 'Wikipedia: Triángulo de las Bermudas', url: 'https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_las_Bermudas' }
     ],
     books: [],
     communityNotes: []
@@ -1810,7 +1810,7 @@ export const DOSSIERS = [
       { year: '2014–2026', label: 'Múltiples investigaciones periodísticas y documentales sin prueba criptográfica concluyente.', type: 'viral' }
     ],
     sources: [
-      { label: 'Wikipedia — Satoshi Nakamoto', url: 'https://es.wikipedia.org/wiki/Satoshi_Nakamoto' }
+      { label: 'Wikipedia: Satoshi Nakamoto', url: 'https://es.wikipedia.org/wiki/Satoshi_Nakamoto' }
     ],
     books: [],
     communityNotes: []
@@ -1850,7 +1850,7 @@ export const DOSSIERS = [
     ],
     sources: [
       { label: 'NOAA Space Weather Prediction Center', url: 'https://www.swpc.noaa.gov/' },
-      { label: 'Wikipedia — Tormenta solar de 1859', url: 'https://es.wikipedia.org/wiki/Tormenta_solar_de_1859' }
+      { label: 'Wikipedia: Tormenta solar de 1859', url: 'https://es.wikipedia.org/wiki/Tormenta_solar_de_1859' }
     ],
     books: [],
     communityNotes: []
@@ -1876,7 +1876,7 @@ export const DOSSIERS = [
     communityYes: 0,
     communityNo: 0,
     summary:
-      'Cada avance en chips cuánticos (corrección de errores, decenas de cúbits lógicos) dispara hilos asegurando que el «Q-Day» —la ruptura práctica de RSA-2048 o ECDSA de Bitcoin mediante el algoritmo de Shor— ocurrirá antes de 2029. El NIST ya publicó estándares post-cuánticos preventivos en 2024 para evitar el riesgo «cosechar ahora, descifrar después», aunque el consenso físico sigue exigiendo órdenes de magnitud más de cúbits estables.',
+      'Cada avance en chips cuánticos (corrección de errores, decenas de cúbits lógicos) dispara hilos asegurando que el «Q-Day» (la ruptura práctica de RSA-2048 o ECDSA de Bitcoin mediante el algoritmo de Shor) ocurrirá antes de 2029. El NIST ya publicó estándares post-cuánticos preventivos en 2024 para evitar el riesgo «cosechar ahora, descifrar después», aunque el consenso físico sigue exigiendo órdenes de magnitud más de cúbits estables.',
     whatWasTrue: [
       'El riesgo a largo plazo («harvest now, decrypt later») es real y gobiernos y tecnológicas ya migran a criptografía post-cuántica estándar NIST.'
     ],
@@ -1889,8 +1889,8 @@ export const DOSSIERS = [
       { year: 'Dic 2028', label: 'Fecha auditable para comprobar si alguna clave pública estándar ha sido rota.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'NIST — Post-Quantum Cryptography Standardization', url: 'https://csrc.nist.gov/projects/post-quantum-cryptography' },
-      { label: 'Wikipedia — Criptografía poscuántica', url: 'https://es.wikipedia.org/wiki/Criptograf%C3%ADa_poscu%C3%A1ntica' }
+      { label: 'NIST: Post-Quantum Cryptography Standardization', url: 'https://csrc.nist.gov/projects/post-quantum-cryptography' },
+      { label: 'Wikipedia: Criptografía poscuántica', url: 'https://es.wikipedia.org/wiki/Criptograf%C3%ADa_poscu%C3%A1ntica' }
     ],
     books: [],
     communityNotes: []
@@ -1929,8 +1929,8 @@ export const DOSSIERS = [
       { year: 'Jun 2028', label: 'Revisión del consenso científico sobre confirmación de biofirma.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — K2-18b', url: 'https://es.wikipedia.org/wiki/K2-18b' },
-      { label: 'NASA — Perseverance Rover Science', url: 'https://science.nasa.gov/mission/mars-2020-perseverance/' }
+      { label: 'Wikipedia: K2-18b', url: 'https://es.wikipedia.org/wiki/K2-18b' },
+      { label: 'NASA: Perseverance Rover Science', url: 'https://science.nasa.gov/mission/mars-2020-perseverance/' }
     ],
     books: [],
     communityNotes: []
@@ -1969,8 +1969,8 @@ export const DOSSIERS = [
       { year: '2009–2024', label: 'Sondas LRO (NASA) y Chandrayaan-2 (India) fotografían los módulos y huellas lunares.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Teorías de la conspiración de los alunizajes del Programa Apolo', url: 'https://es.wikipedia.org/wiki/Teor%C3%ADas_de_la_conspiraci%C3%B3n_de_los_alunizajes_del_Programa_Apolo' },
-      { label: 'NASA — Lunar Reconnaissance Orbiter Apollo Sites', url: 'https://www.nasa.gov/' }
+      { label: 'Wikipedia: Teorías de la conspiración de los alunizajes del Programa Apolo', url: 'https://es.wikipedia.org/wiki/Teor%C3%ADas_de_la_conspiraci%C3%B3n_de_los_alunizajes_del_Programa_Apolo' },
+      { label: 'NASA: Lunar Reconnaissance Orbiter Apollo Sites', url: 'https://www.nasa.gov/' }
     ],
     books: [],
     communityNotes: []
@@ -2009,8 +2009,8 @@ export const DOSSIERS = [
       { year: '1999', label: 'Veteranos de la tripulación original niegan públicamente el relato.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Naval History and Heritage Command — Philadelphia Experiment FAQ', url: 'https://www.history.navy.mil/' },
-      { label: 'Wikipedia — Experimento Filadelfia', url: 'https://es.wikipedia.org/wiki/Experimento_Filadelfia' }
+      { label: 'Naval History and Heritage Command: Philadelphia Experiment FAQ', url: 'https://www.history.navy.mil/' },
+      { label: 'Wikipedia: Experimento Filadelfia', url: 'https://es.wikipedia.org/wiki/Experimento_Filadelfia' }
     ],
     books: [],
     communityNotes: []
@@ -2049,7 +2049,7 @@ export const DOSSIERS = [
       { year: '2024', label: 'Expedición «The Final Experiment» en la Antártida registra el sol de 24 horas en directo.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia — Creencias modernas de la Tierra plana', url: 'https://es.wikipedia.org/wiki/Creencias_modernas_de_la_Tierra_plana' }
+      { label: 'Wikipedia: Creencias modernas de la Tierra plana', url: 'https://es.wikipedia.org/wiki/Creencias_modernas_de_la_Tierra_plana' }
     ],
     books: [],
     communityNotes: []
@@ -2088,8 +2088,8 @@ export const DOSSIERS = [
       { year: '2022', label: 'Estudio en Psychological Science demuestra los mecanismos cognitivos de los falsos recuerdos icónicos.', type: 'veredicto' }
     ],
     sources: [
-      { label: 'CERN — The safety of the LHC', url: 'https://home.cern/science/accelerators/large-hadron-collider/safety-lhc' },
-      { label: 'Wikipedia — Efecto Mandela', url: 'https://es.wikipedia.org/wiki/Efecto_Mandela' }
+      { label: 'CERN: The safety of the LHC', url: 'https://home.cern/science/accelerators/large-hadron-collider/safety-lhc' },
+      { label: 'Wikipedia: Efecto Mandela', url: 'https://es.wikipedia.org/wiki/Efecto_Mandela' }
     ],
     books: [],
     communityNotes: []

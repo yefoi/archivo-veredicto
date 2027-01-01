@@ -1,11 +1,11 @@
 /**
- * Archivo Veredicto — Generador de tarjetas virales PNG (1200x630 Horizontal y 1080x1920 Stories/TikTok)
- * Incluye expedientes, diploma del reto diario, veredictos del Verificador IA y fichas de Fuentes.
+ * TinfoilRadar | Generador de tarjetas PNG (1200x630 Horizontal y 1080x1920 Stories/TikTok)
+ * Incluye expedientes, diploma del reto diario, verificaciones y fichas de fuentes.
  */
 
-import { computeSourceAccuracy } from '../data/sources.js?v=3.8';
-import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=3.8';
-import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=3.8';
+import { computeSourceAccuracy } from '../data/sources.js?v=3.9';
+import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=3.9';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=3.9';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
@@ -135,7 +135,7 @@ function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
 
   ctx.fillStyle = '#696257';
   ctx.font = '700 16px "IBM Plex Mono", monospace';
-  ctx.fillText('ÍNDICE DE EVIDENCIA DOCUMENTAL', 92, boxY + 38);
+  ctx.fillText(t('evMeterTitle'), 92, boxY + 38);
 
   ctx.fillStyle = '#0f7a4a';
   ctx.font = '700 68px "IBM Plex Mono", monospace';
@@ -266,7 +266,7 @@ function drawStoryCard(canvas, dossier, userVote, communityOverride) {
 
   ctx.fillStyle = '#696257';
   ctx.font = '700 26px "IBM Plex Mono", monospace';
-  ctx.fillText('ÍNDICE DE EVIDENCIA DOCUMENTAL', 146, bY1 + 58);
+  ctx.fillText(t('evMeterTitle'), 146, bY1 + 58);
 
   ctx.fillStyle = '#0f7a4a';
   ctx.font = '700 112px "IBM Plex Mono", monospace';
@@ -334,7 +334,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
   const confPct = Math.round((ev.averageConfidence || 0) * 100);
   const defPct = Math.round((ev.guardrails?.defamationRisk || 0) * 100);
   const engineTag =
-    ev.engine === 'typesafe_jev' ? `TYPESAFE JEV (${ev.model})` : 'AUDITORÍA MULTI-FUENTE';
+    ev.engine === 'typesafe_jev' ? t('vEngineJev') : t('vEngineFallback');
 
   ctx.fillStyle = '#f3eee2';
   ctx.fillRect(0, 0, W, H);
@@ -354,7 +354,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
     ctx.fillRect(32, 32, 310, 54);
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 18px "IBM Plex Mono", monospace';
-    ctx.fillText('VERIFICADOR IA EN VIVO', 54, 66);
+    ctx.fillText('TINFOILRADAR · VERIFICADOR', 54, 66);
     ctx.fillStyle = '#f4efe4';
     ctx.font = '600 16px "IBM Plex Mono", monospace';
     ctx.fillText(`${engineTag} · ${(ev.classification?.category || '').toUpperCase()}`, 364, 66);
@@ -587,7 +587,7 @@ export function drawSourceCard(canvas, source) {
 
   ctx.fillStyle = '#121110';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
-  ctx.fillText('ANTÍDOTO CONTRA EL SESGO DE SUPERVIVENCIA · TINFOILRADAR', 68, 558);
+  ctx.fillText('HISTORIAL DE FUENTES (TRACK RECORD) · TINFOILRADAR', 68, 558);
 }
 
 export function drawQuizDiploma(canvas, { score, total, rankTitle, rankDesc, emojiStrip, challengeLabel = 'RETO: ¿REAL O HUMO?' }) {
@@ -803,7 +803,7 @@ export function buildAsciiShareText(dossier, asciiObj, communityOverride = null)
     `[TINFOILRADAR // ${dossier.id} // ${asciiObj?.code || 'FILE'}]`,
     asciiObj?.art || '',
     '```',
-    `${dossier.title} — ${statusLabel}`,
+    `${dossier.title} | ${statusLabel}`,
     `${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${commText}`,
     pageUrl
   ].join('\n');
@@ -828,7 +828,7 @@ export function buildSocialShareLinks(dossier, userVote, communityOverride = nul
   const commLine = hasComm
     ? `${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${comm.percent}% (${gap > 0 ? '+' + gap : gap} pts)`
     : `${t('evLabelShort')}: ${ev}%`;
-  const text = `${dossier.id} · ${dossier.title}\n${commLine}\nTinfoilRadar — ${t('navQuiz')}`;
+  const text = `${dossier.id} · ${dossier.title}\n${commLine}\nTinfoilRadar | ${t('navQuiz')}`;
   return {
     pageUrl,
     xUrl: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`,

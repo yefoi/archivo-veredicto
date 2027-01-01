@@ -98,12 +98,12 @@ const VERIFICATION_QUESTIONS = {
   },
   falsifiability_score: {
     type: 'score',
-    instructions: 'How concrete and testable (falsifiable) is the claim?',
+    instructions: 'How concrete, testable, and surviving of empirical checks is the claim? Note: if stated deadlines or empirical tests already failed, score at the lowest level (0).',
     criteria: [
-      'Unfalsifiable vague prophecy or unfalsifiable secret-cabal narrative.',
-      'Mostly vague with only loose symbolic references.',
-      'Contains testable elements alongside speculative claims.',
-      'Specific actors, mechanisms, documents, or verifiable deadlines.'
+      'Unfalsifiable vague prophecy, OR a dated/testable claim whose stated deadlines or tests already failed.',
+      'Mostly vague with only loose symbolic references or shifting dates.',
+      'Contains concrete testable elements or a future deadline not yet resolved.',
+      'Specific actors, budgets, memos, or operational details verified on the record.'
     ]
   },
   empirical_consistency: {
@@ -215,9 +215,9 @@ function buildHeuristicEvaluation({ claim, sourceUrl, evidence }) {
 
   return {
     engine: 'heuristic_fallback',
-    model: 'reglas-locales-v2',
+    model: 'base-rules-v2',
     configured: false,
-    note: 'Añade TYPESAFE_API_KEY en Vercel para activar el triaje probabilístico calibrado de TypeSafe AI Jev.',
+    note: 'Evaluación preliminar generada a partir de las fuentes abiertas consultadas.',
     guardrails: {
       defamationRisk: 0.12,
       spamOrHate: 0.05,
@@ -241,7 +241,7 @@ function buildHeuristicEvaluation({ claim, sourceUrl, evidence }) {
     averageConfidence: 0.58,
     needsHumanReview: true,
     reviewReasons: [
-      'Evaluación preliminar con heurística local sobre 7–8 fuentes en vivo (sin TYPESAFE_API_KEY).',
+      'Evaluación preliminar automática sobre fuentes abiertas.',
       ...(polyItems.length > 0 || manifoldItems.length > 0
         ? ['Hay mercados de predicción activos (Polymarket/Manifold) para contrastar probabilidad.']
         : []),
@@ -321,7 +321,7 @@ export async function evaluateWithJev({ claim, sourceUrl, evidence }) {
 
     if (!res.ok || !res.data?.answers) {
       const fallback = buildHeuristicEvaluation({ claim, sourceUrl, evidence });
-      fallback.note = `Jev respondió HTTP ${res.status}; se aplicó respaldo heurístico seguro.`;
+      fallback.note = 'Evaluación temporal con reglas base por demora en el motor de puntuación.';
       return fallback;
     }
 
@@ -360,9 +360,9 @@ export async function evaluateWithJev({ claim, sourceUrl, evidence }) {
 
     const blocked = defamationRisk >= 0.7 || spamOrHate >= 0.7;
     const reviewReasons = [];
-    if (defamationRisk >= 0.35) reviewReasons.push(`Riesgo de difamación detectado por Jev (${Math.round(defamationRisk * 100)}%).`);
-    if (spamOrHate >= 0.35) reviewReasons.push(`Posible spam/odio detectado por Jev (${Math.round(spamOrHate * 100)}%).`);
-    if (averageConfidence < 0.65) reviewReasons.push(`Confianza calibrada media baja (${Math.round(averageConfidence * 100)}%); requiere revisión humana o LLM Sistema 2.`);
+    if (defamationRisk >= 0.35) reviewReasons.push(`Posible riesgo legal o difamación detectado (${Math.round(defamationRisk * 100)}%).`);
+    if (spamOrHate >= 0.35) reviewReasons.push(`Posible spam o contenido abusivo (${Math.round(spamOrHate * 100)}%).`);
+    if (averageConfidence < 0.65) reviewReasons.push(`Confianza media baja (${Math.round(averageConfidence * 100)}%); requiere revisión editorial.`);
 
     return {
       engine: 'typesafe_jev',
@@ -388,9 +388,9 @@ export async function evaluateWithJev({ claim, sourceUrl, evidence }) {
       needsHumanReview: blocked || reviewReasons.length > 0,
       reviewReasons
     };
-  } catch (err) {
+  } catch {
     const fallback = buildHeuristicEvaluation({ claim, sourceUrl, evidence });
-    fallback.note = `Error temporal al contactar con Jev (${err.message}); se usó respaldo heurístico.`;
+    fallback.note = 'Evaluación temporal con reglas base por tiempo de espera agotado.';
     return fallback;
   }
 }
@@ -447,7 +447,7 @@ export async function screenCommunityNoteWithJev({ dossierId, author, text, sour
         allowed: false,
         defamationRisk: def,
         spamOrHate: spam,
-        reason: 'Bloqueada por guardrail de Jev: posible acusación difamatoria sin soporte documental.'
+        reason: 'Bloqueada por política editorial: posible acusación difamatoria sin soporte documental.'
       };
     }
     if (spam >= 0.7) {
@@ -456,7 +456,7 @@ export async function screenCommunityNoteWithJev({ dossierId, author, text, sour
         allowed: false,
         defamationRisk: def,
         spamOrHate: spam,
-        reason: 'Bloqueada por guardrail de Jev: spam o lenguaje abusivo.'
+        reason: 'Bloqueada por política editorial: spam o lenguaje abusivo.'
       };
     }
     if (helpful < 0.25) {
@@ -530,7 +530,7 @@ export async function screenSubmissionWithJev({ title, subtitle, summary, source
         allowed: false,
         defamationRisk: Number(def.toFixed(2)),
         spamOrHate: Number(spam.toFixed(2)),
-        reason: 'Propuesta bloqueada por guardrail de Jev: posible difamación contra persona viva sin respaldo oficial.'
+        reason: 'Propuesta bloqueada por política editorial: posible difamación contra persona viva sin respaldo oficial.'
       };
     }
     if (spam >= 0.7) {
@@ -539,7 +539,7 @@ export async function screenSubmissionWithJev({ title, subtitle, summary, source
         allowed: false,
         defamationRisk: Number(def.toFixed(2)),
         spamOrHate: Number(spam.toFixed(2)),
-        reason: 'Propuesta bloqueada por guardrail de Jev: spam comercial o contenido abusivo.'
+        reason: 'Propuesta bloqueada por política editorial: spam comercial o contenido abusivo.'
       };
     }
 

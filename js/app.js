@@ -1,20 +1,22 @@
 /**
- * Archivo Veredicto — Controlador principal (v3.4 Terminal Ámbar estilo CryptoPanic
- * + 20 mejoras interactivas: teclado J/K, atajos ?, glitch ASCII, póster PNG ASCII,
- * interruptor Alto Hype, Radar 3 modos, Watchlist ★, leídos, URL bidireccional y densidad).
+ * TinfoilRadar | Controlador principal (v3.9)
+ * Terminal-Directorio + Modo Papel + Modo Microfilm, teclado J/K, atajos ?,
+ * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.8';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.8';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.8';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.9';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.9';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.9';
 import {
+  ARCHIVE_LAST_REVIEWED,
+  SCORE_BANDS,
   CRITERIA_META,
   computeEvidenceScore,
   computeCommunityScore,
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=3.8';
+} from './scoring.js?v=3.9';
 import {
   getVotes,
   setVote,
@@ -34,8 +36,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=3.8';
-import { renderMatrixChart } from './matrix.js?v=3.8';
+} from './storage.js?v=3.9';
+import { renderMatrixChart } from './matrix.js?v=3.9';
 import {
   drawShareCard,
   drawSourceCard,
@@ -44,8 +46,8 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=3.8';
-import { createQuizController } from './quiz.js?v=3.8';
+} from './shareCard.js?v=3.9';
+import { createQuizController } from './quiz.js?v=3.9';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -58,13 +60,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=3.8';
+} from './api.js?v=3.9';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=3.8';
+} from './verifier.js?v=3.9';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -80,8 +82,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=3.8';
-import { renderHowItWorksView } from './guide.js?v=3.8';
+} from './i18n.js?v=3.9';
+import { renderHowItWorksView } from './guide.js?v=3.9';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -185,7 +187,8 @@ const els = {
   toast: document.getElementById('toast'),
   calcSliders: document.getElementById('calc-sliders'),
   calcTotal: document.getElementById('calc-total'),
-  calcVerdict: document.getElementById('calc-verdict')
+  calcVerdict: document.getElementById('calc-verdict'),
+  methodologyRubric: document.getElementById('methodology-rubric')
 };
 
 let quizController = null;
@@ -428,11 +431,9 @@ async function hydrateBackend() {
       if (allActive) {
         els.backendStatusFoot.textContent = `● ${t('backendReady')}`;
       } else {
-        const active = ['News', 'Wayback', 'Archive', 'Wikipedia', 'OpenAlex', 'Polymarket', 'Manifold'];
-        if (eng.googleFactCheck) active.push('FactCheck');
-        if (eng.jev) active.push('Jev');
-        if (eng.supabase) active.push('Supabase');
-        els.backendStatusFoot.textContent = `● ${t('backendPartial', { n: active.length })}: ${active.join(' · ')}`;
+        const count =
+          7 + (eng.googleFactCheck ? 1 : 0);
+        els.backendStatusFoot.textContent = `● ${t('backendPartial', { n: count })}`;
       }
     }
   }
@@ -647,7 +648,7 @@ function renderSpotlight() {
       <span class="duel-vs">${comm.total > 0 ? (gap > 0 ? `+${gap} HYPE` : `${gap} PTS`) : escapeHtml(t('noVotesShort'))}</span>
       <div style="text-align: right;">
         <div class="duel-side__label">${escapeHtml(t('hpLabelShort'))} (${comm.total})</div>
-        <div class="duel-side__val duel-side__val--hype">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '—'}</div>
+        <div class="duel-side__val duel-side__val--hype">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '--'}</div>
       </div>
     </div>
 
@@ -1033,7 +1034,7 @@ function renderDirectory() {
             <div class="term-row__right">
               <div class="term-row__nums">
                 <span class="term-num-ev">${escapeHtml(t('evLabelShort'))} ${ev}%</span>
-                <span class="term-num-hype">${escapeHtml(t('hpLabelShort'))} ${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '—'}</span>
+                <span class="term-num-hype">${escapeHtml(t('hpLabelShort'))} ${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '--'}</span>
               </div>
               <div class="term-spark" title="${escapeHtml(t('evLabelShort'))} ${ev}% vs ${comm.total > 0 && comm.percent !== null ? `${t('hpLabelShort')} ${comm.percent}%` : t('noVotesShort')}">
                 <div class="term-spark__track"><div class="term-spark__ev" style="width:${ev}%;"></div></div>
@@ -1099,7 +1100,7 @@ function renderDirectory() {
               <div>
                 <div class="meter__row">
                   <span class="meter__label">${escapeHtml(t('commMeterTitle', { n: comm.total }))}</span>
-                  <span class="meter__value" style="color: var(--meter-community);">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '—'}</span>
+                  <span class="meter__value" style="color: var(--meter-community);">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '--'}</span>
                 </div>
                 <div class="meter__track">
                   <div class="meter__fill meter__fill--community" style="width: ${comm.total > 0 && comm.percent !== null ? comm.percent : 0}%"></div>
@@ -1260,7 +1261,7 @@ function renderSourcesView() {
           <div>
             <div class="source-row__type">${escapeHtml(src.type)} · ${escapeHtml(src.origin)}</div>
             <h3 class="source-row__name">${escapeHtml(src.name)}</h3>
-            <p class="source-row__note">«${escapeHtml(src.reliabilityNote)}»</p>
+            <p class="source-row__note">${escapeHtml(src.reliabilityNote)}</p>
             <div style="margin-top: 10px;">
               <button type="button" class="btn btn--subtle btn--sm" data-export-source="${escapeHtml(src.id)}">
                 ${escapeHtml(t('srcExportBtn'))} ↗
@@ -1323,7 +1324,7 @@ function initMethodologyCalculator() {
     } else if (score >= 55) {
       statusKey = 'parcial';
       badgeClass = 'stamp--parcial';
-    } else if (score >= 25) {
+    } else if (score >= 20) {
       statusKey = 'abierto';
       badgeClass = 'stamp--abierto';
     }
@@ -1355,6 +1356,58 @@ function initMethodologyCalculator() {
       updateCalc();
     });
   });
+
+  if (els.methodologyRubric) {
+    els.methodologyRubric.innerHTML = `
+      <div class="rubric-head">
+        <h3>${escapeHtml(t('rubricBandsTitle'))}</h3>
+        <div class="rubric-bands">
+          ${SCORE_BANDS.map(
+            (b) => `
+            <div class="rubric-band">
+              <span class="stamp stamp--${b.key}">${escapeHtml(getStatusText(b.key, false))}</span>
+              <span class="dossier-code">${b.min}-${b.max}%</span>
+            </div>
+          `
+          ).join('')}
+        </div>
+        <p class="rubric-deadline-note">${escapeHtml(t('rubricDeadlineNote'))}</p>
+      </div>
+
+      <h3 class="rubric-subhead">${escapeHtml(t('rubricTitle'))}</h3>
+      <div class="rubric-grid">
+        ${CRITERIA_META.map((c, idx) => {
+          const cText = getCriteriaText(c.key);
+          const levels = cText.levels || [];
+          const refs = (c.anchors || [])
+            .map((a) => {
+              const firstId = a.ref.split(',')[0].trim();
+              return `<button type="button" class="rubric-ref-chip" data-rubric-dossier="${escapeHtml(firstId)}">${a.pts} pts: ${escapeHtml(firstId)}</button>`;
+            })
+            .join('');
+          return `
+            <article class="rubric-card">
+              <div class="rubric-card__head">
+                <span class="dossier-code">C${idx + 1} · 0-${c.max} PTS</span>
+                <h4>${escapeHtml(cText.label)}</h4>
+              </div>
+              <p class="rubric-card__help">${escapeHtml(cText.help)}</p>
+              <ul class="rubric-levels">
+                ${levels.map((lv) => `<li>${escapeHtml(lv)}</li>`).join('')}
+              </ul>
+              ${refs ? `<div class="rubric-refs">${refs}</div>` : ''}
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    els.methodologyRubric.querySelectorAll('[data-rubric-dossier]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openDossier(btn.dataset.rubricDossier, { forceModal: true });
+      });
+    });
+  }
 
   updateCalc();
 }
@@ -1588,7 +1641,9 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           <span>${escapeHtml(t('categoryLabel'))}: ${escapeHtml(getCategoryLabel(dossier.category))}</span>
           <span>${escapeHtml(t('originLabel'))}: ${escapeHtml(String(dossier.originYear))} (${escapeHtml(dossier.originPlace)})</span>
           <span>${escapeHtml(t('quadrantLabel'))}: ${escapeHtml(quadrant)}</span>
+          <span>${escapeHtml(t('lastReviewedLabel'))}: ${escapeHtml(dossier.lastReviewed || ARCHIVE_LAST_REVIEWED)}</span>
           ${deadline ? `<span class="deadline-tag">${escapeHtml(deadline.label)}</span>` : ''}
+          <button type="button" class="drawer__report-link" data-act="report-error">${escapeHtml(t('reportErrorBtn'))}</button>
         </div>
         ${
           dossier.editorialNote
@@ -1606,6 +1661,19 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           <div class="countdown__unit"><span class="countdown__num" data-cd="mins">--</span><span class="countdown__lbl">${escapeHtml(t('minUnit'))}</span></div>
           <div class="countdown__unit"><span class="countdown__num" data-cd="secs">--</span><span class="countdown__lbl">${escapeHtml(t('secUnit'))}</span></div>
         </div>
+        ${
+          !getSubscribedEmail()
+            ? `
+          <div class="inline-digest-box">
+            <p>${escapeHtml(t('digestInlinePrompt'))}</p>
+            <form data-slot="inline-digest-form" class="inline-digest-form">
+              <input type="email" name="email" required placeholder="${escapeHtml(t('newsPlaceholder'))}" aria-label="Email" />
+              <button type="submit" class="btn btn--primary btn--sm">${escapeHtml(t('newsSubmit'))}</button>
+            </form>
+          </div>
+        `
+            : ''
+        }
       `
           : ''
       }
@@ -1622,7 +1690,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
         <div class="score-box">
           <div class="score-box__label">${escapeHtml(t('commMeterTitle', { n: comm.total }))}</div>
-          <div class="score-box__num score-box__num--comm">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '—'}</div>
+          <div class="score-box__num score-box__num--comm">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '--'}</div>
           <div class="meter__track">
             <div class="meter__fill meter__fill--community" style="width: ${comm.total > 0 && comm.percent !== null ? comm.percent : 0}%"></div>
           </div>
@@ -1701,7 +1769,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         <div class="detail-block">
           <h3 class="detail-block__title">${escapeHtml(t('navSources'))} · ${escapeHtml(t('srcAccuracy'))}</h3>
           <div class="book-item">
-            <strong>${escapeHtml(sourceObj.name)} — ${computeSourceAccuracy(sourceObj)}%</strong>
+            <strong>${escapeHtml(sourceObj.name)} · ${computeSourceAccuracy(sourceObj)}%</strong>
             <span>${escapeHtml(sourceObj.reliabilityNote)}</span>
           </div>
         </div>
@@ -1766,7 +1834,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
               .map(
                 (b) => `
               <div class="book-item">
-                <strong>${escapeHtml(t('booksTitle'))}: ${escapeHtml(b.title)}</strong> — ${escapeHtml(b.author)}
+                <strong>${escapeHtml(t('booksTitle'))}: ${escapeHtml(b.title)}</strong> (${escapeHtml(b.author)})
                 <span>${escapeHtml(b.note)}</span>
               </div>
             `
@@ -1850,15 +1918,15 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         <form data-slot="note-form" class="form-stack">
           <div class="form-row-2">
             <label class="field-label">
-              Alias
+              ${escapeHtml(t('noteAliasLabel'))}
               <input class="field-input" name="author" required maxlength="32" placeholder="${escapeHtml(t('noteAuthorPh'))}" />
             </label>
             <label class="field-label">
-              Type
+              ${escapeHtml(t('noteTypeLabel'))}
               <select class="field-select" name="stance">
-                <option value="contexto">Context</option>
-                <option value="evidencia">Evidence</option>
-                <option value="refutacion">Debunk / Correction</option>
+                <option value="contexto">${escapeHtml(t('noteTypeContext'))}</option>
+                <option value="evidencia">${escapeHtml(t('noteTypeEvidence'))}</option>
+                <option value="refutacion">${escapeHtml(t('noteTypeCorrection'))}</option>
               </select>
             </label>
           </div>
@@ -1925,14 +1993,48 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
     btn.addEventListener('click', () => openDossier(btn.dataset.relId));
   });
 
+  const reportErrBtn = container.querySelector('[data-act="report-error"]');
+  if (reportErrBtn) {
+    reportErrBtn.addEventListener('click', () => {
+      const form = container.querySelector('[data-slot="note-form"]');
+      if (!form) return;
+      const stanceSel = form.querySelector('[name="stance"]');
+      const txtArea = form.querySelector('[name="text"]');
+      if (stanceSel) stanceSel.value = 'refutacion';
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (txtArea) txtArea.focus();
+    });
+  }
+
+  const inlineDigestForm = container.querySelector('[data-slot="inline-digest-form"]');
+  if (inlineDigestForm) {
+    inlineDigestForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = inlineDigestForm.querySelector('input[name="email"]');
+      const btn = inlineDigestForm.querySelector('button[type="submit"]');
+      const email = String(input?.value || '').trim();
+      if (!email || !email.includes('@')) return;
+      btn.disabled = true;
+      const res = await subscribeNewsletter(email, `dossier_${dossier.id}`);
+      btn.disabled = false;
+      if (!res.unavailable && !res.ok) {
+        showToast(res.data?.error || 'Error');
+        return;
+      }
+      saveSubscribedEmail(email);
+      inlineDigestForm.closest('.inline-digest-box')?.remove();
+      showToast(`${t('newsTitle')}: ${email}`);
+    });
+  }
+
   const auditBtn = container.querySelector('[data-act="live-audit"]');
   const auditOut = container.querySelector('[data-slot="live-audit-out"]');
   if (auditBtn && auditOut) {
     auditBtn.addEventListener('click', () => {
       async function runAudit(forceRefresh = false) {
         auditBtn.disabled = true;
-        auditBtn.textContent = 'Consultando...';
-        auditOut.innerHTML = '<div class="verify-loading">Auditando fuentes y pasando guardrail Jev...</div>';
+        auditBtn.textContent = '...';
+        auditOut.innerHTML = `<div class="verify-loading">${escapeHtml(t('vAuditing'))}</div>`;
         const firstUrl = dossier.sources?.[0]?.url || '';
         const res = await runLiveVerification({
           claim: dossier.title,
@@ -1942,7 +2044,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           lang: getLang()
         });
         auditBtn.disabled = false;
-        auditBtn.textContent = 'Auditar fuentes ahora ↻';
+        auditBtn.textContent = t('verifierSubmitBtn');
         if (res.unavailable) {
           auditOut.innerHTML =
             '<div class="verify-alert verify-alert--warn">API <code>/api/verify</code> no disponible en modo estático.</div>';
@@ -2053,12 +2155,12 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
       const submitBtn = noteForm.querySelector('button[type="submit"]');
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Validando con Jev...';
+      submitBtn.textContent = t('noteValidating');
 
       const apiRes = await submitNoteToBackend(payload);
 
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Enviar nota (con guardrail Jev)';
+      submitBtn.textContent = t('noteSubmit');
 
       if (!apiRes.unavailable && !apiRes.ok) {
         showToast(apiRes.data?.error || 'Nota bloqueada por política editorial');
@@ -2071,7 +2173,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           ...(state.remoteNotesByDossier[dossier.id] || [])
         ];
         renderDossierDetailInto(container, dossier, { isInline });
-        showToast('Nota aprobada y guardada en Supabase');
+        showToast(t('noteSaved'));
         return;
       }
 
@@ -2162,12 +2264,12 @@ async function handleProposeSubmit(e) {
   };
 
   submitBtn.disabled = true;
-  submitBtn.textContent = 'Validando con Jev...';
+  submitBtn.textContent = '...';
 
   const res = await submitNewDossier(payload);
 
   submitBtn.disabled = false;
-  submitBtn.textContent = 'Registrar expediente';
+  submitBtn.textContent = t('proposeSubmit');
 
   if (!res.unavailable && !res.ok) {
     showToast(res.data?.error || 'Propuesta rechazada por política editorial');
@@ -2178,7 +2280,7 @@ async function handleProposeSubmit(e) {
     els.proposeForm.reset();
     state.pendingPrefillCriteria = null;
     closeProposeModal();
-    showToast(res.data.message || 'Propuesta enviada a la cola editorial de Supabase');
+    showToast(res.data.message || 'Propuesta recibida para revisión editorial');
     return;
   }
 
@@ -2292,8 +2394,8 @@ function initNewsletter() {
     els.newsletterEmail.value = '';
     if (res.ok && res.data?.persisted) {
       els.newsletterFeedback.textContent =
-        res.data.message || `¡Suscripción confirmada en Supabase para ${email}!`;
-      showToast('Suscripción guardada en El Parte Semanal');
+        res.data.message || `${t('newsTitle')}: ${email}`;
+      showToast(`${t('newsTitle')}: OK`);
     } else {
       els.newsletterFeedback.textContent = `Suscripción local guardada para ${email}.`;
       showToast('Suscripción registrada en local');
@@ -2406,6 +2508,13 @@ function bindEvents() {
   });
 
   els.openProposeBtn.addEventListener('click', () => openProposeModal());
+  document.addEventListener('click', (e) => {
+    const reportLink = e.target?.closest?.('#footer-report-link');
+    if (reportLink) {
+      e.preventDefault();
+      openProposeModal();
+    }
+  });
   els.closeProposeBtn.addEventListener('click', closeProposeModal);
   els.proposeForm.addEventListener('submit', handleProposeSubmit);
 

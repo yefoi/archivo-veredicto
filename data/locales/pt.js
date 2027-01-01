@@ -1,5 +1,5 @@
 /**
- * TinfoilRadar — Português Locale (50 dossiers + 6 sources)
+ * TinfoilRadar | Português Locale (50 dossiers + 6 sources)
  */
 export default {
   sources: {
@@ -63,7 +63,7 @@ export default {
       title: 'Operação Paperclip',
       subtitle: 'Recrutamento secreto de mais de 1.600 cientistas e engenheiros da Alemanha nazista pelos EUA.',
       originPlace: 'Alemanha / Estados Unidos',
-      summary: 'Ao fim da Segunda Guerra Mundial, agências americanas recrutaram e limparam históricos de engenheiros aeroespaciais e técnicos nazistas — entre eles Wernher von Braun — para evitar que fossem para a URSS.'
+      summary: 'Ao fim da Segunda Guerra Mundial, agências americanas recrutaram e limparam históricos de engenheiros aeroespaciais e técnicos nazistas (entre eles Wernher von Braun) para evitar que fossem para a URSS.'
     },
     'EXP-005': {
       title: 'Estudo de Sífilis de Tuskegee',
@@ -211,7 +211,7 @@ export default {
     },
     'EXP-029': {
       title: 'John Titor, o «Viajante do Tempo» de 2036',
-      subtitle: 'O LARP fundador da internet (2000): previu guerra civil nos EUA em 2008 e guerra nuclear em 2015 — tudo falhou.',
+      subtitle: 'O LARP fundador da internet (2000): previu guerra civil nos EUA em 2008 e guerra nuclear em 2015. Tudo falhou.',
       originPlace: 'Fóruns Time Travel Institute / Art Bell BBS',
       summary: 'Entre 2000 e 2001 um usuário anônimo chamado John Titor disse ser soldado de 2036 buscando um IBM 5100. Todas as suas previsões testáveis (guerra civil em 2008, fim das Olimpíadas, 3ª Guerra em 2015) falharam completamente.'
     },
@@ -253,7 +253,7 @@ export default {
     },
     'EXP-036': {
       title: 'Operação Highjump e Bases Nazistas na Antártida (1946)',
-      subtitle: 'A frota de 4.700 militares do almirante Byrd foi real — treino polar da Guerra Fria, não batalha contra discos voadores.',
+      subtitle: 'A frota de 4.700 militares do almirante Byrd foi real: treino polar da Guerra Fria, não batalha contra discos voadores.',
       originPlace: 'Antártida / Nova Suábia',
       summary: 'Em 1946–47 os EUA enviaram 13 navios à Antártida na Operação Highjump, enquanto a Alemanha fizera expedição em 1938. Livros conspiratórios uniram os fatos inventando batalhas contra OVNIs nazistas.'
     },

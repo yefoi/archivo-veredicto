@@ -453,18 +453,21 @@ export function renderOgSvg({
   id = 'RADAR',
   title = 'TinfoilRadar',
   subtitle = 'Evidencia documental vs. Hype viral',
-  category = 'Hemeroteca pública',
+  category = 'Archivo público',
   status = 'abierto',
   evidenceScore = 50,
-  communityPercent = 50,
+  communityPercent = null,
   totalVotes = 0,
-  originYear = 2026
+  originYear = 2026,
+  lang = 'es'
 }) {
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;
   const L = STATUS_LABELS_I18N[lang] || STATUS_LABELS_I18N.es;
   const hasComm = typeof communityPercent === 'number' && Number.isFinite(communityPercent) && totalVotes > 0;
   const gap = hasComm ? communityPercent - evidenceScore : 0;
-  const gapLabel = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
+  const gapLabel = hasComm ? (gap > 0 ? `${L.gapHype}: +${gap} PTS` : `${L.gapBase}: ${gap} PTS`) : L.voteCta;
+  const commDisplay = hasComm ? `${communityPercent}%` : '--%';
+  const commBarW = hasComm ? Math.round((474 * communityPercent) / 100) : 0;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -477,24 +480,24 @@ export function renderOgSvg({
   <text x="330" y="68" fill="#f4efe4" font-family="monospace" font-size="18" font-weight="600">${escapeXml(id)} · ${escapeXml(category.toUpperCase())}</text>
 
   <rect x="770" y="114" width="360" height="42" fill="${st.hexBg}" stroke="${st.hexFg}" stroke-width="2.5"/>
-  <text x="950" y="141" text-anchor="middle" fill="${st.hexFg}" font-family="monospace" font-size="16" font-weight="700">${escapeXml(st.label)}</text>
+  <text x="950" y="141" text-anchor="middle" fill="${st.hexFg}" font-family="monospace" font-size="16" font-weight="700">${escapeXml(L[status] || st.label)}</text>
 
   <text x="66" y="152" fill="#121110" font-family="Georgia, serif" font-size="40" font-weight="700">${escapeXml(title.slice(0, 36))}</text>
   <text x="66" y="206" fill="#3f3b35" font-family="sans-serif" font-size="22">${escapeXml(subtitle.slice(0, 82))}</text>
 
   <rect x="66" y="316" width="522" height="194" fill="#ffffff" stroke="#121110" stroke-width="2.5"/>
-  <text x="90" y="352" fill="#696257" font-family="monospace" font-size="16" font-weight="700">ÍNDICE DE EVIDENCIA DOCUMENTAL</text>
+  <text x="90" y="352" fill="#696257" font-family="monospace" font-size="16" font-weight="700">${escapeXml(L.evLabel)}</text>
   <text x="90" y="438" fill="#0f7a4a" font-family="monospace" font-size="72" font-weight="700">${evidenceScore}%</text>
   <rect x="90" y="466" width="474" height="16" fill="#e8e1d2"/>
   <rect x="90" y="466" width="${Math.round((474 * evidenceScore) / 100)}" height="16" fill="#0f7a4a"/>
 
   <rect x="612" y="316" width="522" height="194" fill="#ffffff" stroke="#121110" stroke-width="2.5"/>
-  <text x="636" y="352" fill="#696257" font-family="monospace" font-size="16" font-weight="700">TERMÓMETRO COMUNITARIO (${totalVotes})</text>
-  <text x="636" y="438" fill="#d95b16" font-family="monospace" font-size="72" font-weight="700">${communityPercent}%</text>
+  <text x="636" y="352" fill="#696257" font-family="monospace" font-size="16" font-weight="700">${escapeXml(hasComm ? `${L.commLabel} (${totalVotes})` : L.commZero)}</text>
+  <text x="636" y="438" fill="#d95b16" font-family="monospace" font-size="72" font-weight="700">${commDisplay}</text>
   <rect x="636" y="466" width="474" height="16" fill="#e8e1d2"/>
-  <rect x="636" y="466" width="${Math.round((474 * communityPercent) / 100)}" height="16" fill="#d95b16"/>
+  <rect x="636" y="466" width="${commBarW}" height="16" fill="#d95b16"/>
 
-  <text x="66" y="556" fill="#d9381e" font-family="monospace" font-size="18" font-weight="700">${escapeXml(gapLabel)} · ORIGEN ${escapeXml(String(originYear))}</text>
-  <text x="1134" y="556" text-anchor="end" fill="#121110" font-family="monospace" font-size="17" font-weight="700">¿REAL O HUMO? · TINFOILRADAR</text>
+  <text x="66" y="556" fill="#d9381e" font-family="monospace" font-size="18" font-weight="700">${escapeXml(gapLabel)} · ${escapeXml(L.origin)} ${escapeXml(String(originYear))}</text>
+  <text x="1134" y="556" text-anchor="end" fill="#121110" font-family="monospace" font-size="17" font-weight="700">TINFOILRADAR</text>
 </svg>`;
 }

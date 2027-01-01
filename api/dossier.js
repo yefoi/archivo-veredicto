@@ -163,6 +163,7 @@ async function serveSitemap(req, res) {
   const urls = [
     { loc: `${baseUrl}/`, lastmod: today, priority: '1.0', changefreq: 'daily' },
     { loc: `${baseUrl}/como-funciona`, lastmod: today, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${baseUrl}/how-it-works`, lastmod: today, priority: '0.9', changefreq: 'weekly' },
     ...DOSSIERS.map((d) => ({
       loc: `${baseUrl}/expediente/${encodeURIComponent(d.id)}`,
       lastmod: today,
@@ -214,8 +215,8 @@ export default async function handler(req, res) {
     const baseUrl = getSiteBaseUrl(req);
     const isEn = urlObj.searchParams.get('lang') === 'en';
     const guideTitle = isEn
-      ? 'How TinfoilRadar Works — Visual Guide & Transparency'
-      : 'Cómo funciona TinfoilRadar — Guía visual y transparencia';
+      ? 'How TinfoilRadar Works | Scoring & Primary Sources'
+      : 'Cómo funciona TinfoilRadar | Criterios y fuentes';
     const guideCanonical = `${baseUrl}${isEn ? '/how-it-works' : '/como-funciona'}`;
     if (!template) {
       res.statusCode = 302;
@@ -275,7 +276,7 @@ export default async function handler(req, res) {
   const ogLangQs = ssrLang && ssrLang !== 'es' ? `&lang=${encodeURIComponent(ssrLang)}` : '';
   const ogImageUrl = `${baseUrl}/api/og?id=${encodeURIComponent(dossier.id)}${ogLangQs}`;
   const evWord = ssrLang === 'en' ? 'evidence' : ssrLang === 'fr' ? 'preuves' : ssrLang === 'de' ? 'Evidenz' : 'evidencia';
-  const pageTitle = `${dossier.id}: ${dossier.title} (${ev}% ${evWord}) — TinfoilRadar`;
+  const pageTitle = `${dossier.id}: ${dossier.title} (${ev}% ${evWord}) | TinfoilRadar`;
   const pageDesc = `[${ev}% ${evWord}] ${dossier.subtitle}`;
   const jsonLd = JSON.stringify(buildClaimReviewJsonLd(dossier, baseUrl)).replace(/<\//g, '<\\/');
 
