@@ -157,9 +157,9 @@
   --meter-evidence: #f7931a;
   --meter-community: #ff5a1f;
 
-  /* Full Monospace Terminal Typography */
-  --font-serif: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sans: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Editorial Sans-Serif Headlines/Prose + Monospace Data/Codes/ASCII */
+  --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Sharp Zero-Fluff Terminal Radii & Subtle Amber Glows */
