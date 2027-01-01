@@ -65,8 +65,8 @@ export const DOSSIERS = [
       empiricalConsistency: 0,
       sourceTrackRecord: 1
     },
-    communityYes: 412,
-    communityNo: 678,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Nacido en una cadena de hilos en /x/ y /pol/ desde junio de 2025 y rescatado en marzo de 2026 con tono satírico, el relato afirma que el supuesto comité Majestic 12 simulará una invasión alienígena («PLF») para provocar un shock global, forzar la adhesión humana a una Federación Galáctica y frenar a unos invasores «reales» llamados Trantaloids.',
     whatWasTrue: [
@@ -119,8 +119,8 @@ export const DOSSIERS = [
       empiricalConsistency: 6,
       sourceTrackRecord: 6
     },
-    communityYes: 695,
-    communityNo: 390,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Jiang Xueqin —docente canadiense residente en Pekín— viralizó sus clases grabadas aplicando «historia predictiva» inspirada en Asimov. Al hacerse famoso por anticipar el regreso de Trump y la escalada EE. UU.–Irán, sus predicciones más radicales (como ataques a sitios sagrados en Jerusalén o relatos ocultistas sobre élites) comenzaron a circular masivamente.',
     whatWasTrue: [
@@ -172,8 +172,8 @@ export const DOSSIERS = [
       empiricalConsistency: 19,
       sourceTrackRecord: 18
     },
-    communityYes: 1840,
-    communityNo: 182,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Durante décadas, hablar de experimentos secretos de la CIA drogando ciudadanos con LSD sonaba a paranoia de ficción. En 1975 el Comité Church y en 1977 una petición FOIA de 20.000 documentos financieros sobrevivientes confirmaron la existencia real de 149 subproyectos.',
     whatWasTrue: [
@@ -225,8 +225,8 @@ export const DOSSIERS = [
       empiricalConsistency: 20,
       sourceTrackRecord: 18
     },
-    communityYes: 2190,
-    communityNo: 140,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Antes de junio de 2013, afirmar que las agencias de inteligencia recolectaban metadatos telefónicos a escala nacional y accedían a tráfico masivo de internet se consideraba exagerado. Las filtraciones de Edward Snowden publicadas por The Guardian y The Washington Post confirmaron los programas PRISM, XKeyscore y Upstream.',
     whatWasTrue: [
@@ -267,8 +267,8 @@ export const DOSSIERS = [
       empiricalConsistency: 19,
       sourceTrackRecord: 18
     },
-    communityYes: 1210,
-    communityNo: 230,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Memorando real firmado por el Estado Mayor Conjunto de EE. UU. en marzo de 1962 proponiendo fabricar pretextos (incluyendo falsos atentados y aviones teledirigidos) para justificar una intervención militar en Cuba. Fue rechazado por el presidente John F. Kennedy y desclasificado en 1997.',
     whatWasTrue: [
@@ -308,8 +308,8 @@ export const DOSSIERS = [
       empiricalConsistency: 20,
       sourceTrackRecord: 18
     },
-    communityYes: 1520,
-    communityNo: 188,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Al finalizar la Segunda Guerra Mundial, agencias de inteligencia estadounidenses reclutaron y blanquearon historiales de ingenieros aeroespaciales, médicos y técnicos nazis —entre ellos Wernher von Braun— para evitar que acabaran en la Unión Soviética.',
     whatWasTrue: [
@@ -349,8 +349,8 @@ export const DOSSIERS = [
       empiricalConsistency: 20,
       sourceTrackRecord: 19
     },
-    communityYes: 1480,
-    communityNo: 128,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Entre 1932 y 1972, el Servicio de Salud Pública de EE. UU. estudió la evolución de la sífilis sin tratar en 399 hombres afroamericanos a quienes se ocultó su diagnóstico y se negó penicilina incluso décadas después de que fuera el tratamiento estándar.',
     whatWasTrue: [
@@ -390,8 +390,8 @@ export const DOSSIERS = [
       empiricalConsistency: 10,
       sourceTrackRecord: 12
     },
-    communityYes: 1120,
-    communityNo: 350,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Durante años el Departamento de Defensa negó investigar activamente ovnis desde el cierre del Proyecto Libro Azul (1969). En 2017 The New York Times reveló el programa AATIP (2007–2012), confirmado después por el Pentágono, aunque los informes oficiales posteriores de AARO no han corroborado tecnología alienígena.',
     whatWasTrue: [
@@ -431,8 +431,8 @@ export const DOSSIERS = [
       empiricalConsistency: 6,
       sourceTrackRecord: 10
     },
-    communityYes: 620,
-    communityNo: 572,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Inspiró la película «Los hombres que miraban fijamente a las cabras». Entre los años 70 y 1995, agencias de defensa investigaron si la «visión remota» podía localizar objetivos soviéticos o rehenes. El programa fue 100 % real; su eficacia práctica, no.',
     whatWasTrue: [
@@ -471,8 +471,8 @@ export const DOSSIERS = [
       empiricalConsistency: 12,
       sourceTrackRecord: 13
     },
-    communityYes: 1620,
-    communityNo: 220,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Los mayores fabricantes mundiales de bombillas (Osram, Philips, General Electric y otros) firmaron en 1924 el pacto del Cártel Phoebus: estandarizaron la vida útil máxima en 1.000 horas y multaban a quien fabricara bombillas demasiado duraderas. En el siglo XXI también hubo sanciones reales (como el caso del ralentizado de baterías en smartphones), pero no toda avería moderna obedece a un cártel oculto.',
     whatWasTrue: [
@@ -513,8 +513,8 @@ export const DOSSIERS = [
       empiricalConsistency: 14,
       sourceTrackRecord: 15
     },
-    communityYes: 840,
-    communityNo: 342,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'El periodista Duncan Campbell expuso en 1988 una red conjunta de interceptación satelital operada por EE. UU., Reino Unido, Canadá, Australia y Nueva Zelanda. En 2001 un comité especial del Parlamento Europeo confirmó oficialmente su existencia, matizando que no era omnipotente sobre comunicaciones privadas por cable.',
     whatWasTrue: [
@@ -551,8 +551,8 @@ export const DOSSIERS = [
       empiricalConsistency: 4,
       sourceTrackRecord: 6
     },
-    communityYes: 760,
-    communityNo: 645,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'En 1984 un productor de cine recibió un rollo de película sin remitente con supuestos documentos de 1947–1952 sobre un comité secreto («Majestic 12») creado para ocultar el incidente de Roswell. El FBI concluyó en 1988 que los papeles eran falsos («bogus»), pero sigue abierto el debate histórico sobre si fueron obra de aficionados o de una operación de desinformación de contrainteligencia.',
     whatWasTrue: [
@@ -593,8 +593,8 @@ export const DOSSIERS = [
       empiricalConsistency: 8,
       sourceTrackRecord: 6
     },
-    communityYes: 1310,
-    communityNo: 484,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'En noviembre de 2004 pilotos de F/A-18 del portaaviones USS Nimitz (entre ellos el comandante David Fravor) interceptaron un objeto blanco oblongo registrado también por el radar del crucero USS Princeton y la cámara infrarroja FLIR1. El Pentágono confirmó la autenticidad del vídeo en 2020 y el caso sigue clasificado como «no resuelto».',
     whatWasTrue: [
@@ -632,8 +632,8 @@ export const DOSSIERS = [
       empiricalConsistency: 6,
       sourceTrackRecord: 7
     },
-    communityYes: 710,
-    communityNo: 492,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Desde finales de 2016, decenas de diplomáticos y oficiales de EE. UU. y Canadá reportaron sonidos agudos repentinos seguidos de mareos, acúfenos y problemas cognitivos. En 2023 la Comunidad de Inteligencia de EE. UU. consideró «muy improbable» un adversario extranjero, pero investigaciones periodísticas de 2024 reavivaron la controversia.',
     whatWasTrue: [
@@ -671,8 +671,8 @@ export const DOSSIERS = [
       empiricalConsistency: 2,
       sourceTrackRecord: 3
     },
-    communityYes: 890,
-    communityNo: 568,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Tras las audiencias públicas de David Grusch en el Congreso de EE. UU. (2023) y las sucesivas enmiendas legislativas de transparencia UAP, multitud de comentaristas prometen cada trimestre una revelación definitiva «en los próximos 6 meses». Este expediente rastrea si llega prueba física o admisión oficial antes del cierre de 2027.',
     whatWasTrue: [
@@ -710,8 +710,8 @@ export const DOSSIERS = [
       empiricalConsistency: 0,
       sourceTrackRecord: 1
     },
-    communityYes: 190,
-    communityNo: 715,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Según la leyenda urbana, alguien subió una foto nítida de un alienígena gris a 4chan, el sitio se cayó menos de un minuto después y al volver la imagen había sido borrada de internet. En realidad coincidió con una interrupción técnica de Cloudflare/mantenimiento, nadie conservó jamás el supuesto original y participantes de Discord admitieron el troleo coordinado.',
     whatWasTrue: [
@@ -749,8 +749,8 @@ export const DOSSIERS = [
       empiricalConsistency: 1,
       sourceTrackRecord: 1
     },
-    communityYes: 510,
-    communityNo: 676,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'En 1994 el periodista conspiranoico canadiense Serge Monast afirmó que la NASA y la ONU planeaban cuatro fases con terremotos artificiales, hologramas gigantes en el cielo y una falsa invasión alienígena para imponer un gobierno mundial antes del año 2000. Las fechas vencieron y el argumento guarda un parecido asombroso con un guion no producido de Star Trek escrito por Gene Roddenberry.',
     whatWasTrue: [
@@ -788,8 +788,8 @@ export const DOSSIERS = [
       empiricalConsistency: 0,
       sourceTrackRecord: 0
     },
-    communityYes: 72,
-    communityNo: 1128,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'El final del 13.º baktún de la Cuenta Larga maya fue reinterpretado por autores New Age y amplificado por películas y documentales sensacionalistas como el fin del planeta por colisión de un planeta errante («Nibiru») o inversión instantánea de polos. El 22 de diciembre de 2012 amaneció con normalidad.',
     whatWasTrue: [
@@ -826,8 +826,8 @@ export const DOSSIERS = [
       empiricalConsistency: 20,
       sourceTrackRecord: 18
     },
-    communityYes: 1390,
-    communityNo: 145,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Durante quince años, el FBI operó una serie de programas encubiertos e ilegales contra grupos de derechos civiles, movimientos antibelicistas y organizaciones políticas. Su existencia salió a la luz en 1971 tras la sustracción de archivos en una oficina del FBI en Media (Pensilvania) y fue confirmada íntegramente por el Comité Church del Senado.',
     whatWasTrue: [
@@ -869,8 +869,8 @@ export const DOSSIERS = [
       empiricalConsistency: 18,
       sourceTrackRecord: 17
     },
-    communityYes: 1120,
-    communityNo: 215,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Concebidas al inicio de la Guerra Fría por servicios occidentales y la OTAN para resistir una eventual invasión soviética, las redes «stay-behind» (Gladio en Italia) mantuvieron arsenales ocultos y personal encubierto durante décadas. En octubre de 1990 el primer ministro italiano Giulio Andreotti confirmó oficialmente su existencia ante el Parlamento y el Parlamento Europeo aprobó una resolución condenatoria.',
     whatWasTrue: [
@@ -912,8 +912,8 @@ export const DOSSIERS = [
       empiricalConsistency: 17,
       sourceTrackRecord: 17
     },
-    communityYes: 1260,
-    communityNo: 260,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'El informe del Comité Church (1976) y la célebre investigación de Carl Bernstein en Rolling Stone (1977) confirmaron que durante la Guerra Fría la CIA financió medios pantalla en el extranjero y colaboró de forma encubierta con decenas de periodistas estadounidenses para difundir propaganda anticomunista.',
     whatWasTrue: [
@@ -953,8 +953,8 @@ export const DOSSIERS = [
       empiricalConsistency: 13,
       sourceTrackRecord: 14
     },
-    communityYes: 1410,
-    communityNo: 230,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'En 2016 investigadores de UCSF publicaron en JAMA Internal Medicine correspondencia histórica de 1965–1967 que demostró que la Sugar Research Foundation pagó el equivalente actual a ~50.000 dólares a tres científicos de Harvard para redactar una revisión publicada en The New England Journal of Medicine sin declarar el conflicto de interés, minimizando el vínculo entre sacarosa y enfermedad coronaria.',
     whatWasTrue: [
@@ -993,8 +993,8 @@ export const DOSSIERS = [
       empiricalConsistency: 10,
       sourceTrackRecord: 10
     },
-    communityYes: 1580,
-    communityNo: 420,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Durante décadas, los mapas oficiales ocultaron la base de Groom Lake y el mito popular la convirtió en epicentro de autopsias alienígenas e ingeniería inversa de platillos. En agosto de 2013 una solicitud FOIA desclasificó la historia oficial de la CIA confirmando su ubicación y función: probar aeronaves secretas como el U-2, el A-12 Oxcart y el F-117, cuyos vuelos a gran altitud explicaron más de la mitad de los avistamientos OVNI de los años 50 y 60.',
     whatWasTrue: [
@@ -1036,8 +1036,8 @@ export const DOSSIERS = [
       empiricalConsistency: 10,
       sourceTrackRecord: 11
     },
-    communityYes: 1340,
-    communityNo: 410,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Popularizada en 2021 en el foro Agora Road, la hipótesis original sostenía que internet dejó de ser humano en 2016 y pasó a ser simulado por una conspiración coordinada para manipular a la población. Aunque no existe tal comité único que haya apagado a los usuarios reales, informes técnicos de ciberseguridad (Imperva Bad Bot Report 2024–2025) confirman que alrededor de la mitad del tráfico global ya proviene de bots y contenido sintético automatizado.',
     whatWasTrue: [
@@ -1077,8 +1077,8 @@ export const DOSSIERS = [
       empiricalConsistency: 7,
       sourceTrackRecord: 6
     },
-    communityYes: 980,
-    communityNo: 520,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'El 15 de agosto de 1977 el radiotelescopio Big Ear captó una señal de banda estrecha 30 veces superior al ruido de fondo en 1420 MHz, procedente de la constelación de Sagitario. El astrónomo Jerry Ehman rodeó la secuencia «6EQUJ5» y escribió «Wow!» al margen. Aunque se descartaron satélites y cometas propuestos años después, en 2024 el proyecto Arecibo Wow! planteó un fenómeno astrofísico natural (fogonazo máser de hidrógeno) aún en estudio.',
     whatWasTrue: [
@@ -1116,8 +1116,8 @@ export const DOSSIERS = [
       empiricalConsistency: 6,
       sourceTrackRecord: 6
     },
-    communityYes: 840,
-    communityNo: 610,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'En febrero de 1959 nueve experimentados excursionistas soviéticos abandonaron su tienda rajándola desde el interior en plena noche a -30 °C y murieron por hipotermia y traumatismos graves. El caso disparó décadas de teorías (armas secretas, infrasonidos, ataques desconocidos). En 2021 un modelo biomecánico de ETH Zúrich publicado en Communications Earth & Environment mostró cómo una pequeña avalancha retardada de placa pudo provocar exactamente esas lesiones.',
     whatWasTrue: [
@@ -1157,8 +1157,8 @@ export const DOSSIERS = [
       empiricalConsistency: 5,
       sourceTrackRecord: 5
     },
-    communityYes: 790,
-    communityNo: 640,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Múltiples figuras mediáticas de la industria tecnológica y creadores virales pronostican desde 2024 la llegada de una Inteligencia Artificial General (AGI) capaz de igualar o superar a expertos humanos en prácticamente cualquier tarea cognitiva antes de finalizar 2027. Mientras los avances en modelos de razonamiento son innegables, los mercados de predicción y numerosos investigadores académicos mantienen probabilidades mucho más prudentes debido a la falta de consenso sobre qué constituye realmente la AGI.',
     whatWasTrue: [
@@ -1197,8 +1197,8 @@ export const DOSSIERS = [
       empiricalConsistency: 2,
       sourceTrackRecord: 2
     },
-    communityYes: 480,
-    communityNo: 890,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Siguiendo la estela mediática de 1I/ʻOumuamua (2017), cada nuevo objeto interestelar catalogado por observatorios automatizados (como el sistema ATLAS o el Observatorio Vera C. Rubin) dispara hilos virales asegurando que alterará su órbita de forma artificial o desplegará microsondas antes de primavera de 2027. Este expediente contrasta las efemérides públicas del Minor Planet Center frente al rumor viral.',
     whatWasTrue: [
@@ -1237,8 +1237,8 @@ export const DOSSIERS = [
       empiricalConsistency: 0,
       sourceTrackRecord: 1
     },
-    communityYes: 240,
-    communityNo: 1090,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Entre noviembre de 2000 y marzo de 2001 un usuario anónimo llamado John Titor aseguró ser un soldado estadounidense de 2036 enviado al pasado a recuperar un ordenador IBM 5100. Sus manuales técnicos ficticios cautivaron a internet durante dos décadas, pero todas sus predicciones falsables (guerra civil en 2004–2008, fin de los Juegos Olímpicos tras Atenas 2004 y tercera guerra mundial nuclear en 2015) fracasaron por completo.',
     whatWasTrue: [
@@ -1276,8 +1276,8 @@ export const DOSSIERS = [
       empiricalConsistency: 0,
       sourceTrackRecord: 2
     },
-    communityYes: 540,
-    communityNo: 860,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Construido en 1993 para estudiar la ionosfera con ondas de radio de alta frecuencia y transferido en 2015 a la Universidad de Alaska Fairbanks, HAARP protagoniza desde los años 90 acusaciones virales tras cada gran terremoto, DANA o huracán. Sin embargo, las ondas de HAARP actúan en la alta ionosfera (80–300 km), no interactúan con la troposfera donde se forma el clima y su energía es insignificante frente a fenómenos meteorológicos o sísmicos.',
     whatWasTrue: [
@@ -1316,8 +1316,8 @@ export const DOSSIERS = [
       empiricalConsistency: 19,
       sourceTrackRecord: 18
     },
-    communityYes: 1290,
-    communityNo: 148,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'En agosto de 1964 la administración Johnson informó al Congreso de dos ataques norvietnamitas contra destructores estadounidenses para aprobar la Resolución del Golfo de Tonkín. Aunque el 2 de agosto sí hubo un enfrentamiento real, en 2005 un estudio histórico desclasificado de la propia NSA confirmó que el supuesto segundo ataque del 4 de agosto jamás ocurrió y se basó en ecos de radar erróneos y traducciones sesgadas.',
     whatWasTrue: [
@@ -1356,8 +1356,8 @@ export const DOSSIERS = [
       empiricalConsistency: 20,
       sourceTrackRecord: 19
     },
-    communityYes: 1980,
-    communityNo: 92,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Lo que la Casa Blanca descartó inicialmente como un «robo de tercera categoría» en la sede del Comité Nacional Demócrata resultó ser una operación financiada y encubierta desde el entorno presidencial de Richard Nixon. La investigación de Bob Woodward y Carl Bernstein (The Washington Post), las audiencias del Senado y la cinta «Smoking Gun» forzaron la única dimisión presidencial en la historia de EE. UU.',
     whatWasTrue: [
@@ -1398,8 +1398,8 @@ export const DOSSIERS = [
       empiricalConsistency: 19,
       sourceTrackRecord: 18
     },
-    communityYes: 1180,
-    communityNo: 164,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'En septiembre de 1950 un buque de la Marina estadounidense dispersó aerosoles de Serratia marcescens y Bacillus globigii frente a la costa de San Francisco sin informar a sus 800.000 habitantes, creyendo entonces que eran inofensivas. Días después un hospital local registró un brote inusual de infecciones urinarias con un fallecido; el Ejército reconoció el experimento ante el Senado en 1977.',
     whatWasTrue: [
@@ -1436,8 +1436,8 @@ export const DOSSIERS = [
       empiricalConsistency: 20,
       sourceTrackRecord: 18
     },
-    communityYes: 1490,
-    communityNo: 140,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Tras la nacionalización del petróleo iraní en 1951, la CIA y el servicio secreto británico MI6 organizaron en agosto de 1953 la Operación Ajax (TPAJAX) para financiar protestas, campañas de prensa y un golpe contra el primer ministro Mohammad Mosaddegh. La CIA confirmó formalmente su autoría al desclasificar archivos en el 60.º aniversario (2013).',
     whatWasTrue: [
@@ -1478,8 +1478,8 @@ export const DOSSIERS = [
       empiricalConsistency: 19,
       sourceTrackRecord: 18
     },
-    communityYes: 940,
-    communityNo: 190,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Iniciado en 1953 en secreto tras las pruebas termonucleares en el Pacífico, el Proyecto Sunshine evaluó cuánto estroncio-90 radiactivo se acumulaba en los huesos humanos. En 1995 el Comité Asesor sobre Experimentos de Radiación Humana del Gobierno de EE. UU. confirmó que hospitales colaboradores enviaron muestras sin informar ni pedir permiso a las familias.',
     whatWasTrue: [
@@ -1516,8 +1516,8 @@ export const DOSSIERS = [
       empiricalConsistency: 9,
       sourceTrackRecord: 9
     },
-    communityYes: 890,
-    communityNo: 610,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Entre diciembre de 1946 y febrero de 1947, Estados Unidos envió 13 barcos, un portaaviones y 4.700 hombres a la Antártida en la Operación Highjump, mientras en 1938 Alemania había realizado una expedición antártica (Nueva Suabia). La literatura conspiranoica conectó ambos hechos inventando batallas aéreas contra ovnis nazis y entradas a la Tierra Hueca.',
     whatWasTrue: [
@@ -1555,8 +1555,8 @@ export const DOSSIERS = [
       empiricalConsistency: 10,
       sourceTrackRecord: 11
     },
-    communityYes: 1890,
-    communityNo: 310,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Casi todo el mundo ha sentido que habló de un producto en voz alta y minutos después vio su anuncio en redes. Un estudio automatizado de la Universidad Northeastern sobre 17.000 apps Android (2018) no encontró evidencia de envío oculto de audio continuo, pero sí detectó capturas de pantalla en apps concretas y un ecosistema de rastreo por proximidad Wi-Fi, GPS compartido entre amigos y brókeres de datos capaz de anticipar deseos sin usar el micrófono.',
     whatWasTrue: [
@@ -1595,8 +1595,8 @@ export const DOSSIERS = [
       empiricalConsistency: 12,
       sourceTrackRecord: 14
     },
-    communityYes: 1240,
-    communityNo: 380,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Durante diecisiete años la Fuerza Aérea estadounidense investigó miles de reportes OVNI con asesoría científica del astrónomo J. Allen Hynek. Al cerrar en 1969 tras el Informe Condon concluyó que no había amenaza ni evidencia extraterrestre, aunque décadas después la CIA admitió que parte de las «explicaciones naturales» de Libro Azul se usaron para encubrir vuelos clasificados del avión espía U-2.',
     whatWasTrue: [
@@ -1635,8 +1635,8 @@ export const DOSSIERS = [
       empiricalConsistency: 9,
       sourceTrackRecord: 11
     },
-    communityYes: 1090,
-    communityNo: 620,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'La confusión entre realidad documentada y bulo viral en estado puro: entre 1967 y 1972 EE. UU. ejecutó la Operación Popeye sembrando nubes con yoduro de plata para prolongar el monzón en Vietnam (lo que llevó a la Convención ENMOD de la ONU en 1977), y hoy más de 50 países usan siembra de nubes pública. Sin embargo, las estelas blancas de los vuelos comerciales a 10 km de altura son simples cristales de hielo por condensación.',
     whatWasTrue: [
@@ -1675,8 +1675,8 @@ export const DOSSIERS = [
       empiricalConsistency: 8,
       sourceTrackRecord: 8
     },
-    communityYes: 1460,
-    communityNo: 420,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'La noche del 11 de noviembre de 1979 el vuelo JK-297 de TAE (Palma–Tenerife) con 109 pasajeros solicitó desvío de emergencia al aeropuerto de Manises tras avistar el comandante Francisco Javier Lerdo de Tejada dos potentes luces rojas aparentemente en rumbo de colisión. Un Mirage F-1 del Ejército del Aire despegó desde Los Llanos y el piloto Fernando Cámara también reportó contacto visual y alertas de radar.',
     whatWasTrue: [
@@ -1715,8 +1715,8 @@ export const DOSSIERS = [
       empiricalConsistency: 8,
       sourceTrackRecord: 4
     },
-    communityYes: 1210,
-    communityNo: 380,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'El 4 de enero de 2012 apareció en 4chan una imagen firmada con clave PGP verificable convocando a «individuos altamente inteligentes». Los retos de 2012, 2013 y 2014 combinaron esteganografía, teoría de números, código maya, teléfonos en Texas y códigos QR pegados en farolas desde Varsovia hasta Sídney. A día de hoy la mayoría de páginas de su libro rúnico Liber Primus siguen sin descifrarse y nadie ha demostrado quién estuvo detrás.',
     whatWasTrue: [
@@ -1754,8 +1754,8 @@ export const DOSSIERS = [
       empiricalConsistency: 5,
       sourceTrackRecord: 5
     },
-    communityYes: 780,
-    communityNo: 890,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Popularizado en 1974 por el bestseller de Charles Berlitz, el mito agrupa desapariciones reales como la escuadrilla naval del Vuelo 19 (1945) o el carguero USS Cyclops (1918). Aunque la Guardia Costera de EE. UU. y aseguradoras marítimas como Lloyd’s confirman que la zona no registra mayor proporción de siniestros que otras rutas equivalentes con huracanes y Corriente del Golfo, varios restos concretos nunca se localizaron.',
     whatWasTrue: [
@@ -1794,8 +1794,8 @@ export const DOSSIERS = [
       empiricalConsistency: 8,
       sourceTrackRecord: 7
     },
-    communityYes: 1320,
-    communityNo: 490,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'En octubre de 2008 alguien bajo el seudónimo Satoshi Nakamoto publicó el whitepaper de Bitcoin, lanzó el bloque génesis en enero de 2009 y desapareció por completo en 2011 dejando intactos cerca de un millón de bitcoins. Ningún candidato señalado por prensa o documentales ha movido jamás fondos ni firmado con las claves PGP originales, manteniendo abierto si fue un programador solitario, un pequeño equipo cypherpunk o algo más.',
     whatWasTrue: [
@@ -1833,8 +1833,8 @@ export const DOSSIERS = [
       empiricalConsistency: 4,
       sourceTrackRecord: 2
     },
-    communityYes: 610,
-    communityNo: 840,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'El máximo del Ciclo Solar 25 (2024–2026) generó espectaculares auroras boreales y reavivó titulares virales prometiendo un «apagón total de internet durante meses» antes del final del ciclo activo. Aunque un estudio académico de 2021 advirtió sobre vulnerabilidad teórica de repetidores submarinos ante un evento extremo tipo 1859, las agencias espaciales señalan que la probabilidad en una ventana de dos años es muy reducida.',
     whatWasTrue: [
@@ -1873,8 +1873,8 @@ export const DOSSIERS = [
       empiricalConsistency: 3,
       sourceTrackRecord: 2
     },
-    communityYes: 460,
-    communityNo: 890,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Cada avance en chips cuánticos (corrección de errores, decenas de cúbits lógicos) dispara hilos asegurando que el «Q-Day» —la ruptura práctica de RSA-2048 o ECDSA de Bitcoin mediante el algoritmo de Shor— ocurrirá antes de 2029. El NIST ya publicó estándares post-cuánticos preventivos en 2024 para evitar el riesgo «cosechar ahora, descifrar después», aunque el consenso físico sigue exigiendo órdenes de magnitud más de cúbits estables.',
     whatWasTrue: [
@@ -1913,8 +1913,8 @@ export const DOSSIERS = [
       empiricalConsistency: 5,
       sourceTrackRecord: 5
     },
-    communityYes: 680,
-    communityNo: 620,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Los indicios espectroscópicos tentativos en el exoplaneta K2-18b y las peculiares manchas minerales observadas por el rover Perseverance en Marte (roca Cheyava Falls) han generado una oleada de titulares anunciando «la prueba definitiva de vida fuera de la Tierra en los próximos meses». La astrobiología exige descartar todos los procesos abióticos antes de validar una biofirma.',
     whatWasTrue: [
@@ -1953,8 +1953,8 @@ export const DOSSIERS = [
       empiricalConsistency: 0,
       sourceTrackRecord: 0
     },
-    communityYes: 410,
-    communityNo: 1840,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Popularizada en 1976 por el libro autoeditado de Bill Kaysing, la teoría afirma que la NASA falsificó los seis alunizajes tripulados entre 1969 y 1972 con ayuda de Hollywood. Se derrumba ante montañas de pruebas independientes: 382 kg de muestras lunares estudiadas globalmente (incluida la URSS), retrorreflectores láser medibles hoy desde observatorios terrestres y fotografías orbitales recientes de sondas de EE. UU., India (Chandrayaan-2), Japón y China.',
     whatWasTrue: [
@@ -1993,8 +1993,8 @@ export const DOSSIERS = [
       empiricalConsistency: 1,
       sourceTrackRecord: 2
     },
-    communityYes: 520,
-    communityNo: 910,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'En 1955 Carl Meredith Allen envió cartas al astrónomo Morris Jessup afirmando que en octubre de 1943 la Marina había vuelto invisible al destructor de escolta USS Eldridge mediante bobinas electromagnéticas basadas en teorías de Einstein, teletransportándolo a Norfolk con resultados horripilantes. La Marina probó que existía la desmagnetización rutinaria contra minas («degaussing»), pero el Eldridge ni siquiera estuvo en Filadelfia en las fechas citadas.',
     whatWasTrue: [
@@ -2033,8 +2033,8 @@ export const DOSSIERS = [
       empiricalConsistency: 0,
       sourceTrackRecord: 0
     },
-    communityYes: 115,
-    communityNo: 2140,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Aunque la esfericidad terrestre está demostrada desde la Antigüedad clásica y confirmada a diario por la navegación, los husos horarios, el GPS, los eclipses y miles de satélites, entre 2015 y 2020 los vídeos conspiranoicos sobre un «muro de hielo antártico» acumularon cientos de millones de visualizaciones, sirviendo como caso de estudio de cómo los algoritmos amplifican el sesgo de confirmación.',
     whatWasTrue: [
@@ -2072,8 +2072,8 @@ export const DOSSIERS = [
       empiricalConsistency: 0,
       sourceTrackRecord: 1
     },
-    communityYes: 460,
-    communityNo: 1120,
+    communityYes: 0,
+    communityNo: 0,
     summary:
       'Tras el descubrimiento del bosón de Higgs en el CERN en julio de 2012, hilos virales aseguraron que el acelerador LHC destruyó nuestra realidad y nos desplazó a un universo paralelo, citando falsos recuerdos masivos («Efecto Mandela»: la cola negra de Pikachu, el monóculo de Monopoly o la muerte de Nelson Mandela en prisión). En realidad la memoria humana reconstruye patrones por asociación y la Tierra sufre colisiones de rayos cósmicos millones de veces más energéticas cada segundo.',
     whatWasTrue: [

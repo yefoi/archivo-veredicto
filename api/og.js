@@ -86,7 +86,7 @@ async function loadDossierForOg(id) {
   }
 
   const totalVotes = yes + no;
-  const communityPercent = totalVotes === 0 ? 50 : Math.round((yes / totalVotes) * 100);
+  const communityPercent = totalVotes === 0 ? null : Math.round((yes / totalVotes) * 100);
   const evidenceScore = computeEvidenceScore(criteria);
 
   return {

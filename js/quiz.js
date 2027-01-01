@@ -3,17 +3,17 @@
  * Todos los jugadores reciben exactamente las mismas 6 rondas cada día UTC, con modo práctica extra.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=3.7';
-import { computeEvidenceScore } from './scoring.js?v=3.7';
-import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=3.7';
+import { DOSSIERS } from '../data/dossiers.js?v=3.8';
+import { computeEvidenceScore } from './scoring.js?v=3.8';
+import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=3.8';
 import {
   getDailyQuizRecord,
   saveDailyQuizRecord,
   getQuizStreak,
   recordQuizStreak
-} from './storage.js?v=3.7';
-import { fetchDailyQuizStats, submitDailyQuizAttempt } from './api.js?v=3.7';
-import { t, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=3.7';
+} from './storage.js?v=3.8';
+import { fetchDailyQuizStats, submitDailyQuizAttempt } from './api.js?v=3.8';
+import { t, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=3.8';
 
 const QUIZ_POOL_IDS = [
   'EXP-001', // MKUltra — real

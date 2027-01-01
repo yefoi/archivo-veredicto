@@ -51,6 +51,16 @@ export async function fetchBackendHealth() {
   return apiFetch('/api/health', { method: 'GET' });
 }
 
+export async function sendVisitorHeartbeat(lang = 'es') {
+  return apiFetch('/api/health', {
+    method: 'POST',
+    body: JSON.stringify({
+      visitorId: getOrCreateVoterHash(),
+      lang
+    })
+  });
+}
+
 export async function fetchRemoteVoteCounts() {
   return apiFetch('/api/votes', { method: 'GET' });
 }

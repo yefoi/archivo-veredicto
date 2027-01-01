@@ -50,16 +50,20 @@ export function computeCommunityScore(dossier, userVote) {
   const yes = (dossier.communityYes || 0) + (userVote === 'yes' ? 1 : 0);
   const no = (dossier.communityNo || 0) + (userVote === 'no' ? 1 : 0);
   const total = yes + no;
-  if (total === 0) return { percent: 50, total: 0, yes: 0, no: 0 };
+  if (total === 0) return { percent: null, total: 0, yes: 0, no: 0, hasVotes: false };
   return {
     percent: Math.round((yes / total) * 100),
     total,
     yes,
-    no
+    no,
+    hasVotes: true
   };
 }
 
 export function computeGap(evidenceScore, communityPercent) {
+  if (communityPercent === null || communityPercent === undefined || Number.isNaN(communityPercent)) {
+    return 0;
+  }
   return communityPercent - evidenceScore;
 }
 
@@ -102,6 +106,9 @@ export function formatDeadlineInfo(deadlineIso, opts = {}) {
 }
 
 export function getQuadrantLabel(evidence, community, tr = null) {
+  if (community === null || community === undefined || Number.isNaN(community)) {
+    return tr ? tr('quadPendingVotes') : 'Sin votos comunitarios aún';
+  }
   if (evidence >= 50 && community >= 50) return tr ? tr('quadTrue') : 'Verdad contrastada';
   if (evidence < 50 && community >= 50) return tr ? tr('quadHype') : 'Alto hype, baja evidencia';
   if (evidence >= 50 && community < 50) return tr ? tr('quadUnderrated') : 'Hecho real subestimado';

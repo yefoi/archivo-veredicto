@@ -44,9 +44,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=3.7" />
-  <link rel="stylesheet" href="./styles/main.css?v=3.7" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=3.7" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=3.8" />
+  <link rel="stylesheet" href="./styles/main.css?v=3.8" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=3.8" />
 </head>
 <body>
   <div class="app-shell">
@@ -55,6 +55,14 @@
       <span class="wire-bar__tag" data-i18n="wireTag">EN SEGUIMIENTO</span>
       <div class="wire-viewport">
         <div class="wire-track" id="wire-track"></div>
+      </div>
+      <div class="live-counter-strip" id="live-counter-bar" aria-label="Contador de visitantes en vivo">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>ONLINE <strong>—</strong></span>
+        <span class="live-sep">·</span>
+        <span>24H <strong>—</strong></span>
+        <span class="live-sep">·</span>
+        <span>TOTAL <strong>—</strong></span>
       </div>
     </div>
 
@@ -87,6 +95,9 @@
           </button>
           <button type="button" class="nav-tab" role="tab" data-view="metodologia" aria-selected="false" id="tab-metodologia" data-i18n="navMethodology">
             Metodología
+          </button>
+          <button type="button" class="nav-tab" role="tab" data-view="guia" aria-selected="false" id="tab-guia" data-i18n="navGuide">
+            Cómo funciona
           </button>
         </nav>
 
@@ -360,6 +371,11 @@
           </article>
         </div>
       </section>
+
+      <!-- VIEW 6: Visual Guide «Cómo funciona» -->
+      <section class="view-section" id="view-guia" aria-labelledby="tab-guia" hidden>
+        <div id="guide-container"></div>
+      </section>
     </main>
 
     <!-- Newsletter Band -->
@@ -519,7 +535,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=3.7"></script>
+  <script type="module" src="./js/app.js?v=3.8"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

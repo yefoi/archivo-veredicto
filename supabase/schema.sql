@@ -151,6 +151,17 @@ create table if not exists public.rate_limits (
   window_start timestamptz not null default now()
 );
 
+-- 10. Contador real de visitantes (online 5 min, últimas 24 h y total histórico)
+create table if not exists public.site_visits (
+  visitor_hash text primary key,
+  first_seen timestamptz not null default now(),
+  last_seen timestamptz not null default now(),
+  hits integer not null default 1,
+  lang text
+);
+
+create index if not exists idx_site_visits_last_seen on public.site_visits (last_seen desc);
+
 -- ============================================================================
 -- Seguridad: activar RLS en todas las tablas
 -- (Las Vercel Functions operan en servidor con SUPABASE_SECRET_KEY / SERVICE_ROLE)
@@ -165,6 +176,7 @@ alter table public.quiz_attempts enable row level security;
 alter table public.dossier_overrides enable row level security;
 alter table public.deadline_alerts enable row level security;
 alter table public.rate_limits enable row level security;
+alter table public.site_visits enable row level security;
 
 -- Lectura pública opcional para notas aprobadas y expedientes aprobados
 drop policy if exists "Lectura publica de notas aprobadas" on public.community_notes;

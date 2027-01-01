@@ -285,7 +285,8 @@ export function renderOgPngBuffer({
   const BLACK = [4, 5, 7];
 
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;
-  const gap = communityPercent - evidenceScore;
+  const hasComm = typeof communityPercent === 'number' && Number.isFinite(communityPercent) && totalVotes > 0;
+  const gap = hasComm ? communityPercent - evidenceScore : 0;
 
   // Fondo terminal negro carbón + marco naranja señal
   c.fillRect(0, 0, W, H, PITCH);
@@ -344,14 +345,16 @@ export function renderOgPngBuffer({
   const box2X = 62 + boxW + 24;
   c.fillRect(box2X, boxY, boxW, boxH, CARD);
   c.strokeRect(box2X, boxY, boxW, boxH, 2, BORDER);
-  const commTitle = totalVotes > 0 ? `TERMOMETRO COMUNIDAD (${totalVotes})` : 'TERMOMETRO COMUNITARIO';
+  const commTitle = hasComm ? `TERMOMETRO COMUNIDAD (${totalVotes})` : 'TERMOMETRO COMUNITARIO (0 VOTOS)';
   c.drawText(commTitle, box2X + 24, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
-  c.drawText(`${communityPercent}%`, box2X + 24, boxY + 62, 66, SIGNAL, { weight: 0.16, tracking: 0.22 });
+  c.drawText(hasComm ? `${communityPercent}%` : '--%', box2X + 24, boxY + 62, 66, SIGNAL, { weight: 0.16, tracking: 0.22 });
   c.fillRect(box2X + 24, boxY + 150, boxW - 48, 16, TRACK);
-  c.fillRect(box2X + 24, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, communityPercent))) / 100), 16, SIGNAL);
+  if (hasComm) {
+    c.fillRect(box2X + 24, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, communityPercent))) / 100), 16, SIGNAL);
+  }
 
   // Pie de tarjeta
-  const gapStr = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
+  const gapStr = hasComm ? (gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`) : 'VOTA REAL O HUMO EN VIVO';
   c.drawText(`${gapStr} · ORIGEN ${originYear}`, 62, 540, 16, SIGNAL, { weight: 0.16, tracking: 0.2 });
   c.drawText(`TINFOILRADAR · /EXPEDIENTE/${id}`, W - 62, 540, 14, WHITE, {
     weight: 0.14,
@@ -383,7 +386,8 @@ export function renderOgSvg({
   originYear = 2026
 }) {
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;
-  const gap = communityPercent - evidenceScore;
+  const hasComm = typeof communityPercent === 'number' && Number.isFinite(communityPercent) && totalVotes > 0;
+  const gap = hasComm ? communityPercent - evidenceScore : 0;
   const gapLabel = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
 
   return `<?xml version="1.0" encoding="UTF-8"?>

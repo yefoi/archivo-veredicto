@@ -3,7 +3,7 @@
  */
 
 const KEYS = {
-  VOTES: 'av_votes_v1',
+  VOTES: 'av_votes_v2',
   NOTES: 'av_notes_v1',
   NOTE_VOTES: 'av_note_votes_v1',
   CUSTOM_DOSSIERS: 'av_custom_dossiers_v1',

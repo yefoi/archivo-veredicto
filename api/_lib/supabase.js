@@ -108,3 +108,25 @@ export async function supabaseDelete(table, queryString, { timeoutMs = 6000 } = 
   }
   return true;
 }
+
+export async function supabaseCount(table, queryString = '', { timeoutMs = 4500 } = {}) {
+  const sep = queryString ? `${queryString}&` : '';
+  const url = `${getBaseUrl()}/rest/v1/${table}?${sep}select=visitor_hash&limit=1`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      method: 'HEAD',
+      headers: getHeaders({ Prefer: 'count=exact' }),
+      signal: controller.signal
+    });
+    if (!res.ok) {
+      throw new Error(`Supabase COUNT ${table} failed (${res.status})`);
+    }
+    const range = res.headers.get('content-range') || '';
+    const match = range.match(/\/(\d+)$/);
+    return match ? Number(match[1]) : 0;
+  } finally {
+    clearTimeout(timer);
+  }
+}

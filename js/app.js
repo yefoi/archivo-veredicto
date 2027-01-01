@@ -4,9 +4,9 @@
  * interruptor Alto Hype, Radar 3 modos, Watchlist ★, leídos, URL bidireccional y densidad).
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.7';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.7';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.7';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.8';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.8';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.8';
 import {
   CRITERIA_META,
   computeEvidenceScore,
@@ -14,7 +14,7 @@ import {
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=3.7';
+} from './scoring.js?v=3.8';
 import {
   getVotes,
   setVote,
@@ -34,8 +34,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=3.7';
-import { renderMatrixChart } from './matrix.js?v=3.7';
+} from './storage.js?v=3.8';
+import { renderMatrixChart } from './matrix.js?v=3.8';
 import {
   drawShareCard,
   drawSourceCard,
@@ -44,10 +44,11 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=3.7';
-import { createQuizController } from './quiz.js?v=3.7';
+} from './shareCard.js?v=3.8';
+import { createQuizController } from './quiz.js?v=3.8';
 import {
   fetchBackendHealth,
+  sendVisitorHeartbeat,
   fetchRemoteVoteCounts,
   pushVoteToBackend,
   fetchRemoteNotes,
@@ -57,13 +58,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=3.7';
+} from './api.js?v=3.8';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=3.7';
+} from './verifier.js?v=3.8';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -77,11 +78,12 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=3.7';
+} from './i18n.js?v=3.8';
+import { renderHowItWorksView } from './guide.js?v=3.8';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
-const VIEW_ORDER = ['directorio', 'reto', 'verificador', 'matriz', 'fuentes', 'metodologia'];
+const VIEW_ORDER = ['directorio', 'reto', 'verificador', 'matriz', 'fuentes', 'metodologia', 'guia'];
 
 const initialPrefs = getTerminalPrefs();
 
@@ -114,6 +116,7 @@ const state = {
   shareFormat: 'landscape',
   spotlightIdx: 0,
   backendHealth: null,
+  visitors: { persisted: false, onlineNow: 1, last24h: 1, total: 1 },
   pendingPrefillCriteria: null
 };
 
@@ -139,6 +142,8 @@ const els = {
   shortcutsBackdrop: document.getElementById('shortcuts-backdrop'),
   closeShortcutsBtn: document.getElementById('close-shortcuts-btn'),
   termTelemetry: document.getElementById('term-telemetry'),
+  liveCounterBar: document.getElementById('live-counter-bar'),
+  guideContainer: document.getElementById('guide-container'),
   resultsCount: document.getElementById('results-count'),
   resetFiltersBtn: document.getElementById('reset-filters-btn'),
   dossierGrid: document.getElementById('dossier-grid'),
@@ -160,7 +165,8 @@ const els = {
     verificador: document.getElementById('view-verificador'),
     matriz: document.getElementById('view-matriz'),
     fuentes: document.getElementById('view-fuentes'),
-    metodologia: document.getElementById('view-metodologia')
+    metodologia: document.getElementById('view-metodologia'),
+    guia: document.getElementById('view-guia')
   },
   themeToggle: document.getElementById('theme-toggle'),
   langSelect: document.getElementById('lang-select'),
@@ -274,10 +280,11 @@ function getCommunityStats(dossier) {
     const no = (dossier.communityNo || 0) + delta.no;
     const total = yes + no;
     return {
-      percent: total === 0 ? 50 : Math.round((yes / total) * 100),
+      percent: total === 0 ? null : Math.round((yes / total) * 100),
       total,
       yes,
-      no
+      no,
+      hasVotes: total > 0
     };
   }
   return computeCommunityScore(dossier, state.votes[dossier.id]);
@@ -342,16 +349,44 @@ function animateAsciiDecrypt(preEl, targetArt, dossierId) {
    Live UTC System Telemetry Clock
    -------------------------------------------------------------------------- */
 
-function startTelemetryClock() {
-  function tick() {
-    if (!els.termTelemetry) return;
-    const now = new Date();
-    const utc = now.toISOString().slice(11, 19);
-    const supaOk = state.backendHealth?.data?.engines?.supabase ? 'SB:OK' : 'LOCAL';
-    els.termTelemetry.innerHTML = `<span style="color:#22c55e;">●</span> ${supaOk}<br />UTC ${utc}`;
+function renderVisitorCounters() {
+  const v = state.visitors || { onlineNow: 1, last24h: 1, total: 1 };
+  const on = Math.max(1, Number(v.onlineNow || 0));
+  const d24 = Math.max(on, Number(v.last24h || 0));
+  const tot = Math.max(d24, Number(v.total || 0));
+  const fmt = (n) => n.toLocaleString(getDateLocale());
+
+  if (els.liveCounterBar) {
+    els.liveCounterBar.innerHTML = `
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>${escapeHtml(t('liveOnline'))} <strong>${fmt(on)}</strong></span>
+      <span class="live-sep">·</span>
+      <span>${escapeHtml(t('live24h'))} <strong>${fmt(d24)}</strong></span>
+      <span class="live-sep">·</span>
+      <span>${escapeHtml(t('liveTotal'))} <strong>${fmt(tot)}</strong></span>
+    `;
   }
-  tick();
-  setInterval(tick, 1000);
+
+  if (els.termTelemetry) {
+    const utc = new Date().toISOString().slice(11, 19);
+    els.termTelemetry.innerHTML = `<span style="color:#22c55e;">●</span> ON:${fmt(on)} · 24H:${fmt(d24)}<br />TOT:${fmt(tot)} · ${utc}`;
+  }
+}
+
+function startTelemetryClock() {
+  renderVisitorCounters();
+  setInterval(renderVisitorCounters, 1000);
+
+  async function ping() {
+    if (document.visibilityState === 'hidden') return;
+    const res = await sendVisitorHeartbeat(getLang());
+    if (res?.ok && res.data?.visitors) {
+      state.visitors = res.data.visitors;
+      renderVisitorCounters();
+    }
+  }
+  ping();
+  setInterval(ping, 60000);
 }
 
 /* --------------------------------------------------------------------------
@@ -366,6 +401,10 @@ async function hydrateBackend() {
   ]);
 
   state.backendHealth = health;
+  if (health?.ok && health.data?.visitors) {
+    state.visitors = health.data.visitors;
+    renderVisitorCounters();
+  }
   renderEngineBadges(els.engineStatusStrip, health);
 
   if (els.backendStatusFoot) {
@@ -496,13 +535,16 @@ function renderWireTicker() {
     featured
       .map((d) => {
         const ev = computeEvidenceScore(d.criteria);
-        const comm = getCommunityStats(d).percent;
+        const commObj = getCommunityStats(d);
         const st = getStatusText(d.status, true).toUpperCase();
+        const commLabel = commObj.total > 0 && commObj.percent !== null
+          ? `${t('hpLabelShort')} ${commObj.percent}%`
+          : `0v`;
         return `
           <button type="button" class="wire-item" data-wire-id="${escapeHtml(d.id)}">
             <span class="wire-item__code">${escapeHtml(d.id)}</span>
             <span>${escapeHtml(d.title)}</span>
-            <span>[${st} · ${t('evLabelShort')} ${ev}% / ${t('hpLabelShort')} ${comm}%]</span>
+            <span>[${st} · ${t('evLabelShort')} ${ev}% / ${commLabel}]</span>
             <span class="wire-item__sep">///</span>
           </button>
         `;
@@ -590,10 +632,10 @@ function renderSpotlight() {
         <div class="duel-side__label">${escapeHtml(t('evLabelShort'))}</div>
         <div class="duel-side__val duel-side__val--ev">${ev}%</div>
       </div>
-      <span class="duel-vs">${gap > 0 ? `+${gap} HYPE` : `${gap} PTS`}</span>
+      <span class="duel-vs">${comm.total > 0 ? (gap > 0 ? `+${gap} HYPE` : `${gap} PTS`) : escapeHtml(t('noVotesShort'))}</span>
       <div style="text-align: right;">
         <div class="duel-side__label">${escapeHtml(t('hpLabelShort'))} (${comm.total})</div>
-        <div class="duel-side__val duel-side__val--hype">${comm.percent}%</div>
+        <div class="duel-side__val duel-side__val--hype">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '—'}</div>
       </div>
     </div>
 
@@ -730,7 +772,13 @@ function renderTermRadar() {
   } else if (state.radarMode === 'real') {
     ranked = ranked.sort((a, b) => b.ev - a.ev);
   } else {
-    ranked = ranked.sort((a, b) => b.gap - a.gap);
+    ranked = ranked.sort((a, b) => {
+      const aVoted = a.comm.total > 0 ? 1 : 0;
+      const bVoted = b.comm.total > 0 ? 1 : 0;
+      if (bVoted !== aVoted) return bVoted - aVoted;
+      if (aVoted && bVoted) return b.gap - a.gap;
+      return (b.d.status === 'en_curso' ? 1 : 0) - (a.d.status === 'en_curso' ? 1 : 0) || a.ev - b.ev;
+    });
   }
 
   ranked = ranked.slice(0, 14);
@@ -754,11 +802,11 @@ function renderTermRadar() {
       <div class="term-radar__kpi"><strong style="color:var(--status-en-curso);">${pending}</strong><span>${escapeHtml(t('radarLive'))}</span></div>
     </div>
     ${ranked
-      .map(({ d, ev, gap, dl }) => {
+      .map(({ d, ev, comm, gap, dl }) => {
         const isSel = d.id === state.selectedDossierId;
         const ascii = getAsciiArtForDossier(d.id);
-        let rightMetric = gap > 0 ? `+${gap}` : `${gap}`;
-        let metricCls = gap >= 20 ? 'term-radar__gap' : 'term-radar__gap term-radar__gap--ok';
+        let rightMetric = comm.total > 0 ? (gap > 0 ? `+${gap}` : `${gap}`) : '0v';
+        let metricCls = comm.total > 0 && gap >= 20 ? 'term-radar__gap' : 'term-radar__gap term-radar__gap--ok';
         if (state.radarMode === 'reloj' && dl) {
           rightMetric = dl.expired ? 'VENC.' : `${dl.days}d`;
           metricCls = 'term-radar__gap';
@@ -894,10 +942,11 @@ function renderDirectory() {
   const list = getFilteredDossiers();
   const total = getAllDossiers().length;
   const visitedCount = state.visited.filter((id) => Boolean(getDossierById(id))).length;
-  const avgGap = list.length
+  const votedList = list.filter((d) => getCommunityStats(d).total > 0);
+  const avgGap = votedList.length
     ? Math.round(
-        list.reduce((acc, d) => acc + computeGap(computeEvidenceScore(d.criteria), getCommunityStats(d).percent), 0) /
-          list.length
+        votedList.reduce((acc, d) => acc + computeGap(computeEvidenceScore(d.criteria), getCommunityStats(d).percent), 0) /
+          votedList.length
       )
     : 0;
 
@@ -972,11 +1021,11 @@ function renderDirectory() {
             <div class="term-row__right">
               <div class="term-row__nums">
                 <span class="term-num-ev">${escapeHtml(t('evLabelShort'))} ${ev}%</span>
-                <span class="term-num-hype">${escapeHtml(t('hpLabelShort'))} ${comm.percent}%</span>
+                <span class="term-num-hype">${escapeHtml(t('hpLabelShort'))} ${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '—'}</span>
               </div>
-              <div class="term-spark" title="${escapeHtml(t('evLabelShort'))} ${ev}% vs ${escapeHtml(t('hpLabelShort'))} ${comm.percent}%">
+              <div class="term-spark" title="${escapeHtml(t('evLabelShort'))} ${ev}% vs ${comm.total > 0 && comm.percent !== null ? `${t('hpLabelShort')} ${comm.percent}%` : t('noVotesShort')}">
                 <div class="term-spark__track"><div class="term-spark__ev" style="width:${ev}%;"></div></div>
-                <div class="term-spark__track"><div class="term-spark__hp" style="width:${comm.percent}%;"></div></div>
+                <div class="term-spark__track"><div class="term-spark__hp" style="width:${comm.total > 0 && comm.percent !== null ? comm.percent : 0}%;"></div></div>
               </div>
               <span class="term-tag term-tag--${escapeHtml(d.status)}">${escapeHtml(statusShort)}</span>
             </div>
@@ -994,8 +1043,8 @@ function renderDirectory() {
         const statusShort = getStatusText(d.status, true);
         const deadline = fmtDeadline(d.deadline);
         const ascii = getAsciiArtForDossier(d.id);
-        const gapClass = gap >= 25 ? 'gap-tag gap-tag--high' : 'gap-tag';
-        const gapLabel = gap > 0 ? `+${gap} pts hype` : `${gap} pts`;
+        const gapClass = comm.total > 0 && gap >= 25 ? 'gap-tag gap-tag--high' : 'gap-tag';
+        const gapLabel = comm.total > 0 ? (gap > 0 ? `+${gap} pts hype` : `${gap} pts`) : t('noVotesShort');
         const delay = Math.min(idx * 25, 240);
 
         return `
@@ -1038,10 +1087,10 @@ function renderDirectory() {
               <div>
                 <div class="meter__row">
                   <span class="meter__label">${escapeHtml(t('commMeterTitle', { n: comm.total }))}</span>
-                  <span class="meter__value" style="color: var(--meter-community);">${comm.percent}%</span>
+                  <span class="meter__value" style="color: var(--meter-community);">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '—'}</span>
                 </div>
                 <div class="meter__track">
-                  <div class="meter__fill meter__fill--community" style="width: ${comm.percent}%"></div>
+                  <div class="meter__fill meter__fill--community" style="width: ${comm.total > 0 && comm.percent !== null ? comm.percent : 0}%"></div>
                 </div>
               </div>
             </div>
@@ -1561,10 +1610,11 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
         <div class="score-box">
           <div class="score-box__label">${escapeHtml(t('commMeterTitle', { n: comm.total }))}</div>
-          <div class="score-box__num score-box__num--comm">${comm.percent}%</div>
+          <div class="score-box__num score-box__num--comm">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '—'}</div>
           <div class="meter__track">
-            <div class="meter__fill meter__fill--community" style="width: ${comm.percent}%"></div>
+            <div class="meter__fill meter__fill--community" style="width: ${comm.total > 0 && comm.percent !== null ? comm.percent : 0}%"></div>
           </div>
+          ${comm.total === 0 ? `<p style="font-size: 0.72rem; color: var(--ink-muted); margin: 6px 0 0;">${escapeHtml(t('firstToVoteHint'))}</p>` : ''}
           <div class="vote-actions">
             <button type="button" class="vote-btn ${userVote === 'yes' ? 'is-active-yes' : ''}" data-vote="yes">
               ${escapeHtml(dossier.status === 'en_curso' ? t('voteRealShort') : t('voteRealConfirmed'))} (${comm.yes})
@@ -2162,6 +2212,17 @@ async function handleProposeSubmit(e) {
    Navigation, Newsletter, Keyboard Power-User Engine & Init
    -------------------------------------------------------------------------- */
 
+function renderGuideView() {
+  if (!els.guideContainer) return;
+  renderHowItWorksView(els.guideContainer, {
+    onSwitchView: (v) => switchView(v),
+    onOpenDossier: (id) => {
+      switchView('directorio');
+      openDossier(id);
+    }
+  });
+}
+
 function switchView(viewName) {
   state.view = viewName;
   els.navTabs.forEach((tab) => {
@@ -2177,6 +2238,7 @@ function switchView(viewName) {
   }
   if (viewName === 'matriz') renderMatrixView();
   if (viewName === 'fuentes') renderSourcesView();
+  if (viewName === 'guia') renderGuideView();
   if (viewName === 'reto' && quizController) quizController.render();
 }
 
@@ -2421,7 +2483,7 @@ function bindEvents() {
     }
 
     const num = Number(e.key);
-    if (num >= 1 && num <= 6) {
+    if (num >= 1 && num <= VIEW_ORDER.length) {
       e.preventDefault();
       switchView(VIEW_ORDER[num - 1]);
     }
@@ -2459,6 +2521,8 @@ async function handleLanguageChange(nextLang, announce = false) {
   renderDirectory();
   renderTermRadar();
   renderSourcesView();
+  renderGuideView();
+  renderVisitorCounters();
   initMethodologyCalculator();
   if (state.backendHealth) renderEngineBadges(els.engineStatusStrip, state.backendHealth);
   if (state.view === 'matriz') renderMatrixView();
@@ -2496,6 +2560,7 @@ async function init() {
   renderDirectory();
   renderTermRadar();
   renderSourcesView();
+  renderGuideView();
   initMethodologyCalculator();
   initNewsletter();
   startTelemetryClock();
@@ -2513,6 +2578,13 @@ async function init() {
   });
   bindEvents();
   hydrateBackend();
+
+  const pathLower = window.location.pathname.toLowerCase();
+  const viewParam = new URLSearchParams(window.location.search).get('view');
+  if (pathLower === '/como-funciona' || pathLower === '/how-it-works' || viewParam === 'guia') {
+    switchView('guia');
+    return;
+  }
 
   const initialId = detectInitialDossierId();
   if (initialId && getDossierById(initialId)) {

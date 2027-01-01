@@ -1191,3 +1191,318 @@
     padding: 5px 8px;
   }
 }
+
+/* Live Visitors Counter Strip (Online · 24H · Total) */
+.live-counter-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  height: 100%;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  background: rgba(5, 6, 7, 0.92);
+  border-left: 1px solid var(--rule-default);
+  white-space: nowrap;
+}
+
+.live-counter-strip strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.live-counter-strip .live-sep {
+  opacity: 0.45;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+  display: inline-block;
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+[data-theme="light"] .live-counter-strip {
+  background: #121110;
+  color: #d6cfc2;
+  border-left-color: #2f2b26;
+}
+
+[data-theme="light"] .live-counter-strip strong {
+  color: #f59e0b;
+}
+
+@media (max-width: 680px) {
+  .live-counter-strip {
+    padding: 0 8px;
+    font-size: 0.62rem;
+    gap: 4px;
+  }
+}
+
+/* ==========================================================================
+   Visual Guide Page («Cómo funciona»)
+   ========================================================================== */
+.guide-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.guide-hero {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  padding: 28px 28px 24px;
+}
+
+.guide-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.guide-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.guide-lead {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 78ch;
+}
+
+.guide-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.guide-section {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-default);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guide-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.guide-section h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--ink-primary);
+}
+
+.guide-section p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.guide-section__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.guide-section__grid--reverse {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.guide-points {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.guide-points strong {
+  color: var(--ink-primary);
+}
+
+.guide-figure {
+  margin: 0;
+  background: #050607;
+  border: 1px solid var(--rule-default);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.guide-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.guide-figure figcaption {
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #a8b2bd;
+  border-top: 1px solid #1e242b;
+  background: #090b0e;
+}
+
+.guide-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-criteria-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-states-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-mini-card,
+.guide-state-card {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--rule-subtle);
+  border-radius: var(--radius-xs);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guide-mini-card strong {
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+}
+
+.guide-mini-card p,
+.guide-state-card p {
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.guide-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.guide-example-btn {
+  text-align: left;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--rule-default);
+  border-radius: var(--radius-xs);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--ink-primary);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.guide-example-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.guide-example-btn__note {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.guide-example-btn__cta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.guide-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.guide-faq-item {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--rule-subtle);
+  border-radius: var(--radius-xs);
+  padding: 14px;
+}
+
+.guide-faq-item h4 {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.guide-faq-item p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .guide-sources-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-criteria-grid,
+  .guide-states-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 780px) {
+  .guide-section__grid,
+  .guide-section__grid--reverse,
+  .guide-examples-grid,
+  .guide-faq-grid,
+  .guide-sources-grid,
+  .guide-criteria-grid,
+  .guide-states-grid {
+    grid-template-columns: 1fr;
+  }
+}

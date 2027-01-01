@@ -3,9 +3,9 @@
  * Incluye expedientes, diploma del reto diario, veredictos del Verificador IA y fichas de Fuentes.
  */
 
-import { computeSourceAccuracy } from '../data/sources.js?v=3.7';
-import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=3.7';
-import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=3.7';
+import { computeSourceAccuracy } from '../data/sources.js?v=3.8';
+import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=3.8';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=3.8';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
@@ -153,22 +153,25 @@ function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
   ctx.lineWidth = 2;
   ctx.strokeRect(box2X, boxY, boxW, boxH);
 
+  const hasComm = comm.total > 0 && comm.percent !== null;
   ctx.fillStyle = '#696257';
   ctx.font = '700 16px "IBM Plex Mono", monospace';
-  ctx.fillText(`TERMÓMETRO COMUNITARIO (${comm.total})`, box2X + 24, boxY + 38);
+  ctx.fillText(t('commMeterTitle', { n: comm.total }), box2X + 24, boxY + 38);
 
   ctx.fillStyle = '#d95b16';
   ctx.font = '700 68px "IBM Plex Mono", monospace';
-  ctx.fillText(`${comm.percent}%`, box2X + 24, boxY + 116);
+  ctx.fillText(hasComm ? `${comm.percent}%` : '--%', box2X + 24, boxY + 116);
 
   ctx.fillStyle = '#e8e1d2';
   ctx.fillRect(box2X + 24, boxY + 140, boxW - 48, 14);
-  ctx.fillStyle = '#d95b16';
-  ctx.fillRect(box2X + 24, boxY + 140, ((boxW - 48) * comm.percent) / 100, 14);
+  if (hasComm) {
+    ctx.fillStyle = '#d95b16';
+    ctx.fillRect(box2X + 24, boxY + 140, ((boxW - 48) * comm.percent) / 100, 14);
+  }
 
   ctx.fillStyle = '#d9381e';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
-  const gapStr = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
+  const gapStr = hasComm ? (gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`) : t('noVotesShort').toUpperCase();
   const rightMeta = deadline ? deadline.shortLabel.toUpperCase() : `ORIGEN ${dossier.originYear}`;
   ctx.fillText(`${gapStr}  ·  ${rightMeta}`, 68, 558);
 
@@ -281,20 +284,23 @@ function drawStoryCard(canvas, dossier, userVote, communityOverride) {
   ctx.lineWidth = 3;
   ctx.strokeRect(106, bY2, W - 212, 260);
 
+  const hasCommS = comm.total > 0 && comm.percent !== null;
   ctx.fillStyle = '#696257';
   ctx.font = '700 26px "IBM Plex Mono", monospace';
-  ctx.fillText(`TERMÓMETRO COMUNITARIO (${comm.total} VOTOS)`, 146, bY2 + 58);
+  ctx.fillText(t('commMeterTitle', { n: comm.total }), 146, bY2 + 58);
 
   ctx.fillStyle = '#d95b16';
   ctx.font = '700 112px "IBM Plex Mono", monospace';
-  ctx.fillText(`${comm.percent}%`, 146, bY2 + 178);
+  ctx.fillText(hasCommS ? `${comm.percent}%` : '--%', 146, bY2 + 178);
 
   ctx.fillStyle = '#e8e1d2';
   ctx.fillRect(146, bY2 + 206, W - 292, 24);
-  ctx.fillStyle = '#d95b16';
-  ctx.fillRect(146, bY2 + 206, ((W - 292) * comm.percent) / 100, 24);
+  if (hasCommS) {
+    ctx.fillStyle = '#d95b16';
+    ctx.fillRect(146, bY2 + 206, ((W - 292) * comm.percent) / 100, 24);
+  }
 
-  const gapStr = gap > 0 ? `+${gap} PTS DE BRECHA HYPE` : `${gap} PTS DE BRECHA`;
+  const gapStr = hasCommS ? (gap > 0 ? `+${gap} PTS DE BRECHA HYPE` : `${gap} PTS DE BRECHA`) : t('noVotesShort').toUpperCase();
   ctx.fillStyle = '#121110';
   ctx.fillRect(106, 1595, W - 212, 130);
   ctx.fillStyle = '#f59e0b';
@@ -762,12 +768,15 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
   ctx.fillStyle = '#f7931a';
   ctx.fillRect(rx, barY + 10, Math.round((rw * ev) / 100), 16);
 
+  const commPct = comm.total > 0 && comm.percent !== null ? comm.percent : null;
   ctx.fillStyle = '#8b95a1';
-  ctx.fillText(`${t('commMeterTitle', { n: comm.total })}: ${comm.percent}%`, rx, barY + 56);
+  ctx.fillText(`${t('commMeterTitle', { n: comm.total })}: ${commPct !== null ? `${commPct}%` : '--'}`, rx, barY + 56);
   ctx.fillStyle = '#1a1f26';
   ctx.fillRect(rx, barY + 66, rw, 16);
-  ctx.fillStyle = '#ff5a1f';
-  ctx.fillRect(rx, barY + 66, Math.round((rw * comm.percent) / 100), 16);
+  if (commPct !== null) {
+    ctx.fillStyle = '#ff5a1f';
+    ctx.fillRect(rx, barY + 66, Math.round((rw * commPct) / 100), 16);
+  }
 
   // Footer strip
   ctx.fillStyle = '#111418';
@@ -788,13 +797,14 @@ export function buildAsciiShareText(dossier, asciiObj, communityOverride = null)
   const comm = communityOverride || computeCommunityScore(dossier, null);
   const statusLabel = getStatusText(dossier.status, false);
   const pageUrl = getDossierShareUrl(dossier.id);
+  const commText = comm.total > 0 && comm.percent !== null ? `${comm.percent}% (${comm.total})` : `0`;
   return [
     '```',
     `[TINFOILRADAR // ${dossier.id} // ${asciiObj?.code || 'FILE'}]`,
     asciiObj?.art || '',
     '```',
     `${dossier.title} — ${statusLabel}`,
-    `${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${comm.percent}% (${comm.total})`,
+    `${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${commText}`,
     pageUrl
   ].join('\n');
 }
@@ -812,9 +822,13 @@ export function getDossierShareUrl(dossierId) {
 export function buildSocialShareLinks(dossier, userVote, communityOverride = null) {
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, userVote);
+  const hasComm = comm.total > 0 && comm.percent !== null;
   const gap = computeGap(ev, comm.percent);
   const pageUrl = getDossierShareUrl(dossier.id);
-  const text = `${dossier.id} · ${dossier.title}\n${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${comm.percent}% (${gap > 0 ? '+' + gap : gap} pts)\nTinfoilRadar — ${t('navQuiz')}`;
+  const commLine = hasComm
+    ? `${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${comm.percent}% (${gap > 0 ? '+' + gap : gap} pts)`
+    : `${t('evLabelShort')}: ${ev}%`;
+  const text = `${dossier.id} · ${dossier.title}\n${commLine}\nTinfoilRadar — ${t('navQuiz')}`;
   return {
     pageUrl,
     xUrl: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`,

@@ -3,8 +3,8 @@
  * Incluye detección de colisiones para etiquetas y colocación limpia de cuadrantes.
  */
 
-import { computeEvidenceScore, computeCommunityScore, computeGap } from './scoring.js?v=3.7';
-import { t, getStatusText } from './i18n.js?v=3.7';
+import { computeEvidenceScore, computeCommunityScore, computeGap } from './scoring.js?v=3.8';
+import { t, getStatusText } from './i18n.js?v=3.8';
 
 const STATUS_COLORS = {
   confirmada: 'var(--status-confirmada)',
@@ -38,9 +38,10 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
   const points = dossiers.map((d) => {
     const ev = computeEvidenceScore(d.criteria);
     const stats = typeof getStatsFn === 'function' ? getStatsFn(d) : computeCommunityScore(d, votes[d.id]);
-    const comm = stats.percent;
-    const gap = computeGap(ev, comm);
-    return { dossier: d, ev, comm, gap };
+    const hasVotes = stats.total > 0 && stats.percent !== null;
+    const comm = hasVotes ? stats.percent : 50;
+    const gap = computeGap(ev, hasVotes ? stats.percent : null);
+    return { dossier: d, ev, comm, hasVotes, totalVotes: stats.total || 0, gap };
   });
 
   // Sort high-to-low y so top clusters spread cleanly
@@ -306,9 +307,9 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
       <div class="matrix-tooltip__title">${pt.dossier.title}</div>
       <div class="matrix-tooltip__scores">
         <span>${t('evLabelShort')}: <strong>${pt.ev}%</strong></span>
-        <span>${t('hpLabelShort')}: <strong>${pt.comm}%</strong></span>
+        <span>${t('hpLabelShort')}: <strong>${pt.hasVotes ? `${pt.comm}% (${pt.totalVotes})` : t('noVotesShort')}</strong></span>
       </div>
-      <div class="matrix-tooltip__gap">Δ ${gapSign} pts</div>
+      <div class="matrix-tooltip__gap">${pt.hasVotes ? `Δ ${gapSign} pts` : t('quadPendingVotes')}</div>
     `;
     tooltip.hidden = false;
 

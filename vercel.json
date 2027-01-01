@@ -9,7 +9,9 @@
   },
   "rewrites": [
     { "source": "/expediente/:id", "destination": "/api/dossier?id=:id" },
-    { "source": "/sitemap.xml", "destination": "/api/dossier?format=sitemap" }
+    { "source": "/sitemap.xml", "destination": "/api/dossier?format=sitemap" },
+    { "source": "/como-funciona", "destination": "/index.html" },
+    { "source": "/how-it-works", "destination": "/index.html" }
   ],
   "crons": [
     {
