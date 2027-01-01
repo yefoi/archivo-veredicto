@@ -161,6 +161,7 @@ async function serveSitemap(req, res) {
 
   const urls = [
     { loc: `${baseUrl}/`, lastmod: today, priority: '1.0', changefreq: 'daily' },
+    { loc: `${baseUrl}/como-funciona`, lastmod: today, priority: '0.9', changefreq: 'weekly' },
     ...DOSSIERS.map((d) => ({
       loc: `${baseUrl}/expediente/${encodeURIComponent(d.id)}`,
       lastmod: today,
@@ -205,6 +206,39 @@ export default async function handler(req, res) {
   const urlObj = new URL(req.url, 'https://localhost');
   if (urlObj.searchParams.get('format') === 'sitemap') {
     return serveSitemap(req, res);
+  }
+
+  if (urlObj.searchParams.get('format') === 'guide') {
+    const template = readIndexTemplate();
+    const baseUrl = getSiteBaseUrl(req);
+    const isEn = urlObj.searchParams.get('lang') === 'en';
+    const guideTitle = isEn
+      ? 'How TinfoilRadar Works — Visual Guide & Transparency'
+      : 'Cómo funciona TinfoilRadar — Guía visual y transparencia';
+    const guideCanonical = `${baseUrl}${isEn ? '/how-it-works' : '/como-funciona'}`;
+    if (!template) {
+      res.statusCode = 302;
+      res.setHeader('Location', '/?view=guia');
+      res.end();
+      return;
+    }
+    let html = template
+      .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
+      .replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '')
+      .replace(/<title>[^<]*<\/title>/i, `<title>${escapeAttr(guideTitle)}</title>`)
+      .replace(
+        '<head>',
+        `<head>\n  <base href="/" />\n  <link rel="canonical" href="${escapeAttr(guideCanonical)}" />\n  <meta property="og:url" content="${escapeAttr(guideCanonical)}" />`
+      )
+      .replace(
+        '</body>',
+        `<script>window.__INITIAL_VIEW__ = "guia";${isEn ? 'window.__INITIAL_LANG__ = "en";' : ''}</script>\n</body>`
+      );
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=3600');
+    res.end(html);
+    return;
   }
 
   const id = (urlObj.searchParams.get('id') || '').trim().slice(0, 32);

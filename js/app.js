@@ -2581,7 +2581,15 @@ async function init() {
 
   const pathLower = window.location.pathname.toLowerCase();
   const viewParam = new URLSearchParams(window.location.search).get('view');
-  if (pathLower === '/como-funciona' || pathLower === '/how-it-works' || viewParam === 'guia') {
+  if (
+    window.__INITIAL_VIEW__ === 'guia' ||
+    pathLower === '/como-funciona' ||
+    pathLower === '/how-it-works' ||
+    viewParam === 'guia'
+  ) {
+    if (window.__INITIAL_LANG__ && window.__INITIAL_LANG__ !== getLang()) {
+      await handleLanguageChange(window.__INITIAL_LANG__, false);
+    }
     switchView('guia');
     return;
   }
