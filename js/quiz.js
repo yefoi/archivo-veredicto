@@ -3,9 +3,9 @@
  * Todos los jugadores reciben exactamente las mismas 6 rondas cada día UTC, con modo práctica extra.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=4.2';
-import { computeEvidenceScore } from './scoring.js?v=4.2';
-import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=4.2';
+import { DOSSIERS } from '../data/dossiers.js?v=4.3';
+import { computeEvidenceScore } from './scoring.js?v=4.3';
+import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=4.3';
 import {
   getDailyQuizRecord,
   saveDailyQuizRecord,
@@ -13,9 +13,9 @@ import {
   recordQuizStreak,
   getSubscribedEmail,
   saveSubscribedEmail
-} from './storage.js?v=4.2';
-import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=4.2';
-import { t, getLang, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=4.2';
+} from './storage.js?v=4.3';
+import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=4.3';
+import { t, getLang, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=4.3';
 
 const QUIZ_POOL_IDS = [
   'EXP-001', // MKUltra — real
@@ -42,6 +42,16 @@ const QUIZ_POOL_IDS = [
   'EXP-037', // Móvil escucha / AdTech — base real parcial
   'EXP-038', // Proyecto Libro Azul — base real parcial
   'EXP-039', // Operación Popeye / siembra de nubes — base real parcial
+  'EXP-051', // Operación Rubicon / Crypto AG — real
+  'EXP-052', // Irán-Contra — real
+  'EXP-053', // Proyecto Azorian / K-129 — real
+  'EXP-054', // Operación Cóndor — real
+  'EXP-055', // Proyecto SHAD / 112 — real
+  'EXP-056', // Roswell / Proyecto Mogul — base real parcial
+  'EXP-057', // Bilderberg & Bohemian Grove — base real parcial
+  'EXP-058', // Stuxnet — base real parcial
+  'EXP-059', // De Beers — base real parcial
+  'EXP-060', // Tratado Antártico — base real parcial
   'EXP-013', // 4chan Trantaloids — humo
   'EXP-016', // Alien 4chan 2017 — humo
   'EXP-017', // Blue Beam — humo
@@ -52,7 +62,11 @@ const QUIZ_POOL_IDS = [
   'EXP-047', // Alunizaje en plató — humo
   'EXP-048', // Experimento Filadelfia — humo
   'EXP-049', // Tierra Plana — humo
-  'EXP-050'  // CERN / Efecto Mandela — humo
+  'EXP-050', // CERN / Efecto Mandela — humo
+  'EXP-067', // 4chan fábrica submarina UAP — humo
+  'EXP-068', // Birds Aren't Real — sátira/humo
+  'EXP-069', // 5G grafeno/enfermedades — humo
+  'EXP-070'  // Tartaria mud flood — humo
 ];
 
 const EPOCH_MS = Date.UTC(2026, 11, 1); // 1 dic 2026 -> Edición #001

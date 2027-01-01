@@ -2093,5 +2093,800 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-051',
+    title: 'Operación Rubicon (Crypto AG: CIA y BND espiaron a 120 países)',
+    subtitle: 'Durante medio siglo la empresa suiza de máquinas de cifrado vendidas a gobiernos de todo el mundo pertenecía en secreto a la CIA y al BND alemán.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 1970,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Zug (Suiza) / Washington D. C. / Pullach',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 20,
+      falsifiability: 19,
+      empiricalConsistency: 20,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Desde 1970 la CIA y el servicio secreto de Alemania Occidental (BND) compraron secretamente la firma suiza Crypto AG, líder mundial en equipos criptográficos «neutrales». Vendieron versiones manipuladas a más de 120 gobiernos, leyendo en claro cables diplomáticos de América Latina, Irán, India y el Vaticano durante décadas, hasta la revelación documentada de The Washington Post, ZDF y SRF en 2020.',
+    whatWasTrue: [
+      'Una historia interna clasificada de la CIA obtenida en 2020 y una investigación parlamentaria suiza confirmaron la propiedad encubierta conjunta CIA-BND (Operación Thesaurus / Rubicon).'
+    ],
+    whatWasFalse: [
+      'Ni la Unión Soviética ni China compraron equipos de Crypto AG, por lo que nunca lograron infiltrar las comunicaciones de las grandes potencias rivales.'
+    ],
+    timeline: [
+      { year: '1970', label: 'La CIA y el BND adquieren en secreto Crypto AG mediante sociedades pantalla en Liechtenstein.', type: 'origen' },
+      { year: '1993', label: 'Alemania vende su participación a la CIA; la operación continúa hasta 2018.', type: 'evidencia' },
+      { year: 'Feb 2020', label: 'The Washington Post, ZDF y SRF publican los archivos internos; el Parlamento suizo confirma el caso.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'National Security Archive: Operation Rubicon Briefing Book', url: 'https://nsarchive.gwu.edu/briefing-book/intelligence/2020-02-11/cia-german-intelligence-operation-rubicon' },
+      { label: 'Wikipedia: Crypto AG', url: 'https://es.wikipedia.org/wiki/Crypto_AG' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-052',
+    title: 'Caso Irán-Contra (Armas a Irán y financiación ilegal a la Contra, 1986)',
+    subtitle: 'Altos cargos de la Administración Reagan vendieron armas en secreto a Irán pese al embargo y desviaron fondos a la guerrilla nicaragüense.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 1986,
+    originSourceId: 'foia-senado',
+    originPlace: 'Washington D. C. / Teherán / Nicaragua',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 20,
+      falsifiability: 19,
+      empiricalConsistency: 20,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Entre 1985 y 1986 funcionarios del Consejo de Seguridad Nacional de EE. UU. violaron tanto el embargo de armas a Irán como la Enmienda Boland del Congreso que prohibía financiar a la Contra en Nicaragua. La revista libanesa Ash-Shiraa destapó el esquema en noviembre de 1986, dando lugar a la Comisión Tower, audiencias televisadas y 14 imputaciones federales.',
+    whatWasTrue: [
+      'Tanto los envíos secretos de misiles TOW/HAWK a Irán como el desvío de ingresos hacia la Contra quedaron probados por la Comisión Tower (1987) y el informe final del fiscal especial Lawrence Walsh (1993).'
+    ],
+    whatWasFalse: [
+      'El desvío financiero no demostró que la propia CIA gestionara directamente redes callejeras de crack en Los Ángeles, una acusación posterior que la inspección interna descartó en su forma literal.'
+    ],
+    timeline: [
+      { year: '1985–1986', label: 'Envíos clandestinos de armas a Irán y desvío de fondos hacia cuentas de la Contra.', type: 'origen' },
+      { year: 'Nov 1986', label: 'Filtración en la prensa libanesa y destrucción de memorandos en el Consejo de Seguridad Nacional.', type: 'evidencia' },
+      { year: '1987–1993', label: 'Comisión Tower, audiencias del Congreso e informe del fiscal especial Lawrence Walsh.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'National Security Archive: The Iran-Contra Affair', url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB210/' },
+      { label: 'Wikipedia: Irán-Contra', url: 'https://es.wikipedia.org/wiki/Ir%C3%A1n-Contra' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-053',
+    title: 'Proyecto Azorian (La CIA intentó rescatar un submarino soviético a 5 km)',
+    subtitle: 'La CIA utilizó a Howard Hughes como tapadera de minería oceánica para izar el submarino nuclear K-129 del fondo del Pacífico.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 1974,
+    originSourceId: 'foia-senado',
+    originPlace: 'Océano Pacífico Norte / Langley, Virginia',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 19,
+      falsifiability: 19,
+      empiricalConsistency: 20,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En 1968 el submarino soviético K-129 se hundió a casi 5.000 metros de profundidad con misiles balísticos y libros de códigos. La CIA construyó el buque especializado Hughes Glomar Explorer con una pinza gigante bajo la fachada corporativa del magnate Howard Hughes; en 1974 rescató parte del casco. Cuando periodistas pidieron archivos FOIA, la CIA creó la célebre «respuesta Glomar»: ni confirmar ni desmentir.',
+    whatWasTrue: [
+      'La CIA desclasificó en 2010 un artículo histórico interno que confirmó el presupuesto multimillonario, la fachada de Howard Hughes y la recuperación parcial del K-129.'
+    ],
+    whatWasFalse: [
+      'El rescate no recuperó el submarino intacto ni todos sus códigos nucleares: una parte clave de la sección media se partió y volvió a caer al fondo durante el izado.'
+    ],
+    timeline: [
+      { year: 'Mar 1968', label: 'Hundimiento del submarino soviético K-129; redes acústicas SOSUS localizan los restos.', type: 'origen' },
+      { year: 'Jul–Ago 1974', label: 'El Hughes Glomar Explorer ejecuta el izado secreto en el Pacífico.', type: 'evidencia' },
+      { year: 'Feb 2010', label: 'La CIA desclasifica oficialmente la historia de Proyecto Azorian vía FOIA.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'National Security Archive: Project Azorian CIA Declassification', url: 'https://nsarchive2.gwu.edu/nukevault/ebb305/' },
+      { label: 'Wikipedia: Proyecto Azorian', url: 'https://es.wikipedia.org/wiki/Proyecto_Azorian' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-054',
+    title: 'Operación Cóndor (Red coordinada de dictaduras del Cono Sur, 1975)',
+    subtitle: 'Plan clandestino de inteligencia y represión transfronteriza entre seis regímenes sudamericanos, documentado en los Archivos del Terror.',
+    status: 'confirmada',
+    category: 'Geopolítica y Predicción',
+    originYear: 1975,
+    originSourceId: 'foia-senado',
+    originPlace: 'Santiago de Chile / Buenos Aires / Asunción / Washington D. C.',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 20,
+      falsifiability: 19,
+      empiricalConsistency: 20,
+      sourceTrackRecord: 19
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Formalizada en noviembre de 1975 en Santiago de Chile, la Operación Cóndor coordinó a los servicios secretos de Chile, Argentina, Uruguay, Paraguay, Bolivia y Brasil para vigilar, secuestrar y asesinar opositores más allá de sus fronteras. Negada durante años, quedó acreditada por el hallazgo de los Archivos del Terror en Paraguay (1992), miles de cables desclasificados de EE. UU. y sentencias firmes en Argentina e Italia.',
+    whatWasTrue: [
+      'Existen actas fundacionales, telecomunicaciones encriptadas (Condortel), cables desclasificados del Departamento de Estado y condenas judiciales que prueban la coordinación estatal.'
+    ],
+    whatWasFalse: [
+      'No fue un mero rumor periodístico ni una exageración ideológica: las propias actas policiales paraguayas y documentos de la CIA detallaron el funcionamiento del sistema.'
+    ],
+    timeline: [
+      { year: 'Nov 1975', label: 'Reunión fundacional de servicios de inteligencia en Santiago de Chile.', type: 'origen' },
+      { year: 'Dic 1992', label: 'Descubrimiento de los Archivos del Terror en Lambaré, Paraguay.', type: 'evidencia' },
+      { year: '2016–2019', label: 'Condenas firmes en tribunales de Argentina y Roma por crímenes del Plan Cóndor.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'National Security Archive: Operation Condor Declassified Documents', url: 'https://nsarchive.gwu.edu/project/southern-cone-documentation-project' },
+      { label: 'Wikipedia: Plan Cóndor', url: 'https://es.wikipedia.org/wiki/Plan_C%C3%B3ndor' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-055',
+    title: 'Proyecto SHAD / 112 (Pruebas químicas y biológicas sobre buques, 1962)',
+    subtitle: 'El Pentágono ocultó durante 38 años ensayos de dispersión de simulantes y agentes nerviosos sobre barcos de su propia Marina.',
+    status: 'confirmada',
+    category: 'Salud y Ciencia',
+    originYear: 1962,
+    originSourceId: 'foia-senado',
+    originPlace: 'Océano Pacífico / Hawái / Deseret Test Center',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 19,
+      independentCorroboration: 19,
+      falsifiability: 18,
+      empiricalConsistency: 20,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Entre 1962 y 1973 el programa Proyecto 112 y su rama naval SHAD (Shipboard Hazard and Defense) evaluaron la vulnerabilidad de buques estadounidenses ante guerra química y biológica. En 2000–2003 el Departamento de Defensa admitió y desclasificó hojas técnicas confirmando que miles de marineros estuvieron expuestos a aerosoles simulantes y, en pruebas concretas como Autumn Gold o Flower Drum, a agentes reales como gas sarín y VX.',
+    whatWasTrue: [
+      'Confirmado por fichas técnicas desclasificadas del Departamento de Defensa de EE. UU. y estudios epidemiológicos encargados por el Departamento de Asuntos de Veteranos (IOM).'
+    ],
+    whatWasFalse: [
+      'La mayoría de las pruebas emplearon bacterias simulantes o trazadores químicos, no agentes letales en cada ensayo, aunque la falta de consentimiento informado y de registro médico fue real.'
+    ],
+    timeline: [
+      { year: '1962–1973', label: 'Ejecución secreta de pruebas navales y terrestres bajo Proyecto 112 / SHAD.', type: 'origen' },
+      { year: '2000–2003', label: 'El Pentágono desclasifica detalles de decenas de ensayos tras presión de veteranos.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'US Dept. of Veterans Affairs: Project 112 / Project SHAD', url: 'https://www.publichealth.va.gov/exposures/shad/' },
+      { label: 'Wikipedia: Project SHAD', url: 'https://en.wikipedia.org/wiki/Project_SHAD' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-056',
+    title: 'Incidente de Roswell (1947: Proyecto Mogul vs. nave alienígena)',
+    subtitle: 'El Ejército sí emitió un comunicado hablando de un «disco volador» y ocultó 47 años un programa nuclear secreto, pero no hay pruebas de cuerpos alienígenas.',
+    status: 'parcial',
+    category: 'OVNI / UAP',
+    originYear: 1947,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Roswell, Nuevo México (EE. UU.)',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 15,
+      independentCorroboration: 14,
+      falsifiability: 11,
+      empiricalConsistency: 10,
+      sourceTrackRecord: 12
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'El 8 de julio de 1947 la Base Aérea de Roswell difundió un comunicado anunciando la captura de un «disco volador» en un rancho cercano, rectificado 24 horas después como un globo meteorológico. En 1994 la Fuerza Aérea admitió que sí existió encubrimiento oficial: los restos correspondían al Proyecto Mogul, una red secreta de globos acústicos con reflectores metálicos diseñada para detectar pruebas atómicas soviéticas.',
+    whatWasTrue: [
+      'Hubo una nota de prensa militar real mencionando un «disco volador» y un encubrimiento deliberado de 47 años sobre la naturaleza clasificada del Proyecto Mogul.'
+    ],
+    whatWasFalse: [
+      'No existe evidencia física ni documental de naves extraterrestres recuperadas; la famosa película de la «autopsia alienígena» de 1995 fue admitida como montaje por su propio creador.'
+    ],
+    timeline: [
+      { year: '8 Jul 1947', label: 'El Roswell Daily Record publica la nota oficial del Ejército sobre un «platillo capturado».', type: 'origen' },
+      { year: '1978–1980', label: 'Resurgimiento del caso con entrevistas a Jesse Marcel y libros sobre cuerpos recuperados.', type: 'viral' },
+      { year: '1994–1997', label: 'La USAF desclasifica el informe del Proyecto Mogul y maniquíes de caída libre de los años 50.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'USAF / GAO Report: Results of a Search for Records Concerning the 1947 Crash Near Roswell', url: 'https://www.gao.gov/products/nsiad-95-187' },
+      { label: 'Wikipedia: Caso Roswell', url: 'https://es.wikipedia.org/wiki/Caso_Roswell' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-057',
+    title: 'Club Bilderberg y Bohemian Grove (Reuniones de élites vs. mitos ocultistas)',
+    subtitle: 'Las cumbres privadas a puerta cerrada existen desde 1954 y excluyen a la prensa, pero la narrativa de un gobierno mundial ocultista no tiene respaldo.',
+    status: 'parcial',
+    category: 'Geopolítica y Predicción',
+    originYear: 1954,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Oosterbeek (Países Bajos) / Monte Rio, California',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 14,
+      independentCorroboration: 15,
+      falsifiability: 10,
+      empiricalConsistency: 11,
+      sourceTrackRecord: 11
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Desde 1954 el Club Bilderberg reúne cada año a unos 130 políticos, empresarios, banqueros y editores bajo la regla Chatham House (sin actas públicas), mientras el club privado Bohemian Grove celebra un retiro anual en California que incluye la obra teatral «Cremation of Care». Ambos espacios de poder e influencia informal son completamente reales, aunque las teorías sobre rituales satánicos o un gobierno secreto único carecen de pruebas.',
+    whatWasTrue: [
+      'La lista pública anual de asistentes de Bilderberg confirma reuniones opacas de líderes clave, y periodistas como Jon Ronson documentaron el retiro elitista de Bohemian Grove.'
+    ],
+    whatWasFalse: [
+      'No se ha demostrado que dicten políticas vinculantes como un gobierno mundial único ni que realicen sacrificios reales; la ceremonia de Bohemian Grove es un espectáculo teatral de club privado del siglo XIX.'
+    ],
+    timeline: [
+      { year: 'May 1954', label: 'Primera conferencia en el Hotel de Bilderberg (Países Bajos).', type: 'origen' },
+      { year: '2000', label: 'Grabación infiltrada del espectáculo «Cremation of Care» en Bohemian Grove.', type: 'viral' },
+      { year: '2010–2026', label: 'Bilderberg publica web oficial con lista de participantes y temas, manteniendo sesiones cerradas.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Bilderberg Meetings (Sitio oficial y listas de asistentes)', url: 'https://www.bilderbergmeetings.org/' },
+      { label: 'Wikipedia: Grupo Bilderberg', url: 'https://es.wikipedia.org/wiki/Grupo_Bilderberg' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-058',
+    title: 'Stuxnet (El primer ciberarma estatal contra centrifugadoras nucleares, 2010)',
+    subtitle: 'El gusano informático capaz de destruir hardware físico fue verificado forensemente; su atribución oficial estatal sigue sin desclasificarse.',
+    status: 'parcial',
+    category: 'Tecnología y Economía',
+    originYear: 2010,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Planta de Natanz (Irán) / Laboratorios de ciberseguridad',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 17,
+      independentCorroboration: 18,
+      falsifiability: 15,
+      empiricalConsistency: 15,
+      sourceTrackRecord: 13
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Descubierto en junio de 2010, Stuxnet explotó cuatro vulnerabilidades zero-day de Windows para infectar controladores industriales Siemens PLC en la planta iraní de enriquecimiento de uranio de Natanz, alterando la velocidad de las centrifugadoras hasta destruir cerca de un millar mientras mostraba lecturas normales en pantalla. Múltiples investigaciones periodísticas atribuyen el desarrollo a EE. UU. e Israel (Operación Olympic Games), aunque ningún gobierno ha desclasificado el expediente oficial.',
+    whatWasTrue: [
+      'El código binario de Stuxnet es público para análisis forense y el OIEA documentó el reemplazo anómalo de cerca de 1.000 centrifugadoras IR-1 en Natanz en 2009–2010.'
+    ],
+    whatWasFalse: [
+      'Aunque la atribución a EE. UU. e Israel cuenta con amplio consenso periodístico y técnico, no existe documento oficial desclasificado que reconozca la autoría formal.'
+    ],
+    timeline: [
+      { year: '2009–2010', label: 'Daño físico progresivo en centrifugadoras de Natanz sin alertas en los paneles de control.', type: 'origen' },
+      { year: 'Jun 2010', label: 'VirusBlokAda, Symantec y Kaspersky diseccionan el código de Stuxnet.', type: 'evidencia' },
+      { year: 'Jun 2012', label: 'The New York Times detalla la presunta Operación Olympic Games con fuentes de inteligencia.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'IEEE Spectrum: The Real Story of Stuxnet', url: 'https://spectrum.ieee.org/the-real-story-of-stuxnet' },
+      { label: 'Wikipedia: Stuxnet', url: 'https://es.wikipedia.org/wiki/Stuxnet' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-059',
+    title: 'Escasez artificial de diamantes (El cártel histórico de De Beers)',
+    subtitle: 'Durante décadas un monopolio restringió la oferta mundial e inventó la tradición del anillo de compromiso; hoy el mercado está fragmentado.',
+    status: 'parcial',
+    category: 'Tecnología y Economía',
+    originYear: 1938,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Sudáfrica / Londres / Nueva York',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 15,
+      independentCorroboration: 17,
+      falsifiability: 14,
+      empiricalConsistency: 15,
+      sourceTrackRecord: 14
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Durante gran parte del siglo XX De Beers llegó a controlar entre el 80 % y el 90 % del comercio mundial de diamantes en bruto mediante su organización central de ventas (CSO), dosificando la oferta para sostener precios altos y lanzando en 1947 la campaña «Un diamante es para siempre». Sin embargo, el relato viral que lo presenta como un monopolio intacto hoy está desactualizado: su cuota cayó por debajo del 30 % ante productores de Rusia, Canadá y diamantes de laboratorio.',
+    whatWasTrue: [
+      'El control cuasimonopolístico histórico, las sanciones antimonopolio en EE. UU. y la fabricación publicitaria del estándar de «dos meses de salario» están ampliamente documentados.'
+    ],
+    whatWasFalse: [
+      'De Beers ya no controla el suministro mundial en la década de 2020 y los diamantes sintéticos han desplomado los márgenes de la joyería tradicional.'
+    ],
+    timeline: [
+      { year: '1938–1947', label: 'Campaña de N.W. Ayer y nacimiento del eslogan «A Diamond Is Forever».', type: 'origen' },
+      { year: 'Feb 1982', label: 'The Atlantic publica el reportaje clásico «Have You Ever Tried to Sell a Diamond?».', type: 'evidencia' },
+      { year: '2004–2025', label: 'Acuerdo antimonopolio en EE. UU., caída de cuota bajo el 30 % y auge del diamante sintético.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia: De Beers', url: 'https://es.wikipedia.org/wiki/De_Beers' },
+      { label: 'The Atlantic Archive: Have You Ever Tried to Sell a Diamond? (1982)', url: 'https://www.theatlantic.com/magazine/archive/1982/02/have-you-ever-tried-to-sell-a-diamond/304575/' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-060',
+    title: 'La Antártida prohibida (Tratado Antártico de 1959 vs. muro de hielo)',
+    subtitle: 'El acceso está regulado por permisos ambientales y desmilitarización real, pero no existe bloqueo naval ni muro que oculte continentes.',
+    status: 'parcial',
+    category: 'Geopolítica y Predicción',
+    originYear: 1959,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Antártida / Washington D. C. (Tratado Antártico)',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 14,
+      independentCorroboration: 15,
+      falsifiability: 10,
+      empiricalConsistency: 10,
+      sourceTrackRecord: 9
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Vídeos virales en TikTok y YouTube afirman que el Tratado Antártico de 1959 impide a cualquier ciudadano acercarse al Polo Sur mediante patrullas militares que protegen un «muro de hielo» o tierras secretas. En realidad el tratado es público, consagra el continente a la ciencia pacífica, prohíbe la minería y exige permisos medioambientales; cada temporada más de 100.000 turistas, cruceros y miles de investigadores de 30 países visitan y cruzan la Antártida sin restricciones militares.',
+    whatWasTrue: [
+      'El Tratado Antártico de 1959 y el Protocolo de Madrid de 1991 sí prohíben explotaciones mineras, bases militares y exigen autorizaciones ambientales estrictas para expediciones privadas.'
+    ],
+    whatWasFalse: [
+      'No existe ninguna armada internacional bloqueando la costa antártica ni continentes ocultos tras un muro de hielo; las rutas turísticas y vuelos transpolares están abiertos y documentados.'
+    ],
+    timeline: [
+      { year: 'Dic 1959', label: 'Firma del Tratado Antártico en Washington por 12 países iniciales.', type: 'origen' },
+      { year: '1991', label: 'Protocolo de Madrid refuerza la protección ambiental y prohíbe la minería.', type: 'evidencia' },
+      { year: '2023–2026', label: 'Superados los 100.000 turistas anuales mientras persiste el mito viral en TikTok.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Secretaría del Tratado Antártico (Texto oficial)', url: 'https://www.ats.aq/s/antarctictreaty.html' },
+      { label: 'Wikipedia: Tratado Antártico', url: 'https://es.wikipedia.org/wiki/Tratado_Ant%C3%A1rtico' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-061',
+    title: 'Incidente del bosque de Rendlesham (Reino Unido, 1980)',
+    subtitle: 'Militares estadounidenses documentaron en memo oficial y cinta de audio luces anómalas junto a una base nuclear en Suffolk.',
+    status: 'abierto',
+    category: 'OVNI / UAP',
+    originYear: 1980,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'RAF Bentwaters / Woodbridge, Suffolk (Reino Unido)',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 11,
+      independentCorroboration: 10,
+      falsifiability: 7,
+      empiricalConsistency: 7,
+      sourceTrackRecord: 7
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'A finales de diciembre de 1980 varios efectivos de la Fuerza Aérea de EE. UU. destacados en RAF Woodbridge reportaron luces inexplicables en el bosque de Rendlesham. El teniente coronel Charles Halt redactó un memorando oficial al Ministerio de Defensa británico y grabó una cinta de audio en tiempo real durante la segunda noche. Los escépticos atribuyen el suceso al faro de Orford Ness, un bólido brillante y lecturas normales de radiación de fondo, sin consenso total entre testigos y analistas.',
+    whatWasTrue: [
+      'El memorando oficial de Halt (13 de enero de 1981) y la grabación de audio son documentos auténticos conservados en los Archivos Nacionales británicos.'
+    ],
+    whatWasFalse: [
+      'No existe prueba física de una nave aterrizada ni de un código binario telepático; relatos posteriores sobre un supuesto mensaje del futuro aparecieron décadas después y contradicen las declaraciones iniciales.'
+    ],
+    timeline: [
+      { year: 'Dic 1980', label: 'Avistamientos en el bosque junto a RAF Woodbridge y grabación de la cinta Halt.', type: 'origen' },
+      { year: 'Ene 1981', label: 'El teniente coronel Halt remite su memorando oficial al Ministerio de Defensa británico.', type: 'evidencia' },
+      { year: '2001–2013', label: 'Los Archivos Nacionales del Reino Unido desclasifican el expediente completo del MoD.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'The National Archives (UK): Rendlesham Forest UFO File', url: 'https://www.nationalarchives.gov.uk/ufos/rendlesham-forest-incident/' },
+      { label: 'Wikipedia: Incidente del bosque de Rendlesham', url: 'https://es.wikipedia.org/wiki/Incidente_del_bosque_de_Rendlesham' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-062',
+    title: 'Las Luces de Phoenix (Arizona, 13 de marzo de 1997)',
+    subtitle: 'Miles de testigos vieron una formación en V silenciosa; la Guardia Nacional explicó el vídeo de las 22:00 como bengalas, dejando abierto el primer avistamiento.',
+    status: 'abierto',
+    category: 'OVNI / UAP',
+    originYear: 1997,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Phoenix / Tucson, Arizona (EE. UU.)',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 11,
+      independentCorroboration: 12,
+      falsifiability: 7,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 7
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'La noche del 13 de marzo de 1997 ocurrieron dos fenómenos distintos sobre Arizona. Hacia las 20:30 cientos de testigos independientes (incluido el entonces gobernador Fife Symington, que años después admitió haberlo visto) describieron una inmensa formación en V desplazándose en silencio. A las 22:00 aparecieron luces estacionarias grabadas en vídeo que la Guardia Nacional confirmó como bengalas LUU-2B lanzadas por aviones A-10 sobre el campo de tiro Barry Goldwater.',
+    whatWasTrue: [
+      'El segundo evento filmado coincide por triangulación y registro militar con bengalas de entrenamiento A-10, mientras que el primer avistamiento masivo en V reúne cientos de testimonios independientes.'
+    ],
+    whatWasFalse: [
+      'Los vídeos más viralizados de luces alineadas sobre la sierra no muestran una nave nodriza rígida, sino las bengalas descendiendo lentamente detrás de la cordillera Estrella.'
+    ],
+    timeline: [
+      { year: '13 Mar 1997', label: 'Dos oleadas de avistamientos sobre Nevada y Arizona entre las 20:00 y las 22:30.', type: 'origen' },
+      { year: 'Jul 1997', label: 'La Guardia Nacional confirma el lanzamiento de bengalas LUU-2B a las 22:00.', type: 'evidencia' },
+      { year: '2007', label: 'El exgobernador Fife Symington declara públicamente haber presenciado la formación en V.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Wikipedia: Luces de Phoenix', url: 'https://es.wikipedia.org/wiki/Luces_de_Phoenix' },
+      { label: 'Skeptoid: The Phoenix Lights', url: 'https://skeptoid.com/episodes/4041' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-063',
+    title: 'El misterio de «The Hum» (Zumbido persistente de baja frecuencia)',
+    subtitle: 'Un 2 % de residentes en ciudades como Taos, Bristol o Windsor reportan un zumbido nocturno constante con origen resuelto solo en algunos focos.',
+    status: 'abierto',
+    category: 'Salud y Ciencia',
+    originYear: 1977,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Bristol (Reino Unido) / Taos (EE. UU.) / Windsor (Canadá)',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 10,
+      independentCorroboration: 12,
+      falsifiability: 7,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 7
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Desde finales de los años setenta, comisiones municipales y universitarias han estudiado reportes consistentes de un zumbido grave nocturno audible solo por una minoría de vecinos. En Windsor (Canadá) un informe financiado por el Gobierno en 2014 vinculó el sonido a altos hornos en la vecina isla Zug (y el ruido desapareció al cerrar la planta en 2020), pero en Taos (Nuevo México) y otros focos los micrófonos de laboratorio no lograron aislar una fuente única.',
+    whatWasTrue: [
+      'Existen estudios acústicos oficiales (Universidad de Nuevo México 1993, Universidad de Windsor 2014) confirmando casos reales atribuibles a vibración industrial, gasoductos o sensibilidad auditiva individual.'
+    ],
+    whatWasFalse: [
+      'No hay pruebas de que un transmisor secreto subterráneo, naves ocultas o armas psíquicas globales generen un único zumbido planetario.'
+    ],
+    timeline: [
+      { year: '1977–1993', label: 'Primeras investigaciones médicas y acústicas en Bristol y Taos.', type: 'origen' },
+      { year: '2014–2020', label: 'Estudio federal en Windsor apunta a la acería de Zug Island; el zumbido cesa al detenerse los hornos.', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'Wikipedia: The Hum', url: 'https://en.wikipedia.org/wiki/The_Hum' },
+      { label: 'CBC News: Windsor Hum stops after U.S. Steel shuts down Zug Island', url: 'https://www.cbc.ca/news/canada/windsor/windsor-hum-zug-island-us-steel-1.5665100' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-064',
+    title: 'Estación fantasma UVB-76 («The Buzzer», onda corta 4625 kHz)',
+    subtitle: 'Emisora militar rusa real que lleva más de 40 años emitiendo un zumbido continuo interrumpido por códigos de voz cuya función exacta sigue clasificada.',
+    status: 'abierto',
+    category: 'Inteligencia y Estado',
+    originYear: 1982,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Región de Moscú / San Petersburgo (4625 kHz USB)',
+    deadline: null,
+    featured: true,
+    criteria: {
+      primaryDocs: 14,
+      independentCorroboration: 13,
+      falsifiability: 8,
+      empiricalConsistency: 9,
+      sourceTrackRecord: 7
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Desde inicios de los años ochenta, cualquiera con una radio de onda corta o un receptor web SDR puede sintonizar los 4625 kHz y oír un zumbido mecánico repetitivo (~25 pulsos por minuto) roto de forma esporádica por mensajes cifrados en ruso con indicativos como MDZhB o NZhTI. Analistas de señales coinciden en que pertenece al Distrito Militar Occidental ruso como canal de respaldo y reserva de frecuencia, aunque Moscú nunca ha explicado oficialmente su propósito.',
+    whatWasTrue: [
+      'La transmisión es 100 % real, audible en tiempo real en receptores públicos de radioaficionados de todo el mundo y geolocalizada por triangulación en Rusia.'
+    ],
+    whatWasFalse: [
+      'La hipótesis popular de que funciona como interruptor nuclear automático («Mano Muerta» / Perimeter) es especulativa y carece de confirmación documental.'
+    ],
+    timeline: [
+      { year: '1982', label: 'Primeros registros confirmados de radioaficionados captando la portadora en 4625 kHz.', type: 'origen' },
+      { year: 'Sep 2010', label: 'Cambio de ubicación del transmisor desde Povarovo y relevo de indicativo a MDZhB.', type: 'evidencia' },
+      { year: '2022–2026', label: 'Picos de actividad de mensajes cifrados y piratas emitiendo memes sobre la frecuencia.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Priyom.org: The Buzzer (UVB-76) Signal Log', url: 'https://priyom.org/military-stations/russia/the-buzzer' },
+      { label: 'Wikipedia: UVB-76', url: 'https://es.wikipedia.org/wiki/UVB-76' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-065',
+    title: 'Electricidad de fusión nuclear comercial en red antes de 2029',
+    subtitle: 'Helion firmó un contrato con Microsoft para suministrar energía de fusión en 2028; la física aplicada y los mercados dudan del calendario.',
+    status: 'en_curso',
+    category: 'Tecnología y Economía',
+    originYear: 2023,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Everett (Washington) / Boston / Mercados de predicción',
+    deadline: '2028-12-31',
+    featured: false,
+    criteria: {
+      primaryDocs: 8,
+      independentCorroboration: 8,
+      falsifiability: 8,
+      empiricalConsistency: 6,
+      sourceTrackRecord: 5
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En mayo de 2023 Microsoft anunció un acuerdo vinculante de compra eléctrica con la startup Helion Energy para recibir al menos 50 MW de fusión nuclear en 2028, mientras proyectos rivales como SPARC (Commonwealth Fusion Systems) buscan ganancia neta en esa misma ventana. Pese a récords históricos de ignición láser en el NIF (2022), la mayoría de físicos de plasma y los pronosticadores de Metaculus asignan una probabilidad baja a lograr fusión comercial conectada a red antes de 2029.',
+    whatWasTrue: [
+      'El contrato comercial Microsoft-Helion existe oficialmente, con penalizaciones por incumplimiento, y el capital privado en fusión supera los 7.000 millones de dólares.'
+    ],
+    whatWasFalse: [
+      'Ningún reactor privado ha demostrado todavía electricidad neta sostenida conectada a red pública; el hito sigue completamente por verificar antes del plazo de 2028.'
+    ],
+    timeline: [
+      { year: 'Dic 2022', label: 'El laboratorio NIF (LLNL) logra por primera vez ganancia energética en el blanco láser.', type: 'evidencia' },
+      { year: 'May 2023', label: 'Microsoft y Helion Energy firman el primer acuerdo comercial de fusión previsto para 2028.', type: 'origen' },
+      { year: '31 Dic 2028', label: 'Fecha límite de auditoría para verificar entrega real de electricidad de fusión en red.', type: 'prediccion' }
+    ],
+    sources: [
+      { label: 'MIT Technology Review: Microsoft signs deal for fusion power by 2028', url: 'https://www.technologyreview.com/2023/05/10/1072812/microsoft-just-made-a-huge-far-out-bet-on-nuclear-fusion/' },
+      { label: 'Wikipedia: Helion Energy', url: 'https://en.wikipedia.org/wiki/Helion_Energy' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-066',
+    title: 'Alunizaje tripulado Artemis III antes de acabar 2027',
+    subtitle: 'La NASA fijó 2027 como objetivo para volver a pisar la Luna, pero auditorías del GAO y los mercados de predicción anticipan nuevos retrasos.',
+    status: 'en_curso',
+    category: 'Geopolítica y Predicción',
+    originYear: 2024,
+    originSourceId: 'foia-senado',
+    originPlace: 'NASA / Cabo Cañaveral / Polo Sur lunar',
+    deadline: '2027-12-31',
+    featured: true,
+    criteria: {
+      primaryDocs: 11,
+      independentCorroboration: 10,
+      falsifiability: 9,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 6
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Tras aplazar el calendario original de 2024 y 2026, la NASA anunció en diciembre de 2024 que la misión Artemis III buscaría alunizar en el Polo Sur lunar a mediados de 2027. La fecha depende de hitos críticos aún pendientes: repostaje criogénico en órbita del aterrizador Starship HLS, certificación del escudo térmico de Orión tras Artemis II y calificación de los nuevos trajes espaciales, por lo que informes independientes del GAO ven muy ajustado el plazo.',
+    whatWasTrue: [
+      'El programa Artemis está financiado oficialmente por el Congreso de EE. UU. y el vuelo no tripulado Artemis I (2022) ya completó la órbita lunar.'
+    ],
+    whatWasFalse: [
+      'La fecha objetivo de 2027 no garantiza cumplimiento: misiones complejas de exploración tripulada acumulan múltiples retrasos técnicos verificables.'
+    ],
+    timeline: [
+      { year: 'Nov 2022', label: 'Vuelo exitoso sin tripulación de Artemis I alrededor de la Luna.', type: 'evidencia' },
+      { year: 'Dic 2024', label: 'La NASA ajusta el calendario de Artemis III a mediados de 2027.', type: 'origen' },
+      { year: '31 Dic 2027', label: 'Fecha límite en seguimiento para comprobar si hubo alunizaje tripulado.', type: 'prediccion' }
+    ],
+    sources: [
+      { label: 'NASA: Artemis Program Official Updates', url: 'https://www.nasa.gov/humans-in-space/artemis/' },
+      { label: 'US GAO: NASA Artemis Programs Assessment', url: 'https://www.gao.gov/products/gao-24-106256' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-067',
+    title: 'Hilo 4chan de la «fábrica móvil submarina» de UAP (2023)',
+    subtitle: 'Un supuesto excontratista anónimo afirmó en 4chan /x/ que una base submarina móvil en el Atlántico fabrica drones UAP a medida.',
+    status: 'en_curso',
+    category: 'Internet Lore & 4chan',
+    originYear: 2023,
+    originSourceId: '4chan-x-pol',
+    originPlace: '4chan /x/ -> Reddit r/UFOs / YouTube',
+    deadline: '2027-12-31',
+    featured: true,
+    criteria: {
+      primaryDocs: 0,
+      independentCorroboration: 1,
+      falsifiability: 3,
+      empiricalConsistency: 1,
+      sourceTrackRecord: 1
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En mayo de 2023 un usuario anónimo en 4chan /x/ que dijo padecer cáncer terminal publicó una extensa sesión de preguntas afirmando haber trabajado en programas de recuperación UAP. Describió una supuesta «unidad de construcción móvil» oculta en el océano Atlántico que fabricaría naves según cada misión y se sumergiría al acercarse buques militares. El hilo se volvió canon en Reddit r/UFOs sin aportar una sola coordenada, documento ni identidad verificable.',
+    whatWasTrue: [
+      'El hilo original de mayo de 2023 está archivado en 4plebs y generó miles de análisis en Reddit, podcasts de misterio y canales de YouTube.'
+    ],
+    whatWasFalse: [
+      'No existe ninguna corroboración independiente, lectura sonar pública ni evidencia documental de la supuesta base submarina móvil.'
+    ],
+    timeline: [
+      { year: 'May 2023', label: 'Publicación anónima en 4chan /x/ sobre la «unidad de construcción móvil» en el Atlántico.', type: 'origen' },
+      { year: '2023–2026', label: 'Viralización masiva en Reddit r/UFOs y vídeos recopilatorios en YouTube.', type: 'viral' },
+      { year: '31 Dic 2027', label: 'Fecha de revisión editorial si no aparece prueba oficial o documental.', type: 'prediccion' }
+    ],
+    sources: [
+      { label: 'Know Your Meme / Reddit Archive: 4chan Underwater UFO Base Thread', url: 'https://www.reddit.com/r/UFOs/search/?q=4chan+underwater+mobile+construction' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-068',
+    title: '«Birds Aren’t Real» (Las aves son drones espía gubernamentales)',
+    subtitle: 'Movimiento viral que aseguró que la CIA sustituyó a todos los pájaros por drones; su creador admitió abiertamente que es una sátira.',
+    status: 'desmentida',
+    category: 'Internet Lore & 4chan',
+    originYear: 2017,
+    originSourceId: 'profecias-virales',
+    originPlace: 'Memphis, Tennessee / TikTok / Reddit',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 0,
+      independentCorroboration: 0,
+      falsifiability: 1,
+      empiricalConsistency: 0,
+      sourceTrackRecord: 1
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Nacida en 2017 con carteles callejeros en Memphis, la campaña «Birds Aren’t Real» sostuvo con tono solemne que el Gobierno estadounidense exterminó miles de millones de aves entre 1959 y 2001 para reemplazarlas por drones de vigilancia que se recargan en los cables eléctricos. En diciembre de 2021 su fundador, Peter McIndoe, explicó en The New York Times que el proyecto es una performance satírica para parodiar las teorías conspirativas virales.',
+    whatWasTrue: [
+      'El movimiento generó protestas reales en clave de humor, vallas publicitarias y millones de seguidores en redes sociales.'
+    ],
+    whatWasFalse: [
+      'Las aves son organismos biológicos reales y la teoría entera fue confesada como obra de sátira por su propio autor.'
+    ],
+    timeline: [
+      { year: 'Ene 2017', label: 'Peter McIndoe improvisa la consigna «Birds Aren’t Real» en Memphis.', type: 'origen' },
+      { year: 'Dic 2021', label: 'Entrevista en The New York Times confirmando su naturaleza 100 % satírica.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia: Birds Aren’t Real', url: 'https://en.wikipedia.org/wiki/Birds_Aren%27t_Real' },
+      { label: 'TED Talk: Peter McIndoe on Birds Aren’t Real', url: 'https://www.ted.com/talks/peter_mcindoe_birds_aren_t_real_how_a_conspiracy_takes_flight' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-069',
+    title: 'Redes 5G como causa de enfermedades o «activación de grafeno»',
+    subtitle: 'Bulo masivo de 2020 que llevó a quemar antenas en Europa; desmentido por la física de radiación no ionizante y datos epidemiológicos.',
+    status: 'desmentida',
+    category: 'Salud y Ciencia',
+    originYear: 2020,
+    originSourceId: 'profecias-virales',
+    originPlace: 'WhatsApp / Telegram / Facebook global',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 0,
+      independentCorroboration: 0,
+      falsifiability: 2,
+      empiricalConsistency: 0,
+      sourceTrackRecord: 1
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Durante la primavera de 2020 cadenas virales en WhatsApp, Telegram y redes sociales afirmaron que las antenas de telefonía 5G propagaban virus respiratorios, bloqueaban la absorción de oxígeno o interactuaban con supuesto «óxido de grafeno». La desinformación provocó decenas de ataques incendiarios contra torres móviles en Reino Unido y Países Bajos, pese a que la OMS, la ICNIRP y la física elemental demuestran que el 5G usa ondas electromagnéticas no ionizantes incapaces de transmitir agentes biológicos.',
+    whatWasTrue: [
+      'El despliegue de antenas 5G sí coincidió temporalmente con 2019–2020 en algunas grandes ciudades, alimentando correlaciones espurias en redes.'
+    ],
+    whatWasFalse: [
+      'Los virus no viajan por ondas de radio, la pandemia golpeó igual a países sin ninguna red 5G (como Irán en febrero de 2020) y las auditorías independientes descartaron cualquier presencia de grafeno o efecto ionizante.'
+    ],
+    timeline: [
+      { year: 'Ene–Abr 2020', label: 'Viralización masiva en redes e incendios de antenas en Reino Unido y Europa.', type: 'viral' },
+      { year: 'Abr 2020', label: 'La OMS, ICNIRP, Maldita, AFP y Reuters publican desmentidos técnicos concluyentes.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'OMS (WHO): 5G mobile networks and health', url: 'https://www.who.int/news-room/questions-and-answers/item/radiation-5g-mobile-networks-and-health' },
+      { label: 'Wikipedia: 5G misinformation', url: 'https://en.wikipedia.org/wiki/5G#Health_and_misinformation' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-070',
+    title: '«Tartaria»: el imperio mundial borrado por un diluvio de lodo',
+    subtitle: 'Bulo viral de Reddit y TikTok que convierte edificios del siglo XIX y mapas antiguos de Asia Central en una civilización global de energía libre.',
+    status: 'desmentida',
+    category: 'Internet Lore & 4chan',
+    originYear: 2016,
+    originSourceId: '4chan-x-pol',
+    originPlace: 'Reddit r/Tartaria / YouTube / TikTok',
+    deadline: null,
+    featured: false,
+    criteria: {
+      primaryDocs: 0,
+      independentCorroboration: 0,
+      falsifiability: 2,
+      empiricalConsistency: 1,
+      sourceTrackRecord: 1
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Popularizada desde 2016 en foros rusos, Reddit (r/Tartaria) y TikTok, la teoría afirma que existió un imperio tecnológicamente avanzado llamado Tartaria que construyó los capitolios, catedrales y exposiciones universales de todo el planeta usando «energía libre», antes de ser sepultado por un «diluvio de lodo» (mud flood) ocultado por los historiadores. En realidad «Tartaria» era el término geográfico europeo clásico para las estepas de Asia Central, y cada edificio citado posee planos, facturas, fotografías de obra y registros municipales completos.',
+    whatWasTrue: [
+      'El nombre «Tartaria» aparece realmente en atlas europeos de los siglos XVI a XVIII para designar regiones poco cartografiadas de Asia Central y Siberia, y muchas ciudades del siglo XIX elevaron el nivel de sus calles para instalar alcantarillado.'
+    ],
+    whatWasFalse: [
+      'Nunca existió un imperio global tartario de energía libre ni un cataclismo de lodo borrado de la memoria mundial en el siglo XIX.'
+    ],
+    timeline: [
+      { year: 'Siglos XVI–XVIII', label: 'Cartógrafos europeos rotulan Asia Central y Siberia como «Gran Tartaria».', type: 'origen' },
+      { year: '2016–2025', label: 'Auge viral en Reddit r/Tartaria, YouTube y TikTok reinterpretando arquitectura Beaux-Arts.', type: 'viral' },
+      { year: '2021–2024', label: 'Historiadores y arquitectos (Bloomberg CityLab) desmontan el mito con archivos fotográficos de obra.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia: Tartarian Empire (conspiracy theory)', url: 'https://en.wikipedia.org/wiki/Tartarian_Empire' },
+      { label: 'Bloomberg CityLab: Inside the Tartarian Empire Conspiracy Theory', url: 'https://www.bloomberg.com/news/features/2021-04-27/inside-architecture-s-wildest-conspiracy-theory' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

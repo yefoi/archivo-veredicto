@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.2';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.2';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.2';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=4.2';
-import { getExcerptForDossier } from '../data/excerpts.js?v=4.2';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.3';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.3';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.3';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=4.3';
+import { getExcerptForDossier } from '../data/excerpts.js?v=4.3';
 import {
   ARCHIVE_LAST_REVIEWED,
   SCORE_BANDS,
@@ -18,7 +18,7 @@ import {
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=4.2';
+} from './scoring.js?v=4.3';
 import {
   getVotes,
   setVote,
@@ -38,8 +38,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=4.2';
-import { renderMatrixChart } from './matrix.js?v=4.2';
+} from './storage.js?v=4.3';
+import { renderMatrixChart } from './matrix.js?v=4.3';
 import {
   drawShareCard,
   drawSourceCard,
@@ -48,10 +48,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=4.2';
-import { createQuizController } from './quiz.js?v=4.2';
-import { createCompareController } from './compare.js?v=4.2';
-import { createHigherLowerController } from './higherLower.js?v=4.2';
+} from './shareCard.js?v=4.3';
+import { createQuizController } from './quiz.js?v=4.3';
+import { createCompareController } from './compare.js?v=4.3';
+import { createHigherLowerController } from './higherLower.js?v=4.3';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -64,13 +64,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=4.2';
+} from './api.js?v=4.3';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=4.2';
+} from './verifier.js?v=4.3';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -86,10 +86,10 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=4.2';
-import { renderHowItWorksView } from './guide.js?v=4.2';
+} from './i18n.js?v=4.3';
+import { renderHowItWorksView } from './guide.js?v=4.3';
 
-const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046'];
+const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
 const VIEW_ORDER = ['directorio', 'reto', 'verificador', 'matriz', 'fuentes', 'metodologia', 'guia'];
 

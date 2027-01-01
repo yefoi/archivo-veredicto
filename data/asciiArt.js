@@ -499,6 +499,185 @@ export const ASCII_ART = {
        '---'   '---'   PIKACHU:NO
      [TIMELINE_SHIFT::FALSE]
      [COGNITIVE_CONFAB::TRUE]`
+  },
+  'EXP-051': {
+    code: 'CIA//RUBICON',
+    glyph: '[#KEY]',
+    art: String.raw`    +---[CRYPTO_AG]---+
+    | 0x7F -> BACKDOOR|  120_STATES
+    |  SWISS_COVER:OK |  CIA + BND
+    |  CLEAR_TEXT_RX  |  1970-2018
+    +---[CONFIRMED]---+`
+  },
+  'EXP-052': {
+    code: 'NSC//IRAN_CON',
+    glyph: '[$✈]',
+    art: String.raw`     [TOW]====> TEHRAN
+         |
+      $$$v$$$   SHRED_MEMO:1986
+     [CONTRA]   TOWER_COMM:OK
+    [WALSH_REPORT::VERIFIED]`
+  },
+  'EXP-053': {
+    code: 'CIA//AZORIAN',
+    glyph: '⚓[K]',
+    art: String.raw`      __[GLOMAR]__     DEPTH:5KM
+     ~~~|      |~~~    SUB::K-129
+        |  /\  |       CLAW:PARTIAL
+        | [==] |       HUGHES_COVER
+      [GLOMAR_RESPONSE::1974]`
+  },
+  'EXP-054': {
+    code: 'INT//CONDOR',
+    glyph: '[▼6▼]',
+    art: String.raw`     CL===AR===UY      CONDORTEL
+      \   |   /        1975_PACT
+       PY=BO=BR        TERROR_FILES
+     [1992_PARAGUAY]   CONVICTIONS
+     [ARCHIVES::CONFIRMED]`
+  },
+  'EXP-055': {
+    code: 'DOD//SHAD_112',
+    glyph: '[☣⚓]',
+    art: String.raw`      ░▒▓ AEROSOL ▓▒░  1962-1973
+      __/___|___|___\__ NAVY_CREW
+      \  PROJECT_112  / NO_CONSENT
+      ~~~~~~~~~~~~~~~~~ DOD_FOIA
+      [DECLASSIFIED::2002]`
+  },
+  'EXP-056': {
+    code: 'NM//ROSWELL47',
+    glyph: '◎/\\',
+    art: String.raw`         .--.          JULY_1947
+       .' () '.        PRESS:DISC!
+      /  MOGUL \       NEXT:BALLOON
+     '----------'      47Y_SECRECY
+     [MOGUL_REAL::ALIEN_NO]`
+  },
+  'EXP-057': {
+    code: 'INT//BILDER',
+    glyph: '{◈◈}',
+    art: String.raw`      .---[1954]---.   CHATHAM_HSE
+     /  { 130 VIP } \  CLOSED_DOOR
+    |   GROVE // OWL | NO_MINUTES
+     \______________/  WORLD_GOV:NO
+     [REAL_CLUB::MYTH_OVER]`
+  },
+  'EXP-058': {
+    code: 'CYB//STUXNET',
+    glyph: '[0x4]',
+    art: String.raw`    [PLC::SIEMENS]     4x_ZERO_DAY
+     RPM: 1410Hz >>>   NATANZ_2010
+     SCREEN: [NORMAL]  ~1000_BROKEN
+     WORM::VERIFIED    STATE_ACK:NO
+    [CYBERWEAPON::CONFIRMED]`
+  },
+  'EXP-059': {
+    code: 'ECON//DEBEERS',
+    glyph: '<♦>',
+    art: String.raw`          /\           CSO_VAULT
+         /♦♦\          1947_AD_CAM
+        <    >         PEAK: 85%
+         \  /          NOW: <30%
+          \/   [CARTEL_HISTORIC]`
+  },
+  'EXP-060': {
+    code: 'ATS//ANTARCTIC',
+    glyph: '[❄59]',
+    art: String.raw`      /\   /\   /\     TREATY_1959
+     /  \ /  \ /  \    NO_MINING
+    /____V____V____\   100K_TOUR/Y
+    ~~~~~~~~~~~~~~~~   ICE_WALL:NO
+    [PERMITS_REAL::WALL_NO]`
+  },
+  'EXP-061': {
+    code: 'UK//RENDLESHAM',
+    glyph: '▲🌲▲',
+    art: String.raw`       /\   *   /\     DEC_1980
+      /  \ /|\ /  \    HALT_MEMO
+     /____\ | /____\   AUDIO_TAPE
+      ORFORD_LIGHT?    RAF_SUFFOLK
+     [MOD_FILE::OPEN_CASE]`
+  },
+  'EXP-062': {
+    code: 'AZ//PHOENIX97',
+    glyph: 'v•v•v',
+    art: String.raw`      *               20:30_V_SHAPE
+        *             22:00_FLARES
+          *           A-10_LUU2B
+        *             SYMINGTON_07
+      *   [TWO_EVENTS::OPEN]`
+  },
+  'EXP-063': {
+    code: 'ACOU//THE_HUM',
+    glyph: '~))~',
+    art: String.raw`     ~ ~ ~ 40Hz ~ ~ ~  TAOS_1993
+    ((  ( ( ◉ ) )  ))  BRISTOL_77
+     ~ ~ ~ ~ ~ ~ ~ ~   ZUG_ISLAND:
+    [2%_HEAR_IT]       WINDSOR_END
+    [PARTIAL_SOLVED::OPEN]`
+  },
+  'EXP-064': {
+    code: 'RF//UVB_76',
+    glyph: '[4625]',
+    art: String.raw`    4625 kHz USB       MDZhB/NZhTI
+    |█|_|█|_|█|_|█|    25_BUZZ/MIN
+    "NIKOLAI ZHENYA"   LIVE_SDR:OK
+    SINCE_1982_RU      PURPOSE:???
+    [SIGNAL_REAL::OPEN]`
+  },
+  'EXP-065': {
+    code: 'FUS//HELION28',
+    glyph: '(⚛⚡)',
+    art: String.raw`      .---( ⚛ )---.    MSFT_50MW
+     (  PLASMA_FRC )   DEAL::2023
+      '---( ⚡ )---'    NET_GRID:??
+      [WATCH::2028-12-31]`
+  },
+  'EXP-066': {
+    code: 'NASA//ARTEMIS3',
+    glyph: '▲☾',
+    art: String.raw`          /\           SOUTH_POLE
+         /||\          HLS_REFUEL?
+        /_||_\         GAO_DELAYS
+       (  ☾  )         TARGET:2027
+      [WATCH::2027-12-31]`
+  },
+  'EXP-067': {
+    code: '4CH//SUB_UAP',
+    glyph: '≈◎≈',
+    art: String.raw`    ~~~~~~~~~~~~~~~~~  4CHAN_/x/_23
+       .---[MCU]---.   ATLANTIC_SUB
+      /  CUSTOM_UAP \  NO_COORDS
+      '-------------'  NO_DOCS:0%
+      [WATCH::2027-12-31]`
+  },
+  'EXP-068': {
+    code: 'SAT//BIRDS_0',
+    glyph: '(>°)',
+    art: String.raw`        __             MEMPHIS_2017
+      <(o )___         NYT_2021:
+       ( ._> /         "100%_SATIRE"
+        '---'          MCINDOE_CONF
+     [DRONE_BIRDS::PARODY]`
+  },
+  'EXP-069': {
+    code: 'RF//5G_HOAX',
+    glyph: '((▲))',
+    art: String.raw`       (( | ))         NON_IONIZING
+        ( | )          WHO+ICNIRP
+         /|\           VIRUS!=RADIO
+        / | \          TOWERS_BURNT
+     [5G_BIO_HOAX::0%]`
+  },
+  'EXP-070': {
+    code: 'ARC//TARTARIA',
+    glyph: '[🏛?]',
+    art: String.raw`        _/\_           BEAUX_ARTS
+       |🏛🏛|          BLUEPRINTS:OK
+      _|____|_         OLD_ASIA_MAP
+     ░░░░░░░░░░        MUD_FLOOD:NO
+     [LOST_EMPIRE::DEBUNKED]`
   }
 };
 

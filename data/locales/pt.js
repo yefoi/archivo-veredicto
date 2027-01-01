@@ -340,6 +340,126 @@ export default {
       subtitle: 'O meme-conspiração do Reddit e 4chan que culpa o Grande Colisor de Hádrons por falsas memórias coletivas.',
       originPlace: 'Genebra (CERN) / Reddit r/MandelaEffect / 4chan',
       summary: 'Após a descoberta do bóson de Higgs em 2012, fios virais culparam o LHC por deslocar a humanidade a um universo paralelo citando o Efeito Mandela. Na realidade a memória humana reconstrói padrões e raios cósmicos muito mais energéticos atingem a Terra todo segundo.'
+    },
+    'EXP-051': {
+      title: 'Operação Rubicon (Crypto AG: CIA e BND espionaram 120 países)',
+      subtitle: 'Durante meio século a fabricante suíça de máquinas de cifra vendidas a governos pertencia secretamente à CIA e ao BND alemão.',
+      originPlace: 'Zug (Suíça) / Washington / Pullach',
+      summary: 'A partir de 1970, CIA e BND compraram secretamente a empresa suíça Crypto AG e venderam equipamentos adulterados a mais de 120 governos, lendo cabos diplomáticos por décadas até a revelação de 2020 pelo Washington Post, ZDF e SRF.'
+    },
+    'EXP-052': {
+      title: 'Caso Irã-Contras (Armas ao Irã e financiamento ilegal, 1986)',
+      subtitle: 'Altos cargos do governo Reagan venderam armas secretamente ao Irã apesar do embargo e desviaram lucros à guerrilha na Nicarágua.',
+      originPlace: 'Washington / Teerã / Nicarágua',
+      summary: 'Entre 1985 e 1986 funcionários do Conselho de Segurança Nacional violaram o embargo ao Irã e a Emenda Boland. O esquema foi provado pela Comissão Tower (1987) e pelo relatório final do procurador especial Lawrence Walsh.'
+    },
+    'EXP-053': {
+      title: 'Projeto Azorian (A CIA tentou resgatar um submarino soviético a 5 km)',
+      subtitle: 'A CIA usou Howard Hughes como fachada de mineração oceânica para içar o submarino nuclear K-129 do fundo do Pacífico.',
+      originPlace: 'Pacífico Norte / Langley, Virgínia',
+      summary: 'Após o naufrágio do submarino K-129 em 1968, a CIA construiu o navio Glomar Explorer sob fachada de Howard Hughes para recuperá-lo em 1974. Os pedidos FOIA sobre o caso criaram a famosa «resposta Glomar».'
+    },
+    'EXP-054': {
+      title: 'Operação Condor (Rede coordenada de ditaduras do Cone Sul, 1975)',
+      subtitle: 'Pacto clandestino de inteligência e repressão entre seis regimes sul-americanos, provado nos Arquivos do Terror e cabos dos EUA.',
+      originPlace: 'Santiago / Buenos Aires / Assunção / Washington',
+      summary: 'Formalizada em 1975 no Chile, a Operação Condor coordenou serviços secretos de Chile, Argentina, Uruguai, Paraguai, Bolívia e Brasil contra opositores no exterior. Provada pelos Arquivos do Terror (1992) e condenações judiciais.'
+    },
+    'EXP-055': {
+      title: 'Projeto SHAD / 112 (Testes químicos e biológicos em navios, 1962)',
+      subtitle: 'O Pentágono ocultou por 38 anos ensaios de dispersão de simulantes e agentes nervosos sobre navios da própria Marinha.',
+      originPlace: 'Oceano Pacífico / Havaí / Deseret Test Center',
+      summary: 'Entre 1962 e 1973 o Projeto 112 e sua rama naval SHAD testaram a vulnerabilidade de navios a aerossóis químicos e biológicos. Em 2000-2003 o Pentágono desclassificou fichas confirmando exposição de marinheiros a simulantes e, em testes pontuais, sarin e VX.'
+    },
+    'EXP-056': {
+      title: 'Incidente de Roswell (1947: Projeto Mogul vs. nave alienígena)',
+      subtitle: 'O Exército publicou nota falando em «disco voador» e ocultou por 47 anos um programa nuclear secreto, mas sem provas de corpos alienígenas.',
+      originPlace: 'Roswell, Novo México (EUA)',
+      summary: 'Em 8 de julho de 1947 a Base Aérea de Roswell anunciou a captura de um «disco voador» antes de corrigir para balão meteorológico. Em 1994 a Força Aérea admitiu que os destroços pertenciam ao Projeto Mogul, balões secretos para detectar testes nucleares soviéticos.'
+    },
+    'EXP-057': {
+      title: 'Clube Bilderberg e Bohemian Grove (Cúpulas de elites vs. mitos ocultistas)',
+      subtitle: 'Reuniões fechadas de líderes existem desde 1954 sem atas públicas, mas não há prova de um governo mundial ocultista.',
+      originPlace: 'Oosterbeek (Países Baixos) / Monte Rio, Califórnia',
+      summary: 'Desde 1954 o Clube Bilderberg reúne cerca de 130 políticos e executivos sob a regra Chatham House, e o Bohemian Grove promove retiros privados com a encenação teatral «Cremation of Care». Ambos são reais, sem prova de rituais secretos ou governo único.'
+    },
+    'EXP-058': {
+      title: 'Stuxnet (A primeira ciberarma estatal contra centrífugas nucleares, 2010)',
+      subtitle: 'O worm que destruiu centrífugas em Natanz foi verificado forensemente; sua autoria estatal segue sem desclassificação oficial.',
+      originPlace: 'Usina de Natanz (Irã) / Laboratórios de cibersegurança',
+      summary: 'Descoberto em 2010, o Stuxnet explorou quatro falhas zero-day para sabotar controladores Siemens em Natanz, danificando cerca de 1.000 centrífugas. Amplamente atribuído a EUA e Israel pela imprensa investigativa, sem reconhecimento FOIA oficial.'
+    },
+    'EXP-059': {
+      title: 'Escassez artificial de diamantes (O cartel histórico da De Beers)',
+      subtitle: 'Um quase monopólio controlou a oferta mundial e criou o slogan do anel de noivado por décadas, mas perdeu domínio no mercado atual.',
+      originPlace: 'África do Sul / Londres / Nova York',
+      summary: 'Durante grande parte do século XX a De Beers controlou 80-90% dos diamantes brutos e criou a campanha «Um diamante é para sempre» (1947). Hoje sua fatia caiu abaixo de 30% frente à Rússia, Canadá e diamantes sintéticos.'
+    },
+    'EXP-060': {
+      title: 'Antártida proibida (Tratado Antártico de 1959 vs. muralha de gelo)',
+      subtitle: 'Permissões ambientais e desmilitarização são reais, mas não existe bloqueio naval escondendo uma muralha de gelo.',
+      originPlace: 'Antártida / Washington (Tratado Antártico)',
+      summary: 'Vídeos virais afirmam que o Tratado Antártico proíbe o acesso humano com navios de guerra. Na realidade o tratado público reserva o continente à ciência pacífica, proíbe mineração e exige licença ambiental; mais de 100.000 turistas visitam a Antártida por ano.'
+    },
+    'EXP-061': {
+      title: 'Incidente da Floresta de Rendlesham (Reino Unido, 1980)',
+      subtitle: 'Militares dos EUA registraram em memorando oficial e fita de áudio luzes anômalas perto de uma base aérea em Suffolk.',
+      originPlace: 'RAF Bentwaters / Woodbridge, Suffolk (Reino Unido)',
+      summary: 'Em dezembro de 1980 militares da USAF relataram luzes incomuns perto de RAF Woodbridge. O tenente-coronel Charles Halt enviou memorando ao Ministério da Defesa britânico e gravou áudio ao vivo; céticos apontam o farol de Orford Ness e um meteoro.'
+    },
+    'EXP-062': {
+      title: 'As Luzes de Phoenix (Arizona, 13 de março de 1997)',
+      subtitle: 'Milhares viram uma formação em V silenciosa às 20h30; sinalizadores A-10 explicam o vídeo das 22h, deixando aberto o primeiro avistamento.',
+      originPlace: 'Phoenix / Tucson, Arizona (EUA)',
+      summary: 'Dois eventos ocorreram na mesma noite sobre o Arizona: uma formação em V relatada por centenas de testemunhas às 20h30 e luzes filmadas às 22h que a Guarda Nacional confirmou serem sinalizadores LUU-2B lançados por aviões A-10.'
+    },
+    'EXP-063': {
+      title: 'O mistério de «The Hum» (Zumbido persistente de baixa frequência)',
+      subtitle: 'Cerca de 2% dos moradores de cidades como Taos, Bristol e Windsor relatam um zumbido noturno constante, resolvido apenas em alguns locais.',
+      originPlace: 'Bristol / Taos (EUA) / Windsor (Canadá)',
+      summary: 'Desde os anos 1970 equipes acústicas investigam um zumbido grave ouvido por uma minoria. Em Windsor um estudo federal apontou a siderúrgica de Zug Island (e o som cessou em 2020), enquanto em Taos nenhuma fonte única foi isolada.'
+    },
+    'EXP-064': {
+      title: 'Estação fantasma UVB-76 («The Buzzer», onda curta 4625 kHz)',
+      subtitle: 'Emissora militar russa real transmite há mais de 40 anos um zumbido contínuo interrompido por códigos de voz sem explicação oficial.',
+      originPlace: 'Região de Moscou / São Petersburgo (4625 kHz USB)',
+      summary: 'Qualquer pessoa com receptor de onda corta ou SDR online pode ouvir 4625 kHz hoje: um zumbido constante quebrado ocasionalmente por códigos militares russos. Analistas ligam a estação ao Distrito Militar Ocidental russo, mas sua função exata segue secreta.'
+    },
+    'EXP-065': {
+      title: 'Eletricidade comercial de fusão nuclear na rede antes de 2029',
+      subtitle: 'A Helion assinou contrato com a Microsoft para entregar fusão em 2028; físicos de plasma e mercados de previsão duvidam do prazo.',
+      originPlace: 'Everett (Washington) / Boston / Mercados preditivos',
+      summary: 'Em 2023 a Microsoft assinou acordo vinculante com a Helion Energy para 50 MW de energia de fusão em 2028. Apesar do avanço no NIF (2022), físicos e mercados preditivos atribuem baixa probabilidade à entrega comercial na rede antes de 2029.'
+    },
+    'EXP-066': {
+      title: 'Pouso tripulado Artemis III na Lua antes do fim de 2027',
+      subtitle: 'A NASA definiu 2027 como meta para retornar à Lua, mas auditorias do GAO e mercados de previsão apontam novos atrasos.',
+      originPlace: 'NASA / Cabo Canaveral / Polo Sul lunar',
+      summary: 'Após adiar 2024 e 2026, a NASA marcou meados de 2027 para Artemis III. O prazo depende de reabastecimento criogênico em órbita do Starship HLS, escudo térmico da Orion e novos trajes lunares.'
+    },
+    'EXP-067': {
+      title: 'Fio do 4chan sobre a «fábrica móvel submarina» de UAP (2023)',
+      subtitle: 'Um suposto ex-contratado anônimo afirmou no 4chan /x/ que uma base submarina móvel no Atlântico constrói sondas UAP sob medida.',
+      originPlace: '4chan /x/ -> Reddit r/UFOs / YouTube',
+      summary: 'Em maio de 2023 um fio anônimo no 4chan /x/ viralizou no Reddit r/UFOs descrevendo uma suposta unidade de construção submarina no Atlântico. Nunca surgiu nenhuma coordenada, documento ou confirmação independente.'
+    },
+    'EXP-068': {
+      title: '«Birds Aren’t Real» (Aves seriam drones espiões do governo)',
+      subtitle: 'Movimento viral que afirmou que a CIA trocou todos os pássaros por drones; seu criador confirmou ser uma sátira.',
+      originPlace: 'Memphis, Tennessee / TikTok / Reddit',
+      summary: 'Criado em 2017 por Peter McIndoe, o movimento realizou protestos satíricos afirmando que pássaros eram drones recarregáveis. Em 2021 McIndoe confirmou ao New York Times tratar-se de paródia sobre teorias da conspiração.'
+    },
+    'EXP-069': {
+      title: 'Redes 5G causam doenças ou «ativam grafeno» (Boato de 2020)',
+      subtitle: 'Boato pandêmico que levou a incêndios de antenas na Europa; refutado pela física de radiação não ionizante e pela OMS.',
+      originPlace: 'WhatsApp / Telegram / Redes globais',
+      summary: 'Em 2020 correntes virais culparam torres 5G por transmitir vírus respiratórios ou ativar grafeno. A OMS, a ICNIRP e a física confirmam que ondas 5G são não ionizantes e incapazes de propagar agentes biológicos.'
+    },
+    'EXP-070': {
+      title: '«Tartária»: o império mundial apagado por um dilúvio de lama',
+      subtitle: 'Boato do Reddit e TikTok que transforma edifícios do século XIX e mapas da Ásia Central em uma civilização perdida de energia livre.',
+      originPlace: 'Reddit r/Tartaria / YouTube / TikTok',
+      summary: 'Viral desde 2016, o mito da Tartária afirma que um império avançado de energia livre foi soterrado por um «mud flood» no século XIX. Na realidade «Tartária» era o nome europeu histórico da Ásia Central e todos os prédios citados têm plantas e fotos de obra.'
     }
   }
 };

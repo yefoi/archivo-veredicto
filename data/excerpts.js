@@ -283,6 +283,106 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       '"I have been working on a new electronic cash system that is fully peer-to-peer, with no trusted third party." The genesis block (2009-01-03) embedded The Times headline on bank bailouts.',
     url: 'https://bitcoin.org/bitcoin.pdf'
+  },
+  'EXP-051': {
+    ref: 'CIA Internal History: "Minerva / Operation Rubicon" (Declassified Summary) / Swiss Parliament GPDel Report',
+    date: '2020-02-11',
+    archive: 'National Security Archive / Swiss Federal Assembly',
+    quoteEs:
+      '«Fue el golpe de inteligencia del siglo: gobiernos extranjeros pagaron buen dinero a Estados Unidos y Alemania Occidental por el privilegio de que sus comunicaciones más secretas fueran leídas».',
+    quoteEn:
+      '"It was the intelligence coup of the century: foreign governments were paying good money to the U.S. and West Germany for the privilege of having their most secret communications read."',
+    url: 'https://nsarchive.gwu.edu/briefing-book/intelligence/2020-02-11/cia-german-intelligence-operation-rubicon'
+  },
+  'EXP-052': {
+    ref: 'Final Report of the Independent Counsel for Iran/Contra Matters (Lawrence E. Walsh)',
+    date: '1993-08-04',
+    archive: 'U.S. Court of Appeals / National Security Archive',
+    quoteEs:
+      'Altos funcionarios de la Administración autorizaron ventas secretas de armas a Irán pese al embargo legal y desviaron los ingresos excedentes hacia la Contra nicaragüense.',
+    quoteEn:
+      'Senior Administration officials authorized covert arms sales to Iran despite the statutory embargo and diverted residual proceeds to support the Nicaraguan Contras.',
+    url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB210/'
+  },
+  'EXP-053': {
+    ref: 'CIA Center for the Study of Intelligence: "Project AZORIAN: The Story of the Hughes Glomar Explorer"',
+    date: '2010-02-12',
+    archive: 'CIA FOIA / National Security Archive',
+    quoteEs:
+      'La CIA desclasificó la historia interna de la operación de 1974 bajo tapadera de Howard Hughes para rescatar el submarino soviético K-129 desde 5.000 metros en el Pacífico.',
+    quoteEn:
+      'The CIA declassified its internal history of the 1974 Howard Hughes cover operation to raise the sunken Soviet submarine K-129 from 16,500 feet in the Pacific.',
+    url: 'https://nsarchive2.gwu.edu/nukevault/ebb305/'
+  },
+  'EXP-054': {
+    ref: 'Archivos del Terror (Paraguay) / U.S. Department of State Declassified Cable (ARA, 1976)',
+    date: '1976-08-30',
+    archive: 'Centro de Documentación y Archivo (Paraguay) / National Security Archive',
+    quoteEs:
+      'Los cables desclasificados de 1976 describieron «Operación Cóndor» como el nombre en clave de la coordinación de inteligencia y acciones conjuntas entre fuerzas de seguridad del Cono Sur.',
+    quoteEn:
+      'Declassified 1976 State Department cables described "Operation Condor" as the code name for joint intelligence and cross-border operations by Southern Cone security forces.',
+    url: 'https://nsarchive.gwu.edu/project/southern-cone-documentation-project'
+  },
+  'EXP-055': {
+    ref: 'U.S. Department of Defense Project 112 / SHAD Declassified Fact Sheets',
+    date: '2002-10-09',
+    archive: 'U.S. Department of Defense / Department of Veterans Affairs',
+    quoteEs:
+      'El Departamento de Defensa publicó fichas técnicas confirmando la realización de pruebas navales SHAD entre 1962 y 1973 con aerosoles simulantes y, en ensayos específicos, agentes nerviosos reales.',
+    quoteEn:
+      'The Department of Defense released declassified fact sheets confirming 1962-1973 SHAD shipboard tests involving biological/chemical simulants and, in specific trials, live nerve agents.',
+    url: 'https://www.publichealth.va.gov/exposures/shad/'
+  },
+  'EXP-056': {
+    ref: 'USAF Headquarters Report: "Report of Air Force Research Regarding the Roswell Incident" (GAO/NSIAD-95-187)',
+    date: '1995-07-28',
+    archive: 'U.S. Government Accountability Office / USAF',
+    quoteEs:
+      'Los restos recuperados cerca de Roswell en julio de 1947 se atribuyeron en la revisión desclasificada de 1994 al tren de globos acústicos clasificado del Proyecto Mogul.',
+    quoteEn:
+      'Debris recovered near Roswell in July 1947 was traced in the declassified 1994 Air Force review to a classified Project Mogul high-altitude acoustic balloon array.',
+    url: 'https://www.gao.gov/products/nsiad-95-187'
+  },
+  'EXP-058': {
+    ref: 'Symantec Security Response: W32.Stuxnet Dossier (Version 1.4)',
+    date: '2011-02-11',
+    archive: 'Symantec Forensic Archive / IEEE Spectrum',
+    quoteEs:
+      'El análisis forense confirmó cuatro exploits zero-day y carga específica dirigida a variadores de frecuencia Siemens S7-315/417 vinculados a centrifugadoras de enriquecimiento.',
+    quoteEn:
+      'Forensic analysis confirmed four Windows zero-day exploits and a precision payload targeting Siemens S7-315/417 frequency converters used in uranium centrifuges.',
+    url: 'https://spectrum.ieee.org/the-real-story-of-stuxnet'
+  },
+  'EXP-060': {
+    ref: 'Antarctic Treaty (Articles I & IX) / Protocol on Environmental Protection (Madrid, 1991)',
+    date: '1959-12-01',
+    archive: 'Secretariat of the Antarctic Treaty (ATS)',
+    quoteEs:
+      '«La Antártida se utilizará exclusivamente para fines pacíficos. Se prohíbe toda medida de carácter militar, así como el ensayo de toda clase de armas».',
+    quoteEn:
+      '"Antarctica shall be used for peaceful purposes only. There shall be prohibited, inter alia, any measures of a military nature."',
+    url: 'https://www.ats.aq/s/antarctictreaty.html'
+  },
+  'EXP-061': {
+    ref: 'Lt. Col. Charles I. Halt Memo to UK Ministry of Defence ("Unexplained Lights", RAF/81st CSG)',
+    date: '1981-01-13',
+    archive: 'The National Archives (UK) | DEFE 24/1948/1',
+    quoteEs:
+      '«Temprano en la mañana del 27 de diciembre de 1980 dos patrulleros de seguridad vieron luces inusuales fuera de la puerta trasera de RAF Woodbridge... se midieron lecturas en tres depresiones del suelo».',
+    quoteEn:
+      '"Early in the morning of 27 Dec 80, two USAF security police patrolmen saw unusual lights outside the back gate at RAF Woodbridge... readings were taken around three depressions in the ground."',
+    url: 'https://www.nationalarchives.gov.uk/ufos/rendlesham-forest-incident/'
+  },
+  'EXP-064': {
+    ref: 'ITU / Shortwave Monitoring Logs | 4625 kHz USB Continuous Marker ("UVB-76 / MDZhB")',
+    date: '2010-09-07',
+    archive: 'Priyom.org Public Signal Monitoring Archive',
+    quoteEs:
+      'Registro continuo de onda corta en 4625 kHz banda lateral superior: marcador de ~25 tonos por minuto interrumpido por emisiones vocales rusas con indicativos militares.',
+    quoteEn:
+      'Continuous 4625 kHz upper-sideband shortwave log: ~25 buzzer tones per minute interrupted periodically by Russian voice code messages under military callsigns.',
+    url: 'https://priyom.org/military-stations/russia/the-buzzer'
   }
 };
 

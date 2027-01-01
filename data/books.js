@@ -313,6 +313,166 @@ export const EXTRA_BOOKS_BY_DOSSIER = {
       note: 'Psicología experimental sobre fallos de memoria colectiva y percepciones que alimentan el Efecto Mandela.',
       noteEn: 'Experimental psychology behind false collective memory and attention illusions.'
     }
+  ],
+  'EXP-051': [
+    {
+      title: 'The Codebreakers',
+      author: 'David Kahn',
+      note: 'Historia definitiva de la criptografía y el espionaje de señales detrás de la era Crypto AG.',
+      noteEn: 'Definitive history of cryptography and signals intelligence behind the Crypto AG era.'
+    }
+  ],
+  'EXP-052': [
+    {
+      title: 'Firewall: The Iran-Contra Conspiracy and Cover-Up',
+      author: 'Lawrence E. Walsh',
+      note: 'Relato de primera mano del fiscal especial que investigó y documentó el escándalo Irán-Contra.',
+      noteEn: 'First-hand account by the Independent Counsel who investigated and prosecuted Iran-Contra.'
+    }
+  ],
+  'EXP-053': [
+    {
+      title: 'The Taking of K-129',
+      author: 'Josh Dean',
+      note: 'Crónica documentada de la operación Azorian, el buque Glomar Explorer y la tapadera de Howard Hughes.',
+      noteEn: 'Documented chronicle of Project Azorian, the Glomar Explorer, and the Howard Hughes cover story.'
+    }
+  ],
+  'EXP-054': [
+    {
+      title: 'The Condor Years',
+      author: 'John Dinges',
+      note: 'Investigación periodística basada en los Archivos del Terror y documentos desclasificados sobre el Plan Cóndor.',
+      noteEn: 'Investigative history built on the Archives of Terror and declassified U.S. Condor files.'
+    }
+  ],
+  'EXP-055': [
+    {
+      title: 'Clouds of Secrecy',
+      author: 'Leonard A. Cole',
+      note: 'Estudio documentado de los ensayos militares estadounidenses con agentes biológicos y simulantes sobre población y tropas.',
+      noteEn: 'Documented study of U.S. military open-air biological and simulant testing programs.'
+    }
+  ],
+  'EXP-056': [
+    {
+      title: 'The Roswell Report: Fact Versus Fiction in the New Mexico Desert',
+      author: 'U.S. Air Force / Richard L. Weaver',
+      note: 'El informe oficial desclasificado de la USAF que expone el Proyecto Mogul y los documentos originales de 1947.',
+      noteEn: 'The declassified U.S. Air Force report detailing Project Mogul and the original 1947 records.'
+    }
+  ],
+  'EXP-057': [
+    {
+      title: 'Them: Adventures with Extremists',
+      author: 'Jon Ronson',
+      note: 'Crónica en primera persona infiltrándose en Bohemian Grove y entrevistando a defensores de teorías sobre Bilderberg.',
+      noteEn: 'First-hand reporting inside Bohemian Grove and alongside Bilderberg conspiracy theorists.'
+    }
+  ],
+  'EXP-058': [
+    {
+      title: 'Countdown to Zero Day: Stuxnet and the Launch of the World\'s First Digital Weapon',
+      author: 'Kim Zetter',
+      note: 'La investigación forense y periodística de referencia sobre el descubrimiento y funcionamiento de Stuxnet.',
+      noteEn: 'The definitive journalistic and forensic investigation into how Stuxnet worked and was discovered.'
+    }
+  ],
+  'EXP-059': [
+    {
+      title: 'The Rise and Fall of Diamonds',
+      author: 'Edward Jay Epstein',
+      note: 'Investigación económica clásica sobre cómo De Beers construyó el cártel de diamantes y su maquinaria publicitaria.',
+      noteEn: 'Classic economic investigation into how De Beers engineered the diamond cartel and its marketing.'
+    }
+  ],
+  'EXP-060': [
+    {
+      title: 'Antarctica: An Intimate Portrait of a Mysterious Continent',
+      author: 'Gabrielle Walker',
+      note: 'Retrato científico y logístico real de la vida en las bases antárticas y el funcionamiento del Tratado Antártico.',
+      noteEn: 'Real scientific and logistical portrait of Antarctic research stations and the Antarctic Treaty.'
+    }
+  ],
+  'EXP-061': [
+    {
+      title: 'You Can\'t Tell the People: The Definitive Account of the Rendlesham Forest UFO Mystery',
+      author: 'Georgina Bruni',
+      note: 'Recopilación de testimonios militares, el memo de Halt y archivos del Ministerio de Defensa británico.',
+      noteEn: 'Collection of military testimonies, the Halt memo, and UK Ministry of Defence records.'
+    }
+  ],
+  'EXP-062': [
+    {
+      title: 'The Phoenix Lights: A Skeptic\'s Discovery That We Are Not Alone',
+      author: 'Lynne Kitei',
+      note: 'Archivo de testimonios ciudadanos de 1997 útil para contrastar con las explicaciones militares sobre bengalas.',
+      noteEn: 'Archive of 1997 citizen accounts useful to compare against military flare triangulation reports.'
+    }
+  ],
+  'EXP-063': [
+    {
+      title: 'Sonic Wonderland: A Scientific Odyssey of Sound',
+      author: 'Trevor Cox',
+      note: 'Un ingeniero acústico explica fenómenos sonoros anómalos, infrasonidos y zumbidos urbanos misteriosos.',
+      noteEn: 'An acoustic engineer explains anomalous soundscapes, infrasound, and urban hum phenomena.'
+    }
+  ],
+  'EXP-064': [
+    {
+      title: 'Spycraft: The Secret History of the CIA\'s Spytechs',
+      author: 'Robert Wallace & H. Keith Melton',
+      note: 'Contexto técnico sobre comunicaciones clandestinas de onda corta y estaciones numéricas de la Guerra Fría.',
+      noteEn: 'Technical background on Cold War shortwave clandestine communications and numbers stations.'
+    }
+  ],
+  'EXP-065': [
+    {
+      title: 'The Star Builders: Nuclear Fusion and the Race to Power the Planet',
+      author: 'Arthur Turrell',
+      note: 'Un físico de plasma explica los avances reales y obstáculos técnicos de las startups de fusión nuclear.',
+      noteEn: 'A plasma physicist explains the real breakthroughs and engineering hurdles facing fusion startups.'
+    }
+  ],
+  'EXP-066': [
+    {
+      title: 'Reaching for the Moon / Artemis',
+      author: 'Eric Berger (Liftoff / Reentry)',
+      note: 'Crónica rigurosa de la ingeniería espacial moderna y los retos de calendario de los lanzadores comerciales.',
+      noteEn: 'Detailed reporting on modern spaceflight engineering and commercial lunar lander timelines.'
+    }
+  ],
+  'EXP-067': [
+    {
+      title: 'In Plain Sight',
+      author: 'Ross Coulthart',
+      note: 'Contexto sobre los programas UAP recientes que inspiraron la ola de hilos anónimos y lore en 4chan y Reddit.',
+      noteEn: 'Background on modern UAP disclosure claims that fueled anonymous 4chan and Reddit lore threads.'
+    }
+  ],
+  'EXP-068': [
+    {
+      title: 'Birds Aren\'t Real: The True Story of Mass Avian Murder and the Largest Surveillance Campaign in US History',
+      author: 'Peter McIndoe & Connor Gaydos',
+      note: 'El propio libro satírico de los creadores del movimiento: una clase magistral de parodia conspirativa.',
+      noteEn: 'The creators\' own satirical book: a masterclass in parodying modern conspiracy tropes.'
+    }
+  ],
+  'EXP-069': [
+    {
+      title: 'How to Talk to a Science Denier',
+      author: 'Lee McIntyre',
+      note: 'Análisis basado en evidencia sobre cómo se propagan mitos sanitarios y tecnológicos como el bulo del 5G.',
+      noteEn: 'Evidence-based look at how health and tech myths like 5G conspiracy theories spread.'
+    }
+  ],
+  'EXP-070': [
+    {
+      title: 'Pseudoarchaeology and the Racism Behind Ancient Aliens',
+      author: 'Sarah E. Bond & Flint Dibble (ed. / artículos) / Frauds, Myths, and Mysteries (Kenneth Feder)',
+      note: 'Manual universitario de arqueología que enseña a contrastar mitos de civilizaciones perdidas con registros históricos.',
+      noteEn: 'University archaeology guide showing how to test lost-civilization myths against historical records.'
+    }
   ]
 };
 

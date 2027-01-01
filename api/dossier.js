@@ -299,7 +299,8 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
   const dossier = {
     ...rawDossier,
     title: tr?.title || rawDossier.title,
-    subtitle: tr?.subtitle || rawDossier.subtitle
+    subtitle: tr?.subtitle || rawDossier.subtitle,
+    originPlace: tr?.originPlace || rawDossier.originPlace
   };
   const ev = computeEvidenceScore(dossier.criteria);
   const votes = await fetchDossierVoteStats(dossier.id);

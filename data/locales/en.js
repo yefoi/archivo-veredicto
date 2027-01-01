@@ -340,6 +340,126 @@ export default {
       subtitle: 'The Reddit and 4chan meme-conspiracy blaming the Large Hadron Collider for why you remember the Monopoly monocle.',
       originPlace: 'Geneva (CERN) / Reddit r/MandelaEffect / 4chan',
       summary: 'After CERN’s 2012 Higgs boson discovery, viral threads claimed the LHC shifted humanity into a parallel universe, citing shared false memories ("Mandela Effect"). In reality human memory reconstructs patterns by association, and cosmic rays hit Earth at far higher energies every second.'
+    },
+    'EXP-051': {
+      title: 'Operation Rubicon (Crypto AG: CIA & BND Spied on 120 Nations)',
+      subtitle: 'For half a century the "neutral" Swiss encryption supplier selling cipher machines to foreign governments was secretly owned by the CIA and West German BND.',
+      originPlace: 'Zug (Switzerland) / Washington, D.C. / Pullach',
+      summary: 'Starting in 1970, the CIA and West Germany’s BND secretly bought Swiss cipher firm Crypto AG and sold rigged machines to over 120 governments, reading diplomatic cables in the clear for decades until exposed in 2020 by The Washington Post, ZDF, SRF, and a Swiss parliamentary inquiry.'
+    },
+    'EXP-052': {
+      title: 'Iran-Contra Affair (Secret Arms Sales & Contra Funding, 1986)',
+      subtitle: 'Senior Reagan administration officials secretly sold weapons to Iran despite an embargo and diverted proceeds to Nicaraguan Contras.',
+      originPlace: 'Washington, D.C. / Tehran / Nicaragua',
+      summary: 'Between 1985 and 1986 U.S. National Security Council officials bypassed both the Iran arms embargo and the Congressional Boland Amendment banning Contra funding. Confirmed by the Tower Commission (1987), televised hearings, and Independent Counsel Lawrence Walsh’s final report.'
+    },
+    'EXP-053': {
+      title: 'Project Azorian (CIA Attempted to Raise a Sunken Soviet Sub)',
+      subtitle: 'The CIA used Howard Hughes as a deep-sea mining cover to lift sunken nuclear submarine K-129 from three miles beneath the Pacific.',
+      originPlace: 'North Pacific Ocean / Langley, Virginia',
+      summary: 'After Soviet submarine K-129 sank in 1968, the CIA built the specialized vessel Hughes Glomar Explorer under billionaire Howard Hughes’s cover story to salvage it in 1974. FOIA requests about the mission birthed the famous "Glomar response": neither confirm nor deny.'
+    },
+    'EXP-054': {
+      title: 'Operation Condor (Southern Cone Dictatorships Network, 1975)',
+      subtitle: 'Cross-border intelligence and repression pact among six South American regimes, proven by the Archives of Terror and U.S. cables.',
+      originPlace: 'Santiago / Buenos Aires / Asunción / Washington, D.C.',
+      summary: 'Formalized in 1975 in Chile, Operation Condor coordinated intelligence services across Chile, Argentina, Uruguay, Paraguay, Bolivia, and Brazil to track and assassinate dissidents abroad. Proven by Paraguay’s Archives of Terror (1992), declassified U.S. cables, and court convictions.'
+    },
+    'EXP-055': {
+      title: 'Project SHAD / 112 (Chemical & Biological Tests on Navy Ships, 1962)',
+      subtitle: 'The Pentagon kept secret for 38 years shipboard dispersion trials using simulants and live nerve agents on its own sailors.',
+      originPlace: 'Pacific Ocean / Hawaii / Deseret Test Center',
+      summary: 'From 1962 to 1973 Project 112 and its naval branch SHAD tested warship vulnerability to chemical and biological aerosols. In 2000-2003 the DoD released declassified fact sheets confirming sailors were exposed to simulants and, in specific tests, live sarin and VX agents.'
+    },
+    'EXP-056': {
+      title: 'Roswell Incident (1947: Project Mogul vs. Alien Spacecraft)',
+      subtitle: 'The Army really issued a press release claiming a "flying disc" and hid a nuclear balloon program for 47 years, with no proof of alien bodies.',
+      originPlace: 'Roswell, New Mexico (USA)',
+      summary: 'On July 8, 1947 Roswell Army Air Field announced recovering a "flying disc" before retracting it as a weather balloon. In 1994 the Air Force admitted a genuine cover-up: the debris came from Project Mogul, a classified acoustic balloon array built to detect Soviet nuclear tests.'
+    },
+    'EXP-057': {
+      title: 'Bilderberg Group & Bohemian Grove (Elite Summits vs. Occult Myths)',
+      subtitle: 'Closed-door annual summits of political and corporate leaders have existed since 1954, while claims of occult world rule lack proof.',
+      originPlace: 'Oosterbeek (Netherlands) / Monte Rio, California',
+      summary: 'Since 1954 the Bilderberg Group has held off-the-record Chatham House Rule meetings of ~130 politicians, bankers, and executives, while California’s Bohemian Grove hosts an exclusive retreat with its theatrical "Cremation of Care" pageant. Both spaces are real, without proof of a secret world government.'
+    },
+    'EXP-058': {
+      title: 'Stuxnet (First State Cyberweapon Against Nuclear Centrifuges, 2010)',
+      subtitle: 'The worm that physically destroyed Natanz centrifuges is forensically verified; formal state authorship remains officially unacknowledged.',
+      originPlace: 'Natanz Plant (Iran) / Cybersecurity Labs',
+      summary: 'Discovered in 2010, Stuxnet used four Windows zero-days to sabotage Siemens PLCs at Iran’s Natanz enrichment facility, wrecking ~1,000 centrifuges while displaying normal telemetry. Widely attributed by investigative reporting to U.S.-Israeli Operation Olympic Games, though never formally declassified.'
+    },
+    'EXP-059': {
+      title: 'Artificial Diamond Scarcity (De Beers’s Historic Cartel)',
+      subtitle: 'A near-monopoly restricted global supply and invented the engagement-ring slogan for decades, though its market grip has since broken.',
+      originPlace: 'South Africa / London / New York',
+      summary: 'For much of the 20th century De Beers controlled 80-90% of rough diamond trade via its Central Selling Organization and launched 1947’s "A Diamond Is Forever" campaign. Today the monopoly narrative is outdated: De Beers’s share dropped below 30% amid Canadian, Russian, and lab-grown competition.'
+    },
+    'EXP-060': {
+      title: 'Forbidden Antarctica (1959 Antarctic Treaty vs. Ice Wall Myth)',
+      subtitle: 'Environmental permits and demilitarization are real treaty rules, not a naval blockade guarding a hidden ice wall.',
+      originPlace: 'Antarctica / Washington, D.C. (Antarctic Treaty)',
+      summary: 'Viral TikTok clips claim the 1959 Antarctic Treaty enforces a military blockade around an "ice wall." In reality the public treaty dedicates Antarctica to peaceful science, bans mining, and requires environmental permits; over 100,000 tourists and thousands of scientists visit every year.'
+    },
+    'EXP-061': {
+      title: 'Rendlesham Forest Incident (United Kingdom, 1980)',
+      subtitle: 'U.S. Air Force personnel documented anomalous lights near a Suffolk base in an official memo and real-time audio tape.',
+      originPlace: 'RAF Bentwaters / Woodbridge, Suffolk (UK)',
+      summary: 'In late December 1980 USAF personnel at RAF Woodbridge reported unexplained lights in Rendlesham Forest. Lt. Col. Charles Halt filed an official memo to the UK MoD and recorded a real-time tape. Skeptics point to Orford Ness lighthouse and a bright fireball, while witnesses dispute a simple explanation.'
+    },
+    'EXP-062': {
+      title: 'The Phoenix Lights (Arizona, March 13, 1997)',
+      subtitle: 'Thousands reported a silent V-shaped formation at 8:30 PM; A-10 flares explain the 10:00 PM footage while the first wave stays open.',
+      originPlace: 'Phoenix / Tucson, Arizona (USA)',
+      summary: 'Two separate events crossed Arizona on March 13, 1997. Around 8:30 PM hundreds of witnesses (including then-Gov. Fife Symington) saw a vast silent V formation. At 10:00 PM stationary lights caught on video were confirmed by the Air National Guard as LUU-2B flares dropped over the Barry Goldwater Range.'
+    },
+    'EXP-063': {
+      title: 'The Hum Mystery (Persistent Low-Frequency Noise: Taos, Bristol, Windsor)',
+      subtitle: 'Roughly 2% of residents in certain towns hear a constant nocturnal drone, solved in Windsor but still open in other sites.',
+      originPlace: 'Bristol (UK) / Taos (USA) / Windsor (Canada)',
+      summary: 'Since the late 1970s acoustic teams have studied reports of a persistent low-frequency hum heard by a minority of residents. In Windsor, Canada a 2014 federal study linked it to Zug Island blast furnaces (and it stopped when the mill closed in 2020), while Taos measurements found no single external source.'
+    },
+    'EXP-064': {
+      title: 'Ghost Station UVB-76 ("The Buzzer", 4625 kHz Shortwave)',
+      subtitle: 'A real Russian military shortwave transmitter has broadcast a continuous buzz for 40+ years, punctuated by voice codes of undisclosed purpose.',
+      originPlace: 'Moscow / St. Petersburg Region (4625 kHz USB)',
+      summary: 'Anyone with a shortwave radio or online SDR can tune to 4625 kHz today and hear a mechanical buzz (~25 pulses/min) occasionally broken by Russian coded callsigns like MDZhB. Signal analysts tie it to Russia’s Western Military District as a channel marker and fallback link, though Moscow has never confirmed its function.'
+    },
+    'EXP-065': {
+      title: 'Commercial Nuclear Fusion on the Power Grid Before 2029',
+      subtitle: 'Helion signed a binding 2028 fusion power deal with Microsoft; plasma physicists and prediction markets remain deeply skeptical.',
+      originPlace: 'Everett, Washington / Boston / Forecasting Markets',
+      summary: 'In May 2023 Microsoft signed a power-purchase deal with Helion Energy targeting 50 MW of fusion electricity by 2028, alongside Commonwealth Fusion Systems’ SPARC effort. Despite NIF’s 2022 laser ignition milestone, plasma physicists and Metaculus forecasters assign low odds to commercial grid delivery before 2029.'
+    },
+    'EXP-066': {
+      title: 'Crewed Artemis III Moon Landing Before End of 2027',
+      subtitle: 'NASA targeted 2027 for returning astronauts to the lunar South Pole, while GAO audits and markets anticipate further slips.',
+      originPlace: 'NASA / Cape Canaveral / Lunar South Pole',
+      summary: 'After delaying earlier 2024 and 2026 targets, NASA set mid-2027 for Artemis III. Meeting that window depends on unproven orbital cryogenic refueling for Starship HLS, Orion heat-shield certification, and new lunar spacesuits, making the 2027 deadline a major live benchmark.'
+    },
+    'EXP-067': {
+      title: '4chan "Underwater Mobile UAP Construction Facility" Thread (2023)',
+      subtitle: 'An anonymous 4chan /x/ poster claiming terminal illness alleged a mobile submarine base in the Atlantic builds custom UAP drones.',
+      originPlace: '4chan /x/ -> Reddit r/UFOs / YouTube',
+      summary: 'In May 2023 an anonymous 4chan /x/ thread gained cult status across Reddit r/UFOs after an alleged dying contractor claimed an ocean-floor "mobile construction unit" builds UAP craft to spec and submerges when Navy vessels approach. Zero coordinates, documents, or verifiable proof have ever emerged.'
+    },
+    'EXP-068': {
+      title: '"Birds Aren’t Real" (Government Surveillance Drone Satire)',
+      subtitle: 'Viral movement claiming the CIA replaced all U.S. birds with spy drones; its founder openly confirmed it is performance satire.',
+      originPlace: 'Memphis, Tennessee / TikTok / Reddit',
+      summary: 'Started in 2017 by Peter McIndoe, "Birds Aren’t Real" staged straight-faced rallies claiming billions of birds were replaced by rechargeable surveillance drones. In December 2021 McIndoe explicitly told The New York Times the entire movement is satire parodying modern conspiracy culture.'
+    },
+    'EXP-069': {
+      title: '5G Towers Causing Illness or "Activating Graphene" (2020 Hoax)',
+      subtitle: 'Pandemic-era viral rumor that triggered telecom arson across Europe; refuted by non-ionizing RF physics and WHO reviews.',
+      originPlace: 'WhatsApp / Telegram / Global Social Media',
+      summary: 'In spring 2020 viral chains blamed 5G antennas for spreading respiratory viruses or activating alleged graphene oxide, inspiring dozens of arson attacks on cell towers. WHO, ICNIRP, and basic physics confirm 5G uses non-ionizing radio waves unable to carry biological pathogens, and outbreaks hit countries with zero 5G.'
+    },
+    'EXP-070': {
+      title: '"Tartaria": The Erased Global Mud-Flood Empire (Architecture Hoax)',
+      subtitle: 'Reddit and TikTok lore turning 19th-century Beaux-Arts buildings and old Central Asia maps into a lost free-energy civilization.',
+      originPlace: 'Reddit r/Tartaria / YouTube / TikTok',
+      summary: 'Popularized on Reddit and TikTok since 2016, the Tartaria myth claims an advanced global empire of free-energy architecture was buried by a 19th-century "mud flood." In reality "Tartary" was a historic European map label for Central Asian steppes, and every cited building has complete blueprints, permits, and construction photos.'
     }
   }
 };
