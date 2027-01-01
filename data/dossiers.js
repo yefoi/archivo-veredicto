@@ -2897,5 +2897,131 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-071',
+    title: 'Tormenta geomagnética severa (G4+) confirmada por la NOAA antes del 15 de enero',
+    subtitle: 'Pronóstico corto (14 días): tras la tormenta G4 de enero de 2026, virales en redes anuncian otro episodio severo esta quincena pese al parte tranquilo de NOAA.',
+    status: 'en_curso',
+    category: 'Salud y Ciencia',
+    originYear: 2027,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'NOAA SWPC (Boulder, EE. UU.) / X / TikTok',
+    deadline: '2027-01-15',
+    lastReviewed: '2027-01-01',
+    shortTerm: true,
+    featured: true,
+    criteria: {
+      primaryDocs: 10,
+      independentCorroboration: 9,
+      falsifiability: 10,
+      empiricalConsistency: 5,
+      sourceTrackRecord: 6
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Predicción relámpago de 14 días verificable con datos oficiales de la NOAA (Space Weather Prediction Center). En enero de 2026 el Ciclo Solar 25 produjo una tormenta geomagnética severa G4 con auroras en latitudes medias, lo que alimenta pronósticos virales de repetición al arranque de 2027. Sin embargo, el boletín oficial a 27 días de NOAA SWPC solo contempla actividad tranquila a inestable con posibles episodios menores G1 por corrientes de agujero coronal. Se confirmará si NOAA registra oficialmente una alerta G4 o G5 (Kp >= 8) entre el 1 y el 15 de enero de 2027.',
+    whatWasTrue: [
+      'El Ciclo Solar 25 sigue en fase activa y ya generó tormentas G4 verificadas (incluida la de enero de 2026), con telemetría abierta en tiempo real en swpc.noaa.gov.'
+    ],
+    whatWasFalse: [
+      'El pronóstico oficial de NOAA SWPC para la primera quincena de enero de 2027 no incluye alertas G4 activas; las tormentas severas son infrecuentes en ventanas tan cortas.'
+    ],
+    timeline: [
+      { year: 'Ene 2026', label: 'Tormenta geomagnética severa G4 del Ciclo Solar 25 con auroras en latitudes medias.', type: 'evidencia' },
+      { year: '1 Ene 2027', label: 'Apertura de pronóstico corto de 14 días frente a las previsiones tranquilas de NOAA SWPC.', type: 'origen' },
+      { year: '15 Ene 2027', label: 'Día del Veredicto: comprobación oficial del índice Kp y alertas G4/G5 en NOAA SWPC.', type: 'prediccion' }
+    ],
+    sources: [
+      { label: 'NOAA Space Weather Prediction Center (SWPC Live Alerts)', url: 'https://www.swpc.noaa.gov/' },
+      { label: 'NOAA: 27-Day Space Weather Outlook', url: 'https://www.swpc.noaa.gov/products/27-day-outlook-107-cm-radio-flux-and-geomagnetic-indices' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-072',
+    title: 'Despegue en enero de 2027 de la misión lunar comercial Griffin-1 (NASA CLPS)',
+    subtitle: 'Pronóstico corto (30 días): Astrobotic prepara el módulo Griffin-1 en un Falcon Heavy rumbo al Polo Sur lunar en ventana enero-febrero de 2027.',
+    status: 'en_curso',
+    category: 'Geopolítica y Predicción',
+    originYear: 2027,
+    originSourceId: 'foia-senado',
+    originPlace: 'Cabo Cañaveral LC-39A (NASA CLPS / Astrobotic / SpaceX)',
+    deadline: '2027-01-31',
+    lastReviewed: '2027-01-01',
+    shortTerm: true,
+    featured: true,
+    criteria: {
+      primaryDocs: 14,
+      independentCorroboration: 12,
+      falsifiability: 10,
+      empiricalConsistency: 9,
+      sourceTrackRecord: 7
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Predicción a 30 días sobre un hito espacial verificable en vivo. La misión comercial Griffin Mission One de Astrobotic (contrato NASA CLPS), equipada con el rover FLIP de Venturi Astrolab y CubeRover hacia Mons Mouton en el Polo Sur lunar, tiene ventana objetivo de lanzamiento en enero/febrero de 2027 a bordo de un Falcon Heavy de SpaceX desde el Complejo 39A. Este expediente se resuelve como Confirmada si el Falcon Heavy despega con Griffin-1 antes del 31 de enero de 2027 a las 23:59 UTC, y como Desmentida si se aplaza a febrero o más tarde.',
+    whatWasTrue: [
+      'La misión Griffin-1 está contratada oficialmente dentro del programa NASA CLPS con lanzador Falcon Heavy asignado y carga útil comercial confirmada (>445 kg).'
+    ],
+    whatWasFalse: [
+      'Las ventanas lunares comerciales sufren frecuentes aplazamientos técnicos y meteorológicos de última hora, por lo que deslizarse de enero a febrero es muy habitual.'
+    ],
+    timeline: [
+      { year: '2025 - 2026', label: 'Integración de carga útil comercial (FLIP rover y CubeRover) tras el rediseño de objetivos CLPS.', type: 'evidencia' },
+      { year: '1 Ene 2027', label: 'Arranca la ventana enero-febrero 2027 para lanzamiento desde Cabo Cañaveral LC-39A.', type: 'origen' },
+      { year: '31 Ene 2027', label: 'Día del Veredicto: registro oficial de despegue en NASA / SpaceX.', type: 'prediccion' }
+    ],
+    sources: [
+      { label: 'NASA: Commercial Lunar Payload Services (CLPS)', url: 'https://www.nasa.gov/commercial-lunar-payload-services/' },
+      { label: 'Wikipedia: Griffin Mission One', url: 'https://en.wikipedia.org/wiki/Griffin_Mission_One' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-073',
+    title: 'Publicación oficial de nuevo vídeo o informe UAP del Pentágono (AARO) antes del 22 de enero',
+    subtitle: 'Pronóstico corto (21 días): podcasts y hilos de Reddit pronostican una desclasificación UAP inminente al arrancar enero de 2027.',
+    status: 'en_curso',
+    category: 'OVNI / UAP',
+    originYear: 2027,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Pentágono (AARO) / Reddit r/UFOs / X',
+    deadline: '2027-01-22',
+    lastReviewed: '2027-01-01',
+    shortTerm: true,
+    featured: true,
+    criteria: {
+      primaryDocs: 4,
+      independentCorroboration: 4,
+      falsifiability: 8,
+      empiricalConsistency: 4,
+      sourceTrackRecord: 4
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Predicción corta de 21 días diseñada para poner a prueba el ciclo recurrente de «gran revelación UAP este mes» en podcasts, X y Reddit r/UFOs. Se resolverá como Confirmada únicamente si el Departamento de Defensa de EE. UU. o la oficina AARO (aaro.mil) publican oficialmente un nuevo vídeo de sensores militares o un nuevo informe formal de casos UAP antes del 22 de enero de 2027 a las 23:59 UTC. Filtraciones anónimas sin autenticar o entrevistas en podcasts no cuentan como confirmación oficial.',
+    whatWasTrue: [
+      'La oficina AARO mantiene un portal público activo (aaro.mil) donde publica de forma periódica informes consolidados y resoluciones de casos desclasificados.'
+    ],
+    whatWasFalse: [
+      'El historial de rumores de «publicación inminente en las próximas semanas» en redes sociales tiene una tasa de acierto muy baja frente a los ritmos administrativos reales del Pentágono.'
+    ],
+    timeline: [
+      { year: '2024 - 2026', label: 'AARO consolida el portal aaro.mil con publicaciones trimestrales o semestrales irregulares.', type: 'evidencia' },
+      { year: '1 Ene 2027', label: 'Apertura de seguimiento de 21 días sobre el ruido de desclasificación de enero.', type: 'origen' },
+      { year: '22 Ene 2027', label: 'Día del Veredicto: auditoría pública de nuevas entradas en aaro.mil y DoD.', type: 'prediccion' }
+    ],
+    sources: [
+      { label: 'All-domain Anomaly Resolution Office (AARO Official Portal)', url: 'https://www.aaro.mil/' },
+      { label: 'U.S. Department of Defense Releases', url: 'https://www.defense.gov/News/Releases/' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

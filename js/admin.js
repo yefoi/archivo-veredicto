@@ -2,7 +2,7 @@
  * Archivo Veredicto — Lógica del Panel Editorial (/admin)
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=4.5';
+import { DOSSIERS } from '../data/dossiers.js?v=5.0';
 
 const TOKEN_KEY = 'av_admin_token_session';
 
@@ -21,6 +21,9 @@ const els = {
   notes: document.getElementById('admin-notes'),
   overrideForm: document.getElementById('admin-override-form'),
   overrideSelect: document.getElementById('admin-override-select'),
+  overrideNotifyCheck: document.getElementById('admin-override-notify'),
+  verdictConfirmBtn: document.getElementById('admin-verdict-confirm-btn'),
+  verdictDebunkBtn: document.getElementById('admin-verdict-debunk-btn'),
   overridesList: document.getElementById('admin-overrides-list'),
   mailerStatus: document.getElementById('admin-mailer-status'),
   testEmailInput: document.getElementById('admin-test-email'),
@@ -345,16 +348,47 @@ els.runCronBtn.addEventListener('click', async () => {
   }
 });
 
+function applyVerdictPreset(outcome) {
+  const isConfirm = outcome === 'confirmada';
+  const f = els.overrideForm;
+  if (!f) return;
+  f.querySelector('[name="status"]').value = outcome;
+  const preset = isConfirm
+    ? { primaryDocs: 18, independentCorroboration: 18, falsifiability: 18, empiricalConsistency: 18, sourceTrackRecord: 18 }
+    : { primaryDocs: 0, independentCorroboration: 0, falsifiability: 1, empiricalConsistency: 0, sourceTrackRecord: 1 };
+  for (const [k, v] of Object.entries(preset)) {
+    const inp = f.querySelector(`[name="${k}"]`);
+    if (inp) inp.value = String(v);
+  }
+  const noteInp = f.querySelector('[name="editorialNote"]');
+  if (noteInp && !noteInp.value.trim()) {
+    const today = new Date().toISOString().slice(0, 10);
+    noteInp.value = isConfirm
+      ? `Día del Veredicto (${today}): cumplido dentro del plazo con respaldo oficial verificable.`
+      : `Día del Veredicto (${today}): plazo cerrado sin evidencia oficial que confirme la predicción.`;
+  }
+}
+
+if (els.verdictConfirmBtn) {
+  els.verdictConfirmBtn.addEventListener('click', () => applyVerdictPreset('confirmada'));
+}
+if (els.verdictDebunkBtn) {
+  els.verdictDebunkBtn.addEventListener('click', () => applyVerdictPreset('desmentida'));
+}
+
 els.overrideForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const fd = new FormData(els.overrideForm);
+  const dossierId = fd.get('dossierId');
+  const editorialNote = String(fd.get('editorialNote') || '').trim();
+  const notifyWatchers = Boolean(els.overrideNotifyCheck?.checked);
   const r = await adminFetch('/api/admin', {
     method: 'POST',
     body: JSON.stringify({
       action: 'upsert_override',
-      dossierId: fd.get('dossierId'),
+      dossierId,
       status: fd.get('status'),
-      editorialNote: fd.get('editorialNote'),
+      editorialNote,
       criteria: {
         primaryDocs: Number(fd.get('primaryDocs')),
         independentCorroboration: Number(fd.get('independentCorroboration')),
@@ -365,7 +399,19 @@ els.overrideForm.addEventListener('submit', async (e) => {
     })
   });
   if (r.ok) {
-    showToast('Veredicto guardado en Supabase');
+    if (notifyWatchers) {
+      const nRes = await adminFetch('/api/admin', {
+        method: 'POST',
+        body: JSON.stringify({ action: 'notify_watchers', dossierId, customNote: editorialNote, includeAll: false })
+      });
+      if (nRes.ok) {
+        showToast(`Veredicto guardado · Avisos enviados: ${nRes.data.sent}/${nRes.data.attempted}`);
+      } else {
+        showToast('Veredicto guardado (no se pudo enviar aviso por correo)');
+      }
+    } else {
+      showToast('Veredicto publicado en Supabase');
+    }
     loadDashboard();
   } else {
     showToast(r.data?.error || 'Error al guardar override');

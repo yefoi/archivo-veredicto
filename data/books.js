@@ -473,6 +473,30 @@ export const EXTRA_BOOKS_BY_DOSSIER = {
       note: 'Manual universitario de arqueología que enseña a contrastar mitos de civilizaciones perdidas con registros históricos.',
       noteEn: 'University archaeology guide showing how to test lost-civilization myths against historical records.'
     }
+  ],
+  'EXP-071': [
+    {
+      title: 'The Sun Kings: The Unexpected Tragedy of Richard Carrington and the Tale of How Modern Astronomy Began',
+      author: 'Stuart Clark',
+      note: 'Historia de las tormentas geomagnéticas extremas y cómo se miden hoy en las escalas G1-G5 de la NOAA.',
+      noteEn: 'History of extreme geomagnetic storms and how NOAA G1-G5 scales track solar risk today.'
+    }
+  ],
+  'EXP-072': [
+    {
+      title: 'Reentry: SpaceX, Elon Musk, and the Reusable Rockets that Launched a Second Space Age',
+      author: 'Eric Berger',
+      note: 'Crónica técnica de Falcon Heavy y del ecosistema comercial lunar NASA CLPS.',
+      noteEn: 'Technical reporting on Falcon Heavy and the commercial NASA CLPS lunar ecosystem.'
+    }
+  ],
+  'EXP-073': [
+    {
+      title: 'UFOs: Generals, Pilots, and Government Officials Go on the Record',
+      author: 'Leslie Kean',
+      note: 'Contexto sobre el salto de los informes militares UAP al debate oficial en el Pentágono y AARO.',
+      noteEn: 'Background on how military UAP reports moved into official Pentagon and AARO channels.'
+    }
   ]
 };
 

@@ -43,9 +43,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=4.6" />
-  <link rel="stylesheet" href="./styles/main.css?v=4.6" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=4.6.1" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=5.0" />
+  <link rel="stylesheet" href="./styles/main.css?v=5.0" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=5.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -111,6 +111,9 @@
             <option value="fr">FR</option>
             <option value="de">DE</option>
           </select>
+          <button type="button" class="btn btn--subtle btn--sm" id="eye-open-btn" title="Mi Ojo Crítico">
+            ◎ <span data-i18n="eyeBtnLabel">Ojo Crítico</span> <span id="eye-count-badge" class="eye-nav-badge" hidden>0</span>
+          </button>
           <button type="button" class="btn btn--subtle btn--sm" id="shortcuts-btn" title="Atajos de teclado (?)" data-i18n="btnShortcuts">? Atajos</button>
           <button type="button" class="btn btn--subtle btn--sm" id="theme-toggle" data-i18n="btnThemePaper">Modo Papel</button>
           <button type="button" class="btn btn--primary btn--sm" id="open-propose-btn" data-i18n="btnPropose">+ Proponer</button>
@@ -565,10 +568,21 @@
     </div>
   </div>
 
+  <!-- Critical Eye ("Mi Ojo Crítico") Forecast Track Record Modal -->
+  <div class="modal-backdrop modal-backdrop--center" id="eye-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="eye-modal-title">
+    <div class="modal-dialog eye-modal" style="max-width: 640px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+        <h2 id="eye-modal-title" style="font-family: var(--font-mono); font-size: 1rem; margin: 0; color: var(--accent);" data-i18n="eyeModalTitle">MI OJO CRÍTICO // HISTORIAL DE APUESTAS</h2>
+        <button type="button" class="btn btn--subtle btn--sm" id="close-eye-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="eye-modal-body"></div>
+    </div>
+  </div>
+
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=4.6.1"></script>
+  <script type="module" src="./js/app.js?v=5.0"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

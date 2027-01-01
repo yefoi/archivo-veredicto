@@ -45,7 +45,94 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-051': 41, 'EXP-052': 62, 'EXP-053': 44, 'EXP-054': 46, 'EXP-055': 23,
   'EXP-056': 86, 'EXP-057': 76, 'EXP-058': 63, 'EXP-059': 58, 'EXP-060': 72,
   'EXP-061': 57, 'EXP-062': 60, 'EXP-063': 52, 'EXP-064': 61, 'EXP-065': 65,
-  'EXP-066': 70, 'EXP-067': 78, 'EXP-068': 78, 'EXP-069': 85, 'EXP-070': 76
+  'EXP-066': 70, 'EXP-067': 78, 'EXP-068': 78, 'EXP-069': 85, 'EXP-070': 76,
+  'EXP-071': 66, 'EXP-072': 64, 'EXP-073': 75
+};
+
+/**
+ * Evolución histórica o editorial de la evidencia documental (para mini-gráfica sparkline).
+ */
+export const EVIDENCE_HISTORY_BY_ID = {
+  'EXP-001': [
+    { label: '1953', score: 6, note: 'Programa secreto' },
+    { label: '1975', score: 64, note: 'Comité Church' },
+    { label: '1977', score: 92, note: 'FOIA 20.000 págs' },
+    { label: '2027', score: 96, note: 'Consenso archivo' }
+  ],
+  'EXP-002': [
+    { label: '2007', score: 12, note: 'Indicios prensa' },
+    { label: '2013', score: 88, note: 'Filtración Snowden' },
+    { label: '2015', score: 96, note: 'Reforma FISA' },
+    { label: '2027', score: 98, note: 'Confirmado' }
+  ],
+  'EXP-011': [
+    { label: '2004', score: 14, note: 'Testimonios piloto' },
+    { label: '2017', score: 38, note: 'Vídeo FLIR NYT' },
+    { label: '2020', score: 48, note: 'Autenticado DoD' },
+    { label: '2027', score: 48, note: 'Origen abierto' }
+  ],
+  'EXP-013': [
+    { label: 'Jun 25', score: 6, note: 'Hilo 4chan /x/' },
+    { label: 'Mar 26', score: 4, note: 'Cero documentos' },
+    { label: '2027', score: 3, note: 'En cuenta atrás' }
+  ],
+  'EXP-014': [
+    { label: '2024', score: 24, note: 'Clases YouTube' },
+    { label: '2025', score: 35, note: '2 aciertos virales' },
+    { label: '2027', score: 31, note: 'Tesis sin prueba' }
+  ],
+  'EXP-018': [
+    { label: '2009', score: 8, note: 'Auge viral 2012' },
+    { label: '2012', score: 4, note: 'NASA desmiente' },
+    { label: '21 Dic', score: 0, note: 'Plazo fallido' }
+  ],
+  'EXP-027': [
+    { label: '2024', score: 22, note: 'Hype inicial IA' },
+    { label: '2025', score: 26, note: 'Modelos razonam.' },
+    { label: '2027', score: 29, note: 'Sin consenso AGI' }
+  ],
+  'EXP-028': [
+    { label: '2025', score: 18, note: 'Detección 3I/ATLAS' },
+    { label: 'Mar 26', score: 13, note: 'Órbita natural' },
+    { label: '2027', score: 12, note: 'Cero anomalías' }
+  ],
+  'EXP-029': [
+    { label: '2000', score: 12, note: 'Foros BBS' },
+    { label: '2008', score: 6, note: 'Falla guerra civil' },
+    { label: '2015', score: 4, note: 'Todos fallidos' }
+  ],
+  'EXP-037': [
+    { label: '2016', score: 38, note: 'Sospecha micrófono' },
+    { label: '2018', score: 56, note: 'Estudio Northeastern' },
+    { label: '2027', score: 62, note: 'Rastreo AdTech real' }
+  ],
+  'EXP-046': [
+    { label: '2023', score: 30, note: 'Primer espectro JWST' },
+    { label: 'Abr 25', score: 46, note: 'Indicio 3-sigma DMS' },
+    { label: 'Fin 25', score: 38, note: 'Ruido instrumental' }
+  ],
+  'EXP-051': [
+    { label: '1970', score: 8, note: 'Compra secreta CIA' },
+    { label: '1995', score: 24, note: 'Sospechas prensa' },
+    { label: '2020', score: 97, note: 'Historia CIA + Suiza' }
+  ],
+  'EXP-066': [
+    { label: '2024', score: 50, note: 'Objetivo Artemis III' },
+    { label: 'Feb 26', score: 42, note: 'A3 pasa a LEO 2027' },
+    { label: '2027', score: 44, note: 'Alunizaje en A4 2028' }
+  ],
+  'EXP-071': [
+    { label: 'Ene 26', score: 52, note: 'Tormenta G4 previa' },
+    { label: '1 Ene', score: 40, note: 'NOAA SWPC tranquilo' }
+  ],
+  'EXP-072': [
+    { label: '2026', score: 56, note: 'Integración CLPS' },
+    { label: '1 Ene', score: 52, note: 'Ventana ene-feb 27' }
+  ],
+  'EXP-073': [
+    { label: '2026', score: 28, note: 'Ritmo lento aaro.mil' },
+    { label: '1 Ene', score: 24, note: 'Seguimiento 21 días' }
+  ]
 };
 
 export const CRITERIA_META = [
@@ -259,4 +346,163 @@ export function getQuadrantLabel(evidence, hypeValue, tr = null) {
   if (evidence < 50 && hypeValue >= 50) return tr ? tr('quadHype') : 'Alto hype, baja evidencia';
   if (evidence >= 50 && hypeValue < 50) return tr ? tr('quadUnderrated') : 'Hecho real subestimado';
   return tr ? tr('quadNoise') : 'Bulo o ruido enterrado';
+}
+
+export function isDossierResolved(dossier) {
+  if (!dossier || !dossier.deadline) return false;
+  return dossier.status === 'confirmada' || dossier.status === 'desmentida';
+}
+
+export function computeBrierScore(probPct, outcome) {
+  const p = Math.max(0, Math.min(100, Number(probPct) || 0)) / 100;
+  const o = outcome ? 1 : 0;
+  return (p - o) ** 2;
+}
+
+export function computeCriticalEyeStats(forecastsMap, dossiers) {
+  const map = forecastsMap && typeof forecastsMap === 'object' ? forecastsMap : {};
+  const byId = new Map((dossiers || []).map((d) => [d.id, d]));
+  const items = [];
+  let resolvedCount = 0;
+  let hits = 0;
+  let brierSum = 0;
+
+  for (const [id, entry] of Object.entries(map)) {
+    const dossier = byId.get(id);
+    if (!dossier) continue;
+    const prob = Math.max(0, Math.min(100, Math.round(Number(entry.prob) || 0)));
+    const resolved = isDossierResolved(dossier);
+    let outcome = null;
+    let hit = null;
+    let itemScore = null;
+    if (resolved) {
+      outcome = dossier.status === 'confirmada' ? 1 : 0;
+      const brier = computeBrierScore(prob, outcome);
+      brierSum += brier;
+      resolvedCount += 1;
+      hit = (prob >= 50 && outcome === 1) || (prob < 50 && outcome === 0);
+      if (hit) hits += 1;
+      itemScore = Math.round((1 - brier) * 100);
+    }
+    items.push({
+      id,
+      dossier,
+      prob,
+      madeAt: entry.madeAt || null,
+      resolved,
+      outcome,
+      hit,
+      itemScore
+    });
+  }
+
+  items.sort((a, b) => {
+    if (a.resolved !== b.resolved) return a.resolved ? -1 : 1;
+    const da = a.dossier.deadline ? new Date(a.dossier.deadline).getTime() : Number.MAX_SAFE_INTEGER;
+    const db = b.dossier.deadline ? new Date(b.dossier.deadline).getTime() : Number.MAX_SAFE_INTEGER;
+    return da - db;
+  });
+
+  const eyeScore = resolvedCount > 0 ? Math.round((1 - brierSum / resolvedCount) * 100) : null;
+  let rankKey = 'eyeRankPending';
+  if (eyeScore !== null) {
+    if (eyeScore >= 85) rankKey = 'eyeRankMaster';
+    else if (eyeScore >= 70) rankKey = 'eyeRankSharp';
+    else if (eyeScore >= 55) rankKey = 'eyeRankSolid';
+    else rankKey = 'eyeRankWarmup';
+  }
+
+  return {
+    total: items.length,
+    pending: items.length - resolvedCount,
+    resolved: resolvedCount,
+    hits,
+    eyeScore,
+    rankKey,
+    items
+  };
+}
+
+export function getEvidenceHistory(dossier) {
+  if (!dossier) return [];
+  const currentEv = computeEvidenceScore(dossier.criteria);
+  const preset = EVIDENCE_HISTORY_BY_ID[dossier.id];
+  let pts;
+
+  if (preset && preset.length >= 2) {
+    pts = preset.map((p) => ({ ...p }));
+    const last = pts[pts.length - 1];
+    if (dossier.updatedAt && last.score !== currentEv) {
+      pts.push({
+        label: String(dossier.updatedAt).slice(0, 10),
+        score: currentEv,
+        note: 'Update'
+      });
+    } else {
+      pts[pts.length - 1] = { ...last, score: currentEv };
+    }
+  } else {
+    const startYear = String(dossier.originYear || 2020);
+    if (dossier.status === 'confirmada') {
+      pts = [
+        { label: startYear, score: Math.max(8, Math.round(currentEv * 0.16)), note: 'Origen' },
+        { label: 'FOIA', score: Math.max(40, Math.round(currentEv * 0.72)), note: 'Desclasif.' },
+        { label: '2027', score: currentEv, note: 'Confirmado' }
+      ];
+    } else if (dossier.status === 'desmentida') {
+      pts = [
+        { label: startYear, score: Math.min(28, Math.max(10, currentEv + 12)), note: 'Viral' },
+        { label: 'Audit', score: Math.max(currentEv, Math.round((currentEv + 6) / 2)), note: 'Contraste' },
+        { label: '2027', score: currentEv, note: 'Desmentida' }
+      ];
+    } else if (dossier.status === 'parcial') {
+      pts = [
+        { label: startYear, score: Math.max(18, Math.round(currentEv * 0.48)), note: 'Origen' },
+        { label: 'Prensa', score: Math.max(35, Math.round(currentEv * 0.86)), note: 'Fuentes' },
+        { label: '2027', score: currentEv, note: 'Base real' }
+      ];
+    } else {
+      pts = [
+        { label: startYear, score: Math.max(4, Math.min(95, currentEv + (dossier.status === 'en_curso' ? 4 : -6))), note: 'Inicio' },
+        { label: '2027', score: currentEv, note: 'Actual' }
+      ];
+    }
+    if (dossier.updatedAt && pts[pts.length - 1].score !== currentEv) {
+      pts.push({ label: String(dossier.updatedAt).slice(0, 10), score: currentEv, note: 'Update' });
+    }
+  }
+
+  return pts;
+}
+
+export function getRecentMovements(dossiers) {
+  const list = [];
+  const seen = new Set();
+
+  // 1) Live Supabase overrides first
+  for (const d of dossiers) {
+    if (d.updatedAt || d.editorialNote) {
+      seen.add(d.id);
+      const hist = getEvidenceHistory(d);
+      const delta = hist.length >= 2 ? hist[hist.length - 1].score - hist[hist.length - 2].score : 0;
+      list.push({ dossier: d, kind: 'override', delta, label: d.editorialNote || `${computeEvidenceScore(d.criteria)}%` });
+    }
+  }
+  // 2) Curated explicit revisions (e.g. EXP-066 Artemis III -> IV)
+  for (const d of dossiers) {
+    if (!seen.has(d.id) && Array.isArray(d.revisions) && d.revisions.length > 0) {
+      seen.add(d.id);
+      const hist = getEvidenceHistory(d);
+      const delta = hist.length >= 2 ? hist[hist.length - 1].score - hist[0].score : 0;
+      list.push({ dossier: d, kind: 'revision', delta, label: 'Artemis III → IV' });
+    }
+  }
+  // 3) Short-term flash forecasts (14-30d)
+  for (const d of dossiers) {
+    if (!seen.has(d.id) && d.shortTerm && d.status === 'en_curso') {
+      seen.add(d.id);
+      list.push({ dossier: d, kind: 'flash', delta: 0, label: d.deadline });
+    }
+  }
+  return list.slice(0, 4);
 }

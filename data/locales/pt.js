@@ -460,6 +460,24 @@ export default {
       subtitle: 'Boato do Reddit e TikTok que transforma edifícios do século XIX e mapas da Ásia Central em uma civilização perdida de energia livre.',
       originPlace: 'Reddit r/Tartaria / YouTube / TikTok',
       summary: 'Viral desde 2016, o mito da Tartária afirma que um império avançado de energia livre foi soterrado por um «mud flood» no século XIX. Na realidade «Tartária» era o nome europeu histórico da Ásia Central e todos os prédios citados têm plantas e fotos de obra.'
+    },
+    'EXP-071': {
+      title: 'Tempestade geomagnética severa (G4+) confirmada pela NOAA antes de 15 de jan.',
+      subtitle: 'Previsão curta (14 dias): após a tempestade G4 de jan. 2026, posts virais preveem novo impacto severo apesar do boletim calmo da NOAA.',
+      originPlace: 'NOAA SWPC (EUA) / X / TikTok',
+      summary: 'Previsão relâmpago de 14 dias verificada diretamente nos registros oficiais do NOAA SWPC. Resolve-se como Confirmada apenas se a NOAA registrar alerta oficial G4 ou G5 (Kp >= 8) entre 1 e 15 de janeiro de 2027.'
+    },
+    'EXP-072': {
+      title: 'Lançamento em janeiro de 2027 da missão lunar comercial Griffin-1 (NASA CLPS)',
+      subtitle: 'Previsão curta (30 dias): a Astrobotic mira a janela jan-fev 2027 em um Falcon Heavy rumo ao Polo Sul lunar.',
+      originPlace: 'Cabo Canaveral LC-39A (NASA CLPS / Astrobotic / SpaceX)',
+      summary: 'A missão lunar comercial Griffin-1 da Astrobotic leva o rover FLIP em um SpaceX Falcon Heavy na janela janeiro/fevereiro de 2027. Confirma-se se decolar até 31 de janeiro de 2027 23:59 UTC.'
+    },
+    'EXP-073': {
+      title: 'Pentágono / AARO publica novo vídeo ou relatório UAP oficial antes de 22 de jan.',
+      subtitle: 'Previsão curta (21 dias): colocando à prova a onda de rumores de «revelação UAP iminente» no início de janeiro de 2027.',
+      originPlace: 'Pentágono (AARO) / Reddit r/UFOs / X',
+      summary: 'Auditoria curta de 21 dias: confirma-se apenas se o DoD ou o portal aaro.mil publicarem oficialmente novo vídeo militar ou relatório formal UAP até 22 de janeiro de 2027 23:59 UTC.'
     }
   }
 };

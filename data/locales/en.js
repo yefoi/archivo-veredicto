@@ -460,6 +460,24 @@ export default {
       subtitle: 'Reddit and TikTok lore turning 19th-century Beaux-Arts buildings and old Central Asia maps into a lost free-energy civilization.',
       originPlace: 'Reddit r/Tartaria / YouTube / TikTok',
       summary: 'Popularized on Reddit and TikTok since 2016, the Tartaria myth claims an advanced global empire of free-energy architecture was buried by a 19th-century "mud flood." In reality "Tartary" was a historic European map label for Central Asian steppes, and every cited building has complete blueprints, permits, and construction photos.'
+    },
+    'EXP-071': {
+      title: 'Severe G4+ Geomagnetic Storm Confirmed by NOAA Before Jan 15, 2027',
+      subtitle: '14-day short forecast: after January 2026’s G4 storm, viral posts predict another severe hit this fortnight despite quiet NOAA outlooks.',
+      originPlace: 'NOAA SWPC (Boulder, USA) / X / TikTok',
+      summary: 'A 14-day flash forecast verified directly against NOAA Space Weather Prediction Center records. Following the Jan 2026 G4 storm, viral accounts hype another severe strike in early Jan 2027 while NOAA’s 27-day outlook expects mostly quiet to minor G1 activity. Resolves Confirmed only if NOAA logs an official G4 or G5 storm (Kp >= 8) by Jan 15, 2027.'
+    },
+    'EXP-072': {
+      title: 'NASA CLPS Griffin-1 Lunar Lander Launches Before End of January 2027',
+      subtitle: '30-day short forecast: Astrobotic targets a Jan/Feb 2027 Falcon Heavy window to carry the FLIP rover to the lunar South Pole.',
+      originPlace: 'Kennedy Space Center LC-39A (NASA CLPS / Astrobotic / SpaceX)',
+      summary: 'A 30-day live spaceflight benchmark. Astrobotic’s NASA CLPS Griffin Mission One, carrying Venturi Astrolab’s FLIP rover and CubeRover aboard a SpaceX Falcon Heavy, targets a January/February 2027 launch window. Resolves Confirmed if liftoff occurs by Jan 31, 2027 23:59 UTC, and Debunked if it slips to February or later.'
+    },
+    'EXP-073': {
+      title: 'Pentagon / AARO Releases New Official UAP Video or Report Before Jan 22',
+      subtitle: '21-day short forecast: testing the recurring New Year wave of "imminent Pentagon UAP release" claims across podcasts and Reddit.',
+      originPlace: 'Pentagon (AARO) / Reddit r/UFOs / X',
+      summary: 'A 21-day live accountability check on recurring claims of an imminent January UAP release. Resolves Confirmed only if the U.S. DoD or AARO (aaro.mil) publishes a newly declassified military sensor video or formal UAP case report before Jan 22, 2027 23:59 UTC. Unverified podcast rumors do not count.'
     }
   }
 };

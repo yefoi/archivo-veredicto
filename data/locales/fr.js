@@ -460,6 +460,24 @@ export default {
       subtitle: 'Canular de Reddit et TikTok transformant l’architecture du XIXe siècle et d’anciennes cartes d’Asie centrale en empire d’énergie libre.',
       originPlace: 'Reddit r/Tartaria / YouTube / TikTok',
       summary: 'Populaire depuis 2016 sur Reddit et TikTok, le mythe de Tartaria imagine un empire mondial enfoui par un « mud flood » au XIXe siècle. En réalité « Tartarie » désignait l’Asie centrale sur les cartes anciennes, et chaque bâtiment cité possède plans et photos de chantier.'
+    },
+    'EXP-071': {
+      title: 'Tempête géomagnétique sévère (G4+) confirmée par la NOAA avant le 15 janv.',
+      subtitle: 'Prédiction courte (14 jours) : après la tempête G4 de janvier 2026, des vidéos virales annoncent un nouvel épisode malgré un bulletin NOAA calme.',
+      originPlace: 'NOAA SWPC (États-Unis) / X / TikTok',
+      summary: 'Prédiction éclair de 14 jours vérifiable sur swpc.noaa.gov. Confirmée uniquement si la NOAA enregistre officiellement un épisode G4 ou G5 (Kp >= 8) d’ici le 15 janvier 2027.'
+    },
+    'EXP-072': {
+      title: 'Décollage en janvier 2027 de l’atterrisseur lunaire Griffin-1 (NASA CLPS)',
+      subtitle: 'Prédiction courte (30 jours) : Astrobotic vise une fenêtre janvier-février 2027 sur Falcon Heavy vers le pôle Sud lunaire.',
+      originPlace: 'Cap Canaveral LC-39A (NASA CLPS / Astrobotic / SpaceX)',
+      summary: 'La mission commerciale Griffin-1 d’Astrobotic (NASA CLPS) doit décoller sur Falcon Heavy en janvier/février 2027. Confirmée si le tir a lieu avant le 31 janvier 2027 à 23h59 UTC.'
+    },
+    'EXP-073': {
+      title: 'Le Pentagone / AARO publie une nouvelle vidéo ou un rapport PAN avant le 22 janv.',
+      subtitle: 'Prédiction courte (21 jours) : test en direct des promesses virales de « révélation PAN imminente » en ce début janvier 2027.',
+      originPlace: 'Pentagone (AARO) / Reddit r/UFOs / X',
+      summary: 'Suivi court de 21 jours : confirmé uniquement si le DoD ou aaro.mil publie officiellement une nouvelle vidéo militaire ou un rapport PAN d’ici le 22 janvier 2027 à 23h59 UTC.'
     }
   }
 };

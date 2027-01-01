@@ -678,6 +678,33 @@ export const ASCII_ART = {
       _|____|_         OLD_ASIA_MAP
      ░░░░░░░░░░        MUD_FLOOD:NO
      [LOST_EMPIRE::DEBUNKED]`
+  },
+  'EXP-071': {
+    code: 'SOL//NOAA_G4',
+    glyph: '☼⚡',
+    art: String.raw`       \  |  /         NOAA_SWPC
+      --( ☼ )--~~~>    CYCLE_25_JAN
+       /  |  \         TARGET:KP>=8
+     [FLASH::14_DAYS]  OUTLOOK:QUIET
+      [VERDICT::2027-01-15]`
+  },
+  'EXP-072': {
+    code: 'CLPS//GRIFFIN1',
+    glyph: '▲☾',
+    art: String.raw`         /\            FALCON_HEAVY
+        /  \           LC-39A_KSC
+       /|  |\          FLIP+CUBEROVER
+      /_|__|_\         WINDOW:JAN_27
+      [VERDICT::2027-01-31]`
+  },
+  'EXP-073': {
+    code: 'DOD//AARO_JAN',
+    glyph: '◎?',
+    art: String.raw`      .------.         AARO.MIL_WATCH
+     /  (◎)   \        21_DAY_AUDIT
+     '--------'        VIDEO/REPORT?
+     [FLASH::21_DAYS]  NO_RUMORS
+      [VERDICT::2027-01-22]`
   }
 };
 

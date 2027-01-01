@@ -460,6 +460,24 @@ export default {
       subtitle: 'Reddit- und TikTok-Hoax, der Architektur des 19. Jahrhunderts und alte Asienkarten zu einem Freie-Energie-Reich umdeutet.',
       originPlace: 'Reddit r/Tartaria / YouTube / TikTok',
       summary: 'Seit 2016 behauptet der Tartaria-Mythos, ein globales Reich sei im 19. Jahrhundert unter einer «Mud Flood» begraben worden. Tatsächlich war «Tartaria» ein historischer Kartenbegriff für Zentralasien; alle Gebäude haben Baupläne und Fotos.'
+    },
+    'EXP-071': {
+      title: 'Schwerer Geomagnetsturm (G4+) von NOAA vor dem 15. Januar 2027 bestätigt',
+      subtitle: 'Kurzfrist-Prognose (14 Tage): Nach dem G4-Sturm im Jan. 2026 warnen virale Clips vor einem neuen Treffer trotz ruhiger NOAA-Lage.',
+      originPlace: 'NOAA SWPC (USA) / X / TikTok',
+      summary: '14-Tage-Blitzprognose, direkt prüfbar über swpc.noaa.gov. Gilt nur als bestätigt, wenn die NOAA bis zum 15. Januar 2027 offiziell einen G4- oder G5-Sturm (Kp >= 8) meldet.'
+    },
+    'EXP-072': {
+      title: 'Start der kommerziellen Mondmission Griffin-1 (NASA CLPS) im Januar 2027',
+      subtitle: 'Kurzfrist-Prognose (30 Tage): Astrobotic peilt ein Jan./Feb.-2027-Startfenster auf einer Falcon Heavy zum Mondsüdpol an.',
+      originPlace: 'Cape Canaveral LC-39A (NASA CLPS / Astrobotic / SpaceX)',
+      summary: 'Astrobotics NASA-CLPS-Mission Griffin-1 soll im Jan./Feb. 2027 per Falcon Heavy starten. Bestätigt, falls der Start bis 31. Januar 2027 23:59 UTC erfolgt.'
+    },
+    'EXP-073': {
+      title: 'Pentagon / AARO veröffentlicht neues offizielles UAP-Video oder Bericht vor 22. Jan.',
+      subtitle: 'Kurzfrist-Prognose (21 Tage): Live-Test der Neujahrs-Gerüchte um eine „sofortige UAP-Freigabe“ im Januar 2027.',
+      originPlace: 'Pentagon (AARO) / Reddit r/UFOs / X',
+      summary: '21-Tage-Check: Gilt nur als bestätigt, wenn das US-Verteidigungsministerium oder aaro.mil bis 22. Januar 2027 23:59 UTC offiziell ein neues UAP-Video oder einen neuen Bericht veröffentlicht.'
     }
   }
 };

@@ -5,6 +5,8 @@
 const KEYS = {
   VOTES: 'av_votes_v2',
   VOTE_META: 'av_vote_meta_v1',
+  FORECASTS: 'av_forecasts_v1',
+  BLIND_MODE: 'av_blind_mode_v1',
   NOTES: 'av_notes_v1',
   NOTE_VOTES: 'av_note_votes_v1',
   CUSTOM_DOSSIERS: 'av_custom_dossiers_v1',
@@ -40,6 +42,46 @@ export function getVotes() {
 
 export function getVoteMeta() {
   return safeRead(KEYS.VOTE_META, {});
+}
+
+export function getForecasts() {
+  return safeRead(KEYS.FORECASTS, {});
+}
+
+export function saveForecast(dossierId, prob, blindMode = true) {
+  const map = getForecasts();
+  const clamped = Math.max(0, Math.min(100, Math.round(Number(prob) || 0)));
+  map[dossierId] = {
+    prob: clamped,
+    madeAt: new Date().toISOString(),
+    blindMode: Boolean(blindMode)
+  };
+  safeWrite(KEYS.FORECASTS, map);
+  return map;
+}
+
+export function removeForecast(dossierId) {
+  const map = getForecasts();
+  delete map[dossierId];
+  safeWrite(KEYS.FORECASTS, map);
+  return map;
+}
+
+export function getBlindModePref() {
+  try {
+    const raw = localStorage.getItem(KEYS.BLIND_MODE);
+    return raw === null ? true : raw === '1';
+  } catch {
+    return true;
+  }
+}
+
+export function setBlindModePref(enabled) {
+  try {
+    localStorage.setItem(KEYS.BLIND_MODE, enabled ? '1' : '0');
+  } catch {
+    // noop
+  }
 }
 
 export function setVote(dossierId, stance) {

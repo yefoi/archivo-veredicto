@@ -173,6 +173,21 @@ export default async function handler(req, res) {
   }
 
   try {
+    const silentUpdate = Boolean(body.silentUpdate);
+    let alreadyActive = false;
+    if (silentUpdate) {
+      try {
+        const existing = await supabaseSelect(
+          'newsletter_subscribers',
+          `select=email,status&email=eq.${encodeURIComponent(email)}&limit=1`,
+          { timeoutMs: 2000 }
+        );
+        alreadyActive = Boolean(existing[0] && existing[0].status === 'active');
+      } catch {
+        alreadyActive = false;
+      }
+    }
+
     const fullRow = {
       email,
       source,
@@ -194,11 +209,11 @@ export default async function handler(req, res) {
       );
     }
 
-    // Enviar correo inmediato de bienvenida/confirmación si Brevo o Resend está configurado
+    // Enviar correo inmediato de bienvenida/confirmación solo si no es actualización silenciosa de seguimiento
     let emailSent = false;
     let emailProvider = null;
     const mailerCfg = getMailerConfig();
-    if (mailerCfg.configured) {
+    if (mailerCfg.configured && !(silentUpdate && alreadyActive)) {
       const baseUrl = getSiteBaseUrl(req);
       const welcome = buildWelcomeEmail({ email, lang, watchedDossierId, baseUrl });
       const sentRes = await sendEmail({

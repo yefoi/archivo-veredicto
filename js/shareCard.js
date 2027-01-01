@@ -3,9 +3,9 @@
  * Incluye expedientes, diploma del reto diario, verificaciones y fichas de fuentes.
  */
 
-import { computeSourceAccuracy } from '../data/sources.js?v=4.5';
-import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo } from './scoring.js?v=4.5';
-import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=4.6';
+import { computeSourceAccuracy } from '../data/sources.js?v=5.0';
+import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo, computeBrierScore } from './scoring.js?v=5.0';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=5.0';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
@@ -1130,5 +1130,163 @@ export function drawVoteReceiptCard(canvas, dossier, stance, votedAtIso = null, 
   ctx.fillStyle = '#eaf1f8';
   ctx.textAlign = 'right';
   ctx.fillText(t('receiptCta'), W - 48, H - 45);
+  ctx.textAlign = 'left';
+}
+
+export function buildVerdictSharePayload(dossier, comm, userForecast = null) {
+  const ev = computeEvidenceScore(dossier.criteria);
+  const statusLabel = getStatusText(dossier.status, false).toUpperCase();
+  const isConfirmed = dossier.status === 'confirmada';
+  const hits = isConfirmed ? comm.yes : comm.no;
+  const hitPct = comm.total > 0 ? Math.round((hits / comm.total) * 100) : null;
+  const pageUrl = getDossierShareUrl(dossier.id);
+  const commPart = hitPct !== null ? ` · ${t('verdictCommHit', { pct: hitPct, hits, total: comm.total })}` : '';
+  const text = t('verdictShareText', { id: dossier.id, title: dossier.title, status: statusLabel, ev, commPart });
+
+  let personalScore = null;
+  let personalHit = null;
+  if (userForecast && typeof userForecast.prob === 'number') {
+    const outcome = isConfirmed ? 1 : 0;
+    const brier = computeBrierScore(userForecast.prob, outcome);
+    personalScore = Math.round((1 - brier) * 100);
+    personalHit = (userForecast.prob >= 50 && outcome === 1) || (userForecast.prob < 50 && outcome === 0);
+  }
+
+  return {
+    ev,
+    statusLabel,
+    isConfirmed,
+    hits,
+    hitPct,
+    personalScore,
+    personalHit,
+    pageUrl,
+    text,
+    xUrl: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`,
+    waUrl: `https://wa.me/?text=${encodeURIComponent(`${text}\n${pageUrl}`)}`,
+    copyText: `${text}\n${pageUrl}`
+  };
+}
+
+export function drawVerdictDayCard(canvas, dossier, comm, userForecast = null) {
+  const ctx = canvas.getContext('2d');
+  const W = 1200;
+  const H = 630;
+  canvas.width = W;
+  canvas.height = H;
+
+  const vp = buildVerdictSharePayload(dossier, comm, userForecast);
+  const accent = vp.isConfirmed ? '#22c55e' : '#ef4444';
+  const accentBg = vp.isConfirmed ? 'rgba(34, 197, 94, 0.16)' : 'rgba(239, 68, 68, 0.16)';
+  const closeDate = String(dossier.updatedAt || dossier.deadline || '2027-01-01').slice(0, 10);
+
+  ctx.fillStyle = '#061320';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+
+  // Header
+  ctx.fillStyle = '#0a1a2b';
+  ctx.fillRect(26, 26, W - 52, 54);
+  ctx.fillStyle = '#fea736';
+  ctx.fillRect(26, 26, 218, 54);
+  ctx.fillStyle = '#061320';
+  ctx.font = '700 18px "IBM Plex Mono", monospace';
+  ctx.fillText('TINFOILRADAR', 48, 59);
+
+  ctx.fillStyle = accent;
+  ctx.font = '700 16px "IBM Plex Mono", monospace';
+  ctx.fillText(`${t('verdictDayBanner')} // ${dossier.id}`, 266, 59);
+
+  ctx.fillStyle = '#a8bacd';
+  ctx.textAlign = 'right';
+  ctx.fillText(closeDate, W - 48, 59);
+  ctx.textAlign = 'left';
+
+  // Big Verdict Stamp
+  ctx.fillStyle = accentBg;
+  ctx.fillRect(58, 106, W - 116, 62);
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(58, 106, W - 116, 62);
+  ctx.fillStyle = accent;
+  ctx.font = '800 30px "IBM Plex Mono", monospace';
+  ctx.fillText(`${vp.isConfirmed ? '✓' : '✕'} ${vp.statusLabel}`, 82, 148);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#fea736';
+  ctx.fillText(`EV ${vp.ev}%`, W - 82, 148);
+  ctx.textAlign = 'left';
+
+  // Title & Subtitle
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 38px "Plus Jakarta Sans", -apple-system, sans-serif';
+  const titleLines = wrapText(ctx, dossier.title, W - 116, 2);
+  let y = 224;
+  for (const line of titleLines) {
+    ctx.fillText(line, 58, y);
+    y += 46;
+  }
+
+  // Two outcome cards
+  const boxY = 336;
+  const boxH = 182;
+  const boxW = (W - 116 - 24) / 2;
+
+  ctx.fillStyle = '#0a1a2b';
+  ctx.fillRect(58, boxY, boxW, boxH);
+  ctx.strokeStyle = '#1e3852';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(58, boxY, boxW, boxH);
+
+  ctx.fillStyle = '#839bb2';
+  ctx.font = '700 15px "IBM Plex Mono", monospace';
+  ctx.fillText(t('commMeterTitle', { n: comm.total }), 82, boxY + 36);
+  ctx.fillStyle = '#fea736';
+  ctx.font = '800 60px "IBM Plex Mono", monospace';
+  ctx.fillText(vp.hitPct !== null ? `${vp.hitPct}%` : `${vp.ev}%`, 82, boxY + 114);
+  ctx.fillStyle = '#b6c7d8';
+  ctx.font = '600 15px "IBM Plex Mono", monospace';
+  const commLine = vp.hitPct !== null
+    ? `${vp.hits}/${comm.total} VOTES RIGHT`
+    : 'ARCHIVAL PRIMARY RESOLUTION';
+  ctx.fillText(commLine, 82, boxY + 154);
+
+  const box2X = 58 + boxW + 24;
+  ctx.fillStyle = '#0a1a2b';
+  ctx.fillRect(box2X, boxY, boxW, boxH);
+  ctx.strokeStyle = vp.personalHit === true ? '#22c55e' : vp.personalHit === false ? '#ef4444' : '#1e3852';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(box2X, boxY, boxW, boxH);
+
+  ctx.fillStyle = '#839bb2';
+  ctx.font = '700 15px "IBM Plex Mono", monospace';
+  ctx.fillText(t('eyeScoreLabel'), box2X + 24, boxY + 36);
+  if (userForecast && vp.personalScore !== null) {
+    ctx.fillStyle = vp.personalHit ? '#22c55e' : '#ef4444';
+    ctx.font = '800 54px "IBM Plex Mono", monospace';
+    ctx.fillText(`${vp.personalHit ? '✓' : '✕'} ${vp.personalScore}/100`, box2X + 24, boxY + 112);
+    ctx.fillStyle = '#b6c7d8';
+    ctx.font = '600 15px "IBM Plex Mono", monospace';
+    ctx.fillText(`CALL: ${userForecast.prob}%`, box2X + 24, boxY + 154);
+  } else {
+    ctx.fillStyle = '#fea736';
+    ctx.font = '800 44px "IBM Plex Mono", monospace';
+    ctx.fillText('VERDICT LOGGED', box2X + 24, boxY + 112);
+    ctx.fillStyle = '#b6c7d8';
+    ctx.font = '600 15px "IBM Plex Mono", monospace';
+    ctx.fillText(`DEADLINE: ${dossier.deadline || closeDate}`, box2X + 24, boxY + 154);
+  }
+
+  // Bottom bar
+  ctx.fillStyle = '#0a1a2b';
+  ctx.fillRect(26, H - 76, W - 52, 50);
+  ctx.fillStyle = '#fea736';
+  ctx.font = '700 16px "IBM Plex Mono", monospace';
+  ctx.fillText(`@TINFOILRADAR  ·  /EXPEDIENTE/${dossier.id}`, 48, H - 45);
+  ctx.fillStyle = '#eaf1f8';
+  ctx.textAlign = 'right';
+  ctx.fillText('TINFOILRADAR.VERCEL.APP', W - 48, H - 45);
   ctx.textAlign = 'left';
 }

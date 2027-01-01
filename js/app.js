@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.5';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.5';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.6';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=4.5';
-import { getExcerptForDossier } from '../data/excerpts.js?v=4.5';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.0';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.0';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.0';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.0';
+import { getExcerptForDossier } from '../data/excerpts.js?v=5.0';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -23,12 +23,19 @@ import {
   computeCommunityScore,
   computeGap,
   formatDeadlineInfo,
-  getQuadrantLabel
-} from './scoring.js?v=4.5';
+  getQuadrantLabel,
+  isDossierResolved,
+  computeCriticalEyeStats,
+  getEvidenceHistory,
+  getRecentMovements
+} from './scoring.js?v=5.0';
 import {
   getVotes,
   getVoteMeta,
   setVote,
+  getForecasts,
+  saveForecast,
+  getBlindModePref,
   getCustomNotes,
   addCommunityNote,
   getNoteVotes,
@@ -45,22 +52,25 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=4.6';
-import { renderMatrixChart } from './matrix.js?v=4.6';
+} from './storage.js?v=5.0';
+import { renderMatrixChart } from './matrix.js?v=5.0';
 import {
   drawShareCard,
   drawSourceCard,
   drawAsciiPosterCard,
   drawVoteReceiptCard,
+  drawVerdictDayCard,
   buildAsciiShareText,
   buildVoteSharePayload,
+  buildVerdictSharePayload,
+  formatVoteDateShort,
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=4.6';
-import { createQuizController } from './quiz.js?v=4.6';
-import { createCompareController } from './compare.js?v=4.6';
-import { createHigherLowerController } from './higherLower.js?v=4.6';
+} from './shareCard.js?v=5.0';
+import { createQuizController } from './quiz.js?v=5.0';
+import { createCompareController } from './compare.js?v=5.0';
+import { createHigherLowerController } from './higherLower.js?v=5.0';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -73,13 +83,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=4.5';
+} from './api.js?v=5.0';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=4.6';
+} from './verifier.js?v=5.0';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -95,10 +105,10 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=4.6';
-import { renderHowItWorksView } from './guide.js?v=4.6';
+} from './i18n.js?v=5.0';
+import { renderHowItWorksView } from './guide.js?v=5.0';
 
-const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
+const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
 const VIEW_ORDER = ['directorio', 'reto', 'verificador', 'matriz', 'fuentes', 'metodologia', 'guia'];
 
@@ -127,6 +137,8 @@ const state = {
   visited: getVisitedDossiers(),
   votes: getVotes(),
   voteMeta: getVoteMeta(),
+  forecasts: getForecasts(),
+  revealedDossiers: new Set(),
   remoteVoteDeltas: {},
   remotePersistedVotes: false,
   customNotes: getCustomNotes(),
@@ -172,6 +184,11 @@ const els = {
   shortcutsBtn: document.getElementById('shortcuts-btn'),
   shortcutsBackdrop: document.getElementById('shortcuts-backdrop'),
   closeShortcutsBtn: document.getElementById('close-shortcuts-btn'),
+  eyeOpenBtn: document.getElementById('eye-open-btn'),
+  eyeCountBadge: document.getElementById('eye-count-badge'),
+  eyeBackdrop: document.getElementById('eye-backdrop'),
+  closeEyeBtn: document.getElementById('close-eye-btn'),
+  eyeModalBody: document.getElementById('eye-modal-body'),
   termTelemetry: document.getElementById('term-telemetry'),
   liveCounterBar: document.getElementById('live-counter-bar'),
   guideContainer: document.getElementById('guide-container'),
@@ -350,6 +367,208 @@ function showVoteShareToast(dossier, stance, votedAtIso, comm) {
 
   els.toast.classList.add('is-visible');
   scheduleToastHide(7500);
+}
+
+function showWatchAlertToast(dossierId) {
+  if (!els.toast) return;
+  els.toast.classList.add('is-interactive');
+  els.toast.innerHTML = `
+    <div class="toast-vote__head">
+      <div>
+        <div class="toast-vote__title">★ ${escapeHtml(dossierId)}</div>
+        <div class="toast-vote__sub">${escapeHtml(t('watchAlertAsk', { id: dossierId }))}</div>
+      </div>
+      <button type="button" class="toast-vote__close" data-toast-act="close" aria-label="Close">✕</button>
+    </div>
+    <form class="toast-watch-form" data-toast-watch-form>
+      <input type="email" name="email" required placeholder="${escapeHtml(t('newsPlaceholder'))}" aria-label="Email" />
+      <button type="submit" class="vote-share-pill vote-share-pill--x">${escapeHtml(t('watchAlertBtn'))}</button>
+    </form>
+  `;
+
+  els.toast.querySelector('[data-toast-act="close"]')?.addEventListener('click', hideToast);
+  els.toast.querySelector('[data-toast-watch-form]')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const inp = e.target.querySelector('input[name="email"]');
+    const email = String(inp?.value || '').trim();
+    if (!email || !email.includes('@')) return;
+    const btn = e.target.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '...';
+    }
+    const res = await subscribeNewsletter(email, `watch_${dossierId}`, {
+      lang: getLang(),
+      watchedDossierId: dossierId
+    });
+    if (!res.unavailable && !res.ok) {
+      showToast(res.data?.error || 'Error');
+      return;
+    }
+    saveSubscribedEmail(email);
+    showToast(t('watchAlertSynced', { id: dossierId }));
+  });
+
+  if (!toastHoverBound) {
+    toastHoverBound = true;
+    els.toast.addEventListener('mouseenter', () => {
+      if (els.toast.classList.contains('is-interactive')) clearTimeout(toastTimer);
+    });
+    els.toast.addEventListener('mouseleave', () => {
+      if (els.toast.classList.contains('is-interactive') && els.toast.classList.contains('is-visible')) {
+        scheduleToastHide(3500);
+      }
+    });
+  }
+
+  els.toast.classList.add('is-visible');
+  scheduleToastHide(9000);
+}
+
+function renderEvolutionSparklineMarkup(dossier) {
+  const hist = getEvidenceHistory(dossier);
+  if (!hist || hist.length < 2) return '';
+  const W = 250;
+  const H = 44;
+  const padX = 10;
+  const padY = 8;
+  const usableW = W - padX * 2;
+  const usableH = H - padY * 2;
+  const coords = hist.map((pt, i) => {
+    const x = padX + (hist.length === 1 ? usableW / 2 : (i / (hist.length - 1)) * usableW);
+    const y = padY + usableH - (Math.max(0, Math.min(100, pt.score)) / 100) * usableH;
+    return { ...pt, x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+  });
+  const lineD = coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+  const areaD = `${lineD} L${coords[coords.length - 1].x},${H - padY} L${coords[0].x},${H - padY} Z`;
+  const first = coords[0];
+  const last = coords[coords.length - 1];
+  const delta = last.score - first.score;
+  const deltaStr = delta > 0 ? `+${delta} pts` : `${delta} pts`;
+  const deltaCls = delta > 0 ? 'evo-delta--up' : delta < 0 ? 'evo-delta--down' : '';
+
+  return `
+    <div class="evo-spark-box">
+      <div class="evo-spark-box__head">
+        <span>${escapeHtml(t('evoTitle'))}</span>
+        <span class="evo-spark-box__delta ${deltaCls}">${escapeHtml(first.label)}: ${first.score}% → ${escapeHtml(last.label)}: ${last.score}% (${escapeHtml(deltaStr)})</span>
+      </div>
+      <svg class="evo-spark-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${escapeHtml(t('evoTitle'))}">
+        <path d="${areaD}" class="evo-spark-area"></path>
+        <path d="${lineD}" class="evo-spark-line"></path>
+        ${coords
+          .map(
+            (p, idx) => `
+          <circle cx="${p.x}" cy="${p.y}" r="${idx === coords.length - 1 ? 3.4 : 2.3}" class="evo-spark-dot ${idx === coords.length - 1 ? 'is-last' : ''}">
+            <title>${escapeHtml(p.label)}: ${p.score}% (${escapeHtml(p.note || '')})</title>
+          </circle>
+        `
+          )
+          .join('')}
+      </svg>
+    </div>
+  `;
+}
+
+function syncEyeBadge() {
+  const stats = computeCriticalEyeStats(state.forecasts, getAllDossiers());
+  if (els.eyeCountBadge) {
+    els.eyeCountBadge.textContent = String(stats.total);
+    els.eyeCountBadge.hidden = stats.total === 0;
+  }
+  return stats;
+}
+
+function renderEyeModal() {
+  if (!els.eyeModalBody) return;
+  const stats = syncEyeBadge();
+  const scoreDisplay = stats.eyeScore !== null ? `${stats.eyeScore}/100` : '--';
+
+  els.eyeModalBody.innerHTML = `
+    <p style="font-size: 0.82rem; color: var(--ink-secondary); margin: 0 0 14px;">${escapeHtml(t('eyeModalDesc'))}</p>
+    <div class="eye-kpis">
+      <div class="eye-kpi"><span>${escapeHtml(t('eyeScoreLabel'))}</span><strong>${escapeHtml(scoreDisplay)}</strong><em>${escapeHtml(t(stats.rankKey))}</em></div>
+      <div class="eye-kpi"><span>${escapeHtml(t('eyePendingLabel'))}</span><strong>${stats.pending}</strong></div>
+      <div class="eye-kpi"><span>${escapeHtml(t('eyeResolvedLabel'))}</span><strong>${stats.resolved}</strong></div>
+      <div class="eye-kpi"><span>${escapeHtml(t('eyeHitsLabel'))}</span><strong>${stats.hits}/${stats.resolved}</strong></div>
+    </div>
+    ${
+      stats.total === 0
+        ? `
+      <div class="eye-empty">
+        <strong>${escapeHtml(t('eyeEmptyTitle'))}</strong>
+        <p>${escapeHtml(t('eyeEmptyDesc'))}</p>
+      </div>
+    `
+        : `
+      <div class="eye-list">
+        ${stats.items
+          .map((it) => {
+            const ev = computeEvidenceScore(it.dossier.criteria);
+            const dl = fmtDeadline(it.dossier.deadline);
+            const badge = it.resolved
+              ? it.hit
+                ? `<span class="eye-badge eye-badge--hit">✓ ${it.itemScore}/100</span>`
+                : `<span class="eye-badge eye-badge--miss">✕ ${it.itemScore}/100</span>`
+              : `<span class="eye-badge eye-badge--pending">${escapeHtml(dl ? dl.shortLabel : getStatusText(it.dossier.status, true))}</span>`;
+            return `
+              <button type="button" class="eye-row" data-eye-dossier="${escapeHtml(it.id)}">
+                <div class="eye-row__top">
+                  <span class="dossier-code">${escapeHtml(it.id)}</span>
+                  <span>${escapeHtml(it.dossier.title)}</span>
+                </div>
+                <div class="eye-row__foot">
+                  <span>◎ <strong>${it.prob}%</strong></span>
+                  <span>${escapeHtml(t('evLabelShort'))} ${ev}%</span>
+                  ${badge}
+                </div>
+              </button>
+            `;
+          })
+          .join('')}
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+        <button type="button" class="btn btn--primary btn--sm" id="eye-copy-summary-btn">${escapeHtml(t('eyeCopyBtn'))}</button>
+      </div>
+    `
+    }
+  `;
+
+  els.eyeModalBody.querySelectorAll('[data-eye-dossier]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      closeEyeModal();
+      if (state.view !== 'directorio') switchView('directorio');
+      openDossier(btn.dataset.eyeDossier);
+    });
+  });
+
+  els.eyeModalBody.querySelector('#eye-copy-summary-btn')?.addEventListener('click', async () => {
+    const lines = [
+      `TinfoilRadar | ${t('eyeBtnLabel')}: ${scoreDisplay} (${t(stats.rankKey)})`,
+      `${t('eyePendingLabel')}: ${stats.pending} · ${t('eyeResolvedLabel')}: ${stats.resolved} · ${t('eyeHitsLabel')}: ${stats.hits}/${stats.resolved}`,
+      ...stats.items.slice(0, 6).map((it) => `- ${it.id}: ${it.prob}% (${it.dossier.title.slice(0, 48)})`),
+      'https://tinfoilradar.vercel.app/'
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      showToast(t('eyeCopiedToast'));
+    } catch {
+      showToast(t('eyeCopiedToast'));
+    }
+  });
+}
+
+function openEyeModal() {
+  if (!els.eyeBackdrop) return;
+  renderEyeModal();
+  els.eyeBackdrop.classList.add('is-open');
+  els.eyeBackdrop.setAttribute('aria-hidden', 'false');
+}
+
+function closeEyeModal() {
+  if (!els.eyeBackdrop) return;
+  els.eyeBackdrop.classList.remove('is-open');
+  els.eyeBackdrop.setAttribute('aria-hidden', 'true');
 }
 
 function applyEditorialOverride(dossier) {
@@ -912,7 +1131,7 @@ async function castVote(dossierId, stance) {
   }
 }
 
-function handleToggleWatchlist(dossierId) {
+async function handleToggleWatchlist(dossierId) {
   state.watchlist = toggleWatchlistItem(dossierId);
   const isNow = state.watchlist.includes(dossierId);
   syncToolbarControls();
@@ -926,7 +1145,21 @@ function handleToggleWatchlist(dossierId) {
     const d = getDossierById(dossierId);
     if (d) renderDossierDetailInto(els.drawerContent, d, { isInline: false });
   }
-  showToast(isNow ? `★ ${dossierId} guardado en Watchlist` : `${dossierId} retirado de Watchlist`);
+  if (!isNow) {
+    showToast(t('toastWatchRemoved', { id: dossierId }));
+    return;
+  }
+  const existingEmail = getSubscribedEmail();
+  if (existingEmail) {
+    subscribeNewsletter(existingEmail, `watch_${dossierId}`, {
+      lang: getLang(),
+      watchedDossierId: dossierId,
+      silentUpdate: true
+    }).catch(() => {});
+    showToast(t('watchAlertSynced', { id: dossierId }));
+  } else {
+    showWatchAlertToast(dossierId);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1049,6 +1282,7 @@ function renderTermRadar() {
 }
 
 function renderEntryGaps() {
+  syncEyeBadge();
   if (!els.gapsEntryStrip) return;
   if (state.hideEntryGaps || state.activeCollection) {
     els.gapsEntryStrip.hidden = true;
@@ -1092,6 +1326,9 @@ function renderEntryGaps() {
     topLiveCard && { ...topLiveCard, tag: t('entryCardLiveTag'), tone: 'live' }
   ].filter(Boolean);
 
+  const moves = getRecentMovements(getAllDossiers());
+  const eyeStats = syncEyeBadge();
+
   els.gapsEntryStrip.hidden = false;
   els.gapsEntryStrip.innerHTML = `
     <div class="entry-gaps__head">
@@ -1124,6 +1361,27 @@ function renderEntryGaps() {
         })
         .join('')}
     </div>
+    <div class="entry-moves-bar">
+      <div class="entry-moves-bar__list">
+        <span class="entry-moves-bar__label">${escapeHtml(t('movesLabel'))}</span>
+        ${moves
+          .map((m) => {
+            const dl = fmtDeadline(m.dossier.deadline);
+            const tag =
+              m.kind === 'flash'
+                ? `${t('flashTag')} · ${dl ? dl.shortLabel : m.label}`
+                : m.delta !== 0
+                ? `${m.delta > 0 ? '+' : ''}${m.delta} pts · ${m.label}`
+                : m.label;
+            return `<button type="button" class="entry-move-chip" data-entry-id="${escapeHtml(m.dossier.id)}"><strong>${escapeHtml(m.dossier.id)}</strong> <span>${escapeHtml(tag)}</span></button>`;
+          })
+          .join('')}
+      </div>
+      <div class="entry-moves-bar__ctas">
+        <button type="button" class="entry-cta-chip" id="entry-eye-btn">◎ ${escapeHtml(t('eyeBtnLabel'))}${eyeStats.total > 0 ? ` (${eyeStats.total})` : ''}</button>
+        <button type="button" class="entry-cta-chip entry-cta-chip--quiz" id="entry-quiz-btn">🟩 ${escapeHtml(t('entryQuizCta'))} →</button>
+      </div>
+    </div>
   `;
 
   els.gapsEntryStrip.querySelector('#entry-hide-btn')?.addEventListener('click', () => {
@@ -1131,6 +1389,9 @@ function renderEntryGaps() {
     saveTerminalPrefs({ hideEntryGaps: true });
     renderEntryGaps();
   });
+
+  els.gapsEntryStrip.querySelector('#entry-eye-btn')?.addEventListener('click', openEyeModal);
+  els.gapsEntryStrip.querySelector('#entry-quiz-btn')?.addEventListener('click', () => switchView('reto'));
 
   els.gapsEntryStrip.querySelectorAll('[data-entry-id]').forEach((btn) => {
     btn.addEventListener('click', () => openDossier(btn.dataset.entryId));
@@ -1367,6 +1628,8 @@ function renderDirectory() {
               <h2 class="term-row__title">${highlightMatch(d.title, state.search)}</h2>
               <div class="term-row__meta">
                 <span class="term-type-pill term-type-pill--${escapeHtml(dType)}">${escapeHtml(getDossierTypeShort(dType))}</span>
+                ${d.shortTerm && d.status === 'en_curso' ? `<span class="term-flash-pill">${escapeHtml(t('flashTag'))}</span>` : ''}
+                ${state.forecasts[d.id] ? `<span class="term-bet-pill">◎ ${state.forecasts[d.id].prob}%</span>` : ''}
                 <span class="term-row__source">↳ ${highlightMatch(d.originPlace, state.search)}</span>
                 <span class="term-row__votes">
                   <button type="button" class="term-vote-mini ${userVote === 'yes' ? 'is-voted-yes' : ''}" data-qv-id="${escapeHtml(d.id)}" data-qv-stance="yes">▲${comm.yes}</button>
@@ -2001,6 +2264,17 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
   const voteShare = userVote
     ? buildVoteSharePayload(dossier, userVote, voteMetaEntry?.votedAt || null, comm)
     : null;
+  const userForecast = state.forecasts[dossier.id] || null;
+  const isForecastLive = dossier.status === 'en_curso';
+  const isResolvedCase = isDossierResolved(dossier);
+  const verdictPayload = isResolvedCase ? buildVerdictSharePayload(dossier, comm, userForecast) : null;
+  const isBlindActive =
+    isForecastLive &&
+    !userForecast &&
+    !state.revealedDossiers.has(dossier.id) &&
+    getBlindModePref();
+  const defaultBetVal = userForecast ? userForecast.prob : 25;
+  const evoSparkHtml = renderEvolutionSparklineMarkup(dossier);
   const quorumPct = Math.min(100, Math.round((comm.total / (comm.quorumMin || MIN_COMMUNITY_VOTES)) * 100));
   const keySources = (dossier.sources || [])
     .map((s) => ({ label: s.label, href: safeUrl(s.url) }))
@@ -2087,7 +2361,105 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           : ''
       }
 
-      <!-- Dual Verdict Panel -->
+      <!-- Verdict Day Banner (Resolved Forecasts) or Expired Countdown Notice -->
+      ${
+        verdictPayload
+          ? `
+        <div class="verdict-day-card verdict-day-card--${verdictPayload.isConfirmed ? 'confirmed' : 'debunked'}">
+          <div class="verdict-day-card__head">
+            <span>${escapeHtml(t('verdictDayBanner'))}</span>
+            <strong>${verdictPayload.isConfirmed ? '✓' : '✕'} ${escapeHtml(verdictPayload.statusLabel)}</strong>
+          </div>
+          <p class="verdict-day-card__line">
+            ${escapeHtml(
+              verdictPayload.hitPct !== null
+                ? t('verdictCommHit', { pct: verdictPayload.hitPct, hits: verdictPayload.hits, total: comm.total })
+                : t('verdictCommEmpty')
+            )}
+          </p>
+          ${
+            userForecast && verdictPayload.personalScore !== null
+              ? `<div class="verdict-day-card__personal ${verdictPayload.personalHit ? 'is-hit' : 'is-miss'}">
+                   ${escapeHtml(
+                     t(verdictPayload.personalHit ? 'verdictYourHit' : 'verdictYourMiss', {
+                       prob: userForecast.prob,
+                       score: verdictPayload.personalScore
+                     })
+                   )}
+                 </div>`
+              : ''
+          }
+          <div class="verdict-day-card__actions">
+            <button type="button" class="vote-share-pill vote-share-pill--x" data-act="png-verdict-day">${escapeHtml(t('verdictCardPngBtn'))}</button>
+            <a class="vote-share-pill" href="${escapeHtml(verdictPayload.xUrl)}" target="_blank" rel="noopener noreferrer">X ↗</a>
+            <a class="vote-share-pill" href="${escapeHtml(verdictPayload.waUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          </div>
+        </div>
+      `
+          : isForecastLive && deadline?.expired
+          ? `<div class="verify-alert verify-alert--warn">${escapeHtml(t('verdictExpiredBanner'))}</div>`
+          : ''
+      }
+
+      <!-- Personal Forecast Widget ("Tu apuesta 0-100%" + Blind Mode) -->
+      ${
+        isForecastLive
+          ? `
+        <div class="bet-box ${userForecast ? 'is-locked' : ''}">
+          <div class="bet-box__head">
+            <div>
+              <strong>◎ ${escapeHtml(t('betBoxTitle'))}</strong>
+              <span class="bet-box__sub">${escapeHtml(t('betBoxSub'))}</span>
+            </div>
+            <span class="bet-box__readout" data-slot="bet-readout">${defaultBetVal}%</span>
+          </div>
+          <div class="bet-box__controls">
+            <input type="range" min="0" max="100" step="1" value="${defaultBetVal}" data-slot="bet-slider" aria-label="Probability 0 to 100" />
+            <div class="bet-presets">
+              ${[5, 25, 50, 75, 95]
+                .map((v) => `<button type="button" class="bet-preset-btn ${defaultBetVal === v ? 'is-active' : ''}" data-bet-preset="${v}">${v}%</button>`)
+                .join('')}
+            </div>
+          </div>
+          <div class="bet-box__foot">
+            <button type="button" class="btn btn--accent btn--sm" data-act="lock-bet">
+              ${escapeHtml(userForecast ? t('betUpdateBtn') : t('betLockBtn'))}
+            </button>
+            ${
+              isBlindActive
+                ? `<button type="button" class="drawer__report-link" data-act="reveal-blind">${escapeHtml(t('blindRevealBtn'))}</button>`
+                : `<button type="button" class="drawer__report-link" data-act="open-eye-modal">◎ ${escapeHtml(t('eyeBtnLabel'))} ↗</button>`
+            }
+          </div>
+          ${
+            userForecast
+              ? `<div class="bet-box__logged">✓ ${escapeHtml(
+                  t('betLockedMsg', {
+                    date: formatVoteDateShort(userForecast.madeAt),
+                    prob: userForecast.prob,
+                    ev
+                  })
+                )}</div>`
+              : ''
+          }
+        </div>
+      `
+          : ''
+      }
+
+      <!-- Dual Verdict Panel (with optional Blind Mode cover until user bets or clicks Reveal) -->
+      <div class="verdict-wrap ${isBlindActive ? 'is-blind' : ''}">
+        ${
+          isBlindActive
+            ? `
+          <div class="blind-cover">
+            <strong>${escapeHtml(t('blindMaskTitle'))}</strong>
+            <span>${escapeHtml(t('blindMaskDesc'))}</span>
+            <button type="button" class="btn btn--subtle btn--sm" data-act="reveal-blind">${escapeHtml(t('blindRevealBtn'))}</button>
+          </div>
+        `
+            : ''
+        }
       <div class="verdict-panel">
         <div class="score-box">
           <div class="score-box__label">${escapeHtml(t('evMeterTitle'))}</div>
@@ -2148,9 +2520,10 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           <div class="score-box__buzz-ref">${escapeHtml(t('buzzRefNote', { buzz: hype.buzz }))}</div>
         </div>
       </div>
+      </div>
 
       <!-- Instant Transparent Explanation: Why this Evidence Score? -->
-      <div class="why-score-card">
+      <div class="why-score-card ${isBlindActive ? 'is-blind-muted' : ''}">
         <div class="why-score-card__head">
           <div>
             <strong>${escapeHtml(t('whyScoreTitle', { score: ev }))}</strong>
@@ -2180,6 +2553,8 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           ${whyTrue ? `<li><span class="why-bullet why-bullet--yes">✓</span><span>${escapeHtml(whyTrue)}</span></li>` : ''}
           ${whyFalse ? `<li><span class="why-bullet why-bullet--no">✕</span><span>${escapeHtml(whyFalse)}</span></li>` : ''}
         </ul>
+
+        ${evoSparkHtml}
 
         ${
           keySources.length
@@ -2714,6 +3089,53 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
     });
   }
 
+  // Personal Forecast ("Tu apuesta") + Blind Mode + Verdict Day PNG handlers
+  const betSlider = container.querySelector('[data-slot="bet-slider"]');
+  const betReadout = container.querySelector('[data-slot="bet-readout"]');
+  if (betSlider && betReadout) {
+    const syncBetVal = (val) => {
+      const clamped = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+      betSlider.value = String(clamped);
+      betReadout.textContent = `${clamped}%`;
+      container.querySelectorAll('[data-bet-preset]').forEach((b) => {
+        b.classList.toggle('is-active', Number(b.dataset.betPreset) === clamped);
+      });
+    };
+    betSlider.addEventListener('input', () => syncBetVal(betSlider.value));
+    container.querySelectorAll('[data-bet-preset]').forEach((b) => {
+      b.addEventListener('click', () => syncBetVal(b.dataset.betPreset));
+    });
+    container.querySelector('[data-act="lock-bet"]')?.addEventListener('click', () => {
+      const prob = Math.max(0, Math.min(100, Math.round(Number(betSlider.value) || 0)));
+      state.forecasts = saveForecast(dossier.id, prob, isBlindActive);
+      state.revealedDossiers.add(dossier.id);
+      syncEyeBadge();
+      const autoStance = prob >= 50 ? 'yes' : 'no';
+      if (!state.votes[dossier.id]) {
+        castVote(dossier.id, autoStance);
+      } else {
+        rerenderVoteDependentViews(dossier.id);
+        showToast(t('betLockedToast', { prob, id: dossier.id }));
+      }
+    });
+  }
+
+  container.querySelectorAll('[data-act="reveal-blind"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.revealedDossiers.add(dossier.id);
+      renderDossierDetailInto(container, dossier, { isInline });
+    });
+  });
+
+  container.querySelector('[data-act="open-eye-modal"]')?.addEventListener('click', openEyeModal);
+
+  container.querySelector('[data-act="png-verdict-day"]')?.addEventListener('click', () => {
+    const offscreen = document.createElement('canvas');
+    drawVerdictDayCard(offscreen, dossier, comm, userForecast);
+    downloadShareCard(offscreen, `${dossier.id.toLowerCase()}-veredicto-tinfoilradar`);
+    showToast(t('verdictCardSavedToast', { id: dossier.id }));
+  });
+
   container.querySelectorAll('[data-note-vote]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const noteId = btn.dataset.noteVote;
@@ -3138,6 +3560,14 @@ function bindEvents() {
     });
   }
 
+  if (els.eyeOpenBtn) els.eyeOpenBtn.addEventListener('click', openEyeModal);
+  if (els.closeEyeBtn) els.closeEyeBtn.addEventListener('click', closeEyeModal);
+  if (els.eyeBackdrop) {
+    els.eyeBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.eyeBackdrop) closeEyeModal();
+    });
+  }
+
   els.resetFiltersBtn.addEventListener('click', resetFilters);
 
   if (els.langSelect) {
@@ -3185,6 +3615,7 @@ function bindEvents() {
   // Motor completo de atajos de teclado del terminal
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (els.eyeBackdrop?.classList.contains('is-open')) closeEyeModal();
       if (els.shortcutsBackdrop?.classList.contains('is-open')) closeShortcutsModal();
       if (state.activeDossierId) closeDossierDrawer();
       if (els.proposeBackdrop.classList.contains('is-open')) closeProposeModal();
