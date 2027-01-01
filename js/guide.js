@@ -3,9 +3,9 @@
  * Scores dinámicos desde DOSSIERS + rúbrica pública 0-20 pts y bandas de clasificación.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=4.0';
-import { CRITERIA_META, SCORE_BANDS, computeEvidenceScore } from './scoring.js?v=4.0';
-import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=4.0';
+import { DOSSIERS } from '../data/dossiers.js?v=4.1';
+import { CRITERIA_META, SCORE_BANDS, computeEvidenceScore } from './scoring.js?v=4.1';
+import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=4.1';
 
 const GUIDE_COPY = {
   es: {
@@ -18,7 +18,7 @@ const GUIDE_COPY = {
     s1Tag: 'DOS INDICADORES INDEPENDIENTES',
     s1Title: 'Separamos las pruebas documentales del voto comunitario',
     s1Body: 'Cada expediente muestra dos escalas de 0 a 100 % que nunca se promedian entre sí. Una historia puede tener 90 % de voto comunitario y 0 % de soporte documental, o ser un programa desclasificado real que poca gente conoce.',
-    s1FigCap: 'Izquierda: Índice de Evidencia (5 criterios x 20 pts). Centro: brecha Hype vs. Evidencia. Derecha: Termómetro Comunitario real.',
+    s1FigCap: 'Captura real del Directorio e Inspector (EXP-013): evidencia documental (3 %) separada del termómetro comunitario y cuenta atrás en vivo.',
     s1Points: [
       ['Índice de Evidencia Documental (0-100 %)', 'Suma pública de 5 criterios de 0 a 20 puntos: documentos primarios, confirmación independiente, precisión verificable, coherencia empírica e historial de la fuente.'],
       ['Termómetro Comunitario (votos reales desde 0)', 'Cada expediente arranca en 0 votos reales, sin cifras precargadas. Cada voto se registra con control anónimo antispam.'],
@@ -27,7 +27,7 @@ const GUIDE_COPY = {
     s2Tag: 'VERIFICADOR EN VIVO',
     s2Title: '8 fuentes abiertas en paralelo',
     s2Body: 'Si ves un hilo nuevo en 4chan, X o Reddit, pégalo en el Verificador con su enlace opcional. En menos de 2 segundos se consultan ocho fuentes públicas a la vez para estimar el desglose de 5 criterios.',
-    s2FigCap: 'Consulta paralela en 8 fuentes abiertas para contrastar afirmaciones y archivar URLs antes de que desaparezcan.',
+    s2FigCap: 'Captura real del Verificador con 8 fuentes abiertas activas comprobando MKUltra CIA (90 %, desglose por criterios y copia de Wayback Machine).',
     s2Sources: [
       ['Google Fact Check', 'Desmentidos publicados por agencias como Snopes, AFP, Maldita, Newtral, Chequeado y Science Feedback.'],
       ['Prensa reciente (Google News)', 'Titulares recientes adaptados al idioma activo (ES, EN, PT, FR o DE).'],
@@ -41,7 +41,7 @@ const GUIDE_COPY = {
     s3Tag: 'ESTADOS Y BANDAS DE PUNTUACIÓN',
     s3Title: 'Cómo se asigna cada veredicto',
     s3Body: 'Los 50 expedientes del archivo se clasifican en cinco estados según su banda de puntuación o su calendario de revisión:',
-    s3FigCap: 'Cinco estados: Confirmada (verde, 85-100 %), Parcial (ámbar, 55-84 %), Abierto (azul, 20-54 %), En curso (naranja, fecha futura) y Desmentida (rojo, 0-19 %).',
+    s3FigCap: 'Distribución real de expedientes del archivo en las 5 bandas: Confirmada (85-100 %), Parcial (55-84 %), Abierto (20-54 %), En curso y Desmentida (0-19 %).',
     stateDescs: {
       confirmada: '85-100 % · Respaldada por archivos oficiales desclasificados (FOIA, Senado, NSA/CIA) o sentencias verificables.',
       parcial: '55-84 % · Existió un programa o hecho real en la base, pero el relato popular exageró su alcance.',
@@ -81,7 +81,7 @@ const GUIDE_COPY = {
     s1Tag: 'TWO INDEPENDENT METERS',
     s1Title: 'Documentary proof stays separate from community votes',
     s1Body: 'Every dossier shows two 0-100% scales that are never blended. A viral thread can hit 90% community belief with 0% archival proof, while a real declassified program can remain underrated.',
-    s1FigCap: 'Left: Documentary Evidence Index (5 criteria x 20 pts). Center: Hype vs. Evidence gap. Right: Live Community Thermometer.',
+    s1FigCap: 'Live Directory & Inspector view (EXP-013): Documentary Evidence (3%) separated from real community votes and active countdown.',
     s1Points: [
       ['Documentary Evidence Index (0-100%)', 'Public sum of five 20-point criteria: primary documents, independent corroboration, testable specificity, empirical consistency, and source track record.'],
       ['Community Thermometer (real votes from 0)', 'Every dossier starts at 0 real votes with no synthetic seed numbers. Votes are stored with anonymous anti-spam hashing.'],
@@ -90,7 +90,7 @@ const GUIDE_COPY = {
     s2Tag: 'LIVE SOURCE VERIFIER',
     s2Title: '8 public sources queried in parallel',
     s2Body: 'Spotted a new thread on 4chan, Reddit, or X? Paste the claim and optional URL into the Verifier. In under 2 seconds the server checks eight open sources at once and estimates the 5-criterion score.',
-    s2FigCap: 'Parallel lookup across 8 open sources to cross-check claims and snapshot links before deletion.',
+    s2FigCap: 'Live 8-Source Verifier running a check on MKUltra CIA (90%, 5-criteria breakdown, and archived Wayback Machine snapshot).',
     s2Sources: [
       ['Google Fact Check', 'Published ClaimReviews from Snopes, AFP, Science Feedback, Maldita, Newtral, and others.'],
       ['Recent Press (Google News)', 'Current news headlines localized to your active language (EN, ES, PT, FR, or DE).'],
@@ -104,7 +104,7 @@ const GUIDE_COPY = {
     s3Tag: 'VERDICT STATES & SCORE BANDS',
     s3Title: 'How each status is assigned',
     s3Body: 'All 50 dossiers follow four explicit evidence bands, plus an active-calendar rule for future-dated predictions:',
-    s3FigCap: 'Five states: Confirmed (green, 85-100%), Partial (amber, 55-84%), Open Case (blue, 20-54%), Live Prediction (orange, future deadline), and Debunked (red, 0-19%).',
+    s3FigCap: 'Real archive scores across all 5 states: Confirmed (85-100%), Partial (55-84%), Open Case (20-54%), Live Countdown, and Debunked (0-19%).',
     stateDescs: {
       confirmada: '85-100% · Backed by official declassified records (FOIA, Senate hearings, NSA/CIA) or verified court findings.',
       parcial: '55-84% · A real underlying program or event existed, while popular lore exaggerated its scope.',
@@ -370,7 +370,7 @@ export function renderHowItWorksView(container, { onSwitchView, onOpenDossier } 
             </ul>
           </div>
           <figure class="guide-figure">
-            <img src="./assets/guide/01-evidencia-vs-hype.jpg" alt="${escapeHtml(c.s1Title)}" loading="lazy" />
+            <img src="./assets/guide/01-evidencia-vs-hype.jpg?v=4.1" alt="${escapeHtml(c.s1Title)}" loading="lazy" />
             <figcaption>${escapeHtml(c.s1FigCap)}</figcaption>
           </figure>
         </div>
@@ -379,7 +379,7 @@ export function renderHowItWorksView(container, { onSwitchView, onOpenDossier } 
       <article class="guide-section">
         <div class="guide-section__grid guide-section__grid--reverse">
           <figure class="guide-figure">
-            <img src="./assets/guide/02-verificador-8-fuentes.jpg" alt="${escapeHtml(c.s2Title)}" loading="lazy" />
+            <img src="./assets/guide/02-verificador-8-fuentes.jpg?v=4.1" alt="${escapeHtml(c.s2Title)}" loading="lazy" />
             <figcaption>${escapeHtml(c.s2FigCap)}</figcaption>
           </figure>
           <div class="guide-section__copy">
@@ -410,7 +410,7 @@ export function renderHowItWorksView(container, { onSwitchView, onOpenDossier } 
             <p>${escapeHtml(c.s3Body)}</p>
           </div>
           <figure class="guide-figure">
-            <img src="./assets/guide/03-observatorio-estados.jpg" alt="${escapeHtml(c.s3Title)}" loading="lazy" />
+            <img src="./assets/guide/03-observatorio-estados.jpg?v=4.1" alt="${escapeHtml(c.s3Title)}" loading="lazy" />
             <figcaption>${escapeHtml(c.s3FigCap)}</figcaption>
           </figure>
         </div>

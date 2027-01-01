@@ -4,9 +4,10 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.0';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.0';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.0';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.1';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.1';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.1';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=4.1';
 import {
   ARCHIVE_LAST_REVIEWED,
   SCORE_BANDS,
@@ -16,7 +17,7 @@ import {
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=4.0';
+} from './scoring.js?v=4.1';
 import {
   getVotes,
   setVote,
@@ -36,8 +37,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=4.0';
-import { renderMatrixChart } from './matrix.js?v=4.0';
+} from './storage.js?v=4.1';
+import { renderMatrixChart } from './matrix.js?v=4.1';
 import {
   drawShareCard,
   drawSourceCard,
@@ -46,8 +47,8 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=4.0';
-import { createQuizController } from './quiz.js?v=4.0';
+} from './shareCard.js?v=4.1';
+import { createQuizController } from './quiz.js?v=4.1';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -60,13 +61,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=4.0';
+} from './api.js?v=4.1';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=4.0';
+} from './verifier.js?v=4.1';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -82,8 +83,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=4.0';
-import { renderHowItWorksView } from './guide.js?v=4.0';
+} from './i18n.js?v=4.1';
+import { renderHowItWorksView } from './guide.js?v=4.1';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -1826,24 +1827,35 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
             })
             .join('')}
         </ul>
-        ${
-          dossier.books && dossier.books.length > 0
-            ? `
-          <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
-            ${dossier.books
-              .map(
-                (b) => `
-              <div class="book-item">
-                <strong>${escapeHtml(t('booksTitle'))}: ${escapeHtml(b.title)}</strong> (${escapeHtml(b.author)})
-                <span>${escapeHtml(b.note)}</span>
-              </div>
-            `
-              )
-              .join('')}
+        ${(() => {
+          const books = getBooksForDossier(dossier);
+          if (!books.length) return '';
+          const activeLang = getLang();
+          return `
+          <div class="books-section">
+            <div class="books-section__label">${escapeHtml(t('booksTitle'))}</div>
+            <div class="books-list">
+              ${books
+                .map((b) => {
+                  const links = buildBookLinks(b, activeLang);
+                  const noteText = activeLang !== 'es' && b.noteEn ? b.noteEn : b.note;
+                  return `
+                <div class="book-item">
+                  <div><strong>${escapeHtml(b.title)}</strong> <span class="book-item__author">(${escapeHtml(b.author)})</span></div>
+                  <span>${escapeHtml(noteText)}</span>
+                  <div class="book-item__links">
+                    <a href="${escapeHtml(links.amazonUrl)}" target="_blank" rel="noopener noreferrer sponsored nofollow" class="book-link-btn">${escapeHtml(t('bookAmazonBtn'))}</a>
+                    <a href="${escapeHtml(links.openLibraryUrl)}" target="_blank" rel="noopener noreferrer" class="book-link-btn book-link-btn--alt">${escapeHtml(t('bookLibraryBtn'))}</a>
+                  </div>
+                </div>
+              `;
+                })
+                .join('')}
+            </div>
+            <p class="books-disclosure">${escapeHtml(t('bookDisclosure'))}</p>
           </div>
-        `
-            : ''
-        }
+        `;
+        })()}
       </div>
 
       <!-- Related Dossiers -->

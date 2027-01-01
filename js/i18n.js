@@ -510,6 +510,9 @@ const DICT = {
     timelineTitle: 'Cronología del expediente',
     sourcesRefsTitle: 'Fuentes primarias y archivo',
     booksTitle: 'Lecturas recomendadas',
+    bookAmazonBtn: 'Ver en Amazon ↗',
+    bookLibraryBtn: 'Open Library ↗',
+    bookDisclosure: 'Los enlaces a libros ayudan a sostener el archivo sin publicidad.',
     relatedTitle: 'Expedientes relacionados',
     shareKitTitle: 'Exportar tarjeta (PNG)',
     shareLandscape: '16:9 (X / Reddit)',
@@ -780,6 +783,9 @@ const DICT = {
     timelineTitle: 'Dossier timeline',
     sourcesRefsTitle: 'Primary sources & archive',
     booksTitle: 'Recommended reading',
+    bookAmazonBtn: 'View on Amazon ↗',
+    bookLibraryBtn: 'Open Library ↗',
+    bookDisclosure: 'Book links help keep the archive free of display ads.',
     relatedTitle: 'Related dossiers',
     shareKitTitle: 'Export Card (PNG)',
     shareLandscape: '16:9 (X / Reddit)',
@@ -1050,6 +1056,9 @@ const DICT = {
     timelineTitle: 'Linha do tempo',
     sourcesRefsTitle: 'Fontes primárias e arquivo',
     booksTitle: 'Leituras recomendadas',
+    bookAmazonBtn: 'Ver na Amazon ↗',
+    bookLibraryBtn: 'Open Library ↗',
+    bookDisclosure: 'Os links de livros ajudam a manter o arquivo sem anúncios.',
     relatedTitle: 'Dossiês relacionados',
     shareKitTitle: 'Exportar card (PNG)',
     shareLandscape: '16:9 (X / Reddit)',
@@ -1320,6 +1329,9 @@ const DICT = {
     timelineTitle: 'Chronologie du dossier',
     sourcesRefsTitle: 'Sources primaires et archives',
     booksTitle: 'Lectures recommandées',
+    bookAmazonBtn: 'Voir sur Amazon ↗',
+    bookLibraryBtn: 'Open Library ↗',
+    bookDisclosure: 'Les liens de livres aident à garder l’archive sans publicité.',
     relatedTitle: 'Dossiers liés',
     shareKitTitle: 'Exporter la carte (PNG)',
     shareLandscape: '16:9 (X / Reddit)',
@@ -1590,6 +1602,9 @@ const DICT = {
     timelineTitle: 'Chronologie der Akte',
     sourcesRefsTitle: 'Primärquellen & Archive',
     booksTitle: 'Leseempfehlungen',
+    bookAmazonBtn: 'Bei Amazon ansehen ↗',
+    bookLibraryBtn: 'Open Library ↗',
+    bookDisclosure: 'Buchlinks helfen, das Archiv werbefrei zu betreiben.',
     relatedTitle: 'Verwandte Akten',
     shareKitTitle: 'Karte exportieren (PNG)',
     shareLandscape: '16:9 (X / Reddit)',
@@ -1791,7 +1806,7 @@ export async function loadLocaleData(lang = currentLang) {
   if (!SUPPORTED_SET.has(lang) || lang === 'es') return null;
   if (localeCache.has(lang)) return localeCache.get(lang);
   try {
-    const mod = await import(`../data/locales/${lang}.js?v=4.0`);
+    const mod = await import(`../data/locales/${lang}.js?v=4.1`);
     const payload = mod.default || mod;
     localeCache.set(lang, payload);
     return payload;
