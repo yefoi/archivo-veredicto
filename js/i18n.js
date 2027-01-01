@@ -712,7 +712,21 @@ const DICT = {
     entryCardHypeTag: 'MAYOR BRECHA DE HYPE',
     entryCardRealTag: 'DESCLASIFICADO INFRAVALORADO',
     entryCardLiveTag: 'CUENTA ATRÁS DESTACADA',
-    entryOpenDossier: 'Abrir ficha'
+    entryOpenDossier: 'Abrir ficha',
+    voteRecordedTitle: 'Voto registrado: {stance} en {id}',
+    voteRemovedToast: 'Voto retirado',
+    voteYourCall: 'Tu voto ({date}): {stance}',
+    voteQuorumNudge: 'Faltan {need} votos para abrir el consenso. Compártelo para desbloquearlo:',
+    voteShareInvite: 'Comparte tu postura con fecha:',
+    voteShareCopy: 'Copiar',
+    voteSharePng: 'Recibo PNG',
+    voteReceiptCopied: 'Recibo de voto copiado (listo para X, Telegram o Reddit)',
+    voteReceiptPngSaved: 'Recibo PNG de tu voto en {id} descargado',
+    voteShareTextForecast: 'Dejo constancia ({date}): voté {stance} en {id} «{title}» en @TinfoilRadar (Evidencia documental: {ev}%{dlPart}). ¿Tú qué votas?',
+    voteShareTextArchive: 'Acabo de votar {stance} en {id} «{title}» en @TinfoilRadar (Evidencia documental: {ev}%). ¿Archivo real o puro humo?',
+    receiptHeaderTag: 'CONSTANCIA DE VOTO',
+    receiptMyVoteLabel: 'MI POSTURA REGISTRADA',
+    receiptCta: '¿TÚ QUÉ VOTAS? · TINFOILRADAR.VERCEL.APP'
   },
 
   en: {
@@ -1056,7 +1070,21 @@ const DICT = {
     entryCardHypeTag: 'BIGGEST HYPE GAP',
     entryCardRealTag: 'UNDERRATED DECLASSIFIED',
     entryCardLiveTag: 'FEATURED COUNTDOWN',
-    entryOpenDossier: 'Open dossier'
+    entryOpenDossier: 'Open dossier',
+    voteRecordedTitle: 'Vote recorded: {stance} on {id}',
+    voteRemovedToast: 'Vote removed',
+    voteYourCall: 'Your call ({date}): {stance}',
+    voteQuorumNudge: '{need} more votes needed to unlock consensus. Share to bring votes:',
+    voteShareInvite: 'Share your timestamped call:',
+    voteShareCopy: 'Copy',
+    voteSharePng: 'Receipt PNG',
+    voteReceiptCopied: 'Vote receipt copied (ready for X, Telegram or Reddit)',
+    voteReceiptPngSaved: 'Vote receipt PNG for {id} downloaded',
+    voteShareTextForecast: 'On the record ({date}): I voted {stance} on {id} "{title}" on @TinfoilRadar (Documentary evidence: {ev}%{dlPart}). What is your call?',
+    voteShareTextArchive: 'I just voted {stance} on {id} "{title}" on @TinfoilRadar (Documentary evidence: {ev}%). Real file or pure smoke?',
+    receiptHeaderTag: 'VOTE RECEIPT',
+    receiptMyVoteLabel: 'MY LOGGED CALL',
+    receiptCta: 'WHAT IS YOUR CALL? · TINFOILRADAR.VERCEL.APP'
   },
 
   pt: {
@@ -1400,7 +1428,21 @@ const DICT = {
     entryCardHypeTag: 'MAIOR BRECHA DE HYPE',
     entryCardRealTag: 'DESCLASSIFICADO SUBESTIMADO',
     entryCardLiveTag: 'CONTAGEM EM DESTAQUE',
-    entryOpenDossier: 'Abrir dossiê'
+    entryOpenDossier: 'Abrir dossiê',
+    voteRecordedTitle: 'Voto registrado: {stance} em {id}',
+    voteRemovedToast: 'Voto removido',
+    voteYourCall: 'Seu voto ({date}): {stance}',
+    voteQuorumNudge: 'Faltam {need} votos para abrir o consenso. Compartilhe para desbloquear:',
+    voteShareInvite: 'Compartilhe sua posição com data:',
+    voteShareCopy: 'Copiar',
+    voteSharePng: 'Recibo PNG',
+    voteReceiptCopied: 'Recibo de voto copiado (pronto para X, Telegram ou Reddit)',
+    voteReceiptPngSaved: 'Recibo PNG do seu voto em {id} baixado',
+    voteShareTextForecast: 'Deixo registrado ({date}): votei {stance} em {id} «{title}» no @TinfoilRadar (Evidência documental: {ev}%{dlPart}). Qual é o seu voto?',
+    voteShareTextArchive: 'Acabei de votar {stance} em {id} «{title}» no @TinfoilRadar (Evidência documental: {ev}%). Arquivo real ou pura fumaça?',
+    receiptHeaderTag: 'RECIBO DE VOTO',
+    receiptMyVoteLabel: 'MINHA POSIÇÃO REGISTRADA',
+    receiptCta: 'QUAL É O SEU VOTO? · TINFOILRADAR.VERCEL.APP'
   },
 
   fr: {
@@ -1744,7 +1786,21 @@ const DICT = {
     entryCardHypeTag: 'PLUS GRAND ÉCART HYPE',
     entryCardRealTag: 'DÉCLASSIFIÉ SOUS-ESTIMÉ',
     entryCardLiveTag: 'ÉCHÉANCE À SUIVRE',
-    entryOpenDossier: 'Ouvrir le dossier'
+    entryOpenDossier: 'Ouvrir le dossier',
+    voteRecordedTitle: 'Vote enregistré : {stance} sur {id}',
+    voteRemovedToast: 'Vote retiré',
+    voteYourCall: 'Votre vote ({date}) : {stance}',
+    voteQuorumNudge: 'Encore {need} votes pour ouvrir le consensus. Partagez :',
+    voteShareInvite: 'Partagez votre prise de position datée :',
+    voteShareCopy: 'Copier',
+    voteSharePng: 'Reçu PNG',
+    voteReceiptCopied: 'Reçu de vote copié (prêt pour X, Telegram ou Reddit)',
+    voteReceiptPngSaved: 'Reçu PNG de votre vote sur {id} téléchargé',
+    voteShareTextForecast: 'Je prends date ({date}) : j’ai voté {stance} sur {id} « {title} » sur @TinfoilRadar (Preuve documentaire : {ev}%{dlPart}). Et vous ?',
+    voteShareTextArchive: 'Je viens de voter {stance} sur {id} « {title} » sur @TinfoilRadar (Preuve documentaire : {ev}%). Vrai dossier ou pur vent ?',
+    receiptHeaderTag: 'REÇU DE VOTE',
+    receiptMyVoteLabel: 'MA POSITION ENREGISTRÉE',
+    receiptCta: 'ET VOUS ? · TINFOILRADAR.VERCEL.APP'
   },
 
   de: {
@@ -2088,7 +2144,21 @@ const DICT = {
     entryCardHypeTag: 'GRÖSSTE HYPE-LÜCKE',
     entryCardRealTag: 'UNTERSCHÄTZTE AKTE',
     entryCardLiveTag: 'AKTUELLE FRIST',
-    entryOpenDossier: 'Akte öffnen'
+    entryOpenDossier: 'Akte öffnen',
+    voteRecordedTitle: 'Stimme erfasst: {stance} bei {id}',
+    voteRemovedToast: 'Stimme entfernt',
+    voteYourCall: 'Dein Tipp ({date}): {stance}',
+    voteQuorumNudge: 'Noch {need} Stimmen bis zum Konsens. Teile deinen Tipp:',
+    voteShareInvite: 'Teile deine datierte Einschätzung:',
+    voteShareCopy: 'Kopieren',
+    voteSharePng: 'Beleg PNG',
+    voteReceiptCopied: 'Stimmbeleg kopiert (bereit für X, Telegram oder Reddit)',
+    voteReceiptPngSaved: 'Stimmbeleg-PNG für {id} heruntergeladen',
+    voteShareTextForecast: 'Festgehalten ({date}): Ich habe bei {id} „{title}“ auf @TinfoilRadar für {stance} gestimmt (Evidenz: {ev}%{dlPart}). Wie stimmst du ab?',
+    voteShareTextArchive: 'Ich habe gerade bei {id} „{title}“ auf @TinfoilRadar für {stance} gestimmt (Evidenz: {ev}%). Echte Akte oder nur Hype?',
+    receiptHeaderTag: 'STIMMBELEG',
+    receiptMyVoteLabel: 'MEINE STIMME',
+    receiptCta: 'WIE STIMMST DU AB? · TINFOILRADAR.VERCEL.APP'
   }
 };
 

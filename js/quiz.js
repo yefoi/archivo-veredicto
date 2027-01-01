@@ -5,7 +5,7 @@
 
 import { DOSSIERS } from '../data/dossiers.js?v=4.5';
 import { computeEvidenceScore } from './scoring.js?v=4.5';
-import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=4.5';
+import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=4.6';
 import {
   getDailyQuizRecord,
   saveDailyQuizRecord,
@@ -13,9 +13,9 @@ import {
   recordQuizStreak,
   getSubscribedEmail,
   saveSubscribedEmail
-} from './storage.js?v=4.5';
+} from './storage.js?v=4.6';
 import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=4.5';
-import { t, getLang, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=4.5';
+import { t, getLang, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=4.6';
 
 const QUIZ_POOL_IDS = [
   'EXP-001', // MKUltra — real

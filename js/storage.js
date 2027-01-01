@@ -1,9 +1,10 @@
 /**
- * Archivo Veredicto — Persistencia local (votos, notas, propuestas, tema, watchlist, leídos, preferencias CRT y reto diario)
+ * TinfoilRadar | Persistencia local (votos, notas, propuestas, tema, watchlist, leídos, preferencias CRT y reto diario)
  */
 
 const KEYS = {
   VOTES: 'av_votes_v2',
+  VOTE_META: 'av_vote_meta_v1',
   NOTES: 'av_notes_v1',
   NOTE_VOTES: 'av_note_votes_v1',
   CUSTOM_DOSSIERS: 'av_custom_dossiers_v1',
@@ -37,14 +38,22 @@ export function getVotes() {
   return safeRead(KEYS.VOTES, {});
 }
 
+export function getVoteMeta() {
+  return safeRead(KEYS.VOTE_META, {});
+}
+
 export function setVote(dossierId, stance) {
   const votes = getVotes();
+  const meta = getVoteMeta();
   if (votes[dossierId] === stance) {
     delete votes[dossierId];
+    delete meta[dossierId];
   } else {
     votes[dossierId] = stance;
+    meta[dossierId] = { stance, votedAt: new Date().toISOString() };
   }
   safeWrite(KEYS.VOTES, votes);
+  safeWrite(KEYS.VOTE_META, meta);
   return votes;
 }
 

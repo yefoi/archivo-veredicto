@@ -5,7 +5,7 @@
 
 import { computeSourceAccuracy } from '../data/sources.js?v=4.5';
 import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo } from './scoring.js?v=4.5';
-import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=4.5';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=4.6';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
@@ -940,4 +940,195 @@ export function drawCompareCard(canvas, dossierA, dossierB) {
   ctx.font = '700 15px "IBM Plex Mono", monospace';
   const delta = Math.abs(evA - evB);
   ctx.fillText(`DELTA: ${delta} PTS  ·  TINFOILRADAR.VERCEL.APP`, 48, H - 43);
+}
+
+export function getVoteStanceLabel(dossier, stance) {
+  if (stance === 'yes') {
+    return (dossier?.status === 'en_curso' ? t('voteRealShort') : t('voteRealConfirmed')).toUpperCase();
+  }
+  return t('voteSmoke').toUpperCase();
+}
+
+export function formatVoteDateShort(iso) {
+  const dt = iso ? new Date(iso) : new Date();
+  if (Number.isNaN(dt.getTime())) return new Date().toISOString().slice(0, 10);
+  return dt.toLocaleDateString(getDateLocale(), {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+export function buildVoteSharePayload(dossier, stance, votedAtIso = null, communityOverride = null) {
+  const ev = computeEvidenceScore(dossier.criteria);
+  const comm = communityOverride || computeCommunityScore(dossier, stance);
+  const stanceLabel = getVoteStanceLabel(dossier, stance);
+  const dateStr = formatVoteDateShort(votedAtIso);
+  const pageUrl = getDossierShareUrl(dossier.id);
+  const isForecast = dossier.status === 'en_curso' && Boolean(dossier.deadline);
+  const dl = isForecast ? formatDeadlineInfo(dossier.deadline, { locale: getDateLocale(), t }) : null;
+  const dlPart = dl ? ` · ${dl.shortLabel}` : '';
+  const text = isForecast
+    ? t('voteShareTextForecast', { date: dateStr, stance: stanceLabel, id: dossier.id, title: dossier.title, ev, dlPart })
+    : t('voteShareTextArchive', { stance: stanceLabel, id: dossier.id, title: dossier.title, ev });
+
+  return {
+    stanceLabel,
+    dateStr,
+    pageUrl,
+    text,
+    xUrl: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`,
+    waUrl: `https://wa.me/?text=${encodeURIComponent(`${text}\n${pageUrl}`)}`,
+    copyText: `${text}\n${pageUrl}`,
+    comm
+  };
+}
+
+export function drawVoteReceiptCard(canvas, dossier, stance, votedAtIso = null, communityOverride = null) {
+  const ctx = canvas.getContext('2d');
+  const W = 1200;
+  const H = 630;
+  canvas.width = W;
+  canvas.height = H;
+
+  const ev = computeEvidenceScore(dossier.criteria);
+  const comm = communityOverride || computeCommunityScore(dossier, stance);
+  const hype = getEffectiveHypeMetric(dossier, comm);
+  const stanceLabel = getVoteStanceLabel(dossier, stance);
+  const isYes = stance === 'yes';
+  const dt = votedAtIso ? new Date(votedAtIso) : new Date();
+  const safeDt = Number.isNaN(dt.getTime()) ? new Date() : dt;
+  const dateStr = formatVoteDateShort(safeDt.toISOString());
+  const utcTime = safeDt.toISOString().slice(11, 16);
+  const statusShort = getStatusText(dossier.status, true).toUpperCase();
+  const dl = dossier.deadline && dossier.status === 'en_curso'
+    ? formatDeadlineInfo(dossier.deadline, { locale: getDateLocale(), t })
+    : null;
+
+  // Deep Radar Navy background + corporate amber border
+  ctx.fillStyle = '#061320';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = 'rgba(254, 167, 54, 0.03)';
+  for (let sy = 0; sy < H; sy += 4) {
+    ctx.fillRect(0, sy, W, 1);
+  }
+
+  ctx.strokeStyle = '#fea736';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+
+  // Header strip
+  ctx.fillStyle = '#0a1a2b';
+  ctx.fillRect(26, 26, W - 52, 54);
+  ctx.fillStyle = '#fea736';
+  ctx.fillRect(26, 26, 218, 54);
+  ctx.fillStyle = '#061320';
+  ctx.font = '700 18px "IBM Plex Mono", monospace';
+  ctx.fillText('TINFOILRADAR', 48, 59);
+
+  ctx.fillStyle = '#fea736';
+  ctx.font = '700 16px "IBM Plex Mono", monospace';
+  ctx.fillText(`${t('receiptHeaderTag')} // ${dossier.id} · ${statusShort}`, 266, 59);
+
+  ctx.fillStyle = '#a8bacd';
+  ctx.textAlign = 'right';
+  ctx.fillText(`${dateStr.toUpperCase()} · ${utcTime} UTC`, W - 48, 59);
+  ctx.textAlign = 'left';
+
+  // Dossier title & subtitle
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 38px "Plus Jakarta Sans", -apple-system, sans-serif';
+  const titleLines = wrapText(ctx, dossier.title, W - 116, 2);
+  let y = 136;
+  for (const line of titleLines) {
+    ctx.fillText(line, 58, y);
+    y += 46;
+  }
+
+  ctx.fillStyle = '#a8bacd';
+  ctx.font = '400 20px "Plus Jakarta Sans", -apple-system, sans-serif';
+  const subLines = wrapText(ctx, dossier.subtitle, W - 116, 2);
+  y = Math.max(y + 4, 218);
+  for (const line of subLines) {
+    ctx.fillText(line, 58, y);
+    y += 28;
+  }
+
+  // Two side-by-side receipt cards
+  const boxY = 304;
+  const boxH = 212;
+  const boxW = (W - 116 - 24) / 2;
+
+  // Left card: Logged Stance Stamp
+  const stanceColor = isYes ? '#22c55e' : '#ff6b2b';
+  const stanceBg = isYes ? 'rgba(34, 197, 94, 0.14)' : 'rgba(255, 107, 43, 0.14)';
+  ctx.fillStyle = '#0a1a2b';
+  ctx.fillRect(58, boxY, boxW, boxH);
+  ctx.strokeStyle = stanceColor;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(58, boxY, boxW, boxH);
+
+  ctx.fillStyle = '#839bb2';
+  ctx.font = '700 15px "IBM Plex Mono", monospace';
+  ctx.fillText(t('receiptMyVoteLabel'), 82, boxY + 36);
+
+  // Stamped call box
+  ctx.fillStyle = stanceBg;
+  ctx.fillRect(82, boxY + 56, boxW - 48, 86);
+  ctx.strokeStyle = stanceColor;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(82, boxY + 56, boxW - 48, 86);
+
+  ctx.fillStyle = stanceColor;
+  ctx.font = '800 44px "IBM Plex Mono", monospace';
+  const stampLabel = `${isYes ? '✓' : '✕'} ${stanceLabel}`;
+  ctx.fillText(stampLabel.slice(0, 18), 104, boxY + 114);
+
+  ctx.fillStyle = '#b6c7d8';
+  ctx.font = '600 15px "IBM Plex Mono", monospace';
+  const voteMeta = comm.hasQuorum && comm.percent !== null
+    ? `${t('hpLabelShort')}: ${comm.percent}% (${comm.total})`
+    : `${comm.total}/${comm.quorumMin || 10} · ${t('quorumPending').toUpperCase()}`;
+  ctx.fillText(voteMeta, 82, boxY + 182);
+
+  // Right card: Documentary Evidence Index
+  const box2X = 58 + boxW + 24;
+  ctx.fillStyle = '#0a1a2b';
+  ctx.fillRect(box2X, boxY, boxW, boxH);
+  ctx.strokeStyle = '#1e3852';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(box2X, boxY, boxW, boxH);
+
+  ctx.fillStyle = '#839bb2';
+  ctx.font = '700 15px "IBM Plex Mono", monospace';
+  ctx.fillText(t('evMeterTitle'), box2X + 24, boxY + 36);
+
+  ctx.fillStyle = '#fea736';
+  ctx.font = '800 72px "IBM Plex Mono", monospace';
+  ctx.fillText(`${ev}%`, box2X + 24, boxY + 118);
+
+  ctx.fillStyle = '#152d46';
+  ctx.fillRect(box2X + 24, boxY + 140, boxW - 48, 14);
+  ctx.fillStyle = '#fea736';
+  ctx.fillRect(box2X + 24, boxY + 140, Math.round(((boxW - 48) * ev) / 100), 14);
+
+  ctx.fillStyle = '#b6c7d8';
+  ctx.font = '600 15px "IBM Plex Mono", monospace';
+  const rightMeta = dl
+    ? `${dl.shortLabel.toUpperCase()} · ${t('buzzLabelShort')} ${hype.buzz}/100`
+    : `${t('buzzLabelShort')} ${hype.buzz}/100 · ${dossier.originYear}`;
+  ctx.fillText(rightMeta, box2X + 24, boxY + 182);
+
+  // Bottom bar
+  ctx.fillStyle = '#0a1a2b';
+  ctx.fillRect(26, H - 76, W - 52, 50);
+  ctx.fillStyle = '#fea736';
+  ctx.font = '700 16px "IBM Plex Mono", monospace';
+  ctx.fillText(`@TINFOILRADAR  ·  /EXPEDIENTE/${dossier.id}`, 48, H - 45);
+
+  ctx.fillStyle = '#eaf1f8';
+  ctx.textAlign = 'right';
+  ctx.fillText(t('receiptCta'), W - 48, H - 45);
+  ctx.textAlign = 'left';
 }

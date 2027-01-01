@@ -27,6 +27,7 @@ import {
 } from './scoring.js?v=4.5';
 import {
   getVotes,
+  getVoteMeta,
   setVote,
   getCustomNotes,
   addCommunityNote,
@@ -44,20 +45,22 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=4.5';
-import { renderMatrixChart } from './matrix.js?v=4.5';
+} from './storage.js?v=4.6';
+import { renderMatrixChart } from './matrix.js?v=4.6';
 import {
   drawShareCard,
   drawSourceCard,
   drawAsciiPosterCard,
+  drawVoteReceiptCard,
   buildAsciiShareText,
+  buildVoteSharePayload,
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=4.5';
-import { createQuizController } from './quiz.js?v=4.5';
-import { createCompareController } from './compare.js?v=4.5';
-import { createHigherLowerController } from './higherLower.js?v=4.5';
+} from './shareCard.js?v=4.6';
+import { createQuizController } from './quiz.js?v=4.6';
+import { createCompareController } from './compare.js?v=4.6';
+import { createHigherLowerController } from './higherLower.js?v=4.6';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -76,7 +79,7 @@ import {
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=4.5';
+} from './verifier.js?v=4.6';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -92,8 +95,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=4.5';
-import { renderHowItWorksView } from './guide.js?v=4.5';
+} from './i18n.js?v=4.6';
+import { renderHowItWorksView } from './guide.js?v=4.6';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -123,6 +126,7 @@ const state = {
   watchlist: getWatchlist(),
   visited: getVisitedDossiers(),
   votes: getVotes(),
+  voteMeta: getVoteMeta(),
   remoteVoteDeltas: {},
   remotePersistedVotes: false,
   customNotes: getCustomNotes(),
@@ -263,14 +267,89 @@ function safeUrl(url) {
 }
 
 let toastTimer = null;
+let toastHoverBound = false;
+
+function hideToast() {
+  if (!els.toast) return;
+  clearTimeout(toastTimer);
+  els.toast.classList.remove('is-visible', 'is-interactive');
+}
+
+function scheduleToastHide(ms) {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, ms);
+}
+
 function showToast(message) {
   if (!els.toast) return;
+  els.toast.classList.remove('is-interactive');
   els.toast.textContent = message;
   els.toast.classList.add('is-visible');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    els.toast.classList.remove('is-visible');
-  }, 3200);
+  scheduleToastHide(3200);
+}
+
+function downloadVoteReceiptPng(dossier, stance, votedAtIso, comm) {
+  if (!dossier || !stance) return;
+  const offscreen = document.createElement('canvas');
+  drawVoteReceiptCard(offscreen, dossier, stance, votedAtIso, comm);
+  downloadShareCard(offscreen, `${dossier.id.toLowerCase()}-voto-${stance}-tinfoilradar`);
+  showToast(t('voteReceiptPngSaved', { id: dossier.id }));
+}
+
+async function copyVoteReceiptText(payload) {
+  if (!payload) return;
+  try {
+    await navigator.clipboard.writeText(payload.copyText);
+    showToast(t('voteReceiptCopied'));
+  } catch {
+    showToast(payload.pageUrl);
+  }
+}
+
+function showVoteShareToast(dossier, stance, votedAtIso, comm) {
+  if (!els.toast || !dossier || !stance) return;
+  const payload = buildVoteSharePayload(dossier, stance, votedAtIso, comm);
+  const subText = !comm.hasQuorum
+    ? t('voteQuorumNudge', { need: comm.votesNeeded })
+    : t('voteShareInvite');
+
+  els.toast.classList.add('is-interactive');
+  els.toast.innerHTML = `
+    <div class="toast-vote__head">
+      <div>
+        <div class="toast-vote__title">✓ ${escapeHtml(t('voteRecordedTitle', { stance: payload.stanceLabel, id: dossier.id }))} · ${escapeHtml(payload.dateStr)}</div>
+        <div class="toast-vote__sub">${escapeHtml(subText)}</div>
+      </div>
+      <button type="button" class="toast-vote__close" data-toast-act="close" aria-label="Close">✕</button>
+    </div>
+    <div class="toast-vote__actions">
+      <a class="vote-share-pill vote-share-pill--x" href="${escapeHtml(payload.xUrl)}" target="_blank" rel="noopener noreferrer">X ↗</a>
+      <a class="vote-share-pill" href="${escapeHtml(payload.waUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      <button type="button" class="vote-share-pill" data-toast-act="copy">${escapeHtml(t('voteShareCopy'))}</button>
+      <button type="button" class="vote-share-pill" data-toast-act="png">${escapeHtml(t('voteSharePng'))}</button>
+    </div>
+  `;
+
+  els.toast.querySelector('[data-toast-act="close"]')?.addEventListener('click', hideToast);
+  els.toast.querySelector('[data-toast-act="copy"]')?.addEventListener('click', () => copyVoteReceiptText(payload));
+  els.toast.querySelector('[data-toast-act="png"]')?.addEventListener('click', () => {
+    downloadVoteReceiptPng(dossier, stance, votedAtIso, comm);
+  });
+
+  if (!toastHoverBound) {
+    toastHoverBound = true;
+    els.toast.addEventListener('mouseenter', () => {
+      if (els.toast.classList.contains('is-interactive')) clearTimeout(toastTimer);
+    });
+    els.toast.addEventListener('mouseleave', () => {
+      if (els.toast.classList.contains('is-interactive') && els.toast.classList.contains('is-visible')) {
+        scheduleToastHide(3500);
+      }
+    });
+  }
+
+  els.toast.classList.add('is-visible');
+  scheduleToastHide(7500);
 }
 
 function applyEditorialOverride(dossier) {
@@ -793,6 +872,7 @@ async function castVote(dossierId, stance) {
     : null;
 
   state.votes = setVote(dossierId, stance);
+  state.voteMeta = getVoteMeta();
   const nextStance = state.votes[dossierId] || 'clear';
 
   if (state.remotePersistedVotes) {
@@ -806,7 +886,17 @@ async function castVote(dossierId, stance) {
   }
 
   rerenderVoteDependentViews(dossierId);
-  showToast(state.votes[dossierId] ? 'Voto registrado en el termómetro comunitario' : 'Voto retirado');
+  if (state.votes[dossierId]) {
+    const votedDossier = getDossierById(dossierId);
+    const meta = state.voteMeta[dossierId];
+    if (votedDossier) {
+      showVoteShareToast(votedDossier, nextStance, meta?.votedAt || null, getCommunityStats(votedDossier));
+    } else {
+      showToast(t('toastVoteSaved', { id: dossierId }));
+    }
+  } else {
+    showToast(t('voteRemovedToast'));
+  }
 
   const res = await pushVoteToBackend(dossierId, nextStance);
   if (res?.ok && res.data?.persisted) {
@@ -815,6 +905,7 @@ async function castVote(dossierId, stance) {
     rerenderVoteDependentViews(dossierId);
   } else if (!res.unavailable && !res.ok) {
     state.votes = setVote(dossierId, prevVote || nextStance);
+    state.voteMeta = getVoteMeta();
     if (prevDeltaSnapshot) state.remoteVoteDeltas[dossierId] = prevDeltaSnapshot;
     rerenderVoteDependentViews(dossierId);
     showToast(res.data?.error || 'No se pudo sincronizar el voto');
@@ -1906,6 +1997,10 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
       ((b.helpfulYes || 0) - (b.helpfulNo || 0)) - ((a.helpfulYes || 0) - (a.helpfulNo || 0))
   );
   const social = buildSocialShareLinks(dossier, userVote, comm);
+  const voteMetaEntry = userVote ? state.voteMeta[dossier.id] || null : null;
+  const voteShare = userVote
+    ? buildVoteSharePayload(dossier, userVote, voteMetaEntry?.votedAt || null, comm)
+    : null;
   const quorumPct = Math.min(100, Math.round((comm.total / (comm.quorumMin || MIN_COMMUNITY_VOTES)) * 100));
   const keySources = (dossier.sources || [])
     .map((s) => ({ label: s.label, href: safeUrl(s.url) }))
@@ -2032,6 +2127,24 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
               ${escapeHtml(t('voteSmoke'))} (${comm.no})
             </button>
           </div>
+          ${
+            voteShare
+              ? `
+            <div class="vote-receipt-strip">
+              <div class="vote-receipt-strip__top">
+                <span class="vote-receipt-strip__stance--${escapeHtml(userVote)}">✓ ${escapeHtml(t('voteYourCall', { date: voteShare.dateStr, stance: voteShare.stanceLabel }))}</span>
+              </div>
+              <div class="vote-receipt-strip__nudge">${escapeHtml(!comm.hasQuorum ? t('voteQuorumNudge', { need: comm.votesNeeded }) : t('voteShareInvite'))}</div>
+              <div class="vote-receipt-strip__actions">
+                <a class="vote-share-pill vote-share-pill--x" href="${escapeHtml(voteShare.xUrl)}" target="_blank" rel="noopener noreferrer">X ↗</a>
+                <a class="vote-share-pill" href="${escapeHtml(voteShare.waUrl)}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+                <button type="button" class="vote-share-pill" data-act="copy-vote-receipt">${escapeHtml(t('voteShareCopy'))}</button>
+                <button type="button" class="vote-share-pill" data-act="png-vote-receipt">${escapeHtml(t('voteSharePng'))}</button>
+              </div>
+            </div>
+          `
+              : ''
+          }
           <div class="score-box__buzz-ref">${escapeHtml(t('buzzRefNote', { buzz: hype.buzz }))}</div>
         </div>
       </div>
@@ -2588,6 +2701,18 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
   container.querySelectorAll('[data-vote]').forEach((btn) => {
     btn.addEventListener('click', () => castVote(dossier.id, btn.dataset.vote));
   });
+
+  const copyVoteBtn = container.querySelector('[data-act="copy-vote-receipt"]');
+  if (copyVoteBtn && voteShare) {
+    copyVoteBtn.addEventListener('click', () => copyVoteReceiptText(voteShare));
+  }
+
+  const pngVoteBtn = container.querySelector('[data-act="png-vote-receipt"]');
+  if (pngVoteBtn && userVote) {
+    pngVoteBtn.addEventListener('click', () => {
+      downloadVoteReceiptPng(dossier, userVote, voteMetaEntry?.votedAt || null, comm);
+    });
+  }
 
   container.querySelectorAll('[data-note-vote]').forEach((btn) => {
     btn.addEventListener('click', async () => {

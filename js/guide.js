@@ -5,7 +5,7 @@
 
 import { DOSSIERS } from '../data/dossiers.js?v=4.5';
 import { CRITERIA_META, SCORE_BANDS, computeEvidenceScore } from './scoring.js?v=4.5';
-import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=4.5';
+import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=4.6';
 
 const GUIDE_COPY = {
   es: {

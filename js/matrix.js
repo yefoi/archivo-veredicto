@@ -4,7 +4,7 @@
  */
 
 import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap } from './scoring.js?v=4.5';
-import { t, getStatusText } from './i18n.js?v=4.5';
+import { t, getStatusText } from './i18n.js?v=4.6';
 
 const STATUS_COLORS = {
   confirmada: 'var(--status-confirmada)',
