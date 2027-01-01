@@ -8,7 +8,8 @@ import {
   sendJson,
   readJsonBody,
   getBearerToken,
-  timingSafeEqualStr
+  timingSafeEqualStr,
+  getSiteBaseUrl
 } from './_lib/http.js';
 import {
   isSupabaseConfigured,
@@ -18,7 +19,9 @@ import {
   supabaseDelete
 } from './_lib/supabase.js';
 import { enforceRateLimit } from './_lib/rateLimit.js';
-import { getMailerConfig } from './_lib/mailer.js';
+import { getMailerConfig, buildDossierUpdateEmail, sendEmail } from './_lib/mailer.js';
+import { DOSSIERS } from '../data/dossiers.js';
+import { computeEvidenceScore } from '../js/scoring.js';
 
 const VALID_STATUSES = new Set(['confirmada', 'parcial', 'abierto', 'en_curso', 'desmentida']);
 
@@ -183,6 +186,75 @@ export default async function handler(req, res) {
           resolved_at: new Date().toISOString()
         });
         return sendJson(res, 200, { ok: true, updated }, req);
+      }
+
+      if (action === 'notify_watchers') {
+        const dossierId = String(body.dossierId || '').trim().toUpperCase().slice(0, 32);
+        const customNote = String(body.customNote || '').trim().slice(0, 500);
+        const includeAll = Boolean(body.includeAll);
+        if (!dossierId) {
+          return sendJson(res, 400, { ok: false, error: 'Indica el expediente (dossierId).' }, req);
+        }
+        const mailer = getMailerConfig();
+        if (!mailer.configured) {
+          return sendJson(res, 503, { ok: false, error: 'Motor de correo no configurado.' }, req);
+        }
+
+        const baseDossier = DOSSIERS.find((d) => d.id.toUpperCase() === dossierId);
+        if (!baseDossier) {
+          return sendJson(res, 404, { ok: false, error: `Expediente no encontrado: ${dossierId}` }, req);
+        }
+
+        const [ovs, subscribers] = await Promise.all([
+          supabaseSelect('dossier_overrides', `select=*&dossier_id=eq.${encodeURIComponent(dossierId)}&limit=1`).catch(
+            () => []
+          ),
+          supabaseSelect(
+            'newsletter_subscribers',
+            includeAll
+              ? 'select=id,email,lang,watched_dossier_id&status=eq.active&limit=300'
+              : `select=id,email,lang,watched_dossier_id&status=eq.active&watched_dossier_id=eq.${encodeURIComponent(dossierId)}&limit=300`
+          ).catch(() => [])
+        ]);
+
+        const ov = ovs[0] || null;
+        const effectiveStatus = ov?.status || baseDossier.status;
+        const effectiveCriteria = ov?.criteria || baseDossier.criteria;
+        const effectiveScore = computeEvidenceScore(effectiveCriteria);
+        const effectiveNote = customNote || ov?.editorial_note || '';
+        const baseUrl = getSiteBaseUrl(req);
+
+        let sent = 0;
+        let failed = 0;
+        for (const sub of subscribers) {
+          const tpl = buildDossierUpdateEmail({
+            email: sub.email,
+            lang: sub.lang || 'es',
+            baseUrl,
+            dossier: { ...baseDossier, status: effectiveStatus, criteria: effectiveCriteria },
+            newStatus: effectiveStatus,
+            evidenceScore: effectiveScore,
+            editorialNote: effectiveNote
+          });
+          const resMail = await sendEmail({ to: sub.email, ...tpl });
+          if (resMail.ok) sent += 1;
+          else failed += 1;
+        }
+
+        return sendJson(
+          res,
+          200,
+          {
+            ok: true,
+            dossierId,
+            includeAll,
+            provider: mailer.provider,
+            attempted: subscribers.length,
+            sent,
+            failed
+          },
+          req
+        );
       }
 
       return sendJson(res, 400, { ok: false, error: `Acción no soportada: ${action}` }, req);

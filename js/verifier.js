@@ -4,10 +4,10 @@
  * detección automática de fecha límite y exportación PNG.
  */
 
-import { CRITERIA_META } from './scoring.js?v=4.1';
-import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=4.1';
-import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=4.1';
-import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=4.1';
+import { CRITERIA_META } from './scoring.js?v=4.2';
+import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=4.2';
+import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=4.2';
+import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=4.2';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -44,6 +44,8 @@ export function renderEngineBadges(container, health) {
     { label: 'Archive.org FOIA', on: engines.archiveDocs !== false },
     { label: `Wikipedia (${getLang().toUpperCase()}/EN)`, on: engines.wikipedia },
     { label: 'OpenAlex Papers', on: engines.openAlex !== false },
+    { label: 'arXiv Preprints', on: engines.arxiv !== false },
+    { label: 'Hacker News', on: engines.hackerNews !== false },
     { label: 'Polymarket', on: engines.polymarket },
     { label: 'Manifold Markets', on: engines.manifold !== false }
   ];
@@ -67,6 +69,8 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
   const archiveItems = src.archiveDocs?.items || [];
   const wikiItems = src.wikipedia?.items || [];
   const paperItems = src.openAlex?.items || [];
+  const arxivItems = src.arxiv?.items || [];
+  const hnItems = src.hackerNews?.items || [];
   const polyItems = src.polymarket?.items || [];
   const manifoldItems = src.manifold?.items || [];
   const wb = src.wayback;
@@ -264,6 +268,41 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
                     return `<li>
                       ${d.year ? `<span class="dossier-code">[${escapeHtml(d.year)}]</span> ` : ''}
                       ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.title)} ↗</a>` : escapeHtml(d.title)}
+                    </li>`;
+                  })
+                  .join('')}</ul>`
+          }
+        </div>
+
+        <div class="verify-source-box">
+          <h4>${escapeHtml(t('vArxivTitle'))}</h4>
+          ${
+            arxivItems.length === 0
+              ? `<p class="verify-muted">${escapeHtml(t('vArxivEmpty'))}</p>`
+              : `<ul class="ref-list">${arxivItems
+                  .map((a) => {
+                    const href = safeUrl(a.url);
+                    return `<li>
+                      ${a.year ? `<span class="dossier-code">[${escapeHtml(a.year)}]</span> ` : ''}
+                      ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.title)} ↗</a>` : escapeHtml(a.title)}
+                      ${a.author ? `<div class="verify-snippet">${escapeHtml(a.author)}</div>` : ''}
+                    </li>`;
+                  })
+                  .join('')}</ul>`
+          }
+        </div>
+
+        <div class="verify-source-box">
+          <h4>${escapeHtml(t('vHnTitle'))}</h4>
+          ${
+            hnItems.length === 0
+              ? `<p class="verify-muted">${escapeHtml(t('vHnEmpty'))}</p>`
+              : `<ul class="ref-list">${hnItems
+                  .map((h) => {
+                    const href = safeUrl(h.hnUrl || h.url);
+                    return `<li>
+                      <span class="dossier-code">[▲${h.points || 0} · ${h.comments || 0} ${escapeHtml(t('vHnComments'))}]</span>
+                      ${href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(h.title)} ↗</a>` : escapeHtml(h.title)}
                     </li>`;
                   })
                   .join('')}</ul>`

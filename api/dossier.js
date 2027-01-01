@@ -1,9 +1,15 @@
 /**
- * GET /expediente/:id (via rewrite -> /api/dossier?id=:id)
+ * GET /expediente/:id   (via rewrite -> /api/dossier?id=:id)
  *   Sirve index.html enriquecido con <title>, Open Graph dinámico (/api/og?id=...),
  *   Twitter Cards, enlace canónico y datos estructurados JSON-LD Schema.org ClaimReview.
- * GET /sitemap.xml (via rewrite -> /api/dossier?format=sitemap)
- *   Genera el mapa del sitio XML incluyendo expedientes curados y aprobados en Supabase.
+ * GET /embed/:id        (via rewrite -> /api/dossier?format=embed&id=:id)
+ *   Widget HTML ligero embebible en blogs/Substack vía <iframe> con cuenta atrás y votos reales.
+ * GET /rss.xml          (via rewrite -> /api/dossier?format=rss)
+ *   Feed RSS 2.0 público con actualizaciones editoriales, cuentas atrás activas y expedientes clave.
+ * GET /coleccion/:slug  y /collection/:slug (via rewrite -> /api/dossier?format=collection&slug=:slug)
+ *   Páginas de colección SEO curadas con filtro preaplicado y banner editorial.
+ * GET /sitemap.xml      (via rewrite -> /api/dossier?format=sitemap)
+ *   Mapa del sitio XML incluyendo guías, colecciones, expedientes curados y aprobados en Supabase.
  */
 
 import fs from 'node:fs';
@@ -15,6 +21,110 @@ import { isSupabaseConfigured, supabaseSelect } from './_lib/supabase.js';
 import { VALID_LANGS, getServerLocale } from './_lib/locales.js';
 
 let cachedIndexHtml = null;
+
+const COLLECTIONS = {
+  confirmadas: {
+    key: 'confirmadas',
+    esSlug: 'confirmadas',
+    enSlug: 'declassified',
+    filter: { status: 'confirmada', category: 'all', sort: 'evidence_desc' },
+    es: {
+      title: 'Conspiraciones confirmadas con documentos FOIA',
+      seoTitle: 'Conspiraciones confirmadas con documentos FOIA | TinfoilRadar',
+      desc: 'Programas reales de inteligencia y salud pública (MKUltra, PRISM, Northwoods, COINTELPRO, Tuskegee, Paperclip) respaldados por archivos desclasificados y actas oficiales.'
+    },
+    en: {
+      title: 'Declassified Conspiracies Confirmed by Primary Records',
+      seoTitle: 'Declassified Conspiracies Confirmed by Primary Records | TinfoilRadar',
+      desc: 'Real intelligence and public-health programs (MKUltra, PRISM, Northwoods, COINTELPRO, Tuskegee, Paperclip) verified through FOIA archives and official hearings.'
+    }
+  },
+  'cuentas-atras': {
+    key: 'cuentas-atras',
+    esSlug: 'cuentas-atras',
+    enSlug: 'countdowns',
+    filter: { status: 'en_curso', category: 'all', sort: 'deadline' },
+    es: {
+      title: 'Predicciones virales con cuenta atrás activa',
+      seoTitle: 'Predicciones virales con cuenta atrás activa | TinfoilRadar',
+      desc: 'Pronósticos de internet con fecha límite concreta en seguimiento en vivo: 4chan MJ-12/Trantaloids, Profesor Jiang, Disclosure UAP, AGI 2028 y Q-Day.'
+    },
+    en: {
+      title: 'Active Viral Predictions & Live Countdowns',
+      seoTitle: 'Active Viral Predictions & Live Countdowns | TinfoilRadar',
+      desc: 'Time-bound viral internet forecasts tracked on live countdowns: 4chan MJ-12/Trantaloids, Professor Jiang, UAP Disclosure, AGI 2028, and Q-Day.'
+    }
+  },
+  '4chan': {
+    key: '4chan',
+    esSlug: '4chan',
+    enSlug: '4chan',
+    filter: { status: 'all', category: 'Internet Lore & 4chan', sort: 'featured' },
+    es: {
+      title: 'Hilos virales de 4chan y lore de internet auditados',
+      seoTitle: 'Hilos virales de 4chan y lore de internet | TinfoilRadar',
+      desc: 'Auditoría documental de hilos virales, LARPs y misterios de foros anónimos: MJ-12/Trantaloids, Cicada 3301, John Titor, Blue Beam y el Alien de 2017.'
+    },
+    en: {
+      title: 'Audited 4chan Threads, LARPs & Internet Lore',
+      seoTitle: 'Audited 4chan Threads, LARPs & Internet Lore | TinfoilRadar',
+      desc: 'Primary-source audit of viral imageboard threads, LARPs, and internet mysteries: MJ-12/Trantaloids, Cicada 3301, John Titor, Blue Beam, and the 2017 4chan Alien.'
+    }
+  },
+  uap: {
+    key: 'uap',
+    esSlug: 'uap',
+    enSlug: 'uap',
+    filter: { status: 'all', category: 'OVNI / UAP', sort: 'evidence_desc' },
+    es: {
+      title: 'Expedientes OVNI / UAP desclasificados y abiertos',
+      seoTitle: 'Expedientes OVNI / UAP desclasificados y abiertos | TinfoilRadar',
+      desc: 'De AATIP, Proyecto Libro Azul y Área 51 al incidente USS Nimitz, la señal Wow! de 1977 y el expediente Manises de 1979.'
+    },
+    en: {
+      title: 'Declassified & Open UFO / UAP Dossiers',
+      seoTitle: 'Declassified & Open UFO / UAP Dossiers | TinfoilRadar',
+      desc: 'From AATIP, Project Blue Book, and Area 51 to the 2004 USS Nimitz encounter, the 1977 Wow! signal, and the 1979 Manises case.'
+    }
+  },
+  desmentidas: {
+    key: 'desmentidas',
+    esSlug: 'desmentidas',
+    enSlug: 'debunked',
+    filter: { status: 'desmentida', category: 'all', sort: 'evidence_asc' },
+    es: {
+      title: 'Teorías desmentidas, bulos y LARPs verificados',
+      seoTitle: 'Teorías desmentidas, bulos y LARPs verificados | TinfoilRadar',
+      desc: 'Casos cerrados por evidencia empírica, confesiones de autor o fechas límite vencidas: Blue Beam, John Titor, HAARP, 2012, Apolo 11 y Tierra Plana.'
+    },
+    en: {
+      title: 'Debunked Hoaxes, Myths & Verified LARPs',
+      seoTitle: 'Debunked Hoaxes, Myths & Verified LARPs | TinfoilRadar',
+      desc: 'Cases refuted by empirical checks, hoax confessions, or missed deadlines: Blue Beam, John Titor, HAARP, 2012, Apollo 11, and Flat Earth.'
+    }
+  }
+};
+
+const COLLECTION_ALIASES = {
+  confirmadas: 'confirmadas',
+  declassified: 'confirmadas',
+  confirmed: 'confirmadas',
+  'cuentas-atras': 'cuentas-atras',
+  countdowns: 'cuentas-atras',
+  '4chan': '4chan',
+  uap: 'uap',
+  ufo: 'uap',
+  desmentidas: 'desmentidas',
+  debunked: 'desmentidas'
+};
+
+const EMBED_STATUS_COLORS = {
+  confirmada: { fg: '#22c55e', bg: 'rgba(34,197,94,0.14)', border: 'rgba(34,197,94,0.45)', es: 'CONFIRMADA', en: 'CONFIRMED' },
+  parcial: { fg: '#f59e0b', bg: 'rgba(245,158,11,0.14)', border: 'rgba(245,158,11,0.45)', es: 'PARCIAL', en: 'PARTIAL' },
+  abierto: { fg: '#38bdf8', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.45)', es: 'ABIERTO', en: 'OPEN CASE' },
+  en_curso: { fg: '#ff5a1f', bg: 'rgba(255,90,31,0.14)', border: 'rgba(255,90,31,0.45)', es: 'EN CURSO', en: 'LIVE TRACKING' },
+  desmentida: { fg: '#ef4444', bg: 'rgba(239,68,68,0.14)', border: 'rgba(239,68,68,0.45)', es: 'DESMENTIDA', en: 'DEBUNKED' }
+};
 
 function readIndexTemplate() {
   if (cachedIndexHtml) return cachedIndexHtml;
@@ -42,6 +152,15 @@ function escapeAttr(str) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+}
+
+function escapeXml(str) {
+  return String(str ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
 }
 
 function mapEvidenceToRatingValue(score) {
@@ -106,9 +225,10 @@ async function resolveDossier(id) {
           category: r.category,
           originYear: r.origin_year,
           originPlace: r.origin_place,
+          deadline: r.deadline || null,
           criteria: r.criteria,
           summary: r.summary,
-          communityYes: 1,
+          communityYes: 0,
           communityNo: 0
         };
       }
@@ -121,14 +241,16 @@ async function resolveDossier(id) {
     try {
       const ovs = await supabaseSelect(
         'dossier_overrides',
-        `select=status,criteria&dossier_id=eq.${encodeURIComponent(dossier.id)}&limit=1`,
+        `select=status,criteria,editorial_note,updated_at&dossier_id=eq.${encodeURIComponent(dossier.id)}&limit=1`,
         { timeoutMs: 2000 }
       );
       if (ovs[0]) {
         dossier = {
           ...dossier,
           status: ovs[0].status || dossier.status,
-          criteria: ovs[0].criteria || dossier.criteria
+          criteria: ovs[0].criteria || dossier.criteria,
+          editorialNote: ovs[0].editorial_note || null,
+          updatedAt: ovs[0].updated_at || null
         };
       }
     } catch {
@@ -137,6 +259,376 @@ async function resolveDossier(id) {
   }
 
   return dossier;
+}
+
+async function fetchDossierVoteStats(dossierId) {
+  if (!isSupabaseConfigured()) return { yes: 0, no: 0, total: 0, percent: null };
+  try {
+    const rows = await supabaseSelect(
+      'dossier_votes',
+      `select=stance&dossier_id=eq.${encodeURIComponent(dossierId)}`,
+      { timeoutMs: 2200 }
+    );
+    let yes = 0;
+    let no = 0;
+    for (const r of rows) {
+      if (r.stance === 'yes') yes += 1;
+      if (r.stance === 'no') no += 1;
+    }
+    const total = yes + no;
+    return { yes, no, total, percent: total > 0 ? Math.round((yes / total) * 100) : null };
+  } catch {
+    return { yes: 0, no: 0, total: 0, percent: null };
+  }
+}
+
+async function serveEmbedWidget(req, res, id, ssrLang) {
+  const baseUrl = getSiteBaseUrl(req);
+  const rawDossier = await resolveDossier(id);
+  if (!rawDossier) {
+    res.statusCode = 404;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Content-Security-Policy', 'frame-ancestors *;');
+    res.end('<!doctype html><html><body style="background:#07090b;color:#f7931a;font-family:monospace;padding:16px;">Dossier not found.</body></html>');
+    return;
+  }
+
+  const isEn = ssrLang !== 'es';
+  const loc = isEn ? getServerLocale('en') : null;
+  const tr = loc?.dossiers?.[rawDossier.id];
+  const dossier = {
+    ...rawDossier,
+    title: tr?.title || rawDossier.title,
+    subtitle: tr?.subtitle || rawDossier.subtitle
+  };
+  const ev = computeEvidenceScore(dossier.criteria);
+  const votes = await fetchDossierVoteStats(dossier.id);
+  const st = EMBED_STATUS_COLORS[dossier.status] || EMBED_STATUS_COLORS.abierto;
+  const statusLabel = isEn ? st.en : st.es;
+  const fullUrl = `${baseUrl}/expediente/${encodeURIComponent(dossier.id)}${isEn ? '?lang=en' : ''}`;
+  const hasCountdown = Boolean(dossier.deadline && dossier.status === 'en_curso');
+
+  const html = `<!DOCTYPE html>
+<html lang="${isEn ? 'en' : 'es'}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeAttr(dossier.id)} | TinfoilRadar Widget</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #07090b;
+      color: #e4e9ef;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 0;
+    }
+    .card {
+      background: #0b0e12;
+      border: 1px solid #262c34;
+      border-top: 2px solid #f7931a;
+      border-radius: 4px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+    .brand { color: #f7931a; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; }
+    .badge {
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: ${st.fg};
+      background: ${st.bg};
+      border: 1px solid ${st.border};
+    }
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+    .title a { color: inherit; text-decoration: none; }
+    .title a:hover { color: #f7931a; }
+    .sub { font-size: 12.5px; line-height: 1.4; color: #9ba5b0; }
+    .meters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .meter {
+      background: #06080a;
+      border: 1px solid #1e242c;
+      border-radius: 3px;
+      padding: 8px 10px;
+    }
+    .meter-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      color: #8b95a1;
+      margin-bottom: 5px;
+    }
+    .meter-val { font-size: 18px; font-weight: 700; font-family: ui-monospace, monospace; margin-bottom: 6px; }
+    .ev { color: #f7931a; }
+    .hp { color: #ff5a1f; }
+    .track { height: 5px; background: #1a2028; border-radius: 2px; overflow: hidden; }
+    .fill-ev { height: 100%; background: #f7931a; width: ${ev}%; }
+    .fill-hp { height: 100%; background: #ff5a1f; width: ${votes.percent ?? 0}%; }
+    .cd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: rgba(255, 90, 31, 0.08);
+      border: 1px solid rgba(255, 90, 31, 0.35);
+      border-radius: 3px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #ffb28f;
+    }
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #1d232b;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #8b95a1;
+    }
+    .cta {
+      color: #f7931a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .cta:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <a class="brand" href="${escapeAttr(baseUrl)}" target="_blank" rel="noopener noreferrer">[TR] TINFOILRADAR · ${escapeAttr(dossier.id)}</a>
+      <span class="badge">${escapeAttr(statusLabel)}</span>
+    </div>
+    <div>
+      <div class="title"><a href="${escapeAttr(fullUrl)}" target="_blank" rel="noopener noreferrer">${escapeAttr(dossier.title)}</a></div>
+      <div class="sub">${escapeAttr(dossier.subtitle)}</div>
+    </div>
+    <div class="meters">
+      <div class="meter">
+        <div class="meter-head"><span>${isEn ? 'EVIDENCE INDEX' : 'EVIDENCIA'}</span><span>0-100%</span></div>
+        <div class="meter-val ev">${ev}%</div>
+        <div class="track"><div class="fill-ev"></div></div>
+      </div>
+      <div class="meter">
+        <div class="meter-head"><span>${isEn ? 'COMMUNITY' : 'COMUNIDAD'}</span><span>${votes.total} ${isEn ? 'VOTES' : 'VOTOS'}</span></div>
+        <div class="meter-val hp">${votes.percent !== null ? `${votes.percent}%` : '--'}</div>
+        <div class="track"><div class="fill-hp"></div></div>
+      </div>
+    </div>
+    ${
+      hasCountdown
+        ? `<div class="cd">
+             <span>${isEn ? 'DEADLINE' : 'PLAZO'}: ${escapeAttr(dossier.deadline)}</span>
+             <strong id="tr-cd">--d --h --m --s</strong>
+           </div>`
+        : ''
+    }
+    <div class="foot">
+      <span>${escapeAttr(dossier.originPlace || '')} (${escapeAttr(String(dossier.originYear || ''))})</span>
+      <a class="cta" href="${escapeAttr(fullUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Vote & primary sources ↗' : 'Votar y fuentes primarias ↗'}</a>
+    </div>
+  </div>
+  ${
+    hasCountdown
+      ? `<script>
+    (function(){
+      var el = document.getElementById('tr-cd');
+      var target = Date.parse(${JSON.stringify(`${dossier.deadline}T23:59:59Z`)});
+      function tick(){
+        var diff = Math.max(0, target - Date.now());
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff / 3600000) % 24);
+        var m = Math.floor((diff / 60000) % 60);
+        var s = Math.floor((diff / 1000) % 60);
+        el.textContent = d + 'd ' + String(h).padStart(2,'0') + 'h ' + String(m).padStart(2,'0') + 'm ' + String(s).padStart(2,'0') + 's';
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>`
+      : ''
+  }
+</body>
+</html>`;
+
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Content-Security-Policy', 'frame-ancestors *;');
+  res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
+  res.end(html);
+}
+
+async function serveRssFeed(req, res) {
+  const baseUrl = getSiteBaseUrl(req);
+  const nowUtc = new Date().toUTCString();
+  const items = [];
+  const seen = new Set();
+
+  if (isSupabaseConfigured()) {
+    const [overrides, submissions] = await Promise.all([
+      supabaseSelect('dossier_overrides', 'select=*&order=updated_at.desc&limit=15', { timeoutMs: 2500 }).catch(() => []),
+      supabaseSelect(
+        'dossier_submissions',
+        'select=*&moderation_status=eq.approved&order=created_at.desc&limit=15',
+        { timeoutMs: 2500 }
+      ).catch(() => [])
+    ]);
+
+    for (const ov of overrides) {
+      const base = DOSSIERS.find((d) => d.id === ov.dossier_id);
+      if (!base || seen.has(base.id)) continue;
+      seen.add(base.id);
+      const ev = computeEvidenceScore(ov.criteria || base.criteria);
+      const st = STATUS_META[ov.status || base.status]?.label || ov.status || base.status;
+      items.push({
+        title: `[Actualizado · ${ev}%] ${base.id}: ${base.title}`,
+        link: `${baseUrl}/expediente/${encodeURIComponent(base.id)}`,
+        guid: `${baseUrl}/expediente/${encodeURIComponent(base.id)}#upd-${String(ov.updated_at || '').slice(0, 10)}`,
+        pubDate: ov.updated_at ? new Date(ov.updated_at).toUTCString() : nowUtc,
+        category: base.category,
+        description: `${st} (${ev}%). ${ov.editorial_note || base.subtitle}`
+      });
+    }
+
+    for (const sub of submissions) {
+      if (seen.has(sub.code)) continue;
+      seen.add(sub.code);
+      const ev = computeEvidenceScore(sub.criteria || {});
+      items.push({
+        title: `[Comunidad · ${ev}%] ${sub.code}: ${sub.title}`,
+        link: `${baseUrl}/expediente/${encodeURIComponent(sub.code)}`,
+        guid: `${baseUrl}/expediente/${encodeURIComponent(sub.code)}`,
+        pubDate: sub.created_at ? new Date(sub.created_at).toUTCString() : nowUtc,
+        category: sub.category || 'Archivo',
+        description: `${sub.subtitle}. ${sub.summary || ''}`
+      });
+    }
+  }
+
+  // Cuentas atrás activas y expedientes destacados del archivo
+  const sortedCurated = [
+    ...DOSSIERS.filter((d) => d.status === 'en_curso'),
+    ...DOSSIERS.filter((d) => d.featured && d.status !== 'en_curso'),
+    ...DOSSIERS.filter((d) => !d.featured && d.status !== 'en_curso')
+  ];
+
+  for (const d of sortedCurated) {
+    if (seen.has(d.id)) continue;
+    seen.add(d.id);
+    const ev = computeEvidenceScore(d.criteria);
+    const st = STATUS_META[d.status]?.shortLabel || d.status;
+    items.push({
+      title: `[${st} · ${ev}%] ${d.id}: ${d.title}`,
+      link: `${baseUrl}/expediente/${encodeURIComponent(d.id)}`,
+      guid: `${baseUrl}/expediente/${encodeURIComponent(d.id)}`,
+      pubDate: new Date('2026-12-31T12:00:00Z').toUTCString(),
+      category: d.category,
+      description: `${d.subtitle}${d.deadline ? ` | Plazo: ${d.deadline}` : ''}`
+    });
+    if (items.length >= 25) break;
+  }
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>TinfoilRadar | Archivos desclasificados vs. hype de internet</title>
+    <link>${escapeXml(baseUrl)}/</link>
+    <atom:link href="${escapeXml(baseUrl)}/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Expedientes auditados, cuentas atrás de predicciones virales y archivos FOIA verificados.</description>
+    <language>es</language>
+    <lastBuildDate>${escapeXml(nowUtc)}</lastBuildDate>
+${items
+  .map(
+    (it) => `    <item>
+      <title>${escapeXml(it.title)}</title>
+      <link>${escapeXml(it.link)}</link>
+      <guid isPermaLink="false">${escapeXml(it.guid)}</guid>
+      <pubDate>${escapeXml(it.pubDate)}</pubDate>
+      <category>${escapeXml(it.category)}</category>
+      <description>${escapeXml(it.description)}</description>
+    </item>`
+  )
+  .join('\n')}
+  </channel>
+</rss>`;
+
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
+  res.end(xml);
+}
+
+function serveCollectionPage(req, res, rawSlug, rawLangParam) {
+  const baseUrl = getSiteBaseUrl(req);
+  const template = readIndexTemplate();
+  const slugLower = String(rawSlug || '').trim().toLowerCase();
+  const colKey = COLLECTION_ALIASES[slugLower];
+  const col = colKey ? COLLECTIONS[colKey] : null;
+
+  if (!col || !template) {
+    res.statusCode = 302;
+    res.setHeader('Location', '/');
+    res.end();
+    return;
+  }
+
+  const isEn = rawLangParam === 'en' || slugLower === col.enSlug && slugLower !== col.esSlug;
+  const copy = isEn ? col.en : col.es;
+  const canonicalPath = isEn ? `/collection/${col.enSlug}` : `/coleccion/${col.esSlug}`;
+  const canonicalUrl = `${baseUrl}${canonicalPath}`;
+  const payload = {
+    key: col.key,
+    slug: isEn ? col.enSlug : col.esSlug,
+    title: copy.title,
+    desc: copy.desc,
+    filter: col.filter
+  };
+
+  let html = template
+    .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
+    .replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '')
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttr(copy.seoTitle)}</title>`)
+    .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeAttr(copy.desc)}" />`)
+    .replace(/<meta\s+property="og:title"[\s\S]*?\/>/i, `<meta property="og:title" content="${escapeAttr(copy.seoTitle)}" />`)
+    .replace(/<meta\s+property="og:description"[\s\S]*?\/>/i, `<meta property="og:description" content="${escapeAttr(copy.desc)}" />`)
+    .replace(/<meta\s+name="twitter:title"[\s\S]*?\/>/i, `<meta name="twitter:title" content="${escapeAttr(copy.seoTitle)}" />`)
+    .replace(/<meta\s+name="twitter:description"[\s\S]*?\/>/i, `<meta name="twitter:description" content="${escapeAttr(copy.desc)}" />`)
+    .replace(
+      '<head>',
+      `<head>\n  <base href="/" />\n  <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />\n  <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />`
+    )
+    .replace(
+      '</body>',
+      `  <script>window.__INITIAL_COLLECTION__ = ${JSON.stringify(payload).replace(/<\//g, '<\\/')};${isEn ? 'window.__INITIAL_LANG__ = "en";' : ''}</script>\n</body>`
+    );
+
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=3600');
+  res.end(html);
 }
 
 async function serveSitemap(req, res) {
@@ -160,10 +652,16 @@ async function serveSitemap(req, res) {
     }
   }
 
+  const collectionUrls = Object.values(COLLECTIONS).flatMap((c) => [
+    { loc: `${baseUrl}/coleccion/${c.esSlug}`, lastmod: today, priority: '0.85', changefreq: 'weekly' },
+    { loc: `${baseUrl}/collection/${c.enSlug}`, lastmod: today, priority: '0.85', changefreq: 'weekly' }
+  ]);
+
   const urls = [
     { loc: `${baseUrl}/`, lastmod: today, priority: '1.0', changefreq: 'daily' },
     { loc: `${baseUrl}/como-funciona`, lastmod: today, priority: '0.9', changefreq: 'weekly' },
     { loc: `${baseUrl}/how-it-works`, lastmod: today, priority: '0.9', changefreq: 'weekly' },
+    ...collectionUrls,
     ...DOSSIERS.map((d) => ({
       loc: `${baseUrl}/expediente/${encodeURIComponent(d.id)}`,
       lastmod: today,
@@ -206,11 +704,31 @@ export default async function handler(req, res) {
   }
 
   const urlObj = new URL(req.url, 'https://localhost');
-  if (urlObj.searchParams.get('format') === 'sitemap') {
+  const format = urlObj.searchParams.get('format') || '';
+
+  if (format === 'sitemap') {
     return serveSitemap(req, res);
   }
 
-  if (urlObj.searchParams.get('format') === 'guide') {
+  if (format === 'rss') {
+    return serveRssFeed(req, res);
+  }
+
+  if (format === 'embed') {
+    const id = (urlObj.searchParams.get('id') || '').trim().slice(0, 32);
+    const rawLangParam = String(urlObj.searchParams.get('lang') || '').slice(0, 2).toLowerCase();
+    const geo = resolveGeoLanguage(req);
+    const ssrLang = VALID_LANGS.has(rawLangParam) ? rawLangParam : geo.recommendedLang;
+    return serveEmbedWidget(req, res, id, ssrLang);
+  }
+
+  if (format === 'collection') {
+    const slug = (urlObj.searchParams.get('slug') || '').trim().slice(0, 40);
+    const rawLangParam = String(urlObj.searchParams.get('lang') || '').slice(0, 2).toLowerCase();
+    return serveCollectionPage(req, res, slug, rawLangParam);
+  }
+
+  if (format === 'guide') {
     const template = readIndexTemplate();
     const baseUrl = getSiteBaseUrl(req);
     const isEn = urlObj.searchParams.get('lang') === 'en';
@@ -271,7 +789,6 @@ export default async function handler(req, res) {
   }
 
   const ev = computeEvidenceScore(dossier.criteria);
-  const status = STATUS_META[dossier.status] || STATUS_META.abierto;
   const canonicalUrl = `${baseUrl}/expediente/${encodeURIComponent(dossier.id)}`;
   const ogLangQs = ssrLang && ssrLang !== 'es' ? `&lang=${encodeURIComponent(ssrLang)}` : '';
   const ogImageUrl = `${baseUrl}/api/og?id=${encodeURIComponent(dossier.id)}${ogLangQs}`;

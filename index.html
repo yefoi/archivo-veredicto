@@ -6,7 +6,7 @@
   <title>TinfoilRadar | Archivos desclasificados vs. hype de internet</title>
   <meta
     name="description"
-    content="Archivo interactivo de teorías conspirativas, documentos desclasificados y predicciones virales. Compara el Índice de Evidencia frente al voto comunitario y consulta 8 fuentes públicas."
+    content="Archivo interactivo de teorías conspirativas, documentos desclasificados y predicciones virales. Compara el Índice de Evidencia frente al voto comunitario y consulta 10 fuentes públicas."
   />
   <meta property="og:title" content="TinfoilRadar | Evidencia documental vs. Hype" />
   <meta
@@ -20,9 +20,10 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="TinfoilRadar | Evidencia documental vs. Hype" />
-  <meta name="twitter:description" content="Separamos hechos desclasificados del ruido de internet. Reto diario Real o Humo, matriz Evidencia vs. Hype y verificador de 8 fuentes." />
+  <meta name="twitter:description" content="Separamos hechos desclasificados del ruido de internet. Reto diario Real o Humo, matriz Evidencia vs. Hype y verificador de 10 fuentes." />
   <meta name="twitter:image" content="https://tinfoilradar.vercel.app/api/og" />
   <link rel="canonical" href="https://tinfoilradar.vercel.app/" />
+  <link rel="alternate" type="application/rss+xml" title="TinfoilRadar RSS" href="/rss.xml" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -44,9 +45,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=4.1" />
-  <link rel="stylesheet" href="./styles/main.css?v=4.1" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=4.1" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=4.2" />
+  <link rel="stylesheet" href="./styles/main.css?v=4.2" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=4.2" />
 </head>
 <body>
   <div class="app-shell">
@@ -162,6 +163,7 @@
     <main class="container">
       <!-- VIEW 1: Directory -->
       <section class="view-section" id="view-directorio" aria-labelledby="tab-directorio">
+        <div id="collection-banner" class="collection-banner" hidden></div>
         <div class="toolbar">
           <div class="toolbar__row">
             <div class="search-field">
@@ -224,30 +226,35 @@
         </div>
       </section>
 
-      <!-- VIEW 2: Viral Quiz «¿Real o Humo?» -->
+      <!-- VIEW 2: Viral Quiz «¿Real o Humo?» & Higher or Lower -->
       <section class="view-section" id="view-reto" aria-labelledby="tab-reto" hidden>
-        <div class="section-header" style="max-width: 780px; margin: 0 auto 22px;">
+        <div class="section-header" style="max-width: 780px; margin: 0 auto 16px;">
           <div>
-            <h2 class="section-header__title" data-i18n="quizTitle">Reto rápido: ¿Real o Humo?</h2>
+            <h2 class="section-header__title" data-i18n="quizTitle">Reto diario: ¿Real o Humo?</h2>
             <p class="section-header__desc" data-i18n="quizDesc">
               6 expedientes al azar mezclando programas desclasificados reales con bulos históricos y LARPs de 4chan.
               Al terminar obtienes tu rango, tu cuadrícula tipo Wordle y un diploma PNG para compartir.
             </p>
           </div>
         </div>
+        <div class="view-mode-switch" style="max-width: 780px; margin: 0 auto 18px;" role="tablist" aria-label="Game mode">
+          <button type="button" class="view-mode-btn" data-quiz-mode="daily" aria-selected="true" data-i18n="quizModeTab">Reto diario (6 rondas)</button>
+          <button type="button" class="view-mode-btn" data-quiz-mode="hol" aria-selected="false" data-i18n="holModeTab">¿Cuál tiene más pruebas? (Infinito)</button>
+        </div>
         <div id="quiz-container"></div>
+        <div id="hol-container" hidden></div>
       </section>
 
-      <!-- VIEW 2B: Live Multi-Source + TypeSafe Jev Verifier -->
+      <!-- VIEW 2B: Live Multi-Source Verifier (10 Public Sources) -->
       <section class="view-section" id="view-verificador" aria-labelledby="tab-verificador" hidden>
         <div class="section-header">
           <div>
-            <h2 class="section-header__title" data-i18n="verifierTitle">Verificador en vivo (8 fuentes)</h2>
+            <h2 class="section-header__title" data-i18n="verifierTitle">Verificador en vivo (10 fuentes)</h2>
             <p class="section-header__desc" data-i18n-html="verifierDescHtml">
               Introduce una teoría, predicción o hilo y su enlace opcional. El servidor consulta en paralelo
-              <strong>8 fuentes públicas</strong> (<strong>Google News</strong>, <strong>Google Fact Check</strong>,
+              <strong>10 fuentes públicas</strong> (<strong>Google News</strong>, <strong>Google Fact Check</strong>,
               <strong>Wayback Machine</strong>, <strong>Archive.org FOIA</strong>, <strong>Wikipedia</strong>,
-              <strong>OpenAlex</strong>, <strong>Polymarket</strong> y <strong>Manifold Markets</strong>) y calcula una puntuación preliminar sobre los 5 criterios.
+              <strong>OpenAlex</strong>, <strong>arXiv</strong>, <strong>Hacker News</strong>, <strong>Polymarket</strong> y <strong>Manifold Markets</strong>) y calcula una puntuación preliminar sobre los 5 criterios.
             </p>
           </div>
         </div>
@@ -295,7 +302,7 @@
         <div id="verify-recent-feed"></div>
       </section>
 
-      <!-- VIEW 3: Interactive Evidence vs Hype Matrix -->
+      <!-- VIEW 3: Interactive Evidence vs Hype Matrix & Head-to-Head Comparator -->
       <section class="view-section" id="view-matriz" aria-labelledby="tab-matriz" hidden>
         <div class="section-header">
           <div>
@@ -307,16 +314,25 @@
           </div>
         </div>
 
-        <div class="matrix-legend" id="matrix-legend" aria-label="Leyenda de estados">
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-confirmada);"></span><span data-status-legend="confirmada">Confirmada</span></span>
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-parcial);"></span><span data-status-legend="parcial">Parcialmente cierta</span></span>
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-abierto);"></span><span data-status-legend="abierto">Expediente abierto</span></span>
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-en-curso);"></span><span data-status-legend="en_curso">En curso (con fecha)</span></span>
-          <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-desmentida);"></span><span data-status-legend="desmentida">Desmentida / LARP</span></span>
+        <div class="view-mode-switch" style="margin-bottom: 18px;" role="tablist" aria-label="Matrix or comparator">
+          <button type="button" class="view-mode-btn" data-matrix-mode="matrix" aria-selected="true" data-i18n="matrixModeTab">Matriz Evidencia vs. Hype</button>
+          <button type="button" class="view-mode-btn" data-matrix-mode="compare" aria-selected="false" data-i18n="compareModeTab">Comparador cara a cara (A vs. B)</button>
         </div>
 
-        <div class="matrix-wrapper" id="matrix-container"></div>
-        <div class="gaps-grid" id="gaps-highlights"></div>
+        <div id="matrix-mode-panel">
+          <div class="matrix-legend" id="matrix-legend" aria-label="Leyenda de estados">
+            <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-confirmada);"></span><span data-status-legend="confirmada">Confirmada</span></span>
+            <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-parcial);"></span><span data-status-legend="parcial">Parcialmente cierta</span></span>
+            <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-abierto);"></span><span data-status-legend="abierto">Expediente abierto</span></span>
+            <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-en-curso);"></span><span data-status-legend="en_curso">En curso (con fecha)</span></span>
+            <span class="matrix-legend__item"><span class="matrix-legend__dot" style="background: var(--status-desmentida);"></span><span data-status-legend="desmentida">Desmentida / LARP</span></span>
+          </div>
+
+          <div class="matrix-wrapper" id="matrix-container"></div>
+          <div class="gaps-grid" id="gaps-highlights"></div>
+        </div>
+
+        <div id="compare-container" hidden></div>
       </section>
 
       <!-- VIEW 4: Sources & Prophets Track Record -->
@@ -535,7 +551,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=4.1"></script>
+  <script type="module" src="./js/app.js?v=4.2"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

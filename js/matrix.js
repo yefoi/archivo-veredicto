@@ -3,8 +3,8 @@
  * Incluye detección de colisiones para etiquetas y colocación limpia de cuadrantes.
  */
 
-import { computeEvidenceScore, computeCommunityScore, computeGap } from './scoring.js?v=4.1';
-import { t, getStatusText } from './i18n.js?v=4.1';
+import { computeEvidenceScore, computeCommunityScore, computeGap } from './scoring.js?v=4.2';
+import { t, getStatusText } from './i18n.js?v=4.2';
 
 const STATUS_COLORS = {
   confirmada: 'var(--status-confirmada)',

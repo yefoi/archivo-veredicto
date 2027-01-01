@@ -21,6 +21,7 @@ export default async function handler(req, res) {
         ok: true,
         persisted: false,
         counts: {},
+        trending: [],
         note: 'Supabase no configurado; usando persistencia local en navegador.'
       },
       req
@@ -29,15 +30,51 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const rows = await supabaseSelect('dossier_votes', 'select=dossier_id,stance');
+      const since7d = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      const [rows, recentChecks] = await Promise.all([
+        supabaseSelect('dossier_votes', 'select=dossier_id,stance,updated_at').catch(() =>
+          supabaseSelect('dossier_votes', 'select=dossier_id,stance')
+        ),
+        supabaseSelect(
+          'verification_logs',
+          `select=dossier_id,created_at&dossier_id=not.is.null&created_at=gte.${encodeURIComponent(since7d)}&limit=120`,
+          { timeoutMs: 2500 }
+        ).catch(() => [])
+      ]);
+
       const counts = {};
+      const trendMap = new Map();
+      const cutoffMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
+
       for (const row of rows) {
         const id = row.dossier_id;
         if (!counts[id]) counts[id] = { yes: 0, no: 0 };
         if (row.stance === 'yes') counts[id].yes += 1;
         if (row.stance === 'no') counts[id].no += 1;
+
+        const ts = row.updated_at ? Date.parse(row.updated_at) : 0;
+        if (!ts || ts >= cutoffMs) {
+          const entry = trendMap.get(id) || { id, recentVotes: 0, recentChecks: 0, score: 0 };
+          entry.recentVotes += 1;
+          entry.score += 3;
+          trendMap.set(id, entry);
+        }
       }
-      return sendJson(res, 200, { ok: true, persisted: true, counts }, req);
+
+      for (const chk of recentChecks) {
+        const id = String(chk.dossier_id || '').trim().toUpperCase();
+        if (!id) continue;
+        const entry = trendMap.get(id) || { id, recentVotes: 0, recentChecks: 0, score: 0 };
+        entry.recentChecks += 1;
+        entry.score += 2;
+        trendMap.set(id, entry);
+      }
+
+      const trending = [...trendMap.values()]
+        .sort((a, b) => b.score - a.score || b.recentVotes - a.recentVotes)
+        .slice(0, 14);
+
+      return sendJson(res, 200, { ok: true, persisted: true, counts, trending }, req);
     }
 
     if (req.method === 'POST') {

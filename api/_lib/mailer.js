@@ -413,6 +413,102 @@ export function buildWeeklyDispatchEmail({
   };
 }
 
+const STATUS_LABELS_MAIL = {
+  es: {
+    confirmada: 'Confirmada documentalmente',
+    parcial: 'Parcialmente cierta',
+    abierto: 'Expediente abierto',
+    en_curso: 'Predicción en curso',
+    desmentida: 'Desmentida / Bulo / LARP'
+  },
+  en: {
+    confirmada: 'Document-Confirmed',
+    parcial: 'Partially True',
+    abierto: 'Open Case',
+    en_curso: 'Live Prediction',
+    desmentida: 'Debunked / Hoax / LARP'
+  }
+};
+
+export function buildDossierUpdateEmail({
+  email,
+  lang = 'es',
+  baseUrl = 'https://tinfoilradar.vercel.app',
+  dossier,
+  newStatus = null,
+  evidenceScore = null,
+  editorialNote = ''
+}) {
+  const es = isSpanishFamily(lang);
+  const langQs = es ? '' : '?lang=en';
+  const unsubUrl = buildUnsubscribeUrl(baseUrl, email);
+  const loc = localizeDossierForEmail(dossier, lang) || dossier;
+  const statusKey = newStatus || loc.status || 'abierto';
+  const statusLabel = (STATUS_LABELS_MAIL[es ? 'es' : 'en'] || STATUS_LABELS_MAIL.es)[statusKey] || statusKey;
+  const ev = evidenceScore !== null ? evidenceScore : computeEvidenceScore(loc.criteria);
+  const dossierUrl = `${baseUrl}/expediente/${encodeURIComponent(loc.id)}${langQs}`;
+
+  const subject = es
+    ? `TinfoilRadar | Actualización en ${loc.id}: ${statusLabel} (${ev}%)`
+    : `TinfoilRadar | Update on ${loc.id}: ${statusLabel} (${ev}%)`;
+
+  const noteHtml = editorialNote
+    ? `<div style="margin:14px 0; padding:12px 14px; background-color:#15191f; border-left:3px solid #f7931a; font-size:14px; color:#e4e9ef;">
+         <div style="font-family:'Courier New', Courier, monospace; font-size:11px; color:#f7931a; margin-bottom:4px;">${es ? 'NOTA DE REVISIÓN' : 'EDITORIAL REVISION NOTE'}</div>
+         ${escapeHtml(editorialNote)}
+       </div>`
+    : '';
+
+  const bodyHtml = `
+    <div style="font-family:'Courier New', Courier, monospace; font-size:11px; font-weight:700; color:#f7931a; letter-spacing:0.8px; margin-bottom:6px;">
+      ${es ? 'ALERTA DE EXPEDIENTE EN SEGUIMIENTO' : 'TRACKED DOSSIER ALERT'} · ${escapeHtml(loc.id)}
+    </div>
+    <h1 style="margin:0 0 10px; font-size:21px; line-height:1.25; color:#ffffff;">${escapeHtml(loc.title)}</h1>
+    <p style="margin:0 0 14px; font-size:14px; color:#a8b2bd;">${escapeHtml(loc.subtitle)}</p>
+
+    <div style="padding:16px; background-color:#07090b; border:1px solid #f7931a; border-radius:3px; margin-bottom:16px;">
+      <div style="font-family:'Courier New', Courier, monospace; font-size:12px; color:#8b95a1; margin-bottom:6px;">
+        ${es ? 'VEREDICTO ACTUALIZADO' : 'UPDATED VERDICT'}
+      </div>
+      <div style="font-size:17px; font-weight:700; color:#f7931a; margin-bottom:6px;">${escapeHtml(statusLabel)}</div>
+      <div style="font-family:'Courier New', Courier, monospace; font-size:13px; color:#e4e9ef;">
+        ${es ? 'Índice de Evidencia Documental' : 'Documentary Evidence Index'}: <strong>${ev}%</strong>
+      </div>
+    </div>
+
+    ${noteHtml}
+
+    <a href="${escapeHtml(dossierUrl)}" style="display:inline-block; padding:10px 16px; background-color:#f7931a; color:#050607; font-family:'Courier New', Courier, monospace; font-size:12px; font-weight:700; text-decoration:none; border-radius:2px;">
+      ${es ? `Ver ficha completa (${loc.id})` : `Open full dossier (${loc.id})`}
+    </a>
+  `;
+
+  const text = [
+    es ? `TinfoilRadar | Actualizacion en ${loc.id}` : `TinfoilRadar | Update on ${loc.id}`,
+    `${loc.title}`,
+    `${es ? 'Veredicto' : 'Verdict'}: ${statusLabel} (${ev}%)`,
+    editorialNote ? `${es ? 'Nota' : 'Note'}: ${editorialNote}` : '',
+    dossierUrl,
+    '',
+    `${es ? 'Darse de baja' : 'Unsubscribe'}: ${unsubUrl}`
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  return {
+    subject,
+    html: wrapEmailLayout({
+      preheader: `${loc.id}: ${statusLabel} (${ev}%)`,
+      title: subject,
+      bodyHtml,
+      unsubUrl,
+      lang,
+      baseUrl
+    }),
+    text
+  };
+}
+
 export async function sendEmail({ to, subject, html, text }) {
   const cfg = getMailerConfig();
   if (!cfg.configured) {

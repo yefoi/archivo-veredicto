@@ -43,6 +43,8 @@ function buildEnginesPayload() {
     archiveDocs: true,
     wikipedia: true,
     openAlex: true,
+    arxiv: true,
+    hackerNews: true,
     polymarket: true,
     manifold: true,
     adminConfigured: Boolean(String(process.env.ADMIN_SECRET || '').trim()),

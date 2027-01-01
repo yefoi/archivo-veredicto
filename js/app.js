@@ -4,10 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.1';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.1';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.1';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=4.1';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.2';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.2';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.2';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=4.2';
+import { getExcerptForDossier } from '../data/excerpts.js?v=4.2';
 import {
   ARCHIVE_LAST_REVIEWED,
   SCORE_BANDS,
@@ -17,7 +18,7 @@ import {
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=4.1';
+} from './scoring.js?v=4.2';
 import {
   getVotes,
   setVote,
@@ -37,8 +38,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=4.1';
-import { renderMatrixChart } from './matrix.js?v=4.1';
+} from './storage.js?v=4.2';
+import { renderMatrixChart } from './matrix.js?v=4.2';
 import {
   drawShareCard,
   drawSourceCard,
@@ -47,8 +48,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=4.1';
-import { createQuizController } from './quiz.js?v=4.1';
+} from './shareCard.js?v=4.2';
+import { createQuizController } from './quiz.js?v=4.2';
+import { createCompareController } from './compare.js?v=4.2';
+import { createHigherLowerController } from './higherLower.js?v=4.2';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -61,13 +64,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=4.1';
+} from './api.js?v=4.2';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=4.1';
+} from './verifier.js?v=4.2';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -83,8 +86,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=4.1';
-import { renderHowItWorksView } from './guide.js?v=4.1';
+} from './i18n.js?v=4.2';
+import { renderHowItWorksView } from './guide.js?v=4.2';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -103,7 +106,11 @@ const state = {
   watchlistOnly: Boolean(initialPrefs.watchlistOnly),
   compactFeed: Boolean(initialPrefs.compact),
   crtEnabled: initialPrefs.crt !== false,
-  radarMode: initialPrefs.radarMode || 'hype', // 'hype' | 'reloj' | 'real'
+  radarMode: initialPrefs.radarMode || 'hype', // 'hoy' | 'hype' | 'reloj' | 'real'
+  quizMode: 'daily', // 'daily' | 'hol'
+  matrixMode: 'matrix', // 'matrix' | 'compare'
+  activeCollection: null,
+  trendingDossiers: [],
   watchlist: getWatchlist(),
   visited: getVisitedDossiers(),
   votes: getVotes(),
@@ -154,13 +161,17 @@ const els = {
   dossierGrid: document.getElementById('dossier-grid'),
   termInspector: document.getElementById('term-inspector'),
   termRadar: document.getElementById('term-radar'),
+  collectionBanner: document.getElementById('collection-banner'),
   quizContainer: document.getElementById('quiz-container'),
+  holContainer: document.getElementById('hol-container'),
   engineStatusStrip: document.getElementById('engine-status-strip'),
   verifyForm: document.getElementById('verify-form'),
   verifyPresets: document.getElementById('verify-presets'),
   verifyResult: document.getElementById('verify-result'),
   verifyRecentFeed: document.getElementById('verify-recent-feed'),
+  matrixModePanel: document.getElementById('matrix-mode-panel'),
   matrixContainer: document.getElementById('matrix-container'),
+  compareContainer: document.getElementById('compare-container'),
   gapsHighlights: document.getElementById('gaps-highlights'),
   sourcesList: document.getElementById('sources-list'),
   navTabs: document.querySelectorAll('.nav-tab'),
@@ -193,6 +204,8 @@ const els = {
 };
 
 let quizController = null;
+let holController = null;
+let compareController = null;
 let countdownTimer = null;
 let inspectorCountdownTimer = null;
 let asciiDecryptTimer = null;
@@ -252,7 +265,8 @@ function applyEditorialOverride(dossier) {
     ...dossier,
     status: ov.status || dossier.status,
     criteria: ov.criteria || dossier.criteria,
-    editorialNote: ov.editorialNote || null
+    editorialNote: ov.editorialNote || null,
+    updatedAt: ov.updatedAt || null
   };
 }
 
@@ -433,7 +447,7 @@ async function hydrateBackend() {
         els.backendStatusFoot.textContent = `● ${t('backendReady')}`;
       } else {
         const count =
-          7 + (eng.googleFactCheck ? 1 : 0);
+          9 + (eng.googleFactCheck ? 1 : 0);
         els.backendStatusFoot.textContent = `● ${t('backendPartial', { n: count })}`;
       }
     }
@@ -450,6 +464,7 @@ async function hydrateBackend() {
   if (remoteVotes?.ok && remoteVotes.data?.persisted) {
     state.remotePersistedVotes = true;
     state.remoteVoteDeltas = remoteVotes.data.counts || {};
+    state.trendingDossiers = Array.isArray(remoteVotes.data.trending) ? remoteVotes.data.trending : [];
     needsRerender = true;
   }
 
@@ -779,7 +794,17 @@ function renderTermRadar() {
     return { d, ev, comm, gap, dl };
   });
 
-  if (state.radarMode === 'reloj') {
+  const trendById = new Map((state.trendingDossiers || []).map((x) => [x.id, x]));
+
+  if (state.radarMode === 'hoy') {
+    ranked = ranked
+      .map((x) => {
+        const tr = trendById.get(x.d.id);
+        const liveScore = tr ? tr.score : (x.comm.total > 0 ? x.comm.total * 2 : 0) + (x.d.status === 'en_curso' ? 1 : 0);
+        return { ...x, trend: tr || null, liveScore };
+      })
+      .sort((a, b) => b.liveScore - a.liveScore || b.comm.total - a.comm.total || (b.d.featured ? 1 : 0) - (a.d.featured ? 1 : 0));
+  } else if (state.radarMode === 'reloj') {
     ranked = ranked
       .filter((x) => x.d.deadline)
       .sort((a, b) => new Date(a.d.deadline).getTime() - new Date(b.d.deadline).getTime());
@@ -797,7 +822,9 @@ function renderTermRadar() {
 
   ranked = ranked.slice(0, 14);
   const modeLabel =
-    state.radarMode === 'reloj'
+    state.radarMode === 'hoy'
+      ? t('radarTabHot')
+      : state.radarMode === 'reloj'
       ? t('radarTabClock')
       : state.radarMode === 'real'
       ? t('radarTabReal')
@@ -806,6 +833,7 @@ function renderTermRadar() {
   els.termRadar.innerHTML = `
     <div class="term-radar__head">${escapeHtml(t('radarTitle'))} · ${escapeHtml(modeLabel)}</div>
     <div class="term-radar__tabs" role="group" aria-label="Radar mode">
+      <button type="button" class="term-radar__tab" data-radar-mode="hoy" aria-pressed="${state.radarMode === 'hoy'}">${escapeHtml(t('radarTabHot'))}</button>
       <button type="button" class="term-radar__tab" data-radar-mode="hype" aria-pressed="${state.radarMode === 'hype'}">${escapeHtml(t('radarTabHype'))}</button>
       <button type="button" class="term-radar__tab" data-radar-mode="reloj" aria-pressed="${state.radarMode === 'reloj'}">${escapeHtml(t('radarTabClock'))}</button>
       <button type="button" class="term-radar__tab" data-radar-mode="real" aria-pressed="${state.radarMode === 'real'}">${escapeHtml(t('radarTabReal'))}</button>
@@ -816,12 +844,20 @@ function renderTermRadar() {
       <div class="term-radar__kpi"><strong style="color:var(--status-en-curso);">${pending}</strong><span>${escapeHtml(t('radarLive'))}</span></div>
     </div>
     ${ranked
-      .map(({ d, ev, comm, gap, dl }) => {
+      .map(({ d, ev, comm, gap, dl, trend }) => {
         const isSel = d.id === state.selectedDossierId;
         const ascii = getAsciiArtForDossier(d.id);
         let rightMetric = comm.total > 0 ? (gap > 0 ? `+${gap}` : `${gap}`) : '0v';
         let metricCls = comm.total > 0 && gap >= 20 ? 'term-radar__gap' : 'term-radar__gap term-radar__gap--ok';
-        if (state.radarMode === 'reloj' && dl) {
+        if (state.radarMode === 'hoy') {
+          if (trend && (trend.recentVotes > 0 || trend.recentChecks > 0)) {
+            rightMetric = trend.recentVotes > 0 ? `${trend.recentVotes}v` : `${trend.recentChecks}chk`;
+            metricCls = 'term-radar__gap';
+          } else {
+            rightMetric = comm.total > 0 ? `${comm.total}v` : dl ? `${dl.days}d` : `${ev}%`;
+            metricCls = 'term-radar__gap term-radar__gap--ok';
+          }
+        } else if (state.radarMode === 'reloj' && dl) {
           rightMetric = dl.expired ? 'VENC.' : `${dl.days}d`;
           metricCls = 'term-radar__gap';
         } else if (state.radarMode === 'real') {
@@ -1166,7 +1202,36 @@ function renderDirectory() {
   });
 }
 
+function renderCollectionBanner() {
+  if (!els.collectionBanner) return;
+  const col = state.activeCollection;
+  if (!col) {
+    els.collectionBanner.hidden = true;
+    els.collectionBanner.innerHTML = '';
+    return;
+  }
+  els.collectionBanner.hidden = false;
+  els.collectionBanner.innerHTML = `
+    <div class="collection-banner__body">
+      <span class="collection-banner__tag">${escapeHtml(t('collectionTag'))}</span>
+      <h2>${escapeHtml(col.title)}</h2>
+      <p>${escapeHtml(col.desc)}</p>
+    </div>
+    <button type="button" class="btn btn--subtle btn--sm" id="collection-clear-btn">${escapeHtml(t('collectionClearBtn'))}</button>
+  `;
+  els.collectionBanner.querySelector('#collection-clear-btn')?.addEventListener('click', () => {
+    state.activeCollection = null;
+    renderCollectionBanner();
+    resetFilters();
+    if (window.location.origin.startsWith('http')) {
+      history.replaceState(null, '', '/');
+    }
+  });
+}
+
 function resetFilters() {
+  state.activeCollection = null;
+  renderCollectionBanner();
   state.search = '';
   state.status = 'all';
   state.category = 'all';
@@ -1611,9 +1676,10 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         <span class="dossier-code">${escapeHtml(dossier.id)}</span>
         <span class="stamp stamp--${escapeHtml(dossier.status)} stamp--slam">${escapeHtml(statusLabel)}</span>
       </div>
-      <div style="display: flex; gap: 6px; align-items:center;">
+      <div style="display: flex; gap: 6px; align-items:center; flex-wrap:wrap;">
         <button type="button" class="btn btn--subtle btn--sm" data-act="toggle-star" title="Watchlist (S)">${escapeHtml(isStar ? t('followingBtn') : t('followBtn'))}</button>
         <button type="button" class="btn btn--subtle btn--sm" data-act="copy-link">${escapeHtml(t('copyUrlBtn'))}</button>
+        <button type="button" class="btn btn--subtle btn--sm" data-act="copy-embed" title="iframe">${escapeHtml(t('embedBtn'))}</button>
         ${
           isInline
             ? `<button type="button" class="btn btn--subtle btn--sm" data-act="open-modal" title="${escapeHtml(t('openModalBtn'))}">↗</button>`
@@ -1712,6 +1778,29 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         <h3 class="detail-block__title">${escapeHtml(dossier.id)} · ${escapeHtml(getCategoryLabel(dossier.category))}</h3>
         <p style="margin: 0; font-size: 0.88rem;">${escapeHtml(dossier.summary)}</p>
       </div>
+
+      <!-- Primary Document Excerpt (Archival Quote) -->
+      ${(() => {
+        const excerpt = getExcerptForDossier(dossier.id);
+        if (!excerpt) return '';
+        const quote = getLang() === 'es' ? excerpt.quoteEs : excerpt.quoteEn || excerpt.quoteEs;
+        const exUrl = safeUrl(excerpt.url);
+        return `
+        <div class="detail-block">
+          <div class="primary-excerpt">
+            <div class="primary-excerpt__bar">
+              <span>${escapeHtml(t('excerptTitle'))}</span>
+              <span>${escapeHtml(excerpt.date)}</span>
+            </div>
+            <blockquote class="primary-excerpt__quote">${escapeHtml(quote)}</blockquote>
+            <div class="primary-excerpt__foot">
+              <span>${escapeHtml(excerpt.ref)} · ${escapeHtml(excerpt.archive)}</span>
+              ${exUrl ? `<a href="${escapeHtml(exUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('excerptOpenArchive'))}</a>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+      })()}
 
       <!-- Live Audit Trigger -->
       <div class="detail-block">
@@ -1856,6 +1945,25 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           </div>
         `;
         })()}
+      </div>
+
+      <!-- Public Revision History (Changelog) -->
+      <div class="detail-block">
+        <h3 class="detail-block__title">${escapeHtml(t('revLogTitle'))}</h3>
+        <ul class="revision-log">
+          ${
+            dossier.updatedAt || dossier.editorialNote
+              ? `<li class="revision-log__item revision-log__item--update">
+                   <span class="dossier-code">${escapeHtml(String(dossier.updatedAt || ARCHIVE_LAST_REVIEWED).slice(0, 10))}</span>
+                   <span><strong>${escapeHtml(t('revOverrideLabel'))}</strong> (${escapeHtml(statusLabel)} · ${ev}%)${dossier.editorialNote ? `: ${escapeHtml(dossier.editorialNote)}` : ''}</span>
+                 </li>`
+              : ''
+          }
+          <li class="revision-log__item">
+            <span class="dossier-code">${escapeHtml(dossier.lastReviewed || ARCHIVE_LAST_REVIEWED)}</span>
+            <span>${escapeHtml(t('revInitialLabel'))} · ${ev}%</span>
+          </li>
+        </ul>
       </div>
 
       <!-- Related Dossiers -->
@@ -2094,6 +2202,24 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         showToast(`Enlace SEO copiado: /expediente/${dossier.id}`);
       } catch {
         showToast(url);
+      }
+    });
+  }
+
+  const copyEmbedBtn = container.querySelector('[data-act="copy-embed"]');
+  if (copyEmbedBtn) {
+    copyEmbedBtn.addEventListener('click', async () => {
+      const langQs = getLang() !== 'es' ? '?lang=en' : '';
+      const baseOrigin = window.location.origin.startsWith('http')
+        ? window.location.origin
+        : 'https://tinfoilradar.vercel.app';
+      const embedUrl = `${baseOrigin}/embed/${encodeURIComponent(dossier.id)}${langQs}`;
+      const snippet = `<iframe src="${embedUrl}" width="100%" height="236" style="border:0;max-width:560px;border-radius:4px;" loading="lazy" title="TinfoilRadar ${dossier.id}"></iframe>`;
+      try {
+        await navigator.clipboard.writeText(snippet);
+        showToast(t('embedCopiedToast', { id: dossier.id }));
+      } catch {
+        showToast(embedUrl);
       }
     });
   }
@@ -2358,6 +2484,28 @@ function renderGuideView() {
   });
 }
 
+function applyQuizSubmode(mode) {
+  state.quizMode = mode === 'hol' ? 'hol' : 'daily';
+  document.querySelectorAll('[data-quiz-mode]').forEach((btn) => {
+    btn.setAttribute('aria-selected', String(btn.dataset.quizMode === state.quizMode));
+  });
+  if (els.quizContainer) els.quizContainer.hidden = state.quizMode !== 'daily';
+  if (els.holContainer) els.holContainer.hidden = state.quizMode !== 'hol';
+  if (state.quizMode === 'daily' && quizController) quizController.render();
+  if (state.quizMode === 'hol' && holController) holController.render();
+}
+
+function applyMatrixSubmode(mode) {
+  state.matrixMode = mode === 'compare' ? 'compare' : 'matrix';
+  document.querySelectorAll('[data-matrix-mode]').forEach((btn) => {
+    btn.setAttribute('aria-selected', String(btn.dataset.matrixMode === state.matrixMode));
+  });
+  if (els.matrixModePanel) els.matrixModePanel.hidden = state.matrixMode !== 'matrix';
+  if (els.compareContainer) els.compareContainer.hidden = state.matrixMode !== 'compare';
+  if (state.matrixMode === 'matrix') renderMatrixView();
+  if (state.matrixMode === 'compare' && compareController) compareController.render();
+}
+
 function switchView(viewName) {
   state.view = viewName;
   els.navTabs.forEach((tab) => {
@@ -2371,10 +2519,10 @@ function switchView(viewName) {
     const sel = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
     if (sel) renderTerminalInspector(sel, { skipScrollTop: true });
   }
-  if (viewName === 'matriz') renderMatrixView();
+  if (viewName === 'matriz') applyMatrixSubmode(state.matrixMode);
   if (viewName === 'fuentes') renderSourcesView();
   if (viewName === 'guia') renderGuideView();
-  if (viewName === 'reto' && quizController) quizController.render();
+  if (viewName === 'reto') applyQuizSubmode(state.quizMode);
 }
 
 function openRandomDossier() {
@@ -2441,6 +2589,14 @@ function isTypingTarget(el) {
 function bindEvents() {
   els.navTabs.forEach((tab) => {
     tab.addEventListener('click', () => switchView(tab.dataset.view));
+  });
+
+  document.querySelectorAll('[data-quiz-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => applyQuizSubmode(btn.dataset.quizMode));
+  });
+
+  document.querySelectorAll('[data-matrix-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => applyMatrixSubmode(btn.dataset.matrixMode));
   });
 
   if (els.heroQuizBtn) {
@@ -2667,8 +2823,10 @@ async function handleLanguageChange(nextLang, announce = false, { manual = true 
   renderVisitorCounters();
   initMethodologyCalculator();
   if (state.backendHealth) renderEngineBadges(els.engineStatusStrip, state.backendHealth);
-  if (state.view === 'matriz') renderMatrixView();
-  if (quizController) quizController.render();
+  if (state.view === 'matriz') applyMatrixSubmode(state.matrixMode);
+  if (quizController && state.quizMode === 'daily') quizController.render();
+  if (holController && state.quizMode === 'hol') holController.render();
+  renderCollectionBanner();
 
   if (isTerminalSplitDesktop()) {
     const sel = getDossierById(state.selectedDossierId) || getAllDossiers()[0];
@@ -2718,11 +2876,44 @@ async function init() {
     onOpenDossier: (id) => openDossier(id, { forceModal: true }),
     onToast: showToast
   });
+  holController = createHigherLowerController(els.holContainer, {
+    getDossiers: () => getAllDossiers(),
+    onOpenDossier: (id) => openDossier(id, { forceModal: true }),
+    onToast: showToast
+  });
+  compareController = createCompareController(els.compareContainer, {
+    getDossiers: () => getAllDossiers(),
+    onOpenDossier: (id) => openDossier(id, { forceModal: true }),
+    onToast: showToast
+  });
   bindEvents();
   hydrateBackend();
 
   const pathLower = window.location.pathname.toLowerCase();
   const viewParam = new URLSearchParams(window.location.search).get('view');
+
+  if (window.__INITIAL_COLLECTION__) {
+    const col = window.__INITIAL_COLLECTION__;
+    if (window.__INITIAL_LANG__ && window.__INITIAL_LANG__ !== getLang()) {
+      await handleLanguageChange(window.__INITIAL_LANG__, false, { manual: false });
+    }
+    state.activeCollection = col;
+    if (col.filter?.status) state.status = col.filter.status;
+    if (col.filter?.category) {
+      state.category = col.filter.category;
+      if (els.categorySelect) els.categorySelect.value = state.category;
+    }
+    if (col.filter?.sort) {
+      state.sort = col.filter.sort;
+      if (els.sortSelect) els.sortSelect.value = state.sort;
+    }
+    renderCollectionBanner();
+    renderStatusPills();
+    renderDirectory();
+    const firstCol = getFilteredDossiers()[0];
+    if (firstCol) state.selectedDossierId = firstCol.id;
+  }
+
   if (
     window.__INITIAL_VIEW__ === 'guia' ||
     pathLower === '/como-funciona' ||

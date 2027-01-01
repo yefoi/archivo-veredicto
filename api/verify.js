@@ -216,6 +216,8 @@ export default async function handler(req, res) {
               archiveDocsCount: (evidence.archiveDocs?.items || []).length,
               wikipediaCount: evidence.wikipedia.items.length,
               openAlexCount: (evidence.openAlex?.items || []).length,
+              arxivCount: (evidence.arxiv?.items || []).length,
+              hackerNewsCount: (evidence.hackerNews?.items || []).length,
               polymarketCount: evidence.polymarket.items.length,
               manifoldCount: (evidence.manifold?.items || []).length,
               fullPayload: {

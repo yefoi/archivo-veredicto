@@ -1,0 +1,292 @@
+/**
+ * TinfoilRadar | Extractos documentales primarios verificados (FOIA, Senado, actas y archivos)
+ * Sin dependencias externas. Compatible con navegador ESM y Node 20+.
+ */
+
+export const PRIMARY_EXCERPTS = {
+  'EXP-001': {
+    ref: 'US Senate Select Committee on Intelligence (Church Committee) / CIA Memo',
+    date: '1977-08-03',
+    archive: 'US Senate / CIA FOIA Reading Room',
+    quoteEs:
+      'El programa MKUltra comprendió 149 subproyectos destinados a investigar el control del comportamiento humano mediante drogas y otros materiales, con destrucción deliberada de la mayoría de los registros en 1973.',
+    quoteEn:
+      'The MKUltra program encompassed 149 subprojects investigating behavioral modification with drugs and other materials; most financial and operational records were deliberately destroyed in 1973.',
+    url: 'https://www.cia.gov/readingroom/collection/mkultra'
+  },
+  'EXP-002': {
+    ref: 'NSA Special Source Operations (PRISM / US-984XN Briefing Slides)',
+    date: '2013-06-06',
+    archive: 'The Washington Post / The Guardian / PCLOB Report',
+    quoteEs:
+      'Colección bajo la Sección 702 de la FISA: extracción directa autorizada por orden del Tribunal FISC sobre proveedores de servicios de internet estadounidenses.',
+    quoteEn:
+      'Collection under FISA Section 702: court-certified collection targeting non-U.S. persons abroad through U.S. electronic communication service providers.',
+    url: 'https://www.pclob.gov/library/702-Report.pdf'
+  },
+  'EXP-003': {
+    ref: 'Joint Chiefs of Staff Memo Lemnitzer to McNamara (JCS 1969/321)',
+    date: '1962-03-13',
+    archive: 'National Security Archive / JFK Assassination Records',
+    quoteEs:
+      'Justificación para una intervención militar de EE. UU. en Cuba (TS): lista de pretextos simulados presentados al Secretario de Defensa y rechazados por el presidente Kennedy.',
+    quoteEn:
+      'Justification for U.S. Military Intervention in Cuba (TS): memorandum of staged pretexts submitted by the Joint Chiefs of Staff and rejected by Secretary McNamara and President Kennedy.',
+    url: 'https://nsarchive2.gwu.edu/news/20010430/northwoods.pdf'
+  },
+  'EXP-004': {
+    ref: 'JCS Directive 1067 / Joint Intelligence Objectives Agency (JIOA) Policy',
+    date: '1945-09-06',
+    archive: 'US National Archives (NARA) / CIA Reading Room',
+    quoteEs:
+      'Autorización presidencial para la explotación y traslado selectivo de científicos y técnicos alemanes de cohetería y aeronáutica hacia centros militares estadounidenses.',
+    quoteEn:
+      'Presidential authorization for the recruitment and transfer of selected German rocket and aeronautical specialists to U.S. military research programs.',
+    url: 'https://www.archives.gov/iwg/declassified-records/rg-330-defense-secretary'
+  },
+  'EXP-005': {
+    ref: 'US Public Health Service Syphilis Study Final Panel Report (HEW)',
+    date: '1973-04-28',
+    archive: 'CDC / National Archives (NARA)',
+    quoteEs:
+      'El estudio observacional en el condado de Macon (Alabama) privó de penicilina a participantes afroamericanos durante décadas tras existir tratamiento estándar probado.',
+    quoteEn:
+      'The Macon County observational study withheld penicillin treatment from Black male participants for decades after effective antibiotic therapy became standard medical practice.',
+    url: 'https://www.cdc.gov/tuskegee/timeline.htm'
+  },
+  'EXP-006': {
+    ref: 'DIA Contract DAAH01-03-C-R001 / DoD OIG Report DODIG-2023-109',
+    date: '2017-12-16',
+    archive: 'US Department of Defense / DIA FOIA',
+    quoteEs:
+      'El Pentágono confirmó la existencia de un programa financiado con 22 millones de dólares (AAWSAP/AATIP) gestionado desde la DIA entre 2007 y 2012 para evaluar amenazas aeroespaciales anómalas.',
+    quoteEn:
+      'The Pentagon confirmed a $22 million DIA-managed effort (AAWSAP/AATIP, 2007-2012) examining anomalous aerospace threats and unexplained UAP reports.',
+    url: 'https://www.dia.mil/FOIA/FOIA-Electronic-Reading-Room/'
+  },
+  'EXP-007': {
+    ref: 'CIA-RDP96-00791R000200180005-5 (AIR Evaluation of Remote Viewing)',
+    date: '1995-09-29',
+    archive: 'CIA FOIA Electronic Reading Room',
+    quoteEs:
+      'La revisión independiente del American Institutes for Research concluyó que la visión remota no aportó inteligencia accionable que justificara continuar el programa Stargate.',
+    quoteEn:
+      'The independent American Institutes for Research review concluded that remote viewing produced no actionable intelligence sufficient to justify continuing Project Stargate.',
+    url: 'https://www.cia.gov/readingroom/collection/stargate'
+  },
+  'EXP-008': {
+    ref: 'Convention for the Development and Progress of the International Incandescent Electric Lamp Industry',
+    date: '1924-12-23',
+    archive: 'US v. General Electric Co. (82 F. Supp. 753, 1949)',
+    quoteEs:
+      'Los fabricantes europeos y norteamericanos estandarizaron la vida útil de las bombillas incandescentes en 1.000 horas mediante cuotas y multas a quien superase ese límite.',
+    quoteEn:
+      'Major lamp manufacturers standardized incandescent bulb lifespan at 1,000 hours, enforcing quotas and fines against member factories whose bulbs exceeded the threshold.',
+    url: 'https://spectrum.ieee.org/the-great-lightbulb-conspiracy'
+  },
+  'EXP-009': {
+    ref: 'European Parliament Temporary Committee on the ECHELON Interception System (A5-0264/2001)',
+    date: '2001-07-11',
+    archive: 'European Parliament Official Archive',
+    quoteEs:
+      'La existencia de un sistema global de interceptación de comunicaciones operado por Estados Unidos, Reino Unido, Canadá, Australia y Nueva Zelanda ya no ofrece duda alguna.',
+    quoteEn:
+      'The existence of a global system for intercepting private and commercial communications operated by the U.S., U.K., Canada, Australia, and New Zealand is no longer in doubt.',
+    url: 'https://www.europarl.europa.eu/sides/getDoc.do?pubRef=-//EP//TEXT+REPORT+A5-2001-0264+0+DOC+XML+V0//EN'
+  },
+  'EXP-010': {
+    ref: 'FBI Vault File: Majestic 12 (Part 1 of 1, Bogus Assessment)',
+    date: '1988-11-30',
+    archive: 'FBI Vault / USAF Office of Special Investigations',
+    quoteEs:
+      'El expediente del FBI sobre el presunto memorando Truman-Forrestal de 1947 concluye anotación manuscrita de la USAF: «COMPLETAMENTE FALSO» (BOGUS) tras analizar formato y fechas.',
+    quoteEn:
+      'The FBI Vault file on the alleged 1947 Truman-Forrestal memo carries the USAF Office of Special Investigations stamp "BOGUS" after format and date-style discrepancies.',
+    url: 'https://vault.fbi.gov/Majestic%2012'
+  },
+  'EXP-011': {
+    ref: 'ODNI Preliminary Assessment: Unidentified Aerial Phenomena / US Navy FLIR1',
+    date: '2021-06-25',
+    archive: 'Office of the Director of National Intelligence / US Navy',
+    quoteEs:
+      'De 144 informes militares evaluados entre 2004 y 2021, solo uno pudo explicarse con alta confianza; la Marina autenticó previamente la grabación infrarroja FLIR1 del USS Nimitz (2004).',
+    quoteEn:
+      'Out of 144 military reports evaluated from 2004 to 2021, only one was explained with high confidence; the U.S. Navy formally authenticated the 2004 USS Nimitz FLIR1 footage.',
+    url: 'https://www.dni.gov/files/ODNI/documents/assessments/Prelimary-Assessment-UAP-20210625.pdf'
+  },
+  'EXP-012': {
+    ref: 'ODNI Intelligence Community Assessment on Anomalous Health Incidents (AHIs)',
+    date: '2023-03-01',
+    archive: 'ODNI / National Academies of Sciences',
+    quoteEs:
+      'Cinco agencias concluyeron que es «muy improbable» que un adversario extranjero sea responsable de los incidentes, aunque persisten informes clínicos y dos agencias mantuvieron baja confianza.',
+    quoteEn:
+      'Five U.S. intelligence agencies assessed it is "very unlikely" a foreign adversary caused Anomalous Health Incidents, though clinical symptoms remain documented and under review.',
+    url: 'https://www.dni.gov/index.php/newsroom/reports-publications/reports-publications-2023'
+  },
+  'EXP-019': {
+    ref: 'Senate Church Committee Final Report, Book III: COINTELPRO',
+    date: '1976-04-23',
+    archive: 'US Senate / FBI Vault',
+    quoteEs:
+      'El FBI mantuvo operaciones encubiertas entre 1956 y 1971 para vigilar, infiltrar y desacreditar a organizaciones políticas y de derechos civiles dentro de Estados Unidos.',
+    quoteEn:
+      'Between 1956 and 1971, the FBI conducted covert operations designed to surveil, infiltrate, and disrupt domestic political and civil-rights organizations.',
+    url: 'https://vault.fbi.gov/cointel-pro'
+  },
+  'EXP-020': {
+    ref: 'Declaración del Primer Ministro Giulio Andreotti ante la Cámara de Diputados de Italia',
+    date: '1990-10-24',
+    archive: 'Parlamento Italiano / Resolución Parlamento Europeo',
+    quoteEs:
+      'El Gobierno italiano reconoció oficialmente la existencia de la red clandestina «Gladio», creada en el marco de la OTAN como estructura «stay-behind» ante una invasión soviética.',
+    quoteEn:
+      'Italian Prime Minister Giulio Andreotti formally acknowledged the NATO-linked clandestine "Gladio" stay-behind network created to operate behind Soviet lines.',
+    url: 'https://nsarchive.gwu.edu/'
+  },
+  'EXP-021': {
+    ref: 'Senate Church Committee Final Report, Book I: Covert Relationships with the U.S. Media',
+    date: '1976-04-26',
+    archive: 'US Senate Intelligence Committee',
+    quoteEs:
+      'La CIA mantuvo relaciones operativas encubiertas con decenas de periodistas y organizaciones de noticias extranjeras y estadounidenses para difundir propaganda durante la Guerra Fría.',
+    quoteEn:
+      'The CIA maintained covert operational relationships with dozens of foreign and U.S. journalists and news outlets to place Cold War propaganda and gather intelligence.',
+    url: 'https://www.intelligence.senate.gov/resources/intelligence-related-commissions'
+  },
+  'EXP-022': {
+    ref: 'Sugar Research Foundation Internal Correspondence (Project 226) / JAMA Internal Medicine',
+    date: '2016-09-12',
+    archive: 'UCSF Industry Documents Library / JAMA Internal Medicine',
+    quoteEs:
+      'Cartas archivadas de 1965-1967 demuestran que la Sugar Research Foundation pagó el equivalente a 50.000 dólares actuales por una revisión en el NEJM que minimizó el papel del azúcar sin declarar conflicto de interés.',
+    quoteEn:
+      'Archived 1965-1967 letters show the Sugar Research Foundation paid roughly $50,000 in modern dollars for an NEJM review downplaying sucrose links to heart disease without disclosing funding.',
+    url: 'https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2548255'
+  },
+  'EXP-023': {
+    ref: 'CIA History: The Central Intelligence Agency and Overhead Reconnaissance (U-2 / OXCART)',
+    date: '2013-08-15',
+    archive: 'National Security Archive / CIA FOIA',
+    quoteEs:
+      'El informe desclasificado de 407 páginas reconoció oficialmente el emplazamiento de Groom Lake («Area 51») como campo secreto de pruebas de los aviones espía U-2 y A-12 OXCART.',
+    quoteEn:
+      'The 407-page declassified CIA history officially acknowledged Groom Lake ("Area 51") as the covert test range for the U-2 and A-12 OXCART reconnaissance aircraft.',
+    url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB434/'
+  },
+  'EXP-025': {
+    ref: 'Ohio State University Big Ear Radio Observatory Printout (Code "6EQUJ5")',
+    date: '1977-08-15',
+    archive: 'Ohio State University / NAAPO Archive',
+    quoteEs:
+      'El astrónomo Jerry Ehman rodeó en tinta roja la secuencia alfanumérica «6EQUJ5» (72 segundos en banda estrecha de 1420 MHz, línea del hidrógeno) y escribió al margen: «Wow!»',
+    quoteEn:
+      'Astronomer Jerry Ehman circled the alphanumeric intensity sequence "6EQUJ5" (72-second narrowband signal near the 1420 MHz hydrogen line) and wrote "Wow!" in the margin.',
+    url: 'http://www.bigear.org/wowmenu.htm'
+  },
+  'EXP-031': {
+    ref: 'NSA Cryptologic History: "Skunks, Bogies, Silent Hounds, and the Flying Fish" (R. Hanyok)',
+    date: '2005-11-30',
+    archive: 'National Security Agency (NSA FOIA Declassification)',
+    quoteEs:
+      'La historia interna desclasificada de la NSA confirmó que no hubo un segundo ataque norvietnamita el 4 de agosto de 1964 y que las intercepciones SIGINT fueron reinterpretadas para respaldarlo.',
+    quoteEn:
+      'The declassified NSA history concluded no second North Vietnamese attack occurred on August 4, 1964, and SIGINT intercepts were misread and selectively presented to support the claim.',
+    url: 'https://www.nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/Historical-Releases/Gulf-of-Tonkin/'
+  },
+  'EXP-032': {
+    ref: 'White House Tape Transcript: "Smoking Gun" Oval Office Recording',
+    date: '1972-06-23',
+    archive: 'Richard Nixon Presidential Library / US National Archives',
+    quoteEs:
+      'La grabación del Despacho Oval del 23 de junio de 1972 registró al presidente Nixon ordenando utilizar a la CIA para frenar la investigación del FBI sobre el robo en Watergate.',
+    quoteEn:
+      'The June 23, 1972 Oval Office recording captured President Nixon instructing aides to invoke the CIA to halt the FBI inquiry into the Watergate burglary.',
+    url: 'https://www.nixonlibrary.gov/white-house-tapes'
+  },
+  'EXP-033': {
+    ref: 'US Senate Subcommittee on Health and Scientific Research Hearings (Biological Testing)',
+    date: '1977-03-08',
+    archive: 'US Senate / Army Special Operations Division Report',
+    quoteEs:
+      'El Ejército admitió ante el Senado que en septiembre de 1950 dispersó bacterias Serratia marcescens frente a la bahía de San Francisco para estudiar vulnerabilidad a guerra biológica.',
+    quoteEn:
+      'U.S. Army officials confirmed in 1977 Senate hearings that Serratia marcescens was sprayed offshore of San Francisco in September 1950 to model biological-warfare dispersion.',
+    url: 'https://www.congress.gov/'
+  },
+  'EXP-034': {
+    ref: 'CIA Internal History: "The Battle for Iran" (TPAJAX) / FRUS Iran 1951-1954',
+    date: '2013-08-19',
+    archive: 'National Security Archive / US Department of State (FRUS)',
+    quoteEs:
+      '«El golpe militar que derrocó a Mosaddeq y a su gabinete del Frente Nacional se llevó a cabo bajo dirección de la CIA como acto de política exterior estadounidense».',
+    quoteEn:
+      '"The military coup that overthrew Mosaddeq and his National Front cabinet was carried out under CIA direction as an act of U.S. foreign policy."',
+    url: 'https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/'
+  },
+  'EXP-035': {
+    ref: 'AEC / RAND Corporation Project SUNSHINE Report (R-251-AEC)',
+    date: '1953-08-06',
+    archive: 'US Department of Energy OpenNet / RAND Archive',
+    quoteEs:
+      'La Comisión de Energía Atómica recogió muestras globales de tejido humano y huesos sin consentimiento familiar explícito para medir niveles de estroncio-90 tras pruebas nucleares.',
+    quoteEn:
+      'The Atomic Energy Commission collected global human bone and tissue samples without explicit family consent to measure strontium-90 fallout after nuclear tests.',
+    url: 'https://www.osti.gov/opennet/'
+  },
+  'EXP-038': {
+    ref: 'USAF Project Blue Book Special Report / Final Summary Fact Sheet',
+    date: '1969-12-17',
+    archive: 'US National Archives (NARA) / USAF',
+    quoteEs:
+      'Entre 1952 y 1969 la Fuerza Aérea registró 12.618 avistamientos OVNI: 701 permanecieron oficialmente «sin identificar», sin hallar pruebas de amenaza nacional ni origen extraterrestre.',
+    quoteEn:
+      'From 1952 to 1969 the U.S. Air Force cataloged 12,618 UFO sightings: 701 remained officially "unidentified", with no evidence of national security threat or extraterrestrial origin.',
+    url: 'https://www.archives.gov/research/military/air-force/ufos'
+  },
+  'EXP-039': {
+    ref: 'US Senate Subcommittee on Oceans and International Environment (Weather Modification / Popeye)',
+    date: '1974-03-20',
+    archive: 'US Senate / Department of State Historical Records',
+    quoteEs:
+      'El Pentágono desclasificó la Operación Popeye (1967-1972): más de 2.600 vuelos de siembra de nubes con yoduro de plata para prolongar el monzón sobre la ruta Ho Chi Minh.',
+    quoteEn:
+      'The Pentagon declassified Operation Popeye (1967-1972): over 2,600 cloud-seeding sorties using silver iodide to extend monsoon rains along the Ho Chi Minh Trail.',
+    url: 'https://history.state.gov/historicaldocuments/frus1964-68v28/d274'
+  },
+  'EXP-040': {
+    ref: 'Expediente OVNI 791111 (Manises) | Estado Mayor del Ejército del Aire de España',
+    date: '1994-08-01',
+    archive: 'Biblioteca Virtual de Defensa (Ministerio de Defensa de España)',
+    quoteEs:
+      'El 11 de noviembre de 1979 un vuelo comercial TAE (JK-297) desvió su ruta a Valencia por luces rojas no identificadas; un Mirage F-1 despegó de Los Llanos y observó visualmente un foco luminoso sin firma de radar concluyente.',
+    quoteEn:
+      'On November 11, 1979, commercial flight TAE JK-297 diverted to Valencia after reporting bright red lights; a Spanish Air Force Mirage F-1 scrambled and logged visual contact with an unexplained luminous object.',
+    url: 'https://bibliotecavirtual.defensa.gob.es/'
+  },
+  'EXP-042': {
+    ref: 'NOAA National Ocean Service: "What is the Bermuda Triangle?"',
+    date: '2024-02-26',
+    archive: 'NOAA / US Coast Guard',
+    quoteEs:
+      'No existe evidencia de que las desapariciones misteriosas ocurran con mayor frecuencia en el Triángulo de las Bermudas que en cualquier otra zona extensa y transitada del océano.',
+    quoteEn:
+      'There is no evidence that mysterious disappearances occur with any greater frequency in the Bermuda Triangle than in any other large, well-traveled area of the ocean.',
+    url: 'https://oceanservice.noaa.gov/facts/bermudatri.html'
+  },
+  'EXP-043': {
+    ref: 'Cryptography Mailing List | Satoshi Nakamoto: "Bitcoin P2P e-cash paper"',
+    date: '2008-10-31',
+    archive: 'Metzdowd Cryptography Archive / Bitcoin.org',
+    quoteEs:
+      '«He estado trabajando en un nuevo sistema de efectivo electrónico completamente peer-to-peer, sin ningún tercero de confianza». El bloque génesis (2009-01-03) incluyó el titular de The Times sobre rescates bancarios.',
+    quoteEn:
+      '"I have been working on a new electronic cash system that is fully peer-to-peer, with no trusted third party." The genesis block (2009-01-03) embedded The Times headline on bank bailouts.',
+    url: 'https://bitcoin.org/bitcoin.pdf'
+  }
+};
+
+export function getExcerptForDossier(id) {
+  if (!id) return null;
+  return PRIMARY_EXCERPTS[String(id).trim().toUpperCase()] || null;
+}

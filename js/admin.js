@@ -2,7 +2,7 @@
  * Archivo Veredicto — Lógica del Panel Editorial (/admin)
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=3.1';
+import { DOSSIERS } from '../data/dossiers.js?v=4.2';
 
 const TOKEN_KEY = 'av_admin_token_session';
 
@@ -28,6 +28,11 @@ const els = {
   sendTestBtn: document.getElementById('admin-send-test-digest'),
   sendAllBtn: document.getElementById('admin-send-all-digest'),
   exportCsvBtn: document.getElementById('admin-export-csv'),
+  notifyWatchersForm: document.getElementById('admin-notify-watchers-form'),
+  watcherDossierSelect: document.getElementById('admin-watcher-dossier'),
+  watcherNoteInput: document.getElementById('admin-watcher-note'),
+  watcherAllCheck: document.getElementById('admin-watcher-all'),
+  watcherSubmitBtn: document.getElementById('admin-watcher-submit'),
   subscribersList: document.getElementById('admin-subscribers'),
   logs: document.getElementById('admin-logs'),
   toast: document.getElementById('toast')
@@ -70,9 +75,13 @@ async function adminFetch(path, options = {}) {
 }
 
 function populateDossierSelect() {
-  els.overrideSelect.innerHTML = DOSSIERS.map(
-    (d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.id)} — ${escapeHtml(d.title.slice(0, 48))}</option>`
+  const optsHtml = DOSSIERS.map(
+    (d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.id)} | ${escapeHtml(d.title.slice(0, 48))}</option>`
   ).join('');
+  els.overrideSelect.innerHTML = optsHtml;
+  if (els.watcherDossierSelect) {
+    els.watcherDossierSelect.innerHTML = optsHtml;
+  }
 
   els.overrideSelect.addEventListener('change', () => {
     const found = DOSSIERS.find((d) => d.id === els.overrideSelect.value);
@@ -414,6 +423,34 @@ if (els.exportCsvBtn) {
     a.download = `tinfoilradar-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     showToast(`CSV exportado (${lastSubscribers.length} filas)`);
+  });
+}
+
+if (els.notifyWatchersForm) {
+  els.notifyWatchersForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const dossierId = els.watcherDossierSelect?.value || '';
+    const customNote = String(els.watcherNoteInput?.value || '').trim();
+    const includeAll = Boolean(els.watcherAllCheck?.checked);
+    if (!dossierId) return;
+    const scopeLabel = includeAll ? 'TODOS los suscriptores activos' : `los seguidores de ${dossierId}`;
+    if (!confirm(`¿Enviar alerta por correo sobre ${dossierId} a ${scopeLabel}?`)) return;
+    if (els.watcherSubmitBtn) els.watcherSubmitBtn.disabled = true;
+    const r = await adminFetch('/api/admin', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'notify_watchers', dossierId, customNote, includeAll })
+    });
+    if (els.watcherSubmitBtn) els.watcherSubmitBtn.disabled = false;
+    if (r.ok) {
+      if (r.data.attempted === 0) {
+        showToast(`No hay suscriptores siguiendo ${dossierId} todavía`);
+      } else {
+        showToast(`Alerta ${dossierId}: ${r.data.sent}/${r.data.attempted} entregados (${r.data.failed} fallos)`);
+      }
+      if (els.watcherNoteInput) els.watcherNoteInput.value = '';
+    } else {
+      showToast(r.data?.error || 'Error enviando alerta');
+    }
   });
 }
 

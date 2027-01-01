@@ -1,13 +1,15 @@
 /**
- * Recolectores de evidencia en vivo (8 fuentes en paralelo, cero dependencias npm):
+ * Recolectores de evidencia en vivo (10 fuentes públicas en paralelo, cero dependencias npm):
  * 1. Google Fact Check Tools API (ClaimReview: Maldita, Newtral, Chequeado, Snopes, AFP...)
  * 2. Prensa en vivo (Google News RSS ES/EN)
  * 3. Internet Archive Wayback Machine (+ congelación activa Save Page Now)
  * 4. Archivos históricos y FOIA (Internet Archive Advanced Search)
  * 5. Wikipedia REST / Action API (ES + EN)
  * 6. Literatura científica revisada por pares (OpenAlex Works API)
- * 7. Polymarket Gamma API (mercados de predicción con filtro de relevancia)
- * 8. Manifold Markets v0 API (mercados de predicción abiertos en ciencia, IA y geopolítica)
+ * 7. Preprints científicos y física/IA (arXiv Atom API)
+ * 8. Debates técnicos y análisis comunitario (Hacker News Algolia API)
+ * 9. Polymarket Gamma API (mercados de predicción con filtro de relevancia)
+ * 10. Manifold Markets v0 API (mercados de predicción abiertos en ciencia, IA y geopolítica)
  */
 
 import { fetchJsonWithTimeout, sanitizeHttpUrl } from './http.js';
@@ -540,18 +542,134 @@ export async function triggerWaybackArchive(sourceUrl) {
   }
 }
 
-export async function gatherLiveEvidence({ claim, sourceUrl, lang = 'es' }) {
-  const [factChecks, pressNews, wayback, archiveDocs, wikipedia, openAlex, polymarket, manifold] =
-    await Promise.all([
-      queryGoogleFactCheck(claim),
-      queryLiveNewsPress(claim, lang),
-      queryWaybackMachine(sourceUrl),
-      queryInternetArchiveDocs(claim),
-      queryWikipediaContext(claim, lang),
-      queryOpenAlexPapers(claim),
-      queryPolymarketOdds(claim),
-      queryManifoldOdds(claim)
-    ]);
+export async function queryHackerNews(query) {
+  const terms = extractSignificantTerms(query);
+  if (terms.length === 0) {
+    return { provider: 'hacker_news', configured: true, status: 'skipped', items: [] };
+  }
 
-  return { factChecks, pressNews, wayback, archiveDocs, wikipedia, openAlex, polymarket, manifold };
+  try {
+    const searchQ = terms.slice(0, 4).join(' ');
+    const params = new URLSearchParams({
+      query: searchQ,
+      tags: 'story',
+      hitsPerPage: '5'
+    });
+    const url = `https://hn.algolia.com/api/v1/search?${params.toString()}`;
+    const res = await fetchJsonWithTimeout(url, { headers: { 'User-Agent': USER_AGENT } }, 5000);
+    const hits = Array.isArray(res.data?.hits) ? res.data.hits : [];
+
+    const items = hits
+      .filter((h) => h?.title && (h.points || 0) >= 5)
+      .slice(0, 3)
+      .map((h) => ({
+        title: String(h.title || '').trim(),
+        points: Number(h.points || 0),
+        comments: Number(h.num_comments || 0),
+        date: h.created_at ? String(h.created_at).slice(0, 10) : null,
+        url: sanitizeHttpUrl(h.url) || `https://news.ycombinator.com/item?id=${encodeURIComponent(String(h.objectID || ''))}`,
+        hnUrl: `https://news.ycombinator.com/item?id=${encodeURIComponent(String(h.objectID || ''))}`
+      }));
+
+    return {
+      provider: 'hacker_news',
+      configured: true,
+      status: 'ok',
+      totalFound: Number(res.data?.nbHits || items.length),
+      items
+    };
+  } catch (err) {
+    return { provider: 'hacker_news', configured: true, status: 'error', error: err.message, items: [] };
+  }
+}
+
+export async function queryArxivPapers(query) {
+  const terms = extractSignificantTerms(query);
+  if (terms.length === 0) {
+    return { provider: 'arxiv', configured: true, status: 'skipped', items: [] };
+  }
+
+  try {
+    const searchQ = terms.slice(0, 4).map((t) => `all:${t}`).join('+AND+');
+    const url = `https://export.arxiv.org/api/query?search_query=${searchQ}&start=0&max_results=3&sortBy=relevance&sortOrder=descending`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    let xml = '';
+    try {
+      const response = await fetch(url, {
+        headers: { 'User-Agent': USER_AGENT, Accept: 'application/atom+xml, application/xml, text/xml' },
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        return { provider: 'arxiv', configured: true, status: 'ok', items: [] };
+      }
+      xml = await response.text();
+    } finally {
+      clearTimeout(timer);
+    }
+
+    const items = [];
+    const entryMatches = xml.matchAll(/<entry>([\s\S]*?)<\/entry>/gi);
+    for (const m of entryMatches) {
+      const block = m[1];
+      const rawTitle = decodeXmlEntities((block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/\s+/g, ' ');
+      const rawId = decodeXmlEntities((block.match(/<id>([\s\S]*?)<\/id>/i) || [])[1] || '');
+      const rawPublished = decodeXmlEntities((block.match(/<published>([\s\S]*?)<\/published>/i) || [])[1] || '');
+      const rawAuthor = decodeXmlEntities((block.match(/<author>[\s\S]*?<name>([\s\S]*?)<\/name>[\s\S]*?<\/author>/i) || [])[1] || '');
+
+      const safeIdUrl = sanitizeHttpUrl(rawId.replace(/^http:\/\//i, 'https://'));
+      if (!rawTitle || !safeIdUrl) continue;
+
+      items.push({
+        title: rawTitle,
+        year: rawPublished ? rawPublished.slice(0, 4) : null,
+        author: rawAuthor || null,
+        url: safeIdUrl
+      });
+      if (items.length >= 3) break;
+    }
+
+    return { provider: 'arxiv', configured: true, status: 'ok', items };
+  } catch (err) {
+    return { provider: 'arxiv', configured: true, status: 'error', error: err.message, items: [] };
+  }
+}
+
+export async function gatherLiveEvidence({ claim, sourceUrl, lang = 'es' }) {
+  const [
+    factChecks,
+    pressNews,
+    wayback,
+    archiveDocs,
+    wikipedia,
+    openAlex,
+    arxiv,
+    hackerNews,
+    polymarket,
+    manifold
+  ] = await Promise.all([
+    queryGoogleFactCheck(claim),
+    queryLiveNewsPress(claim, lang),
+    queryWaybackMachine(sourceUrl),
+    queryInternetArchiveDocs(claim),
+    queryWikipediaContext(claim, lang),
+    queryOpenAlexPapers(claim),
+    queryArxivPapers(claim),
+    queryHackerNews(claim),
+    queryPolymarketOdds(claim),
+    queryManifoldOdds(claim)
+  ]);
+
+  return {
+    factChecks,
+    pressNews,
+    wayback,
+    archiveDocs,
+    wikipedia,
+    openAlex,
+    arxiv,
+    hackerNews,
+    polymarket,
+    manifold
+  };
 }

@@ -128,6 +128,15 @@
               <button type="button" class="btn btn--accent btn--sm" id="admin-send-all-digest">Enviar Parte Semanal a todos</button>
               <button type="button" class="btn btn--subtle btn--sm" id="admin-export-csv">Exportar CSV</button>
             </div>
+            <form id="admin-notify-watchers-form" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:12px; margin-bottom:14px; border:1px solid var(--rule-default); border-radius:4px;">
+              <strong style="font-size:0.8rem; width:100%;">Avisar de cambio de veredicto o plazo vencido:</strong>
+              <select class="field-select" id="admin-watcher-dossier" style="max-width:260px;"></select>
+              <input class="field-input" type="text" id="admin-watcher-note" maxlength="500" placeholder="Nota breve del cambio (opcional, si vacío usa la del override)..." style="flex:1 1 240px;" />
+              <label style="font-size:0.78rem; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="checkbox" id="admin-watcher-all" /> Enviar a todos los activos
+              </label>
+              <button type="submit" class="btn btn--primary btn--sm" id="admin-watcher-submit">Notificar seguidores</button>
+            </form>
             <div id="admin-subscribers"></div>
           </div>
 
@@ -141,6 +150,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/js/admin.js?v=3.92"></script>
+  <script type="module" src="/js/admin.js?v=4.2"></script>
 </body>
 </html>

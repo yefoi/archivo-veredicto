@@ -3,9 +3,9 @@
  * Scores dinámicos desde DOSSIERS + rúbrica pública 0-20 pts y bandas de clasificación.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=4.1';
-import { CRITERIA_META, SCORE_BANDS, computeEvidenceScore } from './scoring.js?v=4.1';
-import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=4.1';
+import { DOSSIERS } from '../data/dossiers.js?v=4.2';
+import { CRITERIA_META, SCORE_BANDS, computeEvidenceScore } from './scoring.js?v=4.2';
+import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=4.2';
 
 const GUIDE_COPY = {
   es: {
@@ -25,9 +25,9 @@ const GUIDE_COPY = {
       ['Brecha Hype vs. Evidencia', 'Cuando hay votos reales, medimos la distancia exacta entre la percepción comunitaria y los documentos archivados.']
     ],
     s2Tag: 'VERIFICADOR EN VIVO',
-    s2Title: '8 fuentes abiertas en paralelo',
-    s2Body: 'Si ves un hilo nuevo en 4chan, X o Reddit, pégalo en el Verificador con su enlace opcional. En menos de 2 segundos se consultan ocho fuentes públicas a la vez para estimar el desglose de 5 criterios.',
-    s2FigCap: 'Captura real del Verificador con 8 fuentes abiertas activas comprobando MKUltra CIA (90 %, desglose por criterios y copia de Wayback Machine).',
+    s2Title: '10 fuentes abiertas en paralelo',
+    s2Body: 'Si ves un hilo nuevo en 4chan, X o Reddit, pégalo en el Verificador con su enlace opcional. En menos de 2 segundos se consultan diez fuentes públicas a la vez para estimar el desglose de 5 criterios.',
+    s2FigCap: 'Captura real del Verificador con fuentes abiertas activas comprobando MKUltra CIA (90 %, desglose por criterios y copia de Wayback Machine).',
     s2Sources: [
       ['Google Fact Check', 'Desmentidos publicados por agencias como Snopes, AFP, Maldita, Newtral, Chequeado y Science Feedback.'],
       ['Prensa reciente (Google News)', 'Titulares recientes adaptados al idioma activo (ES, EN, PT, FR o DE).'],
@@ -35,6 +35,8 @@ const GUIDE_COPY = {
       ['Archive.org (FOIA y textos)', 'Documentos desclasificados, libros y archivos públicos en Internet Archive.'],
       ['Wikipedia', 'Contexto enciclopédico en el idioma activo y respaldo en inglés.'],
       ['OpenAlex', 'Artículos científicos revisados por pares con año, revista y número de citas.'],
+      ['arXiv Preprints', 'Preprints científicos abiertos de física, astrofísica, criptografía e inteligencia artificial.'],
+      ['Hacker News', 'Debates técnicos y verificaciones comunitarias en la comunidad de ingeniería.'],
       ['Polymarket', 'Probabilidades de mercados de predicción reales para contrastar pronósticos.'],
       ['Manifold Markets', 'Mercados de predicción abiertos sobre ciencia, tecnología, espacio y geopolítica.']
     ],
@@ -88,9 +90,9 @@ const GUIDE_COPY = {
       ['Hype vs. Evidence Gap', 'Once real votes arrive, we show the exact spread between community perception and primary records.']
     ],
     s2Tag: 'LIVE SOURCE VERIFIER',
-    s2Title: '8 public sources queried in parallel',
-    s2Body: 'Spotted a new thread on 4chan, Reddit, or X? Paste the claim and optional URL into the Verifier. In under 2 seconds the server checks eight open sources at once and estimates the 5-criterion score.',
-    s2FigCap: 'Live 8-Source Verifier running a check on MKUltra CIA (90%, 5-criteria breakdown, and archived Wayback Machine snapshot).',
+    s2Title: '10 public sources queried in parallel',
+    s2Body: 'Spotted a new thread on 4chan, Reddit, or X? Paste the claim and optional URL into the Verifier. In under 2 seconds the server checks ten open sources at once and estimates the 5-criterion score.',
+    s2FigCap: 'Live Source Verifier running a check on MKUltra CIA (90%, 5-criteria breakdown, and archived Wayback Machine snapshot).',
     s2Sources: [
       ['Google Fact Check', 'Published ClaimReviews from Snopes, AFP, Science Feedback, Maldita, Newtral, and others.'],
       ['Recent Press (Google News)', 'Current news headlines localized to your active language (EN, ES, PT, FR, or DE).'],
@@ -98,6 +100,8 @@ const GUIDE_COPY = {
       ['Archive.org (FOIA & Texts)', 'Declassified records, books, and historical documents on Internet Archive.'],
       ['Wikipedia', 'Encyclopedic reference in your active language plus English fallback.'],
       ['OpenAlex', 'Peer-reviewed scientific papers with publication year, journal, and citation counts.'],
+      ['arXiv Preprints', 'Open-access preprints in physics, astrophysics, cryptography, and AI.'],
+      ['Hacker News', 'Technical discussions and engineering-community fact-checking threads.'],
       ['Polymarket', 'Real-money prediction market odds to stress-test viral forecasts.'],
       ['Manifold Markets', 'Open forecasting markets covering science, AI, space, and geopolitics.']
     ],
@@ -151,9 +155,9 @@ const GUIDE_COPY = {
       ['Brecha Hype vs. Evidência', 'Assim que chegam votos reais, calculamos a distância exata entre percepção popular e arquivos.']
     ],
     s2Tag: 'VERIFICADOR AO VIVO',
-    s2Title: '8 fontes abertas em paralelo',
-    s2Body: 'Viu um fio novo no 4chan, Reddit ou X? Cole no Verificador com o link opcional. Em menos de 2 segundos oito fontes públicas são consultadas em paralelo.',
-    s2FigCap: 'Consulta paralela em 8 fontes abertas para checar alegações e arquivar links.',
+    s2Title: '10 fontes abertas em paralelo',
+    s2Body: 'Viu um fio novo no 4chan, Reddit ou X? Cole no Verificador com o link opcional. Em menos de 2 segundos dez fontes públicas são consultadas em paralelo.',
+    s2FigCap: 'Consulta paralela em 10 fontes abertas para checar alegações e arquivar links.',
     s2Sources: [
       ['Google Fact Check', 'Checagens publicadas por agências verificadoras internacionais e lusófonas.'],
       ['Imprensa recente (Google News)', 'Manchetes recentes no idioma selecionado (PT, ES, EN, FR ou DE).'],
@@ -161,6 +165,8 @@ const GUIDE_COPY = {
       ['Archive.org (FOIA e textos)', 'Arquivos desclassificados e textos históricos no Internet Archive.'],
       ['Wikipedia', 'Contexto enciclopédico no seu idioma e em inglês.'],
       ['OpenAlex', 'Artigos científicos revisados por pares com ano, revista e citações.'],
+      ['arXiv Preprints', 'Preprints científicos abertos em física, astronomia, criptografia e IA.'],
+      ['Hacker News', 'Discussões técnicas e análises da comunidade de engenharia.'],
       ['Polymarket', 'Probabilidades de mercados de previsão reais para testar profecias.'],
       ['Manifold Markets', 'Mercados abertos de previsão em ciência, IA e geopolítica.']
     ],
@@ -214,9 +220,9 @@ const GUIDE_COPY = {
       ['Écart Hype vs. Preuves', 'Dès que des votes réels arrivent, nous mesurons l’écart exact entre perception et archives.']
     ],
     s2Tag: 'VÉRIFICATEUR EN DIRECT',
-    s2Title: '8 sources ouvertes en parallèle',
-    s2Body: 'Repéré un fil sur 4chan, Reddit ou X ? Collez-le dans le Vérificateur avec son lien optionnel. En moins de 2 secondes huit sources publiques sont interrogées simultanément.',
-    s2FigCap: 'Requête parallèle sur 8 sources publiques pour recouper une thèse et archiver les liens.',
+    s2Title: '10 sources ouvertes en parallèle',
+    s2Body: 'Repéré un fil sur 4chan, Reddit ou X ? Collez-le dans le Vérificateur avec son lien optionnel. En moins de 2 secondes dix sources publiques sont interrogées simultanément.',
+    s2FigCap: 'Requête parallèle sur 10 sources publiques pour recouper une thèse et archiver les liens.',
     s2Sources: [
       ['Google Fact Check', 'Fact-checks publiés par AFP, Snopes, Science Feedback, Maldita, etc.'],
       ['Presse récente (Google News)', 'Titres récents adaptés à la langue active (FR, EN, ES, PT ou DE).'],
@@ -224,6 +230,8 @@ const GUIDE_COPY = {
       ['Archive.org (FOIA & textes)', 'Documents déclassifiés et archives historiques sur Internet Archive.'],
       ['Wikipédia', 'Contexte encyclopédique dans votre langue active plus anglais.'],
       ['OpenAlex', 'Articles scientifiques évalués par les pairs avec année et citations.'],
+      ['arXiv Preprints', 'Prépublications scientifiques en physique, astrophysique, cryptographie et IA.'],
+      ['Hacker News', 'Discussions techniques et analyses de la communauté d’ingénieurs.'],
       ['Polymarket', 'Probabilités de marchés prédictifs réels pour tester les prédictions.'],
       ['Manifold Markets', 'Marchés prédictifs ouverts en science, IA et géopolitique.']
     ],
@@ -277,9 +285,9 @@ const GUIDE_COPY = {
       ['Hype-vs.-Evidenz-Lücke', 'Sobald echte Stimmen vorliegen, zeigen wir den exakten Abstand zwischen Wahrnehmung und Aktenlage.']
     ],
     s2Tag: 'LIVE-QUELLENPRÜFER',
-    s2Title: '8 offene Quellen parallel abgefragt',
-    s2Body: 'Neuen Thread auf 4chan, Reddit oder X gesehen? Einfach im Prüfer eingeben. In unter 2 Sekunden werden acht öffentliche Quellen gleichzeitig abgefragt.',
-    s2FigCap: 'Parallele Abfrage von 8 offenen Quellen zum Abgleich von Behauptungen und Archivierung von URLs.',
+    s2Title: '10 offene Quellen parallel abgefragt',
+    s2Body: 'Neuen Thread auf 4chan, Reddit oder X gesehen? Einfach im Prüfer eingeben. In unter 2 Sekunden werden zehn öffentliche Quellen gleichzeitig abgefragt.',
+    s2FigCap: 'Parallele Abfrage von 10 offenen Quellen zum Abgleich von Behauptungen und Archivierung von URLs.',
     s2Sources: [
       ['Google Fact Check', 'Veröffentlichte Fact-Checks von Snopes, AFP, Science Feedback, Maldita u. v. m.'],
       ['Aktuelle Presse (Google News)', 'Aktuelle Schlagzeilen in deiner gewählten Sprache (DE, EN, ES, PT oder FR).'],
@@ -287,6 +295,8 @@ const GUIDE_COPY = {
       ['Archive.org (FOIA & Texte)', 'Freigegebene Akten und historische Dokumente im Internet Archive.'],
       ['Wikipedia', 'Lexikon-Kontext in deiner Sprache plus Englisch als Backup.'],
       ['OpenAlex', 'Begutachtete Fachartikel mit Jahr, Journal und Zitationszahlen.'],
+      ['arXiv Preprints', 'Offene Preprints aus Physik, Astrophysik, Kryptographie und KI.'],
+      ['Hacker News', 'Technische Diskussionen und Quellenprüfungen der Entwickler-Community.'],
       ['Polymarket', 'Echte Prognosemarkt-Wahrscheinlichkeiten als Realitätscheck.'],
       ['Manifold Markets', 'Offene Prognosemärkte zu Wissenschaft, KI, Raumfahrt und Geopolitik.']
     ],

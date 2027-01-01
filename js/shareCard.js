@@ -3,9 +3,9 @@
  * Incluye expedientes, diploma del reto diario, verificaciones y fichas de fuentes.
  */
 
-import { computeSourceAccuracy } from '../data/sources.js?v=4.1';
-import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=4.1';
-import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=4.1';
+import { computeSourceAccuracy } from '../data/sources.js?v=4.2';
+import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=4.2';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=4.2';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
@@ -835,4 +835,104 @@ export function buildSocialShareLinks(dossier, userVote, communityOverride = nul
     waUrl: `https://wa.me/?text=${encodeURIComponent(`${text}\n${pageUrl}`)}`,
     copyText: `${text}\n${pageUrl}`
   };
+}
+
+export function drawCompareCard(canvas, dossierA, dossierB) {
+  const ctx = canvas.getContext('2d');
+  const W = 1200;
+  const H = 630;
+  canvas.width = W;
+  canvas.height = H;
+
+  const evA = computeEvidenceScore(dossierA.criteria);
+  const evB = computeEvidenceScore(dossierB.criteria);
+  const stA = getStatusText(dossierA.status, true).toUpperCase();
+  const stB = getStatusText(dossierB.status, true).toUpperCase();
+
+  ctx.fillStyle = '#050608';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#f7931a';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+
+  // Header
+  ctx.fillStyle = '#111418';
+  ctx.fillRect(26, 26, W - 52, 52);
+  ctx.fillStyle = '#f7931a';
+  ctx.fillRect(26, 26, 224, 52);
+  ctx.fillStyle = '#050608';
+  ctx.font = '700 18px "IBM Plex Mono", monospace';
+  ctx.fillText('TINFOILRADAR', 48, 58);
+
+  ctx.fillStyle = '#e4e9ef';
+  ctx.font = '700 16px "IBM Plex Mono", monospace';
+  ctx.fillText(`HEAD-TO-HEAD // ${dossierA.id} VS ${dossierB.id}`, 272, 58);
+
+  const drawSide = (d, ev, st, x, w, isHigher) => {
+    ctx.fillStyle = '#0c1015';
+    ctx.fillRect(x, 102, w, 434);
+    ctx.strokeStyle = isHigher ? '#f7931a' : '#262c34';
+    ctx.lineWidth = isHigher ? 2 : 1.5;
+    ctx.strokeRect(x, 102, w, 434);
+
+    ctx.fillStyle = '#f7931a';
+    ctx.font = '700 15px "IBM Plex Mono", monospace';
+    ctx.fillText(`${d.id} · ${d.originYear} · ${st}`, x + 24, 138);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 28px "Plus Jakarta Sans", -apple-system, sans-serif';
+    const lines = wrapText(ctx, d.title, w - 48, 3);
+    let ty = 180;
+    for (const line of lines) {
+      ctx.fillText(line, x + 24, ty);
+      ty += 34;
+    }
+
+    ctx.fillStyle = isHigher ? '#22c55e' : '#f7931a';
+    ctx.font = '700 84px "IBM Plex Mono", monospace';
+    ctx.fillText(`${ev}%`, x + 24, 378);
+
+    ctx.fillStyle = '#8b95a1';
+    ctx.font = '700 13px "IBM Plex Mono", monospace';
+    ctx.fillText(t('evMeterTitle'), x + 24, 408);
+
+    ctx.fillStyle = '#1b2129';
+    ctx.fillRect(x + 24, 424, w - 48, 16);
+    ctx.fillStyle = isHigher ? '#22c55e' : '#f7931a';
+    ctx.fillRect(x + 24, 424, Math.round(((w - 48) * ev) / 100), 16);
+
+    const c = d.criteria || {};
+    ctx.fillStyle = '#9ba5b0';
+    ctx.font = '600 13px "IBM Plex Mono", monospace';
+    ctx.fillText(
+      `DOC:${c.primaryDocs ?? 0}  COR:${c.independentCorroboration ?? 0}  SPC:${c.falsifiability ?? 0}  EMP:${c.empiricalConsistency ?? 0}  SRC:${c.sourceTrackRecord ?? 0}`,
+      x + 24,
+      482
+    );
+    ctx.fillStyle = '#6c7682';
+    ctx.fillText(getCategoryLabel(d.category).toUpperCase(), x + 24, 512);
+  };
+
+  const sideW = 500;
+  drawSide(dossierA, evA, stA, 48, sideW, evA >= evB);
+  drawSide(dossierB, evB, stB, W - 48 - sideW, sideW, evB > evA);
+
+  // Center VS badge
+  ctx.fillStyle = '#f7931a';
+  ctx.beginPath();
+  ctx.arc(W / 2, 318, 36, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#050608';
+  ctx.font = '800 24px "IBM Plex Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('VS', W / 2, 326);
+  ctx.textAlign = 'left';
+
+  // Footer
+  ctx.fillStyle = '#111418';
+  ctx.fillRect(26, H - 72, W - 52, 46);
+  ctx.fillStyle = '#f7931a';
+  ctx.font = '700 15px "IBM Plex Mono", monospace';
+  const delta = Math.abs(evA - evB);
+  ctx.fillText(`DELTA: ${delta} PTS  ·  TINFOILRADAR.VERCEL.APP`, 48, H - 43);
 }

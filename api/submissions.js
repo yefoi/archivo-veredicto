@@ -242,7 +242,7 @@ export default async function handler(req, res) {
           screening,
           submissionId: saved?.id || null,
           code,
-          message: `Propuesta ${code} enviada a la cola editorial de Supabase tras superar el guardrail.`
+          message: `Propuesta ${code} enviada a revisión editorial tras superar la comprobación inicial.`
         },
         req
       );

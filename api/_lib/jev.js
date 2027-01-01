@@ -141,6 +141,8 @@ function buildHeuristicEvaluation({ claim, sourceUrl, evidence }) {
   const archiveItems = evidence?.archiveDocs?.items || [];
   const wikiItems = evidence?.wikipedia?.items || [];
   const paperItems = evidence?.openAlex?.items || [];
+  const arxivItems = evidence?.arxiv?.items || [];
+  const hnItems = evidence?.hackerNews?.items || [];
   const polyItems = evidence?.polymarket?.items || [];
   const manifoldItems = evidence?.manifold?.items || [];
   const waybackFound = Boolean(evidence?.wayback?.snapshot?.available);
@@ -246,6 +248,8 @@ function buildHeuristicEvaluation({ claim, sourceUrl, evidence }) {
         ? ['Hay mercados de predicción activos (Polymarket/Manifold) para contrastar probabilidad.']
         : []),
       ...(paperItems.length > 0 ? [`OpenAlex encontró ${paperItems.length} publicación(es) científica(s) relacionada(s).`] : []),
+      ...(arxivItems.length > 0 ? [`arXiv encontró ${arxivItems.length} preprint(s) científico(s) relacionado(s).`] : []),
+      ...(hnItems.length > 0 ? [`Hacker News registra ${hnItems.length} hilo(s) técnico(s) sobre el tema.`] : []),
       ...(hasFalseFactCheck ? ['Google Fact Check detectó desmentidos publicados.'] : [])
     ]
   };
@@ -286,6 +290,17 @@ export async function evaluateWithJev({ claim, sourceUrl, evidence }) {
         year: p.year,
         cited_by: p.citedBy,
         journal: p.journal
+      })),
+      arxiv_preprints: (evidence?.arxiv?.items || []).map((a) => ({
+        title: a.title,
+        year: a.year,
+        author: a.author
+      })),
+      hacker_news_discussions: (evidence?.hackerNews?.items || []).map((h) => ({
+        title: h.title,
+        points: h.points,
+        comments: h.comments,
+        date: h.date
       })),
       polymarket_markets: (evidence?.polymarket?.items || []).map((m) => ({
         title: m.title,

@@ -9,9 +9,13 @@
   },
   "rewrites": [
     { "source": "/expediente/:id", "destination": "/api/dossier?id=:id" },
+    { "source": "/embed/:id", "destination": "/api/dossier?format=embed&id=:id" },
+    { "source": "/rss.xml", "destination": "/api/dossier?format=rss" },
     { "source": "/sitemap.xml", "destination": "/api/dossier?format=sitemap" },
     { "source": "/como-funciona", "destination": "/api/dossier?format=guide" },
-    { "source": "/how-it-works", "destination": "/api/dossier?format=guide&lang=en" }
+    { "source": "/how-it-works", "destination": "/api/dossier?format=guide&lang=en" },
+    { "source": "/coleccion/:slug", "destination": "/api/dossier?format=collection&slug=:slug" },
+    { "source": "/collection/:slug", "destination": "/api/dossier?format=collection&slug=:slug&lang=en" }
   ],
   "crons": [
     {
@@ -21,12 +25,21 @@
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!embed/).*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/embed/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors *;" },
+        { "key": "Cache-Control", "value": "public, s-maxage=120, stale-while-revalidate=600" }
       ]
     },
     {
