@@ -6,7 +6,7 @@
 
 import { DOSSIERS } from '../data/dossiers.js';
 import { getAsciiArtForDossier } from '../data/asciiArt.js';
-import { computeEvidenceScore } from '../js/scoring.js';
+import { computeEvidenceScore, MIN_COMMUNITY_VOTES, getViralBuzzScore } from '../js/scoring.js';
 import { isSupabaseConfigured, supabaseSelect } from './_lib/supabase.js';
 import { renderOgPngBuffer, renderOgSvg } from './_lib/ogPng.js';
 import { VALID_LANGS, getServerLocale, getServerCategory } from './_lib/locales.js';
@@ -93,7 +93,9 @@ async function loadDossierForOg(id, lang = 'es') {
   }
 
   const totalVotes = yes + no;
-  const communityPercent = totalVotes === 0 ? null : Math.round((yes / totalVotes) * 100);
+  const hasQuorum = totalVotes >= MIN_COMMUNITY_VOTES;
+  const communityPercent = hasQuorum ? Math.round((yes / totalVotes) * 100) : null;
+  const viralBuzz = getViralBuzzScore({ ...base, status });
   const evidenceScore = computeEvidenceScore(criteria);
 
   const loc = getServerLocale(lang);
@@ -108,6 +110,7 @@ async function loadDossierForOg(id, lang = 'es') {
     sigilCode: getAsciiArtForDossier(base.id).code,
     evidenceScore,
     communityPercent,
+    viralBuzz,
     totalVotes,
     originYear: base.originYear,
     lang

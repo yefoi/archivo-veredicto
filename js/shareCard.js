@@ -3,9 +3,9 @@
  * Incluye expedientes, diploma del reto diario, verificaciones y fichas de fuentes.
  */
 
-import { computeSourceAccuracy } from '../data/sources.js?v=4.3';
-import { computeEvidenceScore, computeCommunityScore, computeGap, formatDeadlineInfo } from './scoring.js?v=4.3';
-import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=4.3';
+import { computeSourceAccuracy } from '../data/sources.js?v=4.5';
+import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo } from './scoring.js?v=4.5';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=4.5';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
@@ -60,7 +60,8 @@ function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
 
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, userVote);
-  const gap = computeGap(ev, comm.percent);
+  const hype = getEffectiveHypeMetric(dossier, comm);
+  const gap = computeGap(ev, hype.value);
   const stamp = STAMP_COLORS[dossier.status] || STAMP_COLORS.abierto;
   const deadline = formatDeadlineInfo(dossier.deadline, { locale: getDateLocale(), t });
 
@@ -153,25 +154,23 @@ function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
   ctx.lineWidth = 2;
   ctx.strokeRect(box2X, boxY, boxW, boxH);
 
-  const hasComm = comm.total > 0 && comm.percent !== null;
+  const hasComm = comm.hasQuorum && comm.percent !== null;
   ctx.fillStyle = '#696257';
   ctx.font = '700 16px "IBM Plex Mono", monospace';
-  ctx.fillText(t('commMeterTitle', { n: comm.total }), box2X + 24, boxY + 38);
+  ctx.fillText(hasComm ? t('commMeterTitle', { n: comm.total }) : `${t('buzzMeterTitle')} (${comm.total}/${comm.quorumMin || 10})`, box2X + 24, boxY + 38);
 
   ctx.fillStyle = '#d95b16';
   ctx.font = '700 68px "IBM Plex Mono", monospace';
-  ctx.fillText(hasComm ? `${comm.percent}%` : '--%', box2X + 24, boxY + 116);
+  ctx.fillText(hasComm ? `${comm.percent}%` : `${hype.value}`, box2X + 24, boxY + 116);
 
   ctx.fillStyle = '#e8e1d2';
   ctx.fillRect(box2X + 24, boxY + 140, boxW - 48, 14);
-  if (hasComm) {
-    ctx.fillStyle = '#d95b16';
-    ctx.fillRect(box2X + 24, boxY + 140, ((boxW - 48) * comm.percent) / 100, 14);
-  }
+  ctx.fillStyle = '#d95b16';
+  ctx.fillRect(box2X + 24, boxY + 140, ((boxW - 48) * hype.value) / 100, 14);
 
   ctx.fillStyle = '#d9381e';
   ctx.font = '700 18px "IBM Plex Mono", monospace';
-  const gapStr = hasComm ? (gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`) : t('noVotesShort').toUpperCase();
+  const gapStr = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;
   const rightMeta = deadline ? deadline.shortLabel.toUpperCase() : `ORIGEN ${dossier.originYear}`;
   ctx.fillText(`${gapStr}  ·  ${rightMeta}`, 68, 558);
 
@@ -190,7 +189,8 @@ function drawStoryCard(canvas, dossier, userVote, communityOverride) {
 
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, userVote);
-  const gap = computeGap(ev, comm.percent);
+  const hype = getEffectiveHypeMetric(dossier, comm);
+  const gap = computeGap(ev, hype.value);
   const stamp = STAMP_COLORS[dossier.status] || STAMP_COLORS.abierto;
   const deadline = formatDeadlineInfo(dossier.deadline, { locale: getDateLocale(), t });
 
@@ -284,23 +284,21 @@ function drawStoryCard(canvas, dossier, userVote, communityOverride) {
   ctx.lineWidth = 3;
   ctx.strokeRect(106, bY2, W - 212, 260);
 
-  const hasCommS = comm.total > 0 && comm.percent !== null;
+  const hasCommS = comm.hasQuorum && comm.percent !== null;
   ctx.fillStyle = '#696257';
   ctx.font = '700 26px "IBM Plex Mono", monospace';
-  ctx.fillText(t('commMeterTitle', { n: comm.total }), 146, bY2 + 58);
+  ctx.fillText(hasCommS ? t('commMeterTitle', { n: comm.total }) : `${t('buzzMeterTitle')} (${comm.total}/${comm.quorumMin || 10})`, 146, bY2 + 58);
 
   ctx.fillStyle = '#d95b16';
   ctx.font = '700 112px "IBM Plex Mono", monospace';
-  ctx.fillText(hasCommS ? `${comm.percent}%` : '--%', 146, bY2 + 178);
+  ctx.fillText(hasCommS ? `${comm.percent}%` : `${hype.value}`, 146, bY2 + 178);
 
   ctx.fillStyle = '#e8e1d2';
   ctx.fillRect(146, bY2 + 206, W - 292, 24);
-  if (hasCommS) {
-    ctx.fillStyle = '#d95b16';
-    ctx.fillRect(146, bY2 + 206, ((W - 292) * comm.percent) / 100, 24);
-  }
+  ctx.fillStyle = '#d95b16';
+  ctx.fillRect(146, bY2 + 206, ((W - 292) * hype.value) / 100, 24);
 
-  const gapStr = hasCommS ? (gap > 0 ? `+${gap} PTS DE BRECHA HYPE` : `${gap} PTS DE BRECHA`) : t('noVotesShort').toUpperCase();
+  const gapStr = gap > 0 ? `+${gap} PTS DE BRECHA HYPE` : `${gap} PTS DE BRECHA`;
   ctx.fillStyle = '#121110';
   ctx.fillRect(106, 1595, W - 212, 130);
   ctx.fillStyle = '#f59e0b';
@@ -680,7 +678,8 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
 
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, null);
-  const gap = computeGap(ev, comm.percent);
+  const hypeA = getEffectiveHypeMetric(dossier, comm);
+  const gap = computeGap(ev, hypeA.value);
   const statusLabel = getStatusText(dossier.status, false);
 
   // Corporate Radar Navy base (#061320)
@@ -768,15 +767,17 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
   ctx.fillStyle = '#fea736';
   ctx.fillRect(rx, barY + 10, Math.round((rw * ev) / 100), 16);
 
-  const commPct = comm.total > 0 && comm.percent !== null ? comm.percent : null;
+  const hasCommA = comm.hasQuorum && comm.percent !== null;
   ctx.fillStyle = '#839bb2';
-  ctx.fillText(`${t('commMeterTitle', { n: comm.total })}: ${commPct !== null ? `${commPct}%` : '--'}`, rx, barY + 56);
+  ctx.fillText(
+    hasCommA ? `${t('commMeterTitle', { n: comm.total })}: ${comm.percent}%` : `${t('buzzMeterTitle')}: ${hypeA.value}/100 (${comm.total}/${comm.quorumMin || 10}v)`,
+    rx,
+    barY + 56
+  );
   ctx.fillStyle = '#152d46';
   ctx.fillRect(rx, barY + 66, rw, 16);
-  if (commPct !== null) {
-    ctx.fillStyle = '#ff6b2b';
-    ctx.fillRect(rx, barY + 66, Math.round((rw * commPct) / 100), 16);
-  }
+  ctx.fillStyle = '#ff6b2b';
+  ctx.fillRect(rx, barY + 66, Math.round((rw * hypeA.value) / 100), 16);
 
   // Footer strip
   ctx.fillStyle = '#0a1a2b';
@@ -795,16 +796,19 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
 export function buildAsciiShareText(dossier, asciiObj, communityOverride = null) {
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, null);
+  const hype = getEffectiveHypeMetric(dossier, comm);
   const statusLabel = getStatusText(dossier.status, false);
   const pageUrl = getDossierShareUrl(dossier.id);
-  const commText = comm.total > 0 && comm.percent !== null ? `${comm.percent}% (${comm.total})` : `0`;
+  const commText = comm.hasQuorum && comm.percent !== null
+    ? `${t('hpLabelShort')}: ${comm.percent}% (${comm.total})`
+    : `${t('buzzLabelShort')}: ${hype.value}/100`;
   return [
     '```',
     `[TINFOILRADAR // ${dossier.id} // ${asciiObj?.code || 'FILE'}]`,
     asciiObj?.art || '',
     '```',
     `${dossier.title} | ${statusLabel}`,
-    `${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${commText}`,
+    `${t('evLabelShort')}: ${ev}% | ${commText}`,
     pageUrl
   ].join('\n');
 }
@@ -822,12 +826,13 @@ export function getDossierShareUrl(dossierId) {
 export function buildSocialShareLinks(dossier, userVote, communityOverride = null) {
   const ev = computeEvidenceScore(dossier.criteria);
   const comm = communityOverride || computeCommunityScore(dossier, userVote);
-  const hasComm = comm.total > 0 && comm.percent !== null;
-  const gap = computeGap(ev, comm.percent);
+  const hype = getEffectiveHypeMetric(dossier, comm);
+  const hasComm = comm.hasQuorum && comm.percent !== null;
+  const gap = computeGap(ev, hype.value);
   const pageUrl = getDossierShareUrl(dossier.id);
   const commLine = hasComm
     ? `${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${comm.percent}% (${gap > 0 ? '+' + gap : gap} pts)`
-    : `${t('evLabelShort')}: ${ev}%`;
+    : `${t('evLabelShort')}: ${ev}% | ${t('buzzLabelShort')}: ${hype.value}/100 (${gap > 0 ? '+' + gap : gap} pts)`;
   const text = `${dossier.id} · ${dossier.title}\n${commLine}\nTinfoilRadar | ${t('navQuiz')}`;
   return {
     pageUrl,

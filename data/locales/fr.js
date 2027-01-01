@@ -432,10 +432,10 @@ export default {
       summary: 'En 2023 Microsoft signa un contrat d’achat avec Helion Energy visant 50 MW d’électricité issue de la fusion en 2028. Malgré l’avancée du NIF (2022), la majorité des experts jugent l’échéance 2028 très improbable.'
     },
     'EXP-066': {
-      title: 'Alunissage habité Artemis III avant la fin 2027',
-      subtitle: 'La NASA vise 2027 pour retourner sur la Lune, mais les audits du GAO et les marchés prédictifs anticipent de nouveaux reports.',
+      title: 'Alunissage habité de la NASA (Artemis IV) avant la fin 2028',
+      subtitle: 'En février 2026 la NASA a retiré l’alunissage d’Artemis III (test en orbite basse en 2027) et reporté le retour lunaire à Artemis IV (2028).',
       originPlace: 'NASA / Cap Canaveral / Pôle Sud lunaire',
-      summary: 'Après les reports de 2024 et 2026, la NASA a fixé mi-2027 pour Artemis III. L’échéance dépend du ravitaillement cryogénique en orbite de Starship HLS, du bouclier thermique d’Orion et des nouvelles combinaisons lunaires.'
+      summary: 'En février 2026 la NASA a restructuré le programme : Artemis III (2027) devient un vol d’essai habité et d’amarrage en orbite terrestre basse, déplaçant le premier alunissage habité vers Artemis IV (objectif 2028). L’échéance reste soumise aux essais orbitaux et aux combinaisons lunaires.'
     },
     'EXP-067': {
       title: 'Fil 4chan de l’« usine sous-marine mobile » d’OVNI (2023)',

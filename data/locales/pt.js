@@ -432,10 +432,10 @@ export default {
       summary: 'Em 2023 a Microsoft assinou acordo vinculante com a Helion Energy para 50 MW de energia de fusão em 2028. Apesar do avanço no NIF (2022), físicos e mercados preditivos atribuem baixa probabilidade à entrega comercial na rede antes de 2029.'
     },
     'EXP-066': {
-      title: 'Pouso tripulado Artemis III na Lua antes do fim de 2027',
-      subtitle: 'A NASA definiu 2027 como meta para retornar à Lua, mas auditorias do GAO e mercados de previsão apontam novos atrasos.',
+      title: 'Pouso tripulado da NASA (Artemis IV) na Lua antes do fim de 2028',
+      subtitle: 'Em fev. de 2026 a NASA retirou o pouso de Artemis III (virou teste em órbita baixa em 2027) e transferiu o retorno lunar para Artemis IV (2028).',
       originPlace: 'NASA / Cabo Canaveral / Polo Sul lunar',
-      summary: 'Após adiar 2024 e 2026, a NASA marcou meados de 2027 para Artemis III. O prazo depende de reabastecimento criogênico em órbita do Starship HLS, escudo térmico da Orion e novos trajes lunares.'
+      summary: 'Em fevereiro de 2026 a NASA reestruturou o programa Artemis: Artemis III (2027) passou a ser um voo tripulado de teste e acoplamento em órbita terrestre baixa, transferindo o primeiro pouso lunar tripulado para Artemis IV (meta 2028). O prazo ainda depende de reabastecimento orbital e trajes lunares.'
     },
     'EXP-067': {
       title: 'Fio do 4chan sobre a «fábrica móvel submarina» de UAP (2023)',

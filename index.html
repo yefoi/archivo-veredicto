@@ -43,9 +43,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=4.4" />
-  <link rel="stylesheet" href="./styles/main.css?v=4.4" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=4.4" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=4.5" />
+  <link rel="stylesheet" href="./styles/main.css?v=4.5" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=4.5" />
 </head>
 <body>
   <div class="app-shell">
@@ -164,8 +164,11 @@
       <!-- VIEW 1: Directory -->
       <section class="view-section" id="view-directorio" aria-labelledby="tab-directorio">
         <div id="collection-banner" class="collection-banner" hidden></div>
+        <div id="gaps-entry-strip" class="entry-gaps" aria-label="Mayores brechas destacadas"></div>
         <div class="toolbar">
-          <div class="toolbar__row">
+          <div class="toolbar__primary">
+            <div class="type-tabs" id="type-tabs" role="tablist" aria-label="Tipo de expediente"></div>
+
             <div class="search-field">
               <span class="search-field__icon" aria-hidden="true">⌕</span>
               <input
@@ -178,35 +181,49 @@
               />
             </div>
 
-            <select id="category-select" class="select-control" aria-label="Filtrar por categoría"></select>
+            <button type="button" class="btn btn--subtle btn--sm filters-toggle-btn" id="filters-toggle-btn" aria-expanded="false">
+              <span data-i18n="filtersToggleBtn">Filtros</span>
+              <span class="filters-toggle-badge" id="filters-active-badge" hidden>0</span>
+              <span class="filters-toggle-caret" aria-hidden="true">▾</span>
+            </button>
 
-            <select id="sort-select" class="select-control" aria-label="Ordenar expedientes">
-              <option value="featured" data-i18n="sortFeatured">Ordenar: Destacados</option>
-              <option value="hype_gap" data-i18n="sortHypeGap">Mayor brecha Hype vs. Evidencia</option>
-              <option value="evidence_desc" data-i18n="sortEvidenceDesc">Mayor índice de evidencia</option>
-              <option value="evidence_asc" data-i18n="sortEvidenceAsc">Menor índice de evidencia</option>
-              <option value="deadline" data-i18n="sortDeadline">Próxima fecha de caducidad</option>
-              <option value="newest" data-i18n="sortNewest">Origen más reciente</option>
-            </select>
+            <button type="button" class="btn btn--subtle btn--sm" id="entry-reopen-btn" hidden data-i18n="entryShowBtn">
+              Mayores brechas
+            </button>
           </div>
 
-          <div class="toolbar__subrow">
-            <div class="status-pills" id="status-pills" role="group" aria-label="Filtrar por estado"></div>
-            <div class="term-cmd-controls">
-              <label class="cp-switch" title="Filtrar solo expedientes con brecha de hype >= 25 puntos">
-                <input type="checkbox" id="hype-only-toggle" />
-                <span class="cp-switch__track"></span>
-                <span data-i18n="switchHighHype">Alto Hype</span>
-              </label>
-              <button type="button" class="status-pill" id="watchlist-only-btn" aria-pressed="false" title="Ver expedientes guardados (★)">
-                <span data-i18n="btnWatchlist">★ Guardados</span> <span class="status-pill__count" id="watchlist-count">0</span>
-              </button>
-              <button type="button" class="status-pill" id="density-toggle-btn" aria-pressed="false" title="Alternar densidad del feed" data-i18n="btnCompact">
-                Compacto
-              </button>
-              <button type="button" class="status-pill" id="crt-toggle-btn" aria-pressed="true" title="Activar o desactivar textura CRT">
-                CRT
-              </button>
+          <div class="toolbar__advanced" id="toolbar-advanced" hidden>
+            <div class="toolbar__row">
+              <select id="category-select" class="select-control" aria-label="Filtrar por categoría"></select>
+
+              <select id="sort-select" class="select-control" aria-label="Ordenar expedientes">
+                <option value="featured" data-i18n="sortFeatured">Ordenar: Destacados</option>
+                <option value="hype_gap" data-i18n="sortHypeGap">Mayor brecha Hype vs. Evidencia</option>
+                <option value="evidence_desc" data-i18n="sortEvidenceDesc">Mayor índice de evidencia</option>
+                <option value="evidence_asc" data-i18n="sortEvidenceAsc">Menor índice de evidencia</option>
+                <option value="deadline" data-i18n="sortDeadline">Próxima fecha de caducidad</option>
+                <option value="newest" data-i18n="sortNewest">Origen más reciente</option>
+              </select>
+            </div>
+
+            <div class="toolbar__subrow">
+              <div class="status-pills" id="status-pills" role="group" aria-label="Filtrar por estado"></div>
+              <div class="term-cmd-controls">
+                <label class="cp-switch" title="Filtrar solo expedientes con brecha de hype >= 25 puntos">
+                  <input type="checkbox" id="hype-only-toggle" />
+                  <span class="cp-switch__track"></span>
+                  <span data-i18n="switchHighHype">Alto Hype</span>
+                </label>
+                <button type="button" class="status-pill" id="watchlist-only-btn" aria-pressed="false" title="Ver expedientes guardados (★)">
+                  <span data-i18n="btnWatchlist">★ Guardados</span> <span class="status-pill__count" id="watchlist-count">0</span>
+                </button>
+                <button type="button" class="status-pill" id="density-toggle-btn" aria-pressed="false" title="Alternar densidad del feed" data-i18n="btnCompact">
+                  Compacto
+                </button>
+                <button type="button" class="status-pill" id="crt-toggle-btn" aria-pressed="true" title="Activar o desactivar textura CRT">
+                  CRT
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -551,7 +568,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=4.4"></script>
+  <script type="module" src="./js/app.js?v=4.5"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

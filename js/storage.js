@@ -183,6 +183,7 @@ export function getTerminalPrefs() {
     radarMode: 'hype',
     highHypeOnly: false,
     watchlistOnly: false,
+    hideEntryGaps: false,
     ...safeRead(KEYS.TERM_PREFS, {})
   };
 }

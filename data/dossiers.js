@@ -1200,16 +1200,16 @@ export const DOSSIERS = [
     communityYes: 0,
     communityNo: 0,
     summary:
-      'Siguiendo la estela mediática de 1I/ʻOumuamua (2017), cada nuevo objeto interestelar catalogado por observatorios automatizados (como el sistema ATLAS o el Observatorio Vera C. Rubin) dispara hilos virales asegurando que alterará su órbita de forma artificial o desplegará microsondas antes de primavera de 2027. Este expediente contrasta las efemérides públicas del Minor Planet Center frente al rumor viral.',
+      'Siguiendo la estela mediática de 1I/ʻOumuamua (2017) y el paso del cometa interestelar 3I/ATLAS (descubierto en julio de 2025 y rumbo al espacio interestelar tras cruzar cerca de Júpiter en marzo de 2026 sin ninguna maniobra artificial), cada nuevo objeto interestelar catalogado por observatorios automatizados (ATLAS o Vera C. Rubin) dispara hilos virales asegurando que alterará su órbita o desplegará sondas antes de primavera de 2027. Este expediente contrasta las efemérides públicas del Minor Planet Center frente al rumor viral.',
     whatWasTrue: [
-      'Los telescopios modernos detectan realmente visitantes interestelares naturales atravesando el Sistema Solar con trayectorias hiperbólicas.'
+      'Los telescopios modernos detectan realmente visitantes interestelares naturales (1I/ʻOumuamua, 2I/Borisov y 3I/ATLAS en 2025) atravesando el Sistema Solar en trayectorias hiperbólicas.'
     ],
     whatWasFalse: [
-      'Ningún observatorio astronómico profesional ha registrado maniobras propulsivas artificiales ni señales de radio estructuradas procedentes de objetos interestelares.'
+      'Ningún observatorio astronómico profesional ha registrado maniobras propulsivas artificiales ni señales de radio estructuradas; 3I/ATLAS salió del Sistema Solar interior en 2026 como cometa natural.'
     ],
     timeline: [
       { year: '2017', label: 'El paso de 1I/ʻOumuamua inaugura el debate público moderno sobre objetos interestelares.', type: 'origen' },
-      { year: '2025–2026', label: 'Hilos virales prometen «frenado orbital anómalo» y ocultación de la NASA.', type: 'viral' },
+      { year: 'Jul 2025 - Mar 2026', label: 'El tercer objeto interestelar confirmado (3I/ATLAS) cruza Marte y Júpiter en trayectoria natural pese a virales sobre «frenado alienígena».', type: 'evidencia' },
       { year: 'Mar 2027', label: 'Cierre de ventana para auditar efemérides oficiales frente a las profecías de redes.', type: 'veredicto' }
     ],
     sources: [
@@ -1916,16 +1916,16 @@ export const DOSSIERS = [
     communityYes: 0,
     communityNo: 0,
     summary:
-      'Los indicios espectroscópicos tentativos en el exoplaneta K2-18b y las peculiares manchas minerales observadas por el rover Perseverance en Marte (roca Cheyava Falls) han generado una oleada de titulares anunciando «la prueba definitiva de vida fuera de la Tierra en los próximos meses». La astrobiología exige descartar todos los procesos abióticos antes de validar una biofirma.',
+      'El indicio tentativo de dimetilsulfuro (3-sigma) publicado en abril de 2025 a partir de espectros MIRI del James Webb sobre el exoplaneta K2-18b, junto con las manchas minerales de la roca marciana Cheyava Falls, disparó titulares prometiendo «vida extraterrestre confirmada en meses». Reanálisis independientes posteriores en 2025 atribuyeron la señal de K2-18b a ruido instrumental sin alcanzar el umbral 5-sigma, dejando el debate abierto rumbo a 2028.',
     whatWasTrue: [
       'Tanto los datos del telescopio James Webb sobre K2-18b como las observaciones de Perseverance en el cráter Jezero son reales y publicados en revistas revisadas por pares.'
     ],
     whatWasFalse: [
-      'Ningún equipo oficial de NASA ni ESA ha confirmado todavía que esas señales tengan origen biológico inequívoco.'
+      'Reanálisis independientes de 2025 descartaron que la señal de K2-18b pruebe vida; ningún equipo oficial de NASA ni ESA ha confirmado aún una biofirma inequívoca.'
     ],
     timeline: [
-      { year: '2023–2025', label: 'Publicaciones del James Webb sobre K2-18b y hallazgo de Cheyava Falls en Marte.', type: 'origen' },
-      { year: '2026', label: 'Campañas de observación independientes contrastan posibles explicaciones abióticas.', type: 'evidencia' },
+      { year: '2023 - Abr 2025', label: 'Observaciones del James Webb sobre K2-18b (indicio tentativo 3-sigma de DMS) y hallazgo de Cheyava Falls en Marte.', type: 'origen' },
+      { year: 'Fin 2025 - 2026', label: 'Reanálisis independientes señalan ruido instrumental en MIRI y exigen más tiempo de observación antes de hablar de biofirma.', type: 'evidencia' },
       { year: 'Jun 2028', label: 'Revisión del consenso científico sobre confirmación de biofirma.', type: 'veredicto' }
     ],
     sources: [
@@ -2694,14 +2694,15 @@ export const DOSSIERS = [
   },
   {
     id: 'EXP-066',
-    title: 'Alunizaje tripulado Artemis III antes de acabar 2027',
-    subtitle: 'La NASA fijó 2027 como objetivo para volver a pisar la Luna, pero auditorías del GAO y los mercados de predicción anticipan nuevos retrasos.',
+    title: 'Alunizaje tripulado de la NASA (Artemis IV) antes de acabar 2028',
+    subtitle: 'En febrero de 2026 la NASA retiró el alunizaje de Artemis III (pasó a prueba en órbita baja en 2027) y trasladó el regreso humano a la Luna a Artemis IV (2028).',
     status: 'en_curso',
     category: 'Geopolítica y Predicción',
     originYear: 2024,
     originSourceId: 'foia-senado',
     originPlace: 'NASA / Cabo Cañaveral / Polo Sur lunar',
-    deadline: '2027-12-31',
+    deadline: '2028-12-31',
+    lastReviewed: '2027-01-01',
     featured: true,
     criteria: {
       primaryDocs: 11,
@@ -2713,17 +2714,25 @@ export const DOSSIERS = [
     communityYes: 0,
     communityNo: 0,
     summary:
-      'Tras aplazar el calendario original de 2024 y 2026, la NASA anunció en diciembre de 2024 que la misión Artemis III buscaría alunizar en el Polo Sur lunar a mediados de 2027. La fecha depende de hitos críticos aún pendientes: repostaje criogénico en órbita del aterrizador Starship HLS, certificación del escudo térmico de Orión tras Artemis II y calificación de los nuevos trajes espaciales, por lo que informes independientes del GAO ven muy ajustado el plazo.',
+      'La NASA fijó inicialmente 2024, 2026 y luego 2027 para alunizar con Artemis III, pero en febrero de 2026 reestructuró oficialmente la secuencia: Artemis III (prevista para 2027) pasó a ser una misión tripulada de prueba y acoplamiento en órbita terrestre baja con los módulos HLS comerciales de SpaceX y Blue Origin, mientras que el primer alunizaje tripulado se trasladó a Artemis IV (objetivo 2028). Cumplir el plazo de 2028 sigue dependiendo del éxito del vuelo en órbita baja, el repostaje criogénico orbital y la calificación de los nuevos trajes lunares.',
     whatWasTrue: [
-      'El programa Artemis está financiado oficialmente por el Congreso de EE. UU. y el vuelo no tripulado Artemis I (2022) ya completó la órbita lunar.'
+      'El programa Artemis cuenta con financiación oficial del Congreso de EE. UU., Artemis I completó la órbita lunar en 2022 y Artemis III ya tiene tripulación y perfil oficial de prueba en órbita baja para 2027.'
     ],
     whatWasFalse: [
-      'La fecha objetivo de 2027 no garantiza cumplimiento: misiones complejas de exploración tripulada acumulan múltiples retrasos técnicos verificables.'
+      'La promesa previa de alunizar con Artemis III en 2027 quedó descartada oficialmente en febrero de 2026; además, el calendario de Artemis IV para 2028 mantiene alto riesgo de nuevos retrasos según auditorías del GAO.'
+    ],
+    revisions: [
+      {
+        date: '2027-01-01',
+        note: 'Actualizado tras la reestructuración oficial de la NASA (feb 2026): Artemis III dejó de ser un alunizaje (pasa a prueba de acoplamiento en órbita terrestre baja en 2027) y el objetivo de alunizaje tripulado pasó a Artemis IV (plazo 31 dic 2028).',
+        noteEn: 'Updated after NASA’s February 2026 restructuring: Artemis III was reprofiled into a 2027 low Earth orbit docking test flight, shifting the first crewed lunar landing to Artemis IV (2028-12-31 deadline).'
+      }
     ],
     timeline: [
       { year: 'Nov 2022', label: 'Vuelo exitoso sin tripulación de Artemis I alrededor de la Luna.', type: 'evidencia' },
-      { year: 'Dic 2024', label: 'La NASA ajusta el calendario de Artemis III a mediados de 2027.', type: 'origen' },
-      { year: '31 Dic 2027', label: 'Fecha límite en seguimiento para comprobar si hubo alunizaje tripulado.', type: 'prediccion' }
+      { year: 'Dic 2024', label: 'La NASA pospone el objetivo original de alunizaje de Artemis III a mediados de 2027.', type: 'origen' },
+      { year: 'Feb 2026', label: 'La NASA reestructura el programa: Artemis III pasa a vuelo de prueba en órbita baja (2027) y el primer alunizaje pasa a Artemis IV (2028).', type: 'evidencia' },
+      { year: '31 Dic 2028', label: 'Fecha límite en seguimiento para comprobar si Artemis IV logra alunizaje tripulado.', type: 'prediccion' }
     ],
     sources: [
       { label: 'NASA: Artemis Program Official Updates', url: 'https://www.nasa.gov/humans-in-space/artemis/' },

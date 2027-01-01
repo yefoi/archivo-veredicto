@@ -266,7 +266,8 @@ const STATUS_LABELS_I18N = {
     desmentida: 'DESMENTIDA / LARP',
     evLabel: 'INDICE DE EVIDENCIA DOCUMENTAL',
     commLabel: 'TERMOMETRO COMUNIDAD',
-    commZero: 'TERMOMETRO COMUNITARIO (0 VOTOS)',
+    buzzLabel: 'RUIDO VIRAL EN REDES',
+    commZero: 'SIN QUORUM COMUNITARIO',
     gapHype: 'BRECHA HYPE',
     gapBase: 'BRECHA',
     voteCta: 'VOTA REAL O HUMO EN VIVO',
@@ -280,7 +281,8 @@ const STATUS_LABELS_I18N = {
     desmentida: 'DEBUNKED / LARP',
     evLabel: 'DOCUMENTARY EVIDENCE INDEX',
     commLabel: 'COMMUNITY THERMOMETER',
-    commZero: 'COMMUNITY THERMOMETER (0 VOTES)',
+    buzzLabel: 'INTERNET VIRAL BUZZ',
+    commZero: 'NEEDS VOTE QUORUM',
     gapHype: 'HYPE GAP',
     gapBase: 'GAP',
     voteCta: 'VOTE REAL OR SMOKE LIVE',
@@ -294,7 +296,8 @@ const STATUS_LABELS_I18N = {
     desmentida: 'DESMENTIDA / LARP',
     evLabel: 'INDICE DE EVIDENCIA DOCUMENTAL',
     commLabel: 'TERMOMETRO COMUNITARIO',
-    commZero: 'TERMOMETRO COMUNITARIO (0 VOTOS)',
+    buzzLabel: 'RUIDO VIRAL NAS REDES',
+    commZero: 'SEM QUORUM COMUNITARIO',
     gapHype: 'BRECHA HYPE',
     gapBase: 'BRECHA',
     voteCta: 'VOTE REAL OU FUMACA AO VIVO',
@@ -308,7 +311,8 @@ const STATUS_LABELS_I18N = {
     desmentida: 'DEMENTIE / LARP',
     evLabel: 'INDICE DE PREUVE DOCUMENTAIRE',
     commLabel: 'THERMOMETRE COMMUNAUTE',
-    commZero: 'THERMOMETRE COMMUNAUTAIRE (0)',
+    buzzLabel: 'BRUIT VIRAL EN LIGNE',
+    commZero: 'QUORUM NON ATTEINT',
     gapHype: 'ECART HYPE',
     gapBase: 'ECART',
     voteCta: 'VOTEZ VRAI OU VENT EN DIRECT',
@@ -322,7 +326,8 @@ const STATUS_LABELS_I18N = {
     desmentida: 'WIDERLEGT / LARP',
     evLabel: 'DOKUMENTARISCHER EVIDENZ-INDEX',
     commLabel: 'COMMUNITY-THERMOMETER',
-    commZero: 'COMMUNITY-THERMOMETER (0)',
+    buzzLabel: 'VIRALES NETZ-RAUSCHEN',
+    commZero: 'KEIN QUORUM ERREICHT',
     gapHype: 'HYPE-LUCKE',
     gapBase: 'LUCKE',
     voteCta: 'JETZT LIVE ABSTIMMEN',
@@ -338,7 +343,8 @@ export function renderOgPngBuffer({
   status = 'abierto',
   sigilCode = 'TERMINAL//TR',
   evidenceScore = 50,
-  communityPercent = 50,
+  communityPercent = null,
+  viralBuzz = null,
   totalVotes = 0,
   originYear = 2026,
   lang = 'es'
@@ -360,8 +366,10 @@ export function renderOgPngBuffer({
 
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;
   const L = STATUS_LABELS_I18N[lang] || STATUS_LABELS_I18N.es;
-  const hasComm = typeof communityPercent === 'number' && Number.isFinite(communityPercent) && totalVotes > 0;
-  const gap = hasComm ? communityPercent - evidenceScore : 0;
+  const hasComm = typeof communityPercent === 'number' && Number.isFinite(communityPercent) && totalVotes >= 10;
+  const hasBuzz = typeof viralBuzz === 'number' && Number.isFinite(viralBuzz);
+  const hypeVal = hasComm ? communityPercent : hasBuzz ? viralBuzz : null;
+  const gap = hypeVal !== null ? hypeVal - evidenceScore : 0;
 
   // Fondo terminal negro carbón + marco naranja señal
   c.fillRect(0, 0, W, H, PITCH);
@@ -420,16 +428,20 @@ export function renderOgPngBuffer({
   const box2X = 62 + boxW + 24;
   c.fillRect(box2X, boxY, boxW, boxH, CARD);
   c.strokeRect(box2X, boxY, boxW, boxH, 2, BORDER);
-  const commTitle = hasComm ? `${L.commLabel} (${totalVotes})` : L.commZero;
+  const commTitle = hasComm
+    ? `${L.commLabel} (${totalVotes})`
+    : hasBuzz
+    ? `${L.buzzLabel} (${totalVotes}/10)`
+    : L.commZero;
   c.drawText(commTitle, box2X + 24, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
-  c.drawText(hasComm ? `${communityPercent}%` : '--%', box2X + 24, boxY + 62, 66, SIGNAL, { weight: 0.16, tracking: 0.22 });
+  c.drawText(hasComm ? `${communityPercent}%` : hasBuzz ? `${viralBuzz}/100` : '--%', box2X + 24, boxY + 62, 66, SIGNAL, { weight: 0.16, tracking: 0.22 });
   c.fillRect(box2X + 24, boxY + 150, boxW - 48, 16, TRACK);
-  if (hasComm) {
-    c.fillRect(box2X + 24, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, communityPercent))) / 100), 16, SIGNAL);
+  if (hypeVal !== null) {
+    c.fillRect(box2X + 24, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, hypeVal))) / 100), 16, SIGNAL);
   }
 
   // Pie de tarjeta
-  const gapStr = hasComm ? (gap > 0 ? `${L.gapHype}: +${gap} PTS` : `${L.gapBase}: ${gap} PTS`) : L.voteCta;
+  const gapStr = hypeVal !== null ? (gap > 0 ? `${L.gapHype}: +${gap} PTS` : `${L.gapBase}: ${gap} PTS`) : L.voteCta;
   c.drawText(`${gapStr} · ${L.origin} ${originYear}`, 62, 540, 16, SIGNAL, { weight: 0.16, tracking: 0.2 });
   c.drawText(`TINFOILRADAR · /EXPEDIENTE/${id}`, W - 62, 540, 14, WHITE, {
     weight: 0.14,
@@ -463,8 +475,10 @@ export function renderOgSvg({
 }) {
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;
   const L = STATUS_LABELS_I18N[lang] || STATUS_LABELS_I18N.es;
-  const hasComm = typeof communityPercent === 'number' && Number.isFinite(communityPercent) && totalVotes > 0;
-  const gap = hasComm ? communityPercent - evidenceScore : 0;
+  const hasComm = typeof communityPercent === 'number' && Number.isFinite(communityPercent) && totalVotes >= 10;
+  const hasBuzz = typeof viralBuzz === 'number' && Number.isFinite(viralBuzz);
+  const hypeVal = hasComm ? communityPercent : hasBuzz ? viralBuzz : null;
+  const gap = hypeVal !== null ? hypeVal - evidenceScore : 0;
   const gapLabel = hasComm ? (gap > 0 ? `${L.gapHype}: +${gap} PTS` : `${L.gapBase}: ${gap} PTS`) : L.voteCta;
   const commDisplay = hasComm ? `${communityPercent}%` : '--%';
   const commBarW = hasComm ? Math.round((474 * communityPercent) / 100) : 0;

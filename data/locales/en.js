@@ -207,7 +207,7 @@ export default {
       title: 'Artificial Interstellar Object ("Mothership Before April 2027")',
       subtitle: 'The TikTok and 4chan cycle turning every newly spotted interstellar comet into a braking alien probe.',
       originPlace: 'TikTok / X / 4chan /x/',
-      summary: 'Following 1I/ʻOumuamua (2017), every new interstellar object catalogued by automated sky surveys sparks viral claims it will artificially alter orbit or deploy micro-probes before spring 2027. Tracked here against Minor Planet Center ephemerides.'
+      summary: 'Following 1I/ʻOumuamua (2017) and comet 3I/ATLAS (spotted July 2025, departed cleanly after a natural March 2026 Jupiter pass), every new interstellar object catalogued by sky surveys sparks viral claims of artificial braking before spring 2027. Tracked against Minor Planet Center ephemerides.'
     },
     'EXP-029': {
       title: 'John Titor, "Time Traveler" from 2036',
@@ -315,7 +315,7 @@ export default {
       title: 'Official Extraterrestrial Biosignature Confirmation (K2-18b / Mars)',
       subtitle: 'After James Webb spectra and Mars’ Cheyava Falls rock, will science confirm microbial life before July 2028?',
       originPlace: 'James Webb Space Telescope / NASA Perseverance',
-      summary: 'Tentative spectral hints on exoplanet K2-18b and intriguing mineral spots on Mars’ Cheyava Falls rock sparked headlines promising "definitive alien life within months." Astrobiology requires ruling out every abiotic pathway before confirming a biosignature.'
+      summary: 'An April 2025 tentative 3-sigma DMS hint in JWST MIRI data for K2-18b and mineral spots on Mars’ Cheyava Falls rock sparked headlines promising imminent proof of alien life. Late-2025 independent re-analyses tied K2-18b’s signal to instrumental noise, leaving the 2028 benchmark wide open.'
     },
     'EXP-047': {
       title: 'Apollo 11 Moon Landing Filmed on a Soundstage (1969)',
@@ -432,10 +432,10 @@ export default {
       summary: 'In May 2023 Microsoft signed a power-purchase deal with Helion Energy targeting 50 MW of fusion electricity by 2028, alongside Commonwealth Fusion Systems’ SPARC effort. Despite NIF’s 2022 laser ignition milestone, plasma physicists and Metaculus forecasters assign low odds to commercial grid delivery before 2029.'
     },
     'EXP-066': {
-      title: 'Crewed Artemis III Moon Landing Before End of 2027',
-      subtitle: 'NASA targeted 2027 for returning astronauts to the lunar South Pole, while GAO audits and markets anticipate further slips.',
+      title: 'Crewed NASA Moon Landing (Artemis IV) Before End of 2028',
+      subtitle: 'In Feb 2026 NASA removed the lunar landing from Artemis III (now a 2027 low Earth orbit test) and shifted the Moon landing to Artemis IV (2028).',
       originPlace: 'NASA / Cape Canaveral / Lunar South Pole',
-      summary: 'After delaying earlier 2024 and 2026 targets, NASA set mid-2027 for Artemis III. Meeting that window depends on unproven orbital cryogenic refueling for Starship HLS, Orion heat-shield certification, and new lunar spacesuits, making the 2027 deadline a major live benchmark.'
+      summary: 'After earlier 2024, 2026, and 2027 targets for Artemis III, NASA restructured the sequence in February 2026: Artemis III (2027) became a crewed low Earth orbit docking test with commercial SpaceX/Blue Origin HLS test articles, shifting the first crewed lunar landing to Artemis IV (2028 target). Hitting 2028 still depends on orbital refueling, LEO test results, and spacesuit certification.'
     },
     'EXP-067': {
       title: '4chan "Underwater Mobile UAP Construction Facility" Thread (2023)',

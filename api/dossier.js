@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DOSSIERS, STATUS_META } from '../data/dossiers.js';
-import { computeEvidenceScore } from '../js/scoring.js';
+import { computeEvidenceScore, MIN_COMMUNITY_VOTES, getViralBuzzScore } from '../js/scoring.js';
 import { getSiteBaseUrl, resolveGeoLanguage } from './_lib/http.js';
 import { isSupabaseConfigured, supabaseSelect } from './_lib/supabase.js';
 import { VALID_LANGS, getServerLocale } from './_lib/locales.js';
@@ -262,7 +262,7 @@ async function resolveDossier(id) {
 }
 
 async function fetchDossierVoteStats(dossierId) {
-  if (!isSupabaseConfigured()) return { yes: 0, no: 0, total: 0, percent: null };
+  if (!isSupabaseConfigured()) return { yes: 0, no: 0, total: 0, percent: null, hasQuorum: false };
   try {
     const rows = await supabaseSelect(
       'dossier_votes',
@@ -276,9 +276,10 @@ async function fetchDossierVoteStats(dossierId) {
       if (r.stance === 'no') no += 1;
     }
     const total = yes + no;
-    return { yes, no, total, percent: total > 0 ? Math.round((yes / total) * 100) : null };
+    const hasQuorum = total >= MIN_COMMUNITY_VOTES;
+    return { yes, no, total, hasQuorum, percent: hasQuorum ? Math.round((yes / total) * 100) : null };
   } catch {
-    return { yes: 0, no: 0, total: 0, percent: null };
+    return { yes: 0, no: 0, total: 0, percent: null, hasQuorum: false };
   }
 }
 
@@ -304,6 +305,7 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
   };
   const ev = computeEvidenceScore(dossier.criteria);
   const votes = await fetchDossierVoteStats(dossier.id);
+  const buzz = getViralBuzzScore(dossier);
   const st = EMBED_STATUS_COLORS[dossier.status] || EMBED_STATUS_COLORS.abierto;
   const statusLabel = isEn ? st.en : st.es;
   const fullUrl = `${baseUrl}/expediente/${encodeURIComponent(dossier.id)}${isEn ? '?lang=en' : ''}`;
@@ -386,7 +388,7 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
     .hp { color: #ff6b2b; }
     .track { height: 5px; background: #142b42; border-radius: 2px; overflow: hidden; }
     .fill-ev { height: 100%; background: #fea736; width: ${ev}%; }
-    .fill-hp { height: 100%; background: #ff6b2b; width: ${votes.percent ?? 0}%; }
+    .fill-hp { height: 100%; background: #ff6b2b; width: ${votes.hasQuorum && votes.percent !== null ? votes.percent : buzz}%; }
     .cd {
       display: flex;
       align-items: center;
@@ -435,8 +437,8 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
         <div class="track"><div class="fill-ev"></div></div>
       </div>
       <div class="meter">
-        <div class="meter-head"><span>${isEn ? 'COMMUNITY' : 'COMUNIDAD'}</span><span>${votes.total} ${isEn ? 'VOTES' : 'VOTOS'}</span></div>
-        <div class="meter-val hp">${votes.percent !== null ? `${votes.percent}%` : '--'}</div>
+        <div class="meter-head"><span>${votes.hasQuorum ? (isEn ? 'COMMUNITY' : 'COMUNIDAD') : (isEn ? 'VIRAL BUZZ' : 'RUIDO VIRAL')}</span><span>${votes.total}/${MIN_COMMUNITY_VOTES} ${isEn ? 'VOTES' : 'VOTOS'}</span></div>
+        <div class="meter-val hp">${votes.hasQuorum && votes.percent !== null ? `${votes.percent}%` : `${buzz}/100`}</div>
         <div class="track"><div class="fill-hp"></div></div>
       </div>
     </div>

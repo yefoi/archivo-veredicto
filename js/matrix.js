@@ -3,8 +3,8 @@
  * Incluye detección de colisiones para etiquetas y colocación limpia de cuadrantes.
  */
 
-import { computeEvidenceScore, computeCommunityScore, computeGap } from './scoring.js?v=4.3';
-import { t, getStatusText } from './i18n.js?v=4.3';
+import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap } from './scoring.js?v=4.5';
+import { t, getStatusText } from './i18n.js?v=4.5';
 
 const STATUS_COLORS = {
   confirmada: 'var(--status-confirmada)',
@@ -38,10 +38,18 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
   const points = dossiers.map((d) => {
     const ev = computeEvidenceScore(d.criteria);
     const stats = typeof getStatsFn === 'function' ? getStatsFn(d) : computeCommunityScore(d, votes[d.id]);
-    const hasVotes = stats.total > 0 && stats.percent !== null;
-    const comm = hasVotes ? stats.percent : 50;
-    const gap = computeGap(ev, hasVotes ? stats.percent : null);
-    return { dossier: d, ev, comm, hasVotes, totalVotes: stats.total || 0, gap };
+    const hype = getEffectiveHypeMetric(d, stats);
+    const gap = computeGap(ev, hype.value);
+    return {
+      dossier: d,
+      ev,
+      comm: hype.value,
+      hasQuorum: hype.hasQuorum,
+      hypeSource: hype.source,
+      totalVotes: stats.total || 0,
+      quorumMin: stats.quorumMin || 10,
+      gap
+    };
   });
 
   // Sort high-to-low y so top clusters spread cleanly
@@ -298,6 +306,9 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
   function showTooltip(pt, event) {
     const statusShort = getStatusText(pt.dossier.status, true);
     const gapSign = pt.gap > 0 ? `+${pt.gap}` : `${pt.gap}`;
+    const yLabel = pt.hasQuorum
+      ? `${t('hpLabelShort')}: <strong>${pt.comm}% (${pt.totalVotes})</strong>`
+      : `${t('buzzLabelShort')}: <strong>${pt.comm}/100</strong> (${pt.totalVotes}/${pt.quorumMin}v)`;
 
     tooltip.innerHTML = `
       <div class="matrix-tooltip__meta">
@@ -307,9 +318,9 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
       <div class="matrix-tooltip__title">${pt.dossier.title}</div>
       <div class="matrix-tooltip__scores">
         <span>${t('evLabelShort')}: <strong>${pt.ev}%</strong></span>
-        <span>${t('hpLabelShort')}: <strong>${pt.hasVotes ? `${pt.comm}% (${pt.totalVotes})` : t('noVotesShort')}</strong></span>
+        <span>${yLabel}</span>
       </div>
-      <div class="matrix-tooltip__gap">${pt.hasVotes ? `Δ ${gapSign} pts` : t('quadPendingVotes')}</div>
+      <div class="matrix-tooltip__gap">Δ ${gapSign} pts · ${pt.hasQuorum ? t('matrixSourceCommunity') : t('matrixSourceBuzz')}</div>
     `;
     tooltip.hidden = false;
 

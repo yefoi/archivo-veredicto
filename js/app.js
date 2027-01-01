@@ -4,21 +4,27 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.3';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.3';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.3';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=4.3';
-import { getExcerptForDossier } from '../data/excerpts.js?v=4.3';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.5';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.5';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.5';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=4.5';
+import { getExcerptForDossier } from '../data/excerpts.js?v=4.5';
 import {
   ARCHIVE_LAST_REVIEWED,
+  MIN_COMMUNITY_VOTES,
+  DOSSIER_TYPES,
   SCORE_BANDS,
   CRITERIA_META,
+  getDossierType,
+  getViralBuzzScore,
+  buildCommunityStatsFromCounts,
+  getEffectiveHypeMetric,
   computeEvidenceScore,
   computeCommunityScore,
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=4.3';
+} from './scoring.js?v=4.5';
 import {
   getVotes,
   setVote,
@@ -38,8 +44,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=4.3';
-import { renderMatrixChart } from './matrix.js?v=4.3';
+} from './storage.js?v=4.5';
+import { renderMatrixChart } from './matrix.js?v=4.5';
 import {
   drawShareCard,
   drawSourceCard,
@@ -48,10 +54,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=4.4';
-import { createQuizController } from './quiz.js?v=4.3';
-import { createCompareController } from './compare.js?v=4.3';
-import { createHigherLowerController } from './higherLower.js?v=4.3';
+} from './shareCard.js?v=4.5';
+import { createQuizController } from './quiz.js?v=4.5';
+import { createCompareController } from './compare.js?v=4.5';
+import { createHigherLowerController } from './higherLower.js?v=4.5';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -64,13 +70,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=4.3';
+} from './api.js?v=4.5';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=4.3';
+} from './verifier.js?v=4.5';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -86,8 +92,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=4.3';
-import { renderHowItWorksView } from './guide.js?v=4.3';
+} from './i18n.js?v=4.5';
+import { renderHowItWorksView } from './guide.js?v=4.5';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -99,9 +105,12 @@ const state = {
   theme: 'terminal',
   view: 'directorio',
   search: '',
+  dossierType: 'all', // 'all' | 'historia' | 'teoria' | 'prediccion'
   status: 'all',
   category: 'all',
   sort: 'featured',
+  filtersOpen: false,
+  hideEntryGaps: Boolean(initialPrefs.hideEntryGaps),
   highHypeOnly: Boolean(initialPrefs.highHypeOnly),
   watchlistOnly: Boolean(initialPrefs.watchlistOnly),
   compactFeed: Boolean(initialPrefs.compact),
@@ -142,6 +151,12 @@ const els = {
   heroRandomBtn: document.getElementById('hero-random-btn'),
   termRandomBtn: document.getElementById('term-random-btn'),
   searchInput: document.getElementById('search-input'),
+  gapsEntryStrip: document.getElementById('gaps-entry-strip'),
+  typeTabs: document.getElementById('type-tabs'),
+  filtersToggleBtn: document.getElementById('filters-toggle-btn'),
+  filtersActiveBadge: document.getElementById('filters-active-badge'),
+  toolbarAdvanced: document.getElementById('toolbar-advanced'),
+  entryReopenBtn: document.getElementById('entry-reopen-btn'),
   categorySelect: document.getElementById('category-select'),
   sortSelect: document.getElementById('sort-select'),
   statusPills: document.getElementById('status-pills'),
@@ -298,16 +313,43 @@ function getCommunityStats(dossier) {
     const delta = state.remoteVoteDeltas[dossier.id] || { yes: 0, no: 0 };
     const yes = (dossier.communityYes || 0) + delta.yes;
     const no = (dossier.communityNo || 0) + delta.no;
-    const total = yes + no;
-    return {
-      percent: total === 0 ? null : Math.round((yes / total) * 100),
-      total,
-      yes,
-      no,
-      hasVotes: total > 0
-    };
+    return buildCommunityStatsFromCounts(yes, no);
   }
   return computeCommunityScore(dossier, state.votes[dossier.id]);
+}
+
+function getDossierTypeTag(typeKey) {
+  if (typeKey === 'historia') return t('typeTagHistoria');
+  if (typeKey === 'prediccion') return t('typeTagPrediccion');
+  return t('typeTagTeoria');
+}
+
+function getDossierTypeShort(typeKey) {
+  if (typeKey === 'historia') return t('typeHistoria');
+  if (typeKey === 'prediccion') return t('typePrediccion');
+  return t('typeTeoria');
+}
+
+function getDossierTypeNote(typeKey) {
+  if (typeKey === 'historia') return t('typeNoteHistoria');
+  if (typeKey === 'prediccion') return t('typeNotePrediccion');
+  return t('typeNoteTeoria');
+}
+
+function getShortCritLabel(key) {
+  const map = {
+    primaryDocs: 'critShortDocs',
+    independentCorroboration: 'critShortCorrob',
+    falsifiability: 'critShortChecks',
+    empiricalConsistency: 'critShortConsist',
+    sourceTrackRecord: 'critShortSource'
+  };
+  return t(map[key] || key);
+}
+
+function buildEvidenceTooltip(dossier, ev) {
+  const parts = CRITERIA_META.map((c) => `${getShortCritLabel(c.key)} ${dossier.criteria?.[c.key] ?? 0}/${c.max}`);
+  return `${t('evMeterTitle')} (${ev}/100): ${parts.join(' · ')}`;
 }
 
 function getRelatedDossiers(dossier) {
@@ -470,6 +512,8 @@ async function hydrateBackend() {
 
   if (needsRerender) {
     renderLedger();
+    renderEntryGaps();
+    renderTypeTabs();
     renderStatusPills();
     renderSpotlight();
     renderDirectory();
@@ -514,6 +558,30 @@ function applyDensityState() {
   }
 }
 
+function syncAdvancedFiltersUI() {
+  const activeCount =
+    (state.status !== 'all' ? 1 : 0) +
+    (state.category !== 'all' ? 1 : 0) +
+    (state.sort !== 'featured' ? 1 : 0) +
+    (state.highHypeOnly ? 1 : 0) +
+    (state.watchlistOnly ? 1 : 0);
+
+  if (els.toolbarAdvanced) {
+    els.toolbarAdvanced.hidden = !state.filtersOpen;
+  }
+  if (els.filtersToggleBtn) {
+    els.filtersToggleBtn.setAttribute('aria-expanded', String(state.filtersOpen));
+    els.filtersToggleBtn.classList.toggle('is-active', state.filtersOpen || activeCount > 0);
+  }
+  if (els.filtersActiveBadge) {
+    els.filtersActiveBadge.textContent = String(activeCount);
+    els.filtersActiveBadge.hidden = activeCount === 0;
+  }
+  if (els.entryReopenBtn) {
+    els.entryReopenBtn.hidden = !state.hideEntryGaps || Boolean(state.activeCollection);
+  }
+}
+
 function syncToolbarControls() {
   if (els.hypeOnlyToggle) els.hypeOnlyToggle.checked = state.highHypeOnly;
   if (els.watchlistOnlyBtn) {
@@ -524,6 +592,7 @@ function syncToolbarControls() {
   }
   applyDensityState();
   applyCrtState();
+  syncAdvancedFiltersUI();
 }
 
 function applyTheme(theme) {
@@ -565,10 +634,11 @@ function renderWireTicker() {
       .map((d) => {
         const ev = computeEvidenceScore(d.criteria);
         const commObj = getCommunityStats(d);
+        const hype = getEffectiveHypeMetric(d, commObj);
         const st = getStatusText(d.status, true).toUpperCase();
-        const commLabel = commObj.total > 0 && commObj.percent !== null
+        const commLabel = commObj.hasQuorum && commObj.percent !== null
           ? `${t('hpLabelShort')} ${commObj.percent}%`
-          : `0v`;
+          : `${t('buzzLabelShort')} ${hype.value}`;
         return `
           <button type="button" class="wire-item" data-wire-id="${escapeHtml(d.id)}">
             <span class="wire-item__code">${escapeHtml(d.id)}</span>
@@ -623,7 +693,8 @@ function renderSpotlight() {
   const ev = computeEvidenceScore(d.criteria);
   const userVote = state.votes[d.id] || null;
   const comm = getCommunityStats(d);
-  const gap = computeGap(ev, comm.percent);
+  const hype = getEffectiveHypeMetric(d, comm);
+  const gap = computeGap(ev, hype.value);
   const statusShort = getStatusText(d.status, true);
   const social = buildSocialShareLinks(d, userVote, comm);
 
@@ -661,10 +732,10 @@ function renderSpotlight() {
         <div class="duel-side__label">${escapeHtml(t('evLabelShort'))}</div>
         <div class="duel-side__val duel-side__val--ev">${ev}%</div>
       </div>
-      <span class="duel-vs">${comm.total > 0 ? (gap > 0 ? `+${gap} HYPE` : `${gap} PTS`) : escapeHtml(t('noVotesShort'))}</span>
+      <span class="duel-vs">${gap > 0 ? `+${gap} HYPE` : `${gap} PTS`}</span>
       <div style="text-align: right;">
-        <div class="duel-side__label">${escapeHtml(t('hpLabelShort'))} (${comm.total})</div>
-        <div class="duel-side__val duel-side__val--hype">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '--'}</div>
+        <div class="duel-side__label">${escapeHtml(comm.hasQuorum ? `${t('hpLabelShort')} (${comm.total})` : `${t('buzzLabelShort')} (${comm.total}/${comm.quorumMin})`)}</div>
+        <div class="duel-side__val duel-side__val--hype">${comm.hasQuorum && comm.percent !== null ? `${comm.percent}%` : `${hype.value}`}</div>
       </div>
     </div>
 
@@ -700,6 +771,7 @@ function renderSpotlight() {
 
 function rerenderVoteDependentViews(dossierId) {
   renderSpotlight();
+  renderEntryGaps();
   renderDirectory();
   renderTermRadar();
   renderWireTicker();
@@ -789,9 +861,10 @@ function renderTermRadar() {
   let ranked = all.map((d) => {
     const ev = computeEvidenceScore(d.criteria);
     const comm = getCommunityStats(d);
-    const gap = computeGap(ev, comm.percent);
+    const hype = getEffectiveHypeMetric(d, comm);
+    const gap = computeGap(ev, hype.value);
     const dl = fmtDeadline(d.deadline);
-    return { d, ev, comm, gap, dl };
+    return { d, ev, comm, hype, gap, dl };
   });
 
   const trendById = new Map((state.trendingDossiers || []).map((x) => [x.id, x]));
@@ -811,13 +884,7 @@ function renderTermRadar() {
   } else if (state.radarMode === 'real') {
     ranked = ranked.sort((a, b) => b.ev - a.ev);
   } else {
-    ranked = ranked.sort((a, b) => {
-      const aVoted = a.comm.total > 0 ? 1 : 0;
-      const bVoted = b.comm.total > 0 ? 1 : 0;
-      if (bVoted !== aVoted) return bVoted - aVoted;
-      if (aVoted && bVoted) return b.gap - a.gap;
-      return (b.d.status === 'en_curso' ? 1 : 0) - (a.d.status === 'en_curso' ? 1 : 0) || a.ev - b.ev;
-    });
+    ranked = ranked.sort((a, b) => b.gap - a.gap || a.ev - b.ev);
   }
 
   ranked = ranked.slice(0, 14);
@@ -847,8 +914,8 @@ function renderTermRadar() {
       .map(({ d, ev, comm, gap, dl, trend }) => {
         const isSel = d.id === state.selectedDossierId;
         const ascii = getAsciiArtForDossier(d.id);
-        let rightMetric = comm.total > 0 ? (gap > 0 ? `+${gap}` : `${gap}`) : '0v';
-        let metricCls = comm.total > 0 && gap >= 20 ? 'term-radar__gap' : 'term-radar__gap term-radar__gap--ok';
+        let rightMetric = gap > 0 ? `+${gap}` : `${gap}`;
+        let metricCls = gap >= 25 ? 'term-radar__gap' : 'term-radar__gap term-radar__gap--ok';
         if (state.radarMode === 'hoy') {
           if (trend && (trend.recentVotes > 0 || trend.recentChecks > 0)) {
             rightMetric = trend.recentVotes > 0 ? `${trend.recentVotes}v` : `${trend.recentChecks}chk`;
@@ -887,6 +954,140 @@ function renderTermRadar() {
 
   els.termRadar.querySelectorAll('[data-radar-id]').forEach((btn) => {
     btn.addEventListener('click', () => openDossier(btn.dataset.radarId));
+  });
+}
+
+function renderEntryGaps() {
+  if (!els.gapsEntryStrip) return;
+  if (state.hideEntryGaps || state.activeCollection) {
+    els.gapsEntryStrip.hidden = true;
+    els.gapsEntryStrip.innerHTML = '';
+    syncAdvancedFiltersUI();
+    return;
+  }
+
+  const all = getAllDossiers().map((d) => {
+    const ev = computeEvidenceScore(d.criteria);
+    const comm = getCommunityStats(d);
+    const hype = getEffectiveHypeMetric(d, comm);
+    const gap = computeGap(ev, hype.value);
+    const type = getDossierType(d);
+    const dl = fmtDeadline(d.deadline);
+    return { d, ev, comm, hype, gap, type, dl };
+  });
+
+  // 1) Top hype-vs-evidence gap in theories/myths
+  const topHypeCard =
+    [...all].filter((x) => x.type === 'teoria').sort((a, b) => b.gap - a.gap)[0] ||
+    [...all].sort((a, b) => b.gap - a.gap)[0];
+
+  // 2) Top underrated declassified historical fact (prefer featured, high EV, low buzz)
+  const topRealCard =
+    [...all]
+      .filter((x) => x.type === 'historia' && x.ev >= 85 && x.d.id !== topHypeCard?.d.id)
+      .sort((a, b) => (b.d.featured ? 1 : 0) - (a.d.featured ? 1 : 0) || a.hype.value - b.hype.value || b.ev - a.ev)[0] ||
+    [...all].filter((x) => x.d.id !== topHypeCard?.d.id).sort((a, b) => b.ev - a.ev)[0];
+
+  // 3) Top viral live prediction countdown
+  const topLiveCard =
+    [...all]
+      .filter((x) => x.type === 'prediccion' && x.d.id !== topHypeCard?.d.id && x.d.id !== topRealCard?.d.id)
+      .sort((a, b) => b.gap - a.gap)[0] ||
+    [...all].find((x) => x.d.id !== topHypeCard?.d.id && x.d.id !== topRealCard?.d.id);
+
+  const cards = [
+    topHypeCard && { ...topHypeCard, tag: t('entryCardHypeTag'), tone: 'hype' },
+    topRealCard && { ...topRealCard, tag: t('entryCardRealTag'), tone: 'real' },
+    topLiveCard && { ...topLiveCard, tag: t('entryCardLiveTag'), tone: 'live' }
+  ].filter(Boolean);
+
+  els.gapsEntryStrip.hidden = false;
+  els.gapsEntryStrip.innerHTML = `
+    <div class="entry-gaps__head">
+      <div class="entry-gaps__copy">
+        <strong class="entry-gaps__title">${escapeHtml(t('entryHeadline'))}</strong>
+        <span class="entry-gaps__sub">${escapeHtml(t('entrySub'))}</span>
+      </div>
+      <button type="button" class="btn btn--subtle btn--sm" id="entry-hide-btn">${escapeHtml(t('entryHideBtn'))}</button>
+    </div>
+    <div class="entry-gaps__grid">
+      ${cards
+        .map((c) => {
+          const hypeLabel = c.hype.hasQuorum ? `${t('hpLabelShort')} ${c.hype.value}%` : `${t('buzzLabelShort')} ${c.hype.value}`;
+          const deltaStr = c.gap > 0 ? `+${c.gap} pts` : `${c.gap} pts`;
+          return `
+            <button type="button" class="entry-gap-card entry-gap-card--${c.tone}" data-entry-id="${escapeHtml(c.d.id)}">
+              <div class="entry-gap-card__top">
+                <span class="entry-gap-card__tag">${escapeHtml(c.tag)}</span>
+                <span class="entry-gap-card__delta">${escapeHtml(c.tone === 'live' && c.dl ? c.dl.shortLabel : deltaStr)}</span>
+              </div>
+              <div class="entry-gap-card__name">${escapeHtml(c.d.id)} · ${escapeHtml(c.d.title)}</div>
+              <div class="entry-gap-card__foot">
+                <span class="entry-gap-card__ev">${escapeHtml(t('evLabelShort'))} <strong>${c.ev}%</strong></span>
+                <span class="entry-gap-card__vs">vs</span>
+                <span class="entry-gap-card__hp">${escapeHtml(hypeLabel)}</span>
+                <span class="entry-gap-card__cta">${escapeHtml(t('entryOpenDossier'))} →</span>
+              </div>
+            </button>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+
+  els.gapsEntryStrip.querySelector('#entry-hide-btn')?.addEventListener('click', () => {
+    state.hideEntryGaps = true;
+    saveTerminalPrefs({ hideEntryGaps: true });
+    renderEntryGaps();
+  });
+
+  els.gapsEntryStrip.querySelectorAll('[data-entry-id]').forEach((btn) => {
+    btn.addEventListener('click', () => openDossier(btn.dataset.entryId));
+  });
+
+  syncAdvancedFiltersUI();
+}
+
+function renderTypeTabs() {
+  if (!els.typeTabs) return;
+  const all = getAllDossiers();
+  const counts = { all: all.length, historia: 0, teoria: 0, prediccion: 0 };
+  for (const d of all) {
+    const tp = getDossierType(d);
+    if (counts[tp] !== undefined) counts[tp] += 1;
+  }
+
+  const tabs = [
+    { id: 'all', label: t('typeAll') },
+    { id: 'historia', label: t('typeHistoria') },
+    { id: 'teoria', label: t('typeTeoria') },
+    { id: 'prediccion', label: t('typePrediccion') }
+  ];
+
+  els.typeTabs.innerHTML = tabs
+    .map(
+      (tab) => `
+      <button
+        type="button"
+        class="type-tab"
+        role="tab"
+        data-type="${tab.id}"
+        aria-selected="${state.dossierType === tab.id}"
+      >
+        <span>${escapeHtml(tab.label)}</span>
+        <span class="type-tab__count">${counts[tab.id]}</span>
+      </button>
+    `
+    )
+    .join('');
+
+  els.typeTabs.querySelectorAll('[data-type]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.dossierType = btn.dataset.type;
+      renderTypeTabs();
+      renderDirectory();
+      syncFilterParamsToUrl();
+    });
   });
 }
 
@@ -940,13 +1141,14 @@ function renderStatusPills() {
 function getFilteredDossiers() {
   const query = state.search.trim().toLowerCase();
   const filtered = getAllDossiers().filter((d) => {
+    if (state.dossierType !== 'all' && getDossierType(d) !== state.dossierType) return false;
     if (state.status !== 'all' && d.status !== state.status) return false;
     if (state.category !== 'all' && d.category !== state.category) return false;
     if (state.watchlistOnly && !state.watchlist.includes(d.id)) return false;
     if (state.highHypeOnly) {
       const ev = computeEvidenceScore(d.criteria);
-      const comm = getCommunityStats(d).percent;
-      if (computeGap(ev, comm) < 25) return false;
+      const hype = getEffectiveHypeMetric(d, getCommunityStats(d));
+      if (computeGap(ev, hype.value) < 25) return false;
     }
     if (query) {
       const hay = `${d.id} ${d.title} ${d._rawTitle || ''} ${d.subtitle} ${d.summary} ${d.category} ${getCategoryLabel(d.category)} ${d.originPlace}`.toLowerCase();
@@ -958,8 +1160,8 @@ function getFilteredDossiers() {
   filtered.sort((a, b) => {
     const evA = computeEvidenceScore(a.criteria);
     const evB = computeEvidenceScore(b.criteria);
-    const commA = getCommunityStats(a).percent;
-    const commB = getCommunityStats(b).percent;
+    const hypeA = getEffectiveHypeMetric(a, getCommunityStats(a)).value;
+    const hypeB = getEffectiveHypeMetric(b, getCommunityStats(b)).value;
 
     switch (state.sort) {
       case 'evidence_desc':
@@ -967,7 +1169,7 @@ function getFilteredDossiers() {
       case 'evidence_asc':
         return evA - evB;
       case 'hype_gap':
-        return computeGap(evB, commB) - computeGap(evA, commA);
+        return computeGap(evB, hypeB) - computeGap(evA, hypeA);
       case 'deadline': {
         const da = a.deadline ? new Date(a.deadline).getTime() : Number.MAX_SAFE_INTEGER;
         const db = b.deadline ? new Date(b.deadline).getTime() : Number.MAX_SAFE_INTEGER;
@@ -992,11 +1194,13 @@ function renderDirectory() {
   const list = getFilteredDossiers();
   const total = getAllDossiers().length;
   const visitedCount = state.visited.filter((id) => Boolean(getDossierById(id))).length;
-  const votedList = list.filter((d) => getCommunityStats(d).total > 0);
-  const avgGap = votedList.length
+  const avgGap = list.length
     ? Math.round(
-        votedList.reduce((acc, d) => acc + computeGap(computeEvidenceScore(d.criteria), getCommunityStats(d).percent), 0) /
-          votedList.length
+        list.reduce((acc, d) => {
+          const ev = computeEvidenceScore(d.criteria);
+          const hype = getEffectiveHypeMetric(d, getCommunityStats(d));
+          return acc + computeGap(ev, hype.value);
+        }, 0) / list.length
       )
     : 0;
 
@@ -1005,12 +1209,15 @@ function renderDirectory() {
     ? t('dirStatusLine', { shown: list.length, total, read: visitedCount, gap: gapStr })
     : t('dirSimpleCount', { shown: list.length, total, gap: gapStr });
   els.resetFiltersBtn.hidden =
+    state.dossierType === 'all' &&
     state.status === 'all' &&
     state.category === 'all' &&
+    state.sort === 'featured' &&
     !state.search.trim() &&
     !state.highHypeOnly &&
     !state.watchlistOnly;
 
+  syncAdvancedFiltersUI();
   applyDensityState();
 
   if (list.length === 0) {
@@ -1032,12 +1239,21 @@ function renderDirectory() {
         const ev = computeEvidenceScore(d.criteria);
         const userVote = state.votes[d.id] || null;
         const comm = getCommunityStats(d);
+        const hype = getEffectiveHypeMetric(d, comm);
+        const dType = getDossierType(d);
         const statusShort = getStatusText(d.status, true);
         const deadline = fmtDeadline(d.deadline);
         const ascii = getAsciiArtForDossier(d.id);
         const isSel = d.id === state.selectedDossierId;
         const isStar = state.watchlist.includes(d.id);
         const isVis = state.visited.includes(d.id);
+        const evTip = buildEvidenceTooltip(d, ev);
+        const hpLabel = comm.hasQuorum && comm.percent !== null
+          ? `${t('hpLabelShort')} ${comm.percent}%`
+          : `${t('buzzLabelShort')} ${hype.value}`;
+        const hpTip = comm.hasQuorum
+          ? `${t('matrixSourceCommunity')}: ${comm.percent}% (${comm.total})`
+          : t('buzzRefNote', { buzz: hype.buzz });
 
         return `
           <article
@@ -1059,6 +1275,7 @@ function renderDirectory() {
             <div class="term-row__main">
               <h2 class="term-row__title">${highlightMatch(d.title, state.search)}</h2>
               <div class="term-row__meta">
+                <span class="term-type-pill term-type-pill--${escapeHtml(dType)}">${escapeHtml(getDossierTypeShort(dType))}</span>
                 <span class="term-row__source">↳ ${highlightMatch(d.originPlace, state.search)}</span>
                 <span class="term-row__votes">
                   <button type="button" class="term-vote-mini ${userVote === 'yes' ? 'is-voted-yes' : ''}" data-qv-id="${escapeHtml(d.id)}" data-qv-stance="yes">▲${comm.yes}</button>
@@ -1070,12 +1287,12 @@ function renderDirectory() {
 
             <div class="term-row__right">
               <div class="term-row__nums">
-                <span class="term-num-ev">${escapeHtml(t('evLabelShort'))} ${ev}%</span>
-                <span class="term-num-hype">${escapeHtml(t('hpLabelShort'))} ${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '--'}</span>
+                <span class="term-num-ev" title="${escapeHtml(evTip)}">${escapeHtml(t('evLabelShort'))} ${ev}%</span>
+                <span class="term-num-hype" title="${escapeHtml(hpTip)}">${escapeHtml(hpLabel)}</span>
               </div>
-              <div class="term-spark" title="${escapeHtml(t('evLabelShort'))} ${ev}% vs ${comm.total > 0 && comm.percent !== null ? `${t('hpLabelShort')} ${comm.percent}%` : t('noVotesShort')}">
+              <div class="term-spark" title="${escapeHtml(evTip)}">
                 <div class="term-spark__track"><div class="term-spark__ev" style="width:${ev}%;"></div></div>
-                <div class="term-spark__track"><div class="term-spark__hp" style="width:${comm.total > 0 && comm.percent !== null ? comm.percent : 0}%;"></div></div>
+                <div class="term-spark__track"><div class="term-spark__hp" style="width:${hype.value}%;"></div></div>
               </div>
               <span class="term-tag term-tag--${escapeHtml(d.status)}">${escapeHtml(statusShort)}</span>
             </div>
@@ -1089,13 +1306,20 @@ function renderDirectory() {
         const ev = computeEvidenceScore(d.criteria);
         const userVote = state.votes[d.id] || null;
         const comm = getCommunityStats(d);
-        const gap = computeGap(ev, comm.percent);
+        const hype = getEffectiveHypeMetric(d, comm);
+        const dType = getDossierType(d);
+        const gap = computeGap(ev, hype.value);
         const statusShort = getStatusText(d.status, true);
         const deadline = fmtDeadline(d.deadline);
         const ascii = getAsciiArtForDossier(d.id);
-        const gapClass = comm.total > 0 && gap >= 25 ? 'gap-tag gap-tag--high' : 'gap-tag';
-        const gapLabel = comm.total > 0 ? (gap > 0 ? `+${gap} pts hype` : `${gap} pts`) : t('noVotesShort');
+        const gapClass = gap >= 25 ? 'gap-tag gap-tag--high' : 'gap-tag';
+        const gapLabel = gap > 0 ? `+${gap} pts hype` : `${gap} pts`;
         const delay = Math.min(idx * 25, 240);
+        const evTip = buildEvidenceTooltip(d, ev);
+        const secondMeterLabel = comm.hasQuorum
+          ? t('commMeterTitle', { n: comm.total })
+          : `${t('buzzMeterTitle')} (${comm.total}/${comm.quorumMin})`;
+        const secondMeterVal = comm.hasQuorum && comm.percent !== null ? `${comm.percent}%` : `${hype.value}/100`;
 
         return `
           <article
@@ -1107,7 +1331,7 @@ function renderDirectory() {
             aria-label="${escapeHtml(d.id)}: ${escapeHtml(d.title)}"
           >
             <div class="dossier-card__top">
-              <span class="dossier-code">${escapeHtml(d.id)} · ${escapeHtml(String(d.originYear))}</span>
+              <span class="dossier-code">${escapeHtml(d.id)} · ${escapeHtml(String(d.originYear))} · ${escapeHtml(getDossierTypeShort(dType))}</span>
               <span class="stamp stamp--${escapeHtml(d.status)}">${escapeHtml(statusShort)}</span>
             </div>
 
@@ -1125,7 +1349,7 @@ function renderDirectory() {
             </div>
 
             <div class="meters">
-              <div>
+              <div title="${escapeHtml(evTip)}">
                 <div class="meter__row">
                   <span class="meter__label">${escapeHtml(t('evMeterTitle'))}</span>
                   <span class="meter__value" style="color: var(--meter-evidence);">${ev}%</span>
@@ -1136,11 +1360,11 @@ function renderDirectory() {
               </div>
               <div>
                 <div class="meter__row">
-                  <span class="meter__label">${escapeHtml(t('commMeterTitle', { n: comm.total }))}</span>
-                  <span class="meter__value" style="color: var(--meter-community);">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '--'}</span>
+                  <span class="meter__label">${escapeHtml(secondMeterLabel)}</span>
+                  <span class="meter__value" style="color: var(--meter-community);">${escapeHtml(secondMeterVal)}</span>
                 </div>
                 <div class="meter__track">
-                  <div class="meter__fill meter__fill--community" style="width: ${comm.total > 0 && comm.percent !== null ? comm.percent : 0}%"></div>
+                  <div class="meter__fill meter__fill--community" style="width: ${hype.value}%"></div>
                 </div>
               </div>
             </div>
@@ -1232,7 +1456,9 @@ function renderCollectionBanner() {
 function resetFilters() {
   state.activeCollection = null;
   renderCollectionBanner();
+  renderEntryGaps();
   state.search = '';
+  state.dossierType = 'all';
   state.status = 'all';
   state.category = 'all';
   state.sort = 'featured';
@@ -1243,6 +1469,7 @@ function resetFilters() {
   els.categorySelect.value = 'all';
   els.sortSelect.value = 'featured';
   syncToolbarControls();
+  renderTypeTabs();
   renderStatusPills();
   renderDirectory();
   syncFilterParamsToUrl();
@@ -1264,8 +1491,8 @@ function renderMatrixView() {
 
   const enriched = all.map((d) => {
     const ev = computeEvidenceScore(d.criteria);
-    const comm = getCommunityStats(d).percent;
-    return { d, ev, comm, gap: computeGap(ev, comm) };
+    const hype = getEffectiveHypeMetric(d, getCommunityStats(d));
+    return { d, ev, comm: hype.value, gap: computeGap(ev, hype.value) };
   });
 
   const highestHype = [...enriched].sort((a, b) => b.gap - a.gap).slice(0, 4);
@@ -1485,6 +1712,7 @@ function initMethodologyCalculator() {
 function buildFilterSearchQuery() {
   const params = new URLSearchParams();
   if (state.search.trim()) params.set('q', state.search.trim());
+  if (state.dossierType !== 'all') params.set('type', state.dossierType);
   if (state.status !== 'all') params.set('status', state.status);
   if (state.category !== 'all') params.set('cat', state.category);
   if (state.highHypeOnly) params.set('hype', '1');
@@ -1519,6 +1747,7 @@ function updateBrowserUrlForDossier(dossierId, { pushHistory = true } = {}) {
 function hydrateFiltersFromUrl() {
   const params = new URLSearchParams(window.location.search);
   const q = params.get('q');
+  const tp = params.get('type');
   const st = params.get('status');
   const cat = params.get('cat');
   const hype = params.get('hype');
@@ -1526,15 +1755,21 @@ function hydrateFiltersFromUrl() {
     state.search = q;
     if (els.searchInput) els.searchInput.value = q;
   }
+  if (tp && (tp === 'all' || DOSSIER_TYPES.includes(tp))) {
+    state.dossierType = tp;
+  }
   if (st && (st === 'all' || STATUS_META[st])) {
     state.status = st;
+    if (st !== 'all') state.filtersOpen = true;
   }
   if (cat && (cat === 'all' || CATEGORIES.includes(cat))) {
     state.category = cat;
     if (els.categorySelect) els.categorySelect.value = cat;
+    if (cat !== 'all') state.filtersOpen = true;
   }
   if (hype === '1') {
     state.highHypeOnly = true;
+    state.filtersOpen = true;
   }
 }
 
@@ -1592,7 +1827,8 @@ async function openDossier(dossierId, opts = {}) {
     const notesRes = await fetchRemoteNotes(dossier.id);
     if (notesRes?.ok && notesRes.data?.persisted && state.selectedDossierId === dossier.id) {
       state.remoteNotesByDossier[dossier.id] = notesRes.data.notes || [];
-      renderTerminalInspector(dossier, { skipScrollTop: true });
+      const fresh = getDossierById(dossier.id);
+      if (fresh) renderTerminalInspector(fresh, { skipScrollTop: true });
     }
     return;
   }
@@ -1615,7 +1851,8 @@ async function openDossier(dossierId, opts = {}) {
   const notesRes = await fetchRemoteNotes(dossier.id);
   if (notesRes?.ok && notesRes.data?.persisted && state.activeDossierId === dossier.id) {
     state.remoteNotesByDossier[dossier.id] = notesRes.data.notes || [];
-    renderDossierDetailInto(els.drawerContent, dossier, { isInline: false });
+    const fresh = getDossierById(dossier.id);
+    if (fresh) renderDossierDetailInto(els.drawerContent, fresh, { isInline: false });
   }
 }
 
@@ -1652,11 +1889,13 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
   const ev = computeEvidenceScore(dossier.criteria);
   const userVote = state.votes[dossier.id] || null;
   const comm = getCommunityStats(dossier);
+  const hype = getEffectiveHypeMetric(dossier, comm);
+  const dType = getDossierType(dossier);
   const statusLabel = getStatusText(dossier.status, false);
   const rawSourceObj = getSourceById(dossier.originSourceId);
   const sourceObj = rawSourceObj ? localizeSource(rawSourceObj) : null;
   const deadline = fmtDeadline(dossier.deadline);
-  const quadrant = getQuadrantLabel(ev, comm.percent, t);
+  const quadrant = getQuadrantLabel(ev, hype.value, t);
   const ascii = getAsciiArtForDossier(dossier.id);
   const isStar = state.watchlist.includes(dossier.id);
   const related = getRelatedDossiers(dossier);
@@ -1667,6 +1906,13 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
       ((b.helpfulYes || 0) - (b.helpfulNo || 0)) - ((a.helpfulYes || 0) - (a.helpfulNo || 0))
   );
   const social = buildSocialShareLinks(dossier, userVote, comm);
+  const quorumPct = Math.min(100, Math.round((comm.total / (comm.quorumMin || MIN_COMMUNITY_VOTES)) * 100));
+  const keySources = (dossier.sources || [])
+    .map((s) => ({ label: s.label, href: safeUrl(s.url) }))
+    .filter((s) => Boolean(s.href))
+    .slice(0, 2);
+  const whyTrue = (dossier.whatWasTrue || [])[0] || '';
+  const whyFalse = (dossier.whatWasFalse || [])[0] || '';
 
   container.innerHTML = `
     <div class="drawer__header">
@@ -1675,6 +1921,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         <button type="button" class="btn btn--subtle btn--sm" data-act="next-dossier" title="↓/J">→</button>
         <span class="dossier-code">${escapeHtml(dossier.id)}</span>
         <span class="stamp stamp--${escapeHtml(dossier.status)} stamp--slam">${escapeHtml(statusLabel)}</span>
+        <span class="dossier-type-badge dossier-type-badge--${escapeHtml(dType)}">${escapeHtml(getDossierTypeTag(dType))}</span>
       </div>
       <div style="display: flex; gap: 6px; align-items:center; flex-wrap:wrap;">
         <button type="button" class="btn btn--subtle btn--sm" data-act="toggle-star" title="Watchlist (S)">${escapeHtml(isStar ? t('followingBtn') : t('followBtn'))}</button>
@@ -1753,15 +2000,30 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           <div class="meter__track">
             <div class="meter__fill meter__fill--evidence" style="width: ${ev}%"></div>
           </div>
+          <p class="score-box__note">${escapeHtml(getDossierTypeNote(dType))}</p>
         </div>
 
         <div class="score-box">
           <div class="score-box__label">${escapeHtml(t('commMeterTitle', { n: comm.total }))}</div>
-          <div class="score-box__num score-box__num--comm">${comm.total > 0 && comm.percent !== null ? `${comm.percent}%` : '--'}</div>
-          <div class="meter__track">
-            <div class="meter__fill meter__fill--community" style="width: ${comm.total > 0 && comm.percent !== null ? comm.percent : 0}%"></div>
-          </div>
-          ${comm.total === 0 ? `<p style="font-size: 0.72rem; color: var(--ink-muted); margin: 6px 0 0;">${escapeHtml(t('firstToVoteHint'))}</p>` : ''}
+          ${
+            comm.hasQuorum && comm.percent !== null
+              ? `
+            <div class="score-box__num score-box__num--comm">${comm.percent}%</div>
+            <div class="meter__track">
+              <div class="meter__fill meter__fill--community" style="width: ${comm.percent}%"></div>
+            </div>
+          `
+              : `
+            <div class="score-box__quorum-head">
+              <span class="score-box__quorum-tag">${escapeHtml(t('quorumPending'))}</span>
+              <span class="score-box__quorum-count">${comm.total}/${comm.quorumMin}</span>
+            </div>
+            <div class="meter__track" title="${escapeHtml(t('quorumHint', { n: comm.total, min: comm.quorumMin, need: comm.votesNeeded }))}">
+              <div class="meter__fill meter__fill--quorum" style="width: ${quorumPct}%"></div>
+            </div>
+            <p class="score-box__note">${escapeHtml(t('quorumHint', { n: comm.total, min: comm.quorumMin, need: comm.votesNeeded }))}</p>
+          `
+          }
           <div class="vote-actions">
             <button type="button" class="vote-btn ${userVote === 'yes' ? 'is-active-yes' : ''}" data-vote="yes">
               ${escapeHtml(dossier.status === 'en_curso' ? t('voteRealShort') : t('voteRealConfirmed'))} (${comm.yes})
@@ -1770,7 +2032,54 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
               ${escapeHtml(t('voteSmoke'))} (${comm.no})
             </button>
           </div>
+          <div class="score-box__buzz-ref">${escapeHtml(t('buzzRefNote', { buzz: hype.buzz }))}</div>
         </div>
+      </div>
+
+      <!-- Instant Transparent Explanation: Why this Evidence Score? -->
+      <div class="why-score-card">
+        <div class="why-score-card__head">
+          <div>
+            <strong>${escapeHtml(t('whyScoreTitle', { score: ev }))}</strong>
+            <span class="why-score-card__by">${escapeHtml(t('whyScoreBy'))}</span>
+          </div>
+          <button type="button" class="drawer__report-link" data-act="open-rubric">${escapeHtml(t('whyScoreRubricBtn'))} ↗</button>
+        </div>
+
+        <div class="why-crit-strip">
+          ${CRITERIA_META.map((c) => {
+            const pts = dossier.criteria[c.key] ?? 0;
+            const pct = Math.round((pts / c.max) * 100);
+            const cText = getCriteriaText(c.key);
+            return `
+              <div class="why-crit-pill" title="${escapeHtml(cText.label)}: ${pts}/${c.max}">
+                <div class="why-crit-pill__top">
+                  <span>${escapeHtml(getShortCritLabel(c.key))}</span>
+                  <strong>${pts}/${c.max}</strong>
+                </div>
+                <div class="why-crit-pill__bar"><span style="width:${pct}%"></span></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <ul class="why-reasons">
+          ${whyTrue ? `<li><span class="why-bullet why-bullet--yes">✓</span><span>${escapeHtml(whyTrue)}</span></li>` : ''}
+          ${whyFalse ? `<li><span class="why-bullet why-bullet--no">✕</span><span>${escapeHtml(whyFalse)}</span></li>` : ''}
+        </ul>
+
+        ${
+          keySources.length
+            ? `
+          <div class="why-sources">
+            <span>${escapeHtml(t('whyScoreSources'))}</span>
+            ${keySources
+              .map((s) => `<a href="${escapeHtml(s.href)}" target="_blank" rel="noopener noreferrer" class="why-source-chip">${escapeHtml(s.label)} ↗</a>`)
+              .join('')}
+          </div>
+        `
+            : ''
+        }
       </div>
 
       <!-- Summary -->
@@ -1959,6 +2268,17 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
                  </li>`
               : ''
           }
+          ${(dossier.revisions || [])
+            .map((rev) => {
+              const revText = getLang() !== 'es' && rev.noteEn ? rev.noteEn : rev.note;
+              return `
+                <li class="revision-log__item revision-log__item--update">
+                  <span class="dossier-code">${escapeHtml(rev.date)}</span>
+                  <span>${escapeHtml(revText)}</span>
+                </li>
+              `;
+            })
+            .join('')}
           <li class="revision-log__item">
             <span class="dossier-code">${escapeHtml(dossier.lastReviewed || ARCHIVE_LAST_REVIEWED)}</span>
             <span>${escapeHtml(t('revInitialLabel'))} · ${ev}%</span>
@@ -2123,6 +2443,15 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
       if (stanceSel) stanceSel.value = 'refutacion';
       form.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (txtArea) txtArea.focus();
+    });
+  }
+
+  const openRubricBtn = container.querySelector('[data-act="open-rubric"]');
+  if (openRubricBtn) {
+    openRubricBtn.addEventListener('click', () => {
+      if (state.activeDossierId) closeDossierDrawer();
+      switchView('metodologia');
+      document.getElementById('methodology-rubric')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 
@@ -2609,6 +2938,21 @@ function bindEvents() {
   if (els.heroRandomBtn) els.heroRandomBtn.addEventListener('click', openRandomDossier);
   if (els.termRandomBtn) els.termRandomBtn.addEventListener('click', openRandomDossier);
 
+  if (els.filtersToggleBtn) {
+    els.filtersToggleBtn.addEventListener('click', () => {
+      state.filtersOpen = !state.filtersOpen;
+      syncAdvancedFiltersUI();
+    });
+  }
+
+  if (els.entryReopenBtn) {
+    els.entryReopenBtn.addEventListener('click', () => {
+      state.hideEntryGaps = false;
+      saveTerminalPrefs({ hideEntryGaps: false });
+      renderEntryGaps();
+    });
+  }
+
   els.searchInput.addEventListener('input', (e) => {
     state.search = e.target.value;
     renderDirectory();
@@ -2815,6 +3159,8 @@ async function handleLanguageChange(nextLang, announce = false, { manual = true 
   populateCategoryFilter();
   renderWireTicker();
   renderSpotlight();
+  renderEntryGaps();
+  renderTypeTabs();
   renderStatusPills();
   renderDirectory();
   renderTermRadar();
@@ -2856,6 +3202,8 @@ async function init() {
   renderLedger();
   renderWireTicker();
   renderSpotlight();
+  renderEntryGaps();
+  renderTypeTabs();
   renderStatusPills();
   renderDirectory();
   renderTermRadar();
@@ -2908,6 +3256,8 @@ async function init() {
       if (els.sortSelect) els.sortSelect.value = state.sort;
     }
     renderCollectionBanner();
+    renderEntryGaps();
+    renderTypeTabs();
     renderStatusPills();
     renderDirectory();
     const firstCol = getFilteredDossiers()[0];
@@ -2939,7 +3289,8 @@ async function init() {
       fetchRemoteNotes(first.id).then((notesRes) => {
         if (notesRes?.ok && notesRes.data?.persisted && state.selectedDossierId === first.id) {
           state.remoteNotesByDossier[first.id] = notesRes.data.notes || [];
-          renderTerminalInspector(first, { skipScrollTop: true });
+          const fresh = getDossierById(first.id);
+          if (fresh) renderTerminalInspector(fresh, { skipScrollTop: true });
         }
       });
     }

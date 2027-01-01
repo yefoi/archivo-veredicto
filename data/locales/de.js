@@ -432,10 +432,10 @@ export default {
       summary: '2023 unterzeichnete Microsoft einen Vertrag mit Helion Energy über 50 MW Fusionsstrom ab 2028. Trotz des NIF-Meilensteins (2022) geben Experten und Prognosemärkte einer Netzeinspeisung vor 2029 geringe Chancen.'
     },
     'EXP-066': {
-      title: 'Bemannte Artemis-III-Mondlandung vor Ende 2027',
-      subtitle: 'Die NASA peilt 2027 für die Rückkehr zum Mond an, während GAO-Prüfberichte und Märkte weitere Verzögerungen erwarten.',
+      title: 'Bemannte NASA-Mondlandung (Artemis IV) vor Ende 2028',
+      subtitle: 'Im Feb. 2026 strich die NASA die Landung aus Artemis III (nun Erdorbit-Test 2027) und verschob die Mondlandung auf Artemis IV (2028).',
       originPlace: 'NASA / Cape Canaveral / Mondsüdpol',
-      summary: 'Nach Verschiebungen von 2024 und 2026 nannte die NASA Mitte 2027 als Ziel für Artemis III. Kritische Meilensteine wie Starship-HLS-Betankung im Orbit und neue Raumanzüge machen die Frist hoch riskant.'
+      summary: 'Im Februar 2026 strukturierte die NASA Artemis neu: Artemis III (2027) wird ein bemannter Kopplungstest im niedrigen Erdorbit mit HLS-Testmodulen, während die erste bemannte Mondlandung auf Artemis IV (Ziel 2028) verschoben wurde.'
     },
     'EXP-067': {
       title: '4chan-Thread zur «mobilen Unterwasser-UAP-Fabrik» (2023)',
