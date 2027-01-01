@@ -9,6 +9,7 @@
 import { handleOptions, sendJson, readJsonBody, getClientIp, hashIdentifier, resolveGeoLanguage } from './_lib/http.js';
 import { isSupabaseConfigured, supabaseInsert, supabaseCount } from './_lib/supabase.js';
 import { isJevConfigured, getJevModel } from './_lib/jev.js';
+import { getMailerConfig } from './_lib/mailer.js';
 
 const BOT_UA_RE = /(bot|crawler|spider|slurp|curl|wget|python-requests|go-http-client|lighthouse|pingdom|uptimerobot)/i;
 
@@ -45,6 +46,8 @@ function buildEnginesPayload() {
     polymarket: true,
     manifold: true,
     adminConfigured: Boolean(String(process.env.ADMIN_SECRET || '').trim()),
+    emailDelivery: getMailerConfig().configured,
+    emailProvider: getMailerConfig().provider,
     resendNewsletter: Boolean(
       String(process.env.RESEND_API_KEY || '').trim() &&
         String(process.env.RESEND_AUDIENCE_ID || '').trim()

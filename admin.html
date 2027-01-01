@@ -116,7 +116,23 @@
           </div>
 
           <div class="verify-box" style="grid-column: 1 / -1;">
-            <h2 class="admin-section-title">5. Auditorías recientes y alertas Jev (<code>verification_logs</code>)</h2>
+            <h2 class="admin-section-title">5. Boletín Semanal y Suscriptores (<code>newsletter_subscribers</code>)</h2>
+            <div id="admin-mailer-status" style="margin-bottom:12px; font-size:0.84rem;"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+              <input class="field-input" type="email" id="admin-test-email" placeholder="tu@correo.com (envío de prueba)" style="max-width:260px;" />
+              <select class="field-select" id="admin-test-lang" style="max-width:90px;">
+                <option value="es">ES</option>
+                <option value="en">EN</option>
+              </select>
+              <button type="button" class="btn btn--sm" id="admin-send-test-digest">Enviar prueba</button>
+              <button type="button" class="btn btn--accent btn--sm" id="admin-send-all-digest">Enviar Parte Semanal a todos</button>
+              <button type="button" class="btn btn--subtle btn--sm" id="admin-export-csv">Exportar CSV</button>
+            </div>
+            <div id="admin-subscribers"></div>
+          </div>
+
+          <div class="verify-box" style="grid-column: 1 / -1;">
+            <h2 class="admin-section-title">6. Auditorías recientes (<code>verification_logs</code>)</h2>
             <div id="admin-logs"></div>
           </div>
         </div>
@@ -125,6 +141,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/js/admin.js?v=3.1"></script>
+  <script type="module" src="/js/admin.js?v=3.92"></script>
 </body>
 </html>

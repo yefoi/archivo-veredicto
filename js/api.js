@@ -129,10 +129,10 @@ export async function submitNewDossier(payload) {
   });
 }
 
-export async function subscribeNewsletter(email, source = 'web_footer') {
+export async function subscribeNewsletter(email, source = 'web_footer', { lang = 'es', watchedDossierId = null } = {}) {
   return apiFetch('/api/newsletter', {
     method: 'POST',
-    body: JSON.stringify({ email, source })
+    body: JSON.stringify({ email, source, lang, watchedDossierId })
   });
 }
 

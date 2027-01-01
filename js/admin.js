@@ -22,9 +22,18 @@ const els = {
   overrideForm: document.getElementById('admin-override-form'),
   overrideSelect: document.getElementById('admin-override-select'),
   overridesList: document.getElementById('admin-overrides-list'),
+  mailerStatus: document.getElementById('admin-mailer-status'),
+  testEmailInput: document.getElementById('admin-test-email'),
+  testLangSelect: document.getElementById('admin-test-lang'),
+  sendTestBtn: document.getElementById('admin-send-test-digest'),
+  sendAllBtn: document.getElementById('admin-send-all-digest'),
+  exportCsvBtn: document.getElementById('admin-export-csv'),
+  subscribersList: document.getElementById('admin-subscribers'),
   logs: document.getElementById('admin-logs'),
   toast: document.getElementById('toast')
 };
+
+let lastSubscribers = [];
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -94,7 +103,19 @@ async function loadDashboard() {
   els.dashboard.hidden = false;
   els.logoutBtn.hidden = false;
 
-  const { submissions = [], notes = [], logs = [], overrides = [], alerts = [], subscriberCount = 0 } = res.data;
+  const {
+    submissions = [],
+    notes = [],
+    logs = [],
+    overrides = [],
+    alerts = [],
+    subscribers = [],
+    subscriberCount = 0,
+    emailDelivery = false,
+    emailProvider = null,
+    emailFrom = null
+  } = res.data;
+  lastSubscribers = subscribers;
   const pendingSubs = submissions.filter((s) => s.moderation_status === 'pending').length;
   const openAlerts = alerts.filter((a) => a.status === 'open').length;
 
@@ -180,6 +201,31 @@ async function loadDashboard() {
             (o) => `<div class="admin-item"><strong>${escapeHtml(o.dossier_id)}</strong> → <code>${escapeHtml(o.status)}</code> ${o.editorial_note ? `· ${escapeHtml(o.editorial_note)}` : ''}</div>`
           )
           .join('');
+
+  if (els.mailerStatus) {
+    els.mailerStatus.innerHTML = emailDelivery
+      ? `<span style="color:var(--status-confirmada); font-weight:700;">● Motor de correo activo:</span> <code>${escapeHtml(emailProvider)}</code> (${escapeHtml(emailFrom || 'default')}) · Cron automático cada domingo 09:00 UTC.`
+      : `<span style="color:var(--status-en-curso); font-weight:700;">○ Envío de correos sin activar todavía.</span> Añade <code>BREVO_API_KEY</code> + <code>EMAIL_FROM</code> (o <code>RESEND_API_KEY</code>) en Vercel para activar confirmaciones y el Parte Semanal automático.`;
+  }
+
+  if (els.subscribersList) {
+    els.subscribersList.innerHTML =
+      subscribers.length === 0
+        ? '<p class="verify-muted">Sin suscriptores todavía.</p>'
+        : subscribers
+            .map(
+              (s) => `
+          <div class="admin-item">
+            <div class="admin-item__top">
+              <strong>${escapeHtml(s.email)}</strong>
+              <span class="dossier-code">${escapeHtml((s.status || 'active').toUpperCase())} · ${escapeHtml((s.lang || 'es').toUpperCase())} ${s.watched_dossier_id ? `· ${escapeHtml(s.watched_dossier_id)}` : ''}</span>
+            </div>
+            <span class="verify-muted">Origen: ${escapeHtml(s.source || 'web')} · Alta: ${escapeHtml(String(s.created_at || '').slice(0, 10))}${s.last_digest_sent_at ? ` · Último envío: ${escapeHtml(String(s.last_digest_sent_at).slice(0, 10))}` : ''}</span>
+          </div>
+        `
+            )
+            .join('');
+  }
 
   els.logs.innerHTML =
     logs.length === 0
@@ -316,6 +362,60 @@ els.overrideForm.addEventListener('submit', async (e) => {
     showToast(r.data?.error || 'Error al guardar override');
   }
 });
+
+if (els.sendTestBtn) {
+  els.sendTestBtn.addEventListener('click', async () => {
+    const email = String(els.testEmailInput?.value || '').trim();
+    const lang = els.testLangSelect?.value || 'es';
+    if (!email || !email.includes('@')) {
+      showToast('Introduce un correo para la prueba');
+      return;
+    }
+    els.sendTestBtn.disabled = true;
+    const r = await adminFetch('/api/cron', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'test_digest', testEmail: email, lang })
+    });
+    els.sendTestBtn.disabled = false;
+    showToast(r.ok ? `Correo de prueba enviado a ${email} (${r.data.provider})` : r.data?.error || 'Error enviando prueba');
+  });
+}
+
+if (els.sendAllBtn) {
+  els.sendAllBtn.addEventListener('click', async () => {
+    if (!confirm('¿Enviar ahora el Parte Semanal a todos los suscriptores activos?')) return;
+    els.sendAllBtn.disabled = true;
+    const r = await adminFetch('/api/cron?sendDigest=1', {
+      method: 'POST',
+      body: JSON.stringify({ sendDigest: true })
+    });
+    els.sendAllBtn.disabled = false;
+    if (r.ok && r.data?.weeklyDigest) {
+      const d = r.data.weeklyDigest;
+      showToast(`Parte enviado: ${d.sent}/${d.attempted} entregados (${d.failed} fallos)`);
+      loadDashboard();
+    } else {
+      showToast(r.data?.error || 'Error al enviar boletín');
+    }
+  });
+}
+
+if (els.exportCsvBtn) {
+  els.exportCsvBtn.addEventListener('click', () => {
+    const header = 'email,status,lang,watched_dossier_id,source,created_at,last_digest_sent_at';
+    const rows = lastSubscribers.map((s) =>
+      [s.email, s.status, s.lang || 'es', s.watched_dossier_id || '', s.source || '', s.created_at || '', s.last_digest_sent_at || '']
+        .map((v) => `"${String(v).replaceAll('"', '""')}"`)
+        .join(',')
+    );
+    const blob = new Blob([[header, ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `tinfoilradar-subscribers-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    showToast(`CSV exportado (${lastSubscribers.length} filas)`);
+  });
+}
 
 populateDossierSelect();
 if (getToken()) {

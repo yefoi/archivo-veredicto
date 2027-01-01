@@ -4,9 +4,9 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=3.9';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=3.9';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=3.9';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.0';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.0';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.0';
 import {
   ARCHIVE_LAST_REVIEWED,
   SCORE_BANDS,
@@ -16,7 +16,7 @@ import {
   computeGap,
   formatDeadlineInfo,
   getQuadrantLabel
-} from './scoring.js?v=3.9';
+} from './scoring.js?v=4.0';
 import {
   getVotes,
   setVote,
@@ -36,8 +36,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=3.9';
-import { renderMatrixChart } from './matrix.js?v=3.9';
+} from './storage.js?v=4.0';
+import { renderMatrixChart } from './matrix.js?v=4.0';
 import {
   drawShareCard,
   drawSourceCard,
@@ -46,8 +46,8 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=3.9';
-import { createQuizController } from './quiz.js?v=3.9';
+} from './shareCard.js?v=4.0';
+import { createQuizController } from './quiz.js?v=4.0';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -60,13 +60,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=3.9';
+} from './api.js?v=4.0';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=3.9';
+} from './verifier.js?v=4.0';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -82,8 +82,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=3.9';
-import { renderHowItWorksView } from './guide.js?v=3.9';
+} from './i18n.js?v=4.0';
+import { renderHowItWorksView } from './guide.js?v=4.0';
 
 const SPOTLIGHT_IDS = ['EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -2015,15 +2015,24 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
       const email = String(input?.value || '').trim();
       if (!email || !email.includes('@')) return;
       btn.disabled = true;
-      const res = await subscribeNewsletter(email, `dossier_${dossier.id}`);
+      btn.textContent = '...';
+      const res = await subscribeNewsletter(email, `dossier_${dossier.id}`, {
+        lang: getLang(),
+        watchedDossierId: dossier.id
+      });
       btn.disabled = false;
+      btn.textContent = t('newsSubmit');
       if (!res.unavailable && !res.ok) {
         showToast(res.data?.error || 'Error');
         return;
       }
       saveSubscribedEmail(email);
-      inlineDigestForm.closest('.inline-digest-box')?.remove();
-      showToast(`${t('newsTitle')}: ${email}`);
+      const box = inlineDigestForm.closest('.inline-digest-box');
+      const okMsg = res.data?.message || `${t('newsTitle')}: ${email}`;
+      if (box) {
+        box.innerHTML = `<p style="color:var(--status-confirmada); font-weight:600; margin:0;">${escapeHtml(okMsg)}</p>`;
+      }
+      showToast(okMsg);
     });
   }
 
@@ -2379,10 +2388,10 @@ function initNewsletter() {
     btn.disabled = true;
     btn.textContent = 'Guardando...';
 
-    const res = await subscribeNewsletter(email, 'web_footer');
+    const res = await subscribeNewsletter(email, 'web_footer', { lang: getLang() });
 
     btn.disabled = false;
-    btn.textContent = 'Suscribirme';
+    btn.textContent = t('newsSubmit');
 
     if (!res.unavailable && !res.ok) {
       els.newsletterFeedback.textContent = res.data?.error || 'No se pudo completar la suscripción.';

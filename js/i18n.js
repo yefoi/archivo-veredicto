@@ -1791,7 +1791,7 @@ export async function loadLocaleData(lang = currentLang) {
   if (!SUPPORTED_SET.has(lang) || lang === 'es') return null;
   if (localeCache.has(lang)) return localeCache.get(lang);
   try {
-    const mod = await import(`../data/locales/${lang}.js?v=3.9`);
+    const mod = await import(`../data/locales/${lang}.js?v=4.0`);
     const payload = mod.default || mod;
     localeCache.set(lang, payload);
     return payload;

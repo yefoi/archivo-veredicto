@@ -18,6 +18,7 @@ import {
   supabaseDelete
 } from './_lib/supabase.js';
 import { enforceRateLimit } from './_lib/rateLimit.js';
+import { getMailerConfig } from './_lib/mailer.js';
 
 const VALID_STATUSES = new Set(['confirmada', 'parcial', 'abierto', 'en_curso', 'desmentida']);
 
@@ -71,10 +72,17 @@ export default async function handler(req, res) {
         ).catch(() => []),
         supabaseSelect('dossier_overrides', 'select=*&order=updated_at.desc').catch(() => []),
         supabaseSelect('deadline_alerts', 'select=*&order=deadline.asc&limit=50').catch(() => []),
-        supabaseSelect('newsletter_subscribers', 'select=id,email,created_at,status&order=created_at.desc&limit=200').catch(
-          () => []
+        supabaseSelect(
+          'newsletter_subscribers',
+          'select=id,email,source,lang,watched_dossier_id,last_digest_sent_at,created_at,status&order=created_at.desc&limit=500'
+        ).catch(() =>
+          supabaseSelect('newsletter_subscribers', 'select=id,email,source,created_at,status&order=created_at.desc&limit=500').catch(
+            () => []
+          )
         )
       ]);
+
+      const mailer = getMailerConfig();
 
       return sendJson(
         res,
@@ -87,7 +95,10 @@ export default async function handler(req, res) {
           overrides,
           alerts,
           subscribers,
-          subscriberCount: subscribers.filter((s) => s.status === 'active').length
+          subscriberCount: subscribers.filter((s) => s.status === 'active').length,
+          emailDelivery: mailer.configured,
+          emailProvider: mailer.provider,
+          emailFrom: mailer.fromEmail || null
         },
         req
       );

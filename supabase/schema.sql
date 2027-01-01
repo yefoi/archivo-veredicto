@@ -102,9 +102,18 @@ create table if not exists public.newsletter_subscribers (
   email text not null unique,
   source text not null default 'web_footer',
   status text not null default 'active' check (status in ('active', 'unsubscribed')),
+  lang text not null default 'es',
+  watched_dossier_id text,
+  unsubscribe_token text,
+  last_digest_sent_at timestamptz,
   ip_hash text,
   created_at timestamptz not null default now()
 );
+
+alter table public.newsletter_subscribers add column if not exists lang text not null default 'es';
+alter table public.newsletter_subscribers add column if not exists watched_dossier_id text;
+alter table public.newsletter_subscribers add column if not exists unsubscribe_token text;
+alter table public.newsletter_subscribers add column if not exists last_digest_sent_at timestamptz;
 
 -- 6. Reto diario determinista «¿Real o Humo?» (estadísticas globales por día)
 create table if not exists public.quiz_attempts (

@@ -3,9 +3,9 @@
  * Todos los jugadores reciben exactamente las mismas 6 rondas cada día UTC, con modo práctica extra.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=3.9';
-import { computeEvidenceScore } from './scoring.js?v=3.9';
-import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=3.9';
+import { DOSSIERS } from '../data/dossiers.js?v=4.0';
+import { computeEvidenceScore } from './scoring.js?v=4.0';
+import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=4.0';
 import {
   getDailyQuizRecord,
   saveDailyQuizRecord,
@@ -13,9 +13,9 @@ import {
   recordQuizStreak,
   getSubscribedEmail,
   saveSubscribedEmail
-} from './storage.js?v=3.9';
-import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=3.9';
-import { t, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=3.9';
+} from './storage.js?v=4.0';
+import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=4.0';
+import { t, getLang, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=4.0';
 
 const QUIZ_POOL_IDS = [
   'EXP-001', // MKUltra — real
@@ -441,15 +441,19 @@ export function createQuizController(container, { onOpenDossier, onToast }) {
         const email = String(input?.value || '').trim();
         if (!email || !email.includes('@')) return;
         btn.disabled = true;
-        const res = await subscribeNewsletter(email, 'quiz_summary');
+        const res = await subscribeNewsletter(email, 'quiz_summary', { lang: getLang() });
         btn.disabled = false;
         if (!res.unavailable && !res.ok) {
           onToast(res.data?.error || 'Error');
           return;
         }
         saveSubscribedEmail(email);
-        digestForm.closest('.inline-digest-box')?.remove();
-        onToast(`${t('newsTitle')}: ${email}`);
+        const box = digestForm.closest('.inline-digest-box');
+        const okMsg = res.data?.message || `${t('newsTitle')}: ${email}`;
+        if (box) {
+          box.innerHTML = `<p style="color:var(--status-confirmada); font-weight:600; margin:0;">${okMsg}</p>`;
+        }
+        onToast(okMsg);
       });
     }
   }
