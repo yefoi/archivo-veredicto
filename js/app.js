@@ -6,7 +6,7 @@
 
 import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=4.5';
 import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=4.5';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.5';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=4.6';
 import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=4.5';
 import { getExcerptForDossier } from '../data/excerpts.js?v=4.5';
 import {

@@ -635,13 +635,13 @@ export const ASCII_ART = {
       [WATCH::2028-12-31]`
   },
   'EXP-066': {
-    code: 'NASA//ARTEMIS3',
+    code: 'NASA//ARTEMIS4',
     glyph: '▲☾',
     art: String.raw`          /\           SOUTH_POLE
-         /||\          HLS_REFUEL?
-        /_||_\         GAO_DELAYS
-       (  ☾  )         TARGET:2027
-      [WATCH::2027-12-31]`
+         /||\          A3=LEO_2027
+        /_||_\         A4=LUNAR_28
+       (  ☾  )         TARGET:2028
+      [WATCH::2028-12-31]`
   },
   'EXP-067': {
     code: '4CH//SUB_UAP',
