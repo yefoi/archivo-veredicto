@@ -6,7 +6,7 @@
  * Nunca expone valores de claves ni secretos.
  */
 
-import { handleOptions, sendJson, readJsonBody, getClientIp, hashIdentifier } from './_lib/http.js';
+import { handleOptions, sendJson, readJsonBody, getClientIp, hashIdentifier, resolveGeoLanguage } from './_lib/http.js';
 import { isSupabaseConfigured, supabaseInsert, supabaseCount } from './_lib/supabase.js';
 import { isJevConfigured, getJevModel } from './_lib/jev.js';
 
@@ -86,6 +86,7 @@ export default async function handler(req, res) {
     }
 
     const visitors = await readVisitorMetrics();
+    const geo = resolveGeoLanguage(req);
     return sendJson(
       res,
       200,
@@ -93,6 +94,7 @@ export default async function handler(req, res) {
         ok: true,
         service: 'tinfoilradar-api',
         timestamp: new Date().toISOString(),
+        geo,
         visitors
       },
       req
@@ -104,6 +106,7 @@ export default async function handler(req, res) {
   }
 
   const visitors = await readVisitorMetrics();
+  const geo = resolveGeoLanguage(req);
 
   return sendJson(
     res,
@@ -113,6 +116,7 @@ export default async function handler(req, res) {
       service: 'tinfoilradar-api',
       timestamp: new Date().toISOString(),
       engines: buildEnginesPayload(),
+      geo,
       visitors
     },
     req

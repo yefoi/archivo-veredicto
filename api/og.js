@@ -9,8 +9,9 @@ import { getAsciiArtForDossier } from '../data/asciiArt.js';
 import { computeEvidenceScore } from '../js/scoring.js';
 import { isSupabaseConfigured, supabaseSelect } from './_lib/supabase.js';
 import { renderOgPngBuffer, renderOgSvg } from './_lib/ogPng.js';
+import { VALID_LANGS, getServerLocale } from './_lib/locales.js';
 
-async function loadDossierForOg(id) {
+async function loadDossierForOg(id, lang = 'es') {
   let base = DOSSIERS.find((d) => d.id.toUpperCase() === String(id || '').toUpperCase()) || null;
 
   if (!base && id && isSupabaseConfigured()) {
@@ -40,17 +41,23 @@ async function loadDossierForOg(id) {
   }
 
   if (!base) {
+    const isEn = lang === 'en';
     return {
       id: 'RADAR',
-      title: 'Que conspiraciones tenian razon y cuales eran humo?',
-      subtitle: 'Radar publico de archivos desclasificados, bulos y cuentas atras.',
-      category: 'EVIDENCIA VS. HYPE',
+      title: isEn
+        ? 'Which conspiracies were real and which were pure smoke?'
+        : 'Que conspiraciones tenian razon y cuales eran humo?',
+      subtitle: isEn
+        ? 'Public radar of declassified files, hoaxes & live countdowns.'
+        : 'Radar publico de archivos desclasificados, bulos y cuentas atras.',
+      category: 'EVIDENCE VS. HYPE',
       status: 'abierto',
       sigilCode: 'TERMINAL//TR',
       evidenceScore: 62,
-      communityPercent: 54,
+      communityPercent: null,
       totalVotes: 0,
-      originYear: 2026
+      originYear: 2026,
+      lang
     };
   }
 
@@ -89,17 +96,21 @@ async function loadDossierForOg(id) {
   const communityPercent = totalVotes === 0 ? null : Math.round((yes / totalVotes) * 100);
   const evidenceScore = computeEvidenceScore(criteria);
 
+  const loc = getServerLocale(lang);
+  const tr = loc?.dossiers?.[base.id] || null;
+
   return {
     id: base.id,
-    title: base.title,
-    subtitle: base.subtitle,
+    title: tr?.title || base.title,
+    subtitle: tr?.subtitle || base.subtitle,
     category: base.category,
     status,
     sigilCode: getAsciiArtForDossier(base.id).code,
     evidenceScore,
     communityPercent,
     totalVotes,
-    originYear: base.originYear
+    originYear: base.originYear,
+    lang
   };
 }
 
@@ -114,8 +125,10 @@ export default async function handler(req, res) {
     const urlObj = new URL(req.url, 'https://localhost');
     const id = (urlObj.searchParams.get('id') || '').trim().slice(0, 32);
     const format = (urlObj.searchParams.get('format') || 'png').toLowerCase();
+    const rawLang = String(urlObj.searchParams.get('lang') || 'es').slice(0, 2).toLowerCase();
+    const lang = VALID_LANGS.has(rawLang) ? rawLang : 'es';
 
-    const payload = await loadDossierForOg(id);
+    const payload = await loadDossierForOg(id, lang);
 
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
 

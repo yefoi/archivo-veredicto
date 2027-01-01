@@ -257,3 +257,64 @@ export function getSiteBaseUrl(req) {
   }
   return 'https://tinfoilradar.vercel.app';
 }
+
+const COUNTRY_ES = new Set([
+  'ES', 'MX', 'AR', 'CO', 'CL', 'PE', 'VE', 'EC', 'GT', 'CU', 'BO',
+  'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PA', 'UY', 'PR', 'GQ', 'AD'
+]);
+const COUNTRY_PT = new Set(['BR', 'PT', 'AO', 'MZ', 'CV', 'GW', 'ST', 'TL']);
+const COUNTRY_FR = new Set([
+  'FR', 'MC', 'LU', 'HT', 'SN', 'CI', 'CM', 'CD', 'CG', 'ML', 'BF',
+  'NE', 'TD', 'GN', 'BJ', 'TG', 'GA', 'MG', 'RE', 'MQ', 'GP'
+]);
+const COUNTRY_DE = new Set(['DE', 'AT', 'LI']);
+const SUPPORTED_GEO_LANGS = new Set(['es', 'en', 'pt', 'fr', 'de']);
+
+function parseAcceptLanguage(headerVal) {
+  const raw = String(headerVal || '');
+  if (!raw) return null;
+  const parts = raw.split(',');
+  for (const part of parts) {
+    const code = part.trim().split(';')[0].trim().slice(0, 2).toLowerCase();
+    if (SUPPORTED_GEO_LANGS.has(code)) return code;
+  }
+  return null;
+}
+
+export function resolveGeoLanguage(req) {
+  const country = String(
+    req?.headers?.['x-vercel-ip-country'] || req?.headers?.['cf-ipcountry'] || ''
+  )
+    .trim()
+    .toUpperCase()
+    .slice(0, 2);
+  const acceptLang = parseAcceptLanguage(req?.headers?.['accept-language']);
+
+  if (country) {
+    if (COUNTRY_ES.has(country)) return { country, recommendedLang: 'es', source: 'geo_ip' };
+    if (COUNTRY_PT.has(country)) return { country, recommendedLang: 'pt', source: 'geo_ip' };
+    if (COUNTRY_FR.has(country)) return { country, recommendedLang: 'fr', source: 'geo_ip' };
+    if (COUNTRY_DE.has(country)) return { country, recommendedLang: 'de', source: 'geo_ip' };
+    // Países multilingües: combinar país + Accept-Language
+    if (country === 'CH') {
+      const lang = acceptLang === 'fr' || acceptLang === 'de' ? acceptLang : 'de';
+      return { country, recommendedLang: lang, source: 'geo_ip' };
+    }
+    if (country === 'BE') {
+      const lang = acceptLang === 'fr' || acceptLang === 'de' || acceptLang === 'en' ? acceptLang : 'fr';
+      return { country, recommendedLang: lang, source: 'geo_ip' };
+    }
+    if (country === 'CA') {
+      const lang = acceptLang === 'fr' ? 'fr' : 'en';
+      return { country, recommendedLang: lang, source: 'geo_ip' };
+    }
+    // Resto del mundo (US, GB, AU, JP, NL, etc.) -> inglés por defecto
+    return { country, recommendedLang: 'en', source: 'geo_ip' };
+  }
+
+  return {
+    country: null,
+    recommendedLang: acceptLang || 'en',
+    source: 'accept_language'
+  };
+}

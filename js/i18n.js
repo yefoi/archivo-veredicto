@@ -4,6 +4,7 @@
  */
 
 const LANG_STORAGE_KEY = 'av_lang_v1';
+const LANG_MANUAL_KEY = 'av_lang_manual_v1';
 
 export const SUPPORTED_LANGS = [
   { code: 'es', short: 'ES', name: 'Español', locale: 'es-ES' },
@@ -1495,6 +1496,29 @@ const DICT = {
 let currentLang = detectInitialLang();
 const localeCache = new Map();
 
+export function hasExplicitUrlLang() {
+  try {
+    if (typeof window !== 'undefined') {
+      const urlParam = new URLSearchParams(window.location.search).get('lang');
+      return Boolean(urlParam && SUPPORTED_SET.has(urlParam.toLowerCase()));
+    }
+  } catch {
+    // ignore
+  }
+  return false;
+}
+
+export function hasManualLangChoice() {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      return localStorage.getItem(LANG_MANUAL_KEY) === '1';
+    }
+  } catch {
+    // ignore
+  }
+  return false;
+}
+
 export function detectInitialLang() {
   try {
     if (typeof window !== 'undefined') {
@@ -1502,13 +1526,19 @@ export function detectInitialLang() {
       if (urlParam && SUPPORTED_SET.has(urlParam.toLowerCase())) {
         return urlParam.toLowerCase();
       }
-      const saved = localStorage.getItem(LANG_STORAGE_KEY);
-      if (saved && SUPPORTED_SET.has(saved.toLowerCase())) {
-        return saved.toLowerCase();
+      if (localStorage.getItem(LANG_MANUAL_KEY) === '1') {
+        const saved = localStorage.getItem(LANG_STORAGE_KEY);
+        if (saved && SUPPORTED_SET.has(saved.toLowerCase())) {
+          return saved.toLowerCase();
+        }
+      }
+      const cachedGeo = sessionStorage.getItem('av_geo_lang_v1');
+      if (cachedGeo && SUPPORTED_SET.has(cachedGeo.toLowerCase())) {
+        return cachedGeo.toLowerCase();
       }
       const navList = Array.isArray(navigator.languages) && navigator.languages.length
         ? navigator.languages
-        : [navigator.language || 'es'];
+        : [navigator.language || 'en'];
       for (const raw of navList) {
         const code = String(raw || '').slice(0, 2).toLowerCase();
         if (SUPPORTED_SET.has(code)) return code;
@@ -1517,7 +1547,7 @@ export function detectInitialLang() {
   } catch {
     // ignore in SSR/Node
   }
-  return 'es';
+  return 'en';
 }
 
 export function getLang() {
@@ -1541,19 +1571,22 @@ export async function loadLocaleData(lang = currentLang) {
   }
 }
 
-export async function setLang(nextLang) {
-  const clean = String(nextLang || 'es').toLowerCase();
-  const target = SUPPORTED_SET.has(clean) ? clean : 'es';
+export async function setLang(nextLang, { manual = true } = {}) {
+  const clean = String(nextLang || 'en').toLowerCase();
+  const target = SUPPORTED_SET.has(clean) ? clean : 'en';
   currentLang = target;
   try {
-    if (typeof localStorage !== 'undefined') {
+    if (manual && typeof localStorage !== 'undefined') {
       localStorage.setItem(LANG_STORAGE_KEY, target);
+      localStorage.setItem(LANG_MANUAL_KEY, '1');
+    } else if (!manual && typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem('av_geo_lang_v1', target);
     }
     if (typeof document !== 'undefined') {
       document.documentElement.lang = target;
       document.title = t('pageTitle');
     }
-    if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
+    if (manual && typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
       const url = new URL(window.location.href);
       if (url.searchParams.has('lang')) {
         url.searchParams.set('lang', target);

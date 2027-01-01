@@ -10,8 +10,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DOSSIERS, STATUS_META } from '../data/dossiers.js';
 import { computeEvidenceScore } from '../js/scoring.js';
-import { getSiteBaseUrl } from './_lib/http.js';
+import { getSiteBaseUrl, resolveGeoLanguage } from './_lib/http.js';
 import { isSupabaseConfigured, supabaseSelect } from './_lib/supabase.js';
+import { VALID_LANGS, getServerLocale } from './_lib/locales.js';
 
 let cachedIndexHtml = null;
 
@@ -242,9 +243,17 @@ export default async function handler(req, res) {
   }
 
   const id = (urlObj.searchParams.get('id') || '').trim().slice(0, 32);
+  const rawLangParam = String(urlObj.searchParams.get('lang') || '').slice(0, 2).toLowerCase();
+  const geo = resolveGeoLanguage(req);
+  const ssrLang = VALID_LANGS.has(rawLangParam) ? rawLangParam : geo.recommendedLang;
   const baseUrl = getSiteBaseUrl(req);
   const template = readIndexTemplate();
-  const dossier = await resolveDossier(id);
+  const rawDossier = await resolveDossier(id);
+  const ssrLocale = rawDossier ? getServerLocale(ssrLang) : null;
+  const tr = rawDossier ? ssrLocale?.dossiers?.[rawDossier.id] : null;
+  const dossier = rawDossier
+    ? { ...rawDossier, title: tr?.title || rawDossier.title, subtitle: tr?.subtitle || rawDossier.subtitle }
+    : null;
 
   if (!template) {
     res.statusCode = 302;
@@ -263,9 +272,11 @@ export default async function handler(req, res) {
   const ev = computeEvidenceScore(dossier.criteria);
   const status = STATUS_META[dossier.status] || STATUS_META.abierto;
   const canonicalUrl = `${baseUrl}/expediente/${encodeURIComponent(dossier.id)}`;
-  const ogImageUrl = `${baseUrl}/api/og?id=${encodeURIComponent(dossier.id)}`;
-  const pageTitle = `${dossier.id}: ${dossier.title} (${ev}% evidencia) — TinfoilRadar`;
-  const pageDesc = `[${status.label} · Evidencia ${ev}%] ${dossier.subtitle}`;
+  const ogLangQs = ssrLang && ssrLang !== 'es' ? `&lang=${encodeURIComponent(ssrLang)}` : '';
+  const ogImageUrl = `${baseUrl}/api/og?id=${encodeURIComponent(dossier.id)}${ogLangQs}`;
+  const evWord = ssrLang === 'en' ? 'evidence' : ssrLang === 'fr' ? 'preuves' : ssrLang === 'de' ? 'Evidenz' : 'evidencia';
+  const pageTitle = `${dossier.id}: ${dossier.title} (${ev}% ${evWord}) — TinfoilRadar`;
+  const pageDesc = `[${ev}% ${evWord}] ${dossier.subtitle}`;
   const jsonLd = JSON.stringify(buildClaimReviewJsonLd(dossier, baseUrl)).replace(/<\//g, '<\\/');
 
   const metaBlock = `

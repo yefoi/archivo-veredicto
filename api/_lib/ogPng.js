@@ -257,6 +257,79 @@ function encodePngRgb(width, height, rgbData) {
   ]);
 }
 
+const STATUS_LABELS_I18N = {
+  es: {
+    confirmada: 'CONFIRMADA DOCUMENTALMENTE',
+    parcial: 'PARCIALMENTE CIERTA',
+    abierto: 'EXPEDIENTE ABIERTO',
+    en_curso: 'PREDICCION EN CURSO',
+    desmentida: 'DESMENTIDA / LARP',
+    evLabel: 'INDICE DE EVIDENCIA DOCUMENTAL',
+    commLabel: 'TERMOMETRO COMUNIDAD',
+    commZero: 'TERMOMETRO COMUNITARIO (0 VOTOS)',
+    gapHype: 'BRECHA HYPE',
+    gapBase: 'BRECHA',
+    voteCta: 'VOTA REAL O HUMO EN VIVO',
+    origin: 'ORIGEN'
+  },
+  en: {
+    confirmada: 'DOCUMENT-CONFIRMED',
+    parcial: 'PARTIALLY TRUE',
+    abierto: 'OPEN CASE',
+    en_curso: 'LIVE PREDICTION',
+    desmentida: 'DEBUNKED / LARP',
+    evLabel: 'DOCUMENTARY EVIDENCE INDEX',
+    commLabel: 'COMMUNITY THERMOMETER',
+    commZero: 'COMMUNITY THERMOMETER (0 VOTES)',
+    gapHype: 'HYPE GAP',
+    gapBase: 'GAP',
+    voteCta: 'VOTE REAL OR SMOKE LIVE',
+    origin: 'ORIGIN'
+  },
+  pt: {
+    confirmada: 'CONFIRMADA DOCUMENTALMENTE',
+    parcial: 'PARCIALMENTE VERDADEIRA',
+    abierto: 'CASO EM ABERTO',
+    en_curso: 'PREVISAO EM CURSO',
+    desmentida: 'DESMENTIDA / LARP',
+    evLabel: 'INDICE DE EVIDENCIA DOCUMENTAL',
+    commLabel: 'TERMOMETRO COMUNITARIO',
+    commZero: 'TERMOMETRO COMUNITARIO (0 VOTOS)',
+    gapHype: 'BRECHA HYPE',
+    gapBase: 'BRECHA',
+    voteCta: 'VOTE REAL OU FUMACA AO VIVO',
+    origin: 'ORIGEM'
+  },
+  fr: {
+    confirmada: 'CONFIRMEE PAR DOCUMENTS',
+    parcial: 'PARTIELLEMENT VRAIE',
+    abierto: 'DOSSIER OUVERT',
+    en_curso: 'PREDICTION EN COURS',
+    desmentida: 'DEMENTIE / LARP',
+    evLabel: 'INDICE DE PREUVE DOCUMENTAIRE',
+    commLabel: 'THERMOMETRE COMMUNAUTE',
+    commZero: 'THERMOMETRE COMMUNAUTAIRE (0)',
+    gapHype: 'ECART HYPE',
+    gapBase: 'ECART',
+    voteCta: 'VOTEZ VRAI OU VENT EN DIRECT',
+    origin: 'ORIGINE'
+  },
+  de: {
+    confirmada: 'DOKUMENTARISCH BESTATIGT',
+    parcial: 'TEILWEISE WAHR',
+    abierto: 'OFFENE AKTE',
+    en_curso: 'LAUFENDE PROGNOSE',
+    desmentida: 'WIDERLEGT / LARP',
+    evLabel: 'DOKUMENTARISCHER EVIDENZ-INDEX',
+    commLabel: 'COMMUNITY-THERMOMETER',
+    commZero: 'COMMUNITY-THERMOMETER (0)',
+    gapHype: 'HYPE-LUCKE',
+    gapBase: 'LUCKE',
+    voteCta: 'JETZT LIVE ABSTIMMEN',
+    origin: 'HERKUNFT'
+  }
+};
+
 export function renderOgPngBuffer({
   id = 'RADAR',
   title = 'TINFOILRADAR',
@@ -267,7 +340,8 @@ export function renderOgPngBuffer({
   evidenceScore = 50,
   communityPercent = 50,
   totalVotes = 0,
-  originYear = 2026
+  originYear = 2026,
+  lang = 'es'
 }) {
   const W = 1200;
   const H = 630;
@@ -285,6 +359,7 @@ export function renderOgPngBuffer({
   const BLACK = [4, 5, 7];
 
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;
+  const L = STATUS_LABELS_I18N[lang] || STATUS_LABELS_I18N.es;
   const hasComm = typeof communityPercent === 'number' && Number.isFinite(communityPercent) && totalVotes > 0;
   const gap = hasComm ? communityPercent - evidenceScore : 0;
 
@@ -300,7 +375,7 @@ export function renderOgPngBuffer({
   c.drawText(`${id} · ${sigilCode} · ${category}`, 280, 48, 15, ORANGE, { weight: 0.14, tracking: 0.2 });
 
   // Sello de estado a la derecha
-  const stampText = st.label;
+  const stampText = L[status] || st.label;
   const stampW = Math.min(460, stampText.length * 14.5 + 36);
   const stampX = W - 62 - stampW;
   c.fillRect(stampX, 110, stampW, 42, st.bg);
@@ -337,7 +412,7 @@ export function renderOgPngBuffer({
 
   c.fillRect(62, boxY, boxW, boxH, CARD);
   c.strokeRect(62, boxY, boxW, boxH, 2, BORDER);
-  c.drawText('INDICE DE EVIDENCIA DOCUMENTAL', 86, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
+  c.drawText(L.evLabel, 86, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
   c.drawText(`${evidenceScore}%`, 86, boxY + 62, 66, ORANGE, { weight: 0.16, tracking: 0.22 });
   c.fillRect(86, boxY + 150, boxW - 48, 16, TRACK);
   c.fillRect(86, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, evidenceScore))) / 100), 16, ORANGE);
@@ -345,7 +420,7 @@ export function renderOgPngBuffer({
   const box2X = 62 + boxW + 24;
   c.fillRect(box2X, boxY, boxW, boxH, CARD);
   c.strokeRect(box2X, boxY, boxW, boxH, 2, BORDER);
-  const commTitle = hasComm ? `TERMOMETRO COMUNIDAD (${totalVotes})` : 'TERMOMETRO COMUNITARIO (0 VOTOS)';
+  const commTitle = hasComm ? `${L.commLabel} (${totalVotes})` : L.commZero;
   c.drawText(commTitle, box2X + 24, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
   c.drawText(hasComm ? `${communityPercent}%` : '--%', box2X + 24, boxY + 62, 66, SIGNAL, { weight: 0.16, tracking: 0.22 });
   c.fillRect(box2X + 24, boxY + 150, boxW - 48, 16, TRACK);
@@ -354,8 +429,8 @@ export function renderOgPngBuffer({
   }
 
   // Pie de tarjeta
-  const gapStr = hasComm ? (gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`) : 'VOTA REAL O HUMO EN VIVO';
-  c.drawText(`${gapStr} · ORIGEN ${originYear}`, 62, 540, 16, SIGNAL, { weight: 0.16, tracking: 0.2 });
+  const gapStr = hasComm ? (gap > 0 ? `${L.gapHype}: +${gap} PTS` : `${L.gapBase}: ${gap} PTS`) : L.voteCta;
+  c.drawText(`${gapStr} · ${L.origin} ${originYear}`, 62, 540, 16, SIGNAL, { weight: 0.16, tracking: 0.2 });
   c.drawText(`TINFOILRADAR · /EXPEDIENTE/${id}`, W - 62, 540, 14, WHITE, {
     weight: 0.14,
     tracking: 0.18,
@@ -386,6 +461,7 @@ export function renderOgSvg({
   originYear = 2026
 }) {
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;
+  const L = STATUS_LABELS_I18N[lang] || STATUS_LABELS_I18N.es;
   const hasComm = typeof communityPercent === 'number' && Number.isFinite(communityPercent) && totalVotes > 0;
   const gap = hasComm ? communityPercent - evidenceScore : 0;
   const gapLabel = gap > 0 ? `BRECHA HYPE: +${gap} PTS` : `BRECHA: ${gap} PTS`;

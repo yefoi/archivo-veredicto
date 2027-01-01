@@ -69,6 +69,8 @@ import {
   SUPPORTED_LANGS,
   getLang,
   setLang,
+  hasExplicitUrlLang,
+  hasManualLangChoice,
   loadLocaleData,
   t,
   getStatusText,
@@ -404,6 +406,16 @@ async function hydrateBackend() {
   if (health?.ok && health.data?.visitors) {
     state.visitors = health.data.visitors;
     renderVisitorCounters();
+  }
+  // Autodetección de idioma por ubicación (x-vercel-ip-country) si el usuario no fijó idioma manual ni ?lang=
+  if (health?.ok && health.data?.geo?.recommendedLang) {
+    const { country, recommendedLang } = health.data.geo;
+    if (els.langSelect && country) {
+      els.langSelect.title = `Auto (${country})`;
+    }
+    if (!hasExplicitUrlLang() && !hasManualLangChoice() && !window.__INITIAL_LANG__ && recommendedLang !== getLang()) {
+      await handleLanguageChange(recommendedLang, false, { manual: false });
+    }
   }
   renderEngineBadges(els.engineStatusStrip, health);
 
@@ -2382,7 +2394,7 @@ function bindEvents() {
 
   if (els.langSelect) {
     els.langSelect.addEventListener('change', async (e) => {
-      await handleLanguageChange(e.target.value, true);
+      await handleLanguageChange(e.target.value, true, { manual: true });
     });
   }
 
@@ -2497,8 +2509,8 @@ function syncMatrixLegendLabels() {
   });
 }
 
-async function handleLanguageChange(nextLang, announce = false) {
-  const activeCode = await setLang(nextLang);
+async function handleLanguageChange(nextLang, announce = false, { manual = true } = {}) {
+  const activeCode = await setLang(nextLang, { manual });
   if (els.langSelect) els.langSelect.value = activeCode;
   applyStaticTranslations();
   syncMatrixLegendLabels();
