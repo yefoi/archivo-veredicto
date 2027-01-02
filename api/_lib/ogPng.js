@@ -53,6 +53,7 @@ const GLYPHS = {
   '9': [[0.9, 0.52, 0.3, 0.52], [0.3, 0.52, 0.1, 0.34], [0.1, 0.34, 0.1, 0.2], [0.1, 0.2, 0.32, 0], [0.32, 0, 0.7, 0], [0.7, 0, 0.9, 0.22], [0.9, 0.22, 0.9, 0.76], [0.9, 0.76, 0.68, 1], [0.68, 1, 0.24, 1]],
   '%': [[0.12, 0.96, 0.88, 0.04], [0.12, 0.12, 0.32, 0.12], [0.32, 0.12, 0.32, 0.32], [0.32, 0.32, 0.12, 0.32], [0.12, 0.32, 0.12, 0.12], [0.68, 0.68, 0.88, 0.68], [0.88, 0.68, 0.88, 0.88], [0.88, 0.88, 0.68, 0.88], [0.68, 0.88, 0.68, 0.68]],
   '-': [[0.16, 0.5, 0.84, 0.5]],
+  '=': [[0.16, 0.36, 0.84, 0.36], [0.16, 0.66, 0.84, 0.66]],
   '+': [[0.16, 0.5, 0.84, 0.5], [0.5, 0.18, 0.5, 0.82]],
   ':': [[0.48, 0.26, 0.52, 0.26], [0.48, 0.78, 0.52, 0.78]],
   '.': [[0.46, 0.92, 0.54, 0.92]],
@@ -336,6 +337,7 @@ const STATUS_LABELS_I18N = {
 };
 
 export function renderOgPngBuffer({
+  isHome = false,
   id = 'RADAR',
   title = 'TINFOILRADAR',
   subtitle = 'EVIDENCIA DOCUMENTAL VS. HYPE VIRAL',
@@ -346,7 +348,16 @@ export function renderOgPngBuffer({
   communityPercent = null,
   viralBuzz = null,
   totalVotes = 0,
-  originYear = 2026,
+  originYear = 2027,
+  customStamp = null,
+  leftLabel = null,
+  leftValue = null,
+  leftBarPct = null,
+  rightLabel = null,
+  rightValue = null,
+  rightBarPct = null,
+  footerLeft = null,
+  footerRight = null,
   lang = 'es'
 }) {
   const W = 1200;
@@ -383,7 +394,7 @@ export function renderOgPngBuffer({
   c.drawText(`${id} · ${sigilCode} · ${category}`, 280, 48, 15, ORANGE, { weight: 0.14, tracking: 0.2 });
 
   // Sello de estado a la derecha
-  const stampText = L[status] || st.label;
+  const stampText = customStamp || L[status] || st.label;
   const stampW = Math.min(460, stampText.length * 14.5 + 36);
   const stampX = W - 62 - stampW;
   c.fillRect(stampX, 110, stampW, 42, st.bg);
@@ -420,30 +431,39 @@ export function renderOgPngBuffer({
 
   c.fillRect(62, boxY, boxW, boxH, CARD);
   c.strokeRect(62, boxY, boxW, boxH, 2, BORDER);
-  c.drawText(L.evLabel, 86, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
-  c.drawText(`${evidenceScore}/100`, 86, boxY + 62, 60, ORANGE, { weight: 0.16, tracking: 0.22 });
+  const box1Title = leftLabel || L.evLabel;
+  const box1Val = leftValue || `${evidenceScore}/100`;
+  const box1Pct = typeof leftBarPct === 'number' ? leftBarPct : evidenceScore;
+  c.drawText(box1Title, 86, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
+  c.drawText(box1Val, 86, boxY + 62, 60, ORANGE, { weight: 0.16, tracking: 0.22 });
   c.fillRect(86, boxY + 150, boxW - 48, 16, TRACK);
-  c.fillRect(86, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, evidenceScore))) / 100), 16, ORANGE);
+  c.fillRect(86, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, box1Pct))) / 100), 16, ORANGE);
 
   const box2X = 62 + boxW + 24;
   c.fillRect(box2X, boxY, boxW, boxH, CARD);
   c.strokeRect(box2X, boxY, boxW, boxH, 2, BORDER);
-  const commTitle = hasComm
+  const commTitle = rightLabel
+    ? rightLabel
+    : hasComm
     ? `${L.commLabel} (${totalVotes})`
     : hasBuzz
     ? `${L.buzzLabel} (${totalVotes}/10)`
     : L.commZero;
+  const box2Val = rightValue ? rightValue : hasComm ? `${communityPercent}%` : hasBuzz ? `${viralBuzz}/100` : '--%';
+  const box2Pct = typeof rightBarPct === 'number' ? rightBarPct : hypeVal;
   c.drawText(commTitle, box2X + 24, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
-  c.drawText(hasComm ? `${communityPercent}%` : hasBuzz ? `${viralBuzz}/100` : '--%', box2X + 24, boxY + 62, 66, SIGNAL, { weight: 0.16, tracking: 0.22 });
+  c.drawText(box2Val, box2X + 24, boxY + 62, 60, SIGNAL, { weight: 0.16, tracking: 0.22 });
   c.fillRect(box2X + 24, boxY + 150, boxW - 48, 16, TRACK);
-  if (hypeVal !== null) {
-    c.fillRect(box2X + 24, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, hypeVal))) / 100), 16, SIGNAL);
+  if (box2Pct !== null) {
+    c.fillRect(box2X + 24, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, box2Pct))) / 100), 16, SIGNAL);
   }
 
   // Pie de tarjeta
   const gapStr = hypeVal !== null ? (gap > 0 ? `${L.gapHype}: +${gap} PTS` : `${L.gapBase}: ${gap} PTS`) : L.voteCta;
-  c.drawText(`${gapStr} · ${L.origin} ${originYear}`, 62, 540, 16, SIGNAL, { weight: 0.16, tracking: 0.2 });
-  c.drawText(`TINFOILRADAR · /EXPEDIENTE/${id}`, W - 62, 540, 14, WHITE, {
+  const leftFoot = footerLeft || `${gapStr} · ${L.origin} ${originYear}`;
+  const rightFoot = footerRight || (isHome ? 'TINFOILRADAR.VERCEL.APP' : `TINFOILRADAR · /EXPEDIENTE/${id}`);
+  c.drawText(leftFoot, 62, 540, 15, SIGNAL, { weight: 0.16, tracking: 0.2 });
+  c.drawText(rightFoot, W - 62, 540, 14, WHITE, {
     weight: 0.14,
     tracking: 0.18,
     align: 'right'
@@ -469,8 +489,9 @@ export function renderOgSvg({
   status = 'abierto',
   evidenceScore = 50,
   communityPercent = null,
+  viralBuzz = null,
   totalVotes = 0,
-  originYear = 2026,
+  originYear = 2027,
   lang = 'es'
 }) {
   const st = STATUS_STYLE[status] || STATUS_STYLE.abierto;

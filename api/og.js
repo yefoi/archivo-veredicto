@@ -41,22 +41,106 @@ async function loadDossierForOg(id, lang = 'es') {
   }
 
   if (!base) {
-    const isEn = lang === 'en';
+    const count = DOSSIERS.length;
+    const homeCopy = {
+      es: {
+        id: `${count} EXP`,
+        title: 'Que conspiraciones tenian razon y cuales eran humo?',
+        subtitle: 'Archivos desclasificados, cuentas atras y boletin dominical gratis.',
+        category: 'EVIDENCIA VS. HYPE',
+        stampText: 'ARCHIVO EN VIVO',
+        leftLabel: 'EXPEDIENTES AUDITADOS',
+        leftValue: String(count),
+        leftBarPct: 100,
+        rightLabel: 'EVIDENCIA VS. RUIDO',
+        rightValue: '0-100',
+        rightBarPct: 78,
+        footerLeft: 'BOLETIN DOMINICAL GRATIS · SIN ANUNCIOS',
+        footerRight: 'TINFOILRADAR.VERCEL.APP'
+      },
+      en: {
+        id: `${count} FILES`,
+        title: 'Which conspiracies were real and which were hype?',
+        subtitle: 'Declassified archives, live countdowns & free Sunday Dispatch.',
+        category: 'EVIDENCE VS. HYPE',
+        stampText: 'LIVE ARCHIVE',
+        leftLabel: 'AUDITED DOSSIERS',
+        leftValue: String(count),
+        leftBarPct: 100,
+        rightLabel: 'EVIDENCE VS. HYPE',
+        rightValue: '0-100',
+        rightBarPct: 78,
+        footerLeft: 'FREE SUNDAY DISPATCH · ZERO ADS',
+        footerRight: 'TINFOILRADAR.VERCEL.APP/EN'
+      },
+      pt: {
+        id: `${count} DOSSIES`,
+        title: 'Quais conspiracoes eram reais e quais eram fumaca?',
+        subtitle: 'Arquivos desclassificados, contagens e boletim dominical gratis.',
+        category: 'EVIDENCIA VS. HYPE',
+        stampText: 'ARQUIVO AO VIVO',
+        leftLabel: 'DOSSIES AUDITADOS',
+        leftValue: String(count),
+        leftBarPct: 100,
+        rightLabel: 'EVIDENCIA VS. RUIDO',
+        rightValue: '0-100',
+        rightBarPct: 78,
+        footerLeft: 'BOLETIM DOMINICAL GRATIS · ZERO ANUNCIOS',
+        footerRight: 'TINFOILRADAR.VERCEL.APP'
+      },
+      fr: {
+        id: `${count} DOSSIERS`,
+        title: 'Quels complots etaient vrais et lesquels du vent?',
+        subtitle: 'Archives declassifiees, comptes a rebours et bulletin gratuit.',
+        category: 'PREUVES VS. HYPE',
+        stampText: 'ARCHIVE EN DIRECT',
+        leftLabel: 'DOSSIERS AUDITES',
+        leftValue: String(count),
+        leftBarPct: 100,
+        rightLabel: 'PREUVES VS. BRUIT',
+        rightValue: '0-100',
+        rightBarPct: 78,
+        footerLeft: 'BULLETIN DOMINICAL GRATUIT · ZERO PUB',
+        footerRight: 'TINFOILRADAR.VERCEL.APP'
+      },
+      de: {
+        id: `${count} AKTEN`,
+        title: 'Welche Theorien waren real und welche nur Hype?',
+        subtitle: 'Freigegebene Akten, Countdowns & kostenloser Sonntags-Brief.',
+        category: 'EVIDENZ VS. HYPE',
+        stampText: 'LIVE-ARCHIV',
+        leftLabel: 'GEPRUFTE AKTEN',
+        leftValue: String(count),
+        leftBarPct: 100,
+        rightLabel: 'EVIDENZ VS. HYPE',
+        rightValue: '0-100',
+        rightBarPct: 78,
+        footerLeft: 'KOSTENLOSER SONNTAGS-BRIEF · OHNE WERBUNG',
+        footerRight: 'TINFOILRADAR.VERCEL.APP'
+      }
+    };
+    const hc = homeCopy[lang] || homeCopy.es;
     return {
-      id: 'RADAR',
-      title: isEn
-        ? 'Which conspiracies were real and which were pure smoke?'
-        : 'Que conspiraciones tenian razon y cuales eran humo?',
-      subtitle: isEn
-        ? 'Public radar of declassified files, hoaxes & live countdowns.'
-        : 'Radar publico de archivos desclasificados, bulos y cuentas atras.',
-      category: 'EVIDENCE VS. HYPE',
-      status: 'abierto',
+      isHome: true,
+      id: hc.id,
+      title: hc.title,
+      subtitle: hc.subtitle,
+      category: hc.category,
+      status: 'confirmada',
       sigilCode: 'TERMINAL//TR',
-      evidenceScore: 62,
+      evidenceScore: 100,
       communityPercent: null,
       totalVotes: 0,
-      originYear: 2026,
+      originYear: 2027,
+      customStamp: hc.stampText,
+      leftLabel: hc.leftLabel,
+      leftValue: hc.leftValue,
+      leftBarPct: hc.leftBarPct,
+      rightLabel: hc.rightLabel,
+      rightValue: hc.rightValue,
+      rightBarPct: hc.rightBarPct,
+      footerLeft: hc.footerLeft,
+      footerRight: hc.footerRight,
       lang
     };
   }

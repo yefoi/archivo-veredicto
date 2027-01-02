@@ -850,6 +850,92 @@ export default async function handler(req, res) {
     return serveCollectionPage(req, res, slug, rawLangParam);
   }
 
+  if (format === 'home') {
+    const template = readIndexTemplate();
+    const baseUrl = getSiteBaseUrl(req);
+    const rawLang = String(urlObj.searchParams.get('lang') || 'en').slice(0, 2).toLowerCase();
+    const lang = VALID_LANGS.has(rawLang) ? rawLang : 'en';
+    const count = DOSSIERS.length;
+    const homeMeta = {
+      en: {
+        locale: 'en_US',
+        title: 'TinfoilRadar | Declassified Files vs. Internet Hype',
+        ogTitle: 'TinfoilRadar | Documentary Evidence vs. Viral Hype',
+        desc: `Separating declassified facts from viral internet hype across ${count} audited dossiers, live verdict countdowns, Real or Smoke daily quiz, and a 10-source verifier.`
+      },
+      pt: {
+        locale: 'pt_BR',
+        title: 'TinfoilRadar | Arquivos desclassificados vs. hype da internet',
+        ogTitle: 'TinfoilRadar | Evidência documental vs. Hype',
+        desc: `Separamos documentos reais do ruído viral em ${count} dossiês auditados, contagens regressivas, desafio diário Real ou Fumaça e verificador de 10 fontes.`
+      },
+      fr: {
+        locale: 'fr_FR',
+        title: 'TinfoilRadar | Archives déclassifiées vs. hype d’internet',
+        ogTitle: 'TinfoilRadar | Preuves documentaires vs. Hype viral',
+        desc: `Nous séparons les faits déclassifiés du bruit viral sur ${count} dossiers audités, comptes à rebours, quiz quotidien Vrai ou Vent et vérificateur 10 sources.`
+      },
+      de: {
+        locale: 'de_DE',
+        title: 'TinfoilRadar | Freigegebene Akten vs. Internet-Hype',
+        ogTitle: 'TinfoilRadar | Dokumentarische Evidenz vs. Hype',
+        desc: `Wir trennen belegte Dokumente von viralem Rauschen über ${count} geprüfte Akten, Live-Countdowns, das Tagesquiz und einen 10-Quellen-Prüfer.`
+      },
+      es: {
+        locale: 'es_ES',
+        title: 'TinfoilRadar | Archivos desclasificados vs. hype de internet',
+        ogTitle: 'TinfoilRadar | Evidencia documental vs. Hype',
+        desc: `Separamos hechos desclasificados del ruido de internet en ${count} expedientes auditados, reto diario Real o Humo, matriz Evidencia vs. Hype y verificador de 10 fuentes.`
+      }
+    };
+    const hm = homeMeta[lang] || homeMeta.en;
+    const canonicalUrl = lang === 'es' ? `${baseUrl}/` : `${baseUrl}/?lang=${encodeURIComponent(lang)}`;
+    const ogImg = `${baseUrl}/api/og?lang=${encodeURIComponent(lang)}&v=7.5`;
+    if (!template) {
+      res.statusCode = 302;
+      res.setHeader('Location', '/');
+      res.end();
+      return;
+    }
+    const homeMetaBlock = `
+  <base href="/" />
+  <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
+  <link rel="alternate" hreflang="es" href="${escapeAttr(`${baseUrl}/`)}" />
+  <link rel="alternate" hreflang="en" href="${escapeAttr(`${baseUrl}/?lang=en`)}" />
+  <link rel="alternate" hreflang="x-default" href="${escapeAttr(`${baseUrl}/`)}" />
+  <meta property="og:locale" content="${escapeAttr(hm.locale)}" />
+  <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
+  <meta property="og:image" content="${escapeAttr(ogImg)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@TinfoilRadar" />
+  <meta name="twitter:title" content="${escapeAttr(hm.ogTitle)}" />
+  <meta name="twitter:description" content="${escapeAttr(hm.desc)}" />
+  <meta name="twitter:image" content="${escapeAttr(ogImg)}" />`;
+
+    const html = template
+      .replace(/<html\s+lang="[^"]*"/i, `<html lang="${escapeAttr(lang)}"`)
+      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttr(hm.title)}</title>`)
+      .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeAttr(hm.desc)}" />`)
+      .replace(/<meta\s+property="og:title"[\s\S]*?\/>/i, `<meta property="og:title" content="${escapeAttr(hm.ogTitle)}" />`)
+      .replace(/<meta\s+property="og:description"[\s\S]*?\/>/i, `<meta property="og:description" content="${escapeAttr(hm.desc)}" />`)
+      .replace(/<meta\s+property="og:locale(?::alternate)?"[^>]*>\s*/gi, '')
+      .replace(/<meta\s+property="og:url"[\s\S]*?\/>\s*/gi, '')
+      .replace(/<meta\s+property="og:image(?::width|:height)?"[\s\S]*?\/>\s*/gi, '')
+      .replace(/<meta\s+name="twitter:[^"]+"[\s\S]*?\/>\s*/gi, '')
+      .replace(/<link\s+rel="canonical"[\s\S]*?\/>\s*/gi, '')
+      .replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\s*/gi, '')
+      .replace('<head>', `<head>${homeMetaBlock}`)
+      .replace('</body>', `<script>window.__INITIAL_LANG__ = ${JSON.stringify(lang)};</script>\n</body>`);
+
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=3600');
+    res.end(html);
+    return;
+  }
+
   if (format === 'guide') {
     const template = readIndexTemplate();
     const baseUrl = getSiteBaseUrl(req);
