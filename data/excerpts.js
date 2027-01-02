@@ -463,6 +463,36 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'PMEL Antarctic hydrophone recordings confirmed that the frequency profile and duration of the 1997 Bloop match a large cryogenic icequake caused by a fracturing iceberg.',
     url: 'https://www.pmel.noaa.gov/acoustics/sounds/bloop.html'
+  },
+  'EXP-086': {
+    ref: 'U.S. District Court SDNY: Sentencing Memorandum, United States v. Hector Xavier Monsegur (11-CR-666)',
+    date: '2014-05-27',
+    archive: 'U.S. Attorney’s Office, Southern District of New York (DOJ)',
+    quoteEs:
+      'La fiscalía federal de Nueva York dejó constancia de la cooperación encubierta de Monsegur («Sabu») desde junio de 2011 para desarticular células de LulzSec y AntiSec y prevenir cientos de intrusiones.',
+    quoteEn:
+      'Federal prosecutors in New York documented Hector Monsegur’s ("Sabu") undercover cooperation starting in June 2011 to disrupt LulzSec and AntiSec cells and prevent hundreds of intrusions.',
+    url: 'https://www.justice.gov/usao-sdny'
+  },
+  'EXP-087': {
+    ref: 'BBC News / Global Press Archive: Project Chanology Protests (100+ Cities)',
+    date: '2008-02-10',
+    archive: 'BBC News / International Press Archives',
+    quoteEs:
+      'Miles de manifestantes con máscaras de Guy Fawkes se concentraron el 10 de febrero de 2008 en más de cien ciudades tras la campaña «Message to Scientology» originada en 4chan.',
+    quoteEn:
+      'Thousands of demonstrators wearing Guy Fawkes masks gathered across more than 100 cities on February 10, 2008 following the viral "Message to Scientology" campaign born on 4chan.',
+    url: 'https://news.bbc.co.uk/2/hi/technology/7239306.stm'
+  },
+  'EXP-088': {
+    ref: 'Snopes Fact Check & Wired Security Reporting on Decentralized Anonymous Claims',
+    date: '2020-06-22',
+    archive: 'Snopes / Wired Cybersecurity Archive',
+    quoteEs:
+      'Dado que Anonymous carece de cúpula o clave oficial, cualquier vídeo viral con máscara debe auditarse por los documentos verificables que aporte y no por el logotipo usado.',
+    quoteEn:
+      'Because Anonymous has no central leadership or official signing key, any masked viral video must be judged solely by the verifiable files it releases rather than the logo attached.',
+    url: 'https://www.wired.com/story/blueleaks-anonymous-law-enforcement-hack/'
   }
 };
 

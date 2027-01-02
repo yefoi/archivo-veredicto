@@ -593,6 +593,30 @@ export const EXTRA_BOOKS_BY_DOSSIER = {
       note: 'Historia documentada de cómo una broma estudiantil de 1969 se convirtió en el primer bulo pop viral masivo.',
       noteEn: 'Documented history of how a 1969 college hoax became rock’s first viral conspiracy legend.'
     }
+  ],
+  'EXP-086': [
+    {
+      title: 'We Are Anonymous: Inside the Hacker World of LulzSec, Anonymous, and the Global Cyber Insurgency',
+      author: 'Parmy Olson',
+      note: 'Investigación periodística de referencia sobre LulzSec, AntiSec y el papel de Sabu como informante del FBI.',
+      noteEn: 'Definitive reporting on LulzSec, AntiSec, and Sabu’s undercover cooperation with the FBI.'
+    }
+  ],
+  'EXP-087': [
+    {
+      title: 'Hacker, Hoaxer, Whistleblower, Spy: The Many Faces of Anonymous',
+      author: 'Gabriella Coleman',
+      note: 'Estudio antropológico de primera mano sobre 4chan, Proyecto Chanology y la evolución real de Anonymous.',
+      noteEn: 'First-hand anthropological study of 4chan, Project Chanology, and the real evolution of Anonymous.'
+    }
+  ],
+  'EXP-088': [
+    {
+      title: 'The Coming Swarm: DDOS Actions, Hacktivism, and Civil Disobedience on the Internet',
+      author: 'Molly Sauter',
+      note: 'Análisis riguroso sobre cómo funcionan las campañas hacktivistas descentralizadas y por qué carecen de portavoz único.',
+      noteEn: 'Rigorous analysis of decentralized hacktivist campaigns and why no single account speaks for Anonymous.'
+    }
   ]
 };
 

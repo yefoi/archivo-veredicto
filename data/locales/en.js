@@ -550,6 +550,24 @@ export default {
       subtitle: 'Rock history’s most famous urban legend started as a 1969 college-paper joke hunting for "hidden clues" on Beatles album covers.',
       originPlace: 'Drake University (Iowa) / WKNR Detroit / UK',
       summary: 'In autumn 1969 a satirical Drake University student article and a call to Detroit DJ Russ Gibb ignited claims that Paul McCartney died in a 1966 car crash and was replaced by a look-alike ("Billy Shears") hinted at on Sgt. Pepper and Abbey Road. Life magazine found McCartney alive on his Scottish farm in November 1969, followed by nearly six further decades of live performances, recordings, and verified identity.'
+    },
+    'EXP-086': {
+      title: 'Anonymous, LulzSec & the FBI Mole ("Sabu", 2011-2014)',
+      subtitle: 'The 4chan-born hacktivist core behind the HBGary and Stratfor leaks operated for months while its key leader worked undercover for the FBI.',
+      originPlace: 'New York / IRC Channels (SDNY / FBI)',
+      summary: 'In 2011-2012 Anonymous offshoots LulzSec and AntiSec breached Sony, HBGary Federal, and intelligence firm Stratfor. Unknown to peers, New York hacker Hector Xavier Monsegur ("Sabu") had been arrested by the FBI in June 2011 and signed a secret cooperation deal, continuing to run core IRC channels under federal supervision and aiding international arrests and convictions including Jeremy Hammond (SDNY court filings, 2014).'
+    },
+    'EXP-087': {
+      title: 'Project Chanology (Anonymous Jumps from 4chan to the Streets, 2008)',
+      subtitle: 'An attempt to scrub a leaked video turned an anonymous 4chan /b/ meme into coordinated Guy Fawkes mask protests across 100+ cities.',
+      originPlace: '4chan /b/ -> 100+ Cities Worldwide',
+      summary: 'In January 2008 legal takedown notices over a leaked internal Scientology video featuring Tom Cruise triggered a massive Streisand effect on 4chan /b/. On January 21 Anonymous uploaded "Message to Scientology," followed by DDoS attacks and peaceful masked protests in over 100 cities on February 10, 2008, cementing the Guy Fawkes mask as internet activism’s iconic symbol.'
+    },
+    'EXP-088': {
+      title: '"Anonymous Promises an Imminent Major Leak" (Viral Accounts vs. Reality)',
+      subtitle: 'Real leaks under the Anonymous banner do exist, yet most masked 48-hour countdown videos on X and TikTok are unverified engagement bait.',
+      originPlace: 'X / TikTok / YouTube / IRC & DDoSecrets',
+      summary: 'Every few months a Guy Fawkes robotic-voice video goes viral promising an imminent bombshell on NASA, UFOs, or global elites within 48 hours, while critics suspect psyops. Court and press records split the truth: decentralized Anonymous collectives have released real verified archives (HBGary, Stratfor, BlueLeaks in 2020, 2022 Russian leaks) and faced proven FBI infiltration (EXP-086), yet because no central key or official spokesperson exists, anyone can post viral countdowns with zero files attached.'
     }
   }
 };

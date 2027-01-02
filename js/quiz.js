@@ -3,9 +3,9 @@
  * Todos los jugadores reciben exactamente las mismas 6 rondas cada día UTC, con modo práctica extra.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=5.3';
-import { computeEvidenceScore } from './scoring.js?v=5.3';
-import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=5.3';
+import { DOSSIERS } from '../data/dossiers.js?v=5.4';
+import { computeEvidenceScore } from './scoring.js?v=5.4';
+import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=5.4';
 import {
   getDailyQuizRecord,
   saveDailyQuizRecord,
@@ -13,9 +13,9 @@ import {
   recordQuizStreak,
   getSubscribedEmail,
   saveSubscribedEmail
-} from './storage.js?v=5.3';
-import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=5.3';
-import { t, getLang, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=5.3';
+} from './storage.js?v=5.4';
+import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=5.4';
+import { t, getLang, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=5.4';
 
 const QUIZ_POOL_IDS = [
   'EXP-001', // MKUltra — real
@@ -58,6 +58,9 @@ const QUIZ_POOL_IDS = [
   'EXP-077', // Cambridge Analytica: real
   'EXP-078', // Archivos Epstein (fallos DOJ / EFTA): base real parcial
   'EXP-079', // Asesinato JFK (Warren / HSCA / NARA 2025): base real parcial
+  'EXP-086', // Anonymous / LulzSec / Sabu FBI: real
+  'EXP-087', // Proyecto Chanology (Anonymous 2008): real
+  'EXP-088', // Anonymous avisos virales vs filtraciones reales: base real parcial
   'EXP-013', // 4chan Trantaloids — humo
   'EXP-016', // Alien 4chan 2017 — humo
   'EXP-017', // Blue Beam — humo

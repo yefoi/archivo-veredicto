@@ -550,6 +550,24 @@ export default {
       subtitle: 'La plus célèbre légende urbaine du rock est née d’un canular étudiant de 1969 cherchant des « indices cachés » sur les pochettes des Beatles.',
       originPlace: 'Drake University (Iowa) / Radio WKNR Detroit / Royaume-Uni',
       summary: 'À l’automne 1969 un article satirique étudiant et un animateur radio de Detroit lancèrent la rumeur selon laquelle Paul McCartney serait mort en 1966 et remplacé par un sosie. Le magazine Life le retrouva vivant en Écosse quelques semaines plus tard, prélude à près de six décennies supplémentaires de concerts et d’enregistrements.'
+    },
+    'EXP-086': {
+      title: 'Anonymous, LulzSec et la taupe du FBI (« Sabu », 2011-2014)',
+      subtitle: 'Le noyau hacktiviste issu de 4chan à l’origine des fuites HBGary et Stratfor a opéré des mois alors que son meneur travaillait pour le FBI.',
+      originPlace: 'New York / Canaux IRC (SDNY / FBI)',
+      summary: 'En 2011-2012 LulzSec et AntiSec piratèrent Sony, HBGary Federal et Stratfor. Arrêté en secret par le FBI en juin 2011, Hector Xavier Monsegur (« Sabu ») devint informateur infiltré sur les canaux IRC clés, permettant des arrestations internationales confirmées par les documents judiciaires fédéraux de New York (2014).'
+    },
+    'EXP-087': {
+      title: 'Projet Chanology (Anonymous passe de 4chan à la rue, 2008)',
+      subtitle: 'La tentative de censure d’une vidéo divulguée a transformé un mème de 4chan /b/ en manifestations masquées dans plus de 100 villes.',
+      originPlace: '4chan /b/ -> Plus de 100 villes',
+      summary: 'En janvier 2008 les demandes de retrait d’une vidéo interne de la Scientologie déclenchèrent un effet Streisand massif sur 4chan /b/. Le 10 février 2008 des milliers de manifestants défilèrent en masque de Guy Fawkes dans plus de 100 villes, forgeant l’image mondiale d’Anonymous.'
+    },
+    'EXP-088': {
+      title: '« Anonymous promet une fuite imminente » (Comptes viraux vs réalité)',
+      subtitle: 'Des fuites réelles signées Anonymous existent, mais la majorité des vidéos masquées avec compte à rebours sur X/TikTok sont du bruit sans preuves.',
+      originPlace: 'X / TikTok / YouTube / IRC & DDoSecrets',
+      summary: 'Régulièrement des vidéos à voix robotique promettent des révélations sous 48 heures. Si des collectifs réels ont publié des archives vérifiées (HBGary, Stratfor, BlueLeaks 2020) et subi une infiltration du FBI (EXP-086), l’absence totale de direction centrale ou de clé officielle permet à n’importe qui de diffuser des ultimatums viraux sans aucun document.'
     }
   }
 };

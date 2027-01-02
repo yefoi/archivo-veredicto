@@ -3519,5 +3519,132 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-086',
+    title: 'Anonymous, LulzSec y el topo del FBI («Sabu», 2011-2014)',
+    subtitle: 'El núcleo hacktivista salido de 4chan que filtró HBGary y Stratfor operó durante meses con su líder principal cooperando en secreto para el FBI.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 2011,
+    originSourceId: 'foia-senado',
+    originPlace: 'Nueva York / Canales IRC (SDNY / FBI)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: true,
+    criteria: {
+      primaryDocs: 19,
+      independentCorroboration: 19,
+      falsifiability: 18,
+      empiricalConsistency: 19,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Entre 2011 y 2012 los colectivos LulzSec y AntiSec, nacidos del entorno de Anonymous en 4chan, protagonizaron intrusiones de alto impacto contra Sony, HBGary Federal y la consultora de inteligencia Stratfor. Lo que parecía una célula invulnerable tenía al FBI dentro desde junio de 2011: tras ser detenido en Nueva York, Hector Xavier Monsegur («Sabu») firmó un acuerdo de cooperación secreta y siguió operando en los canales IRC clave bajo supervisión federal, facilitando arrestos en EE. UU. y Europa y condenas firmes como la de Jeremy Hammond (2013), según los documentos judiciales del Distrito Sur de Nueva York (2014).',
+    whatWasTrue: [
+      'Los documentos judiciales federales (United States v. Monsegur, SDNY 2014) confirmaron que «Sabu» colaboró como informante del FBI desde junio de 2011 y que servidores supervisados por agentes recibieron material de operaciones como la brecha de Stratfor.'
+    ],
+    whatWasFalse: [
+      'No demuestra que todo Anonymous naciera o fuera creado desde el principio por la CIA o el FBI; se trató de la captación policial clásica de un miembro clave dentro de una red descentralizada.'
+    ],
+    timeline: [
+      { year: 'Feb - Jun 2011', label: 'Brechas de HBGary Federal y Sony; el FBI detiene en secreto a Hector Monsegur («Sabu») en Nueva York.', type: 'origen' },
+      { year: 'Dic 2011 - Mar 2012', label: 'Filtración de Stratfor (AntiSec) y redada coordinada internacional contra el núcleo de LulzSec.', type: 'evidencia' },
+      { year: 'May 2014', label: 'Un tribunal federal de Nueva York desclasifica el alcance de su cooperación y dicta sentencia firme.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'U.S. Attorney SDNY (DOJ): LulzSec / Hector Monsegur Sentencing Record (2014)', url: 'https://www.justice.gov/usao-sdny' },
+      { label: 'The Guardian: FBI informant "Sabu" and the LulzSec takedown', url: 'https://www.theguardian.com/technology/2014/may/27/hacker-sabu-walks-free-sentenced-time-served' },
+      { label: 'Wikipedia: LulzSec / Hector Monsegur', url: 'https://es.wikipedia.org/wiki/LulzSec' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-087',
+    title: 'Proyecto Chanology (Anonymous salta de 4chan a las calles, 2008)',
+    subtitle: 'El intento de retirar un vídeo filtrado convirtió un meme anónimo de 4chan /b/ en protestas globales con la máscara de Guy Fawkes en más de 100 ciudades.',
+    status: 'confirmada',
+    category: 'Internet Lore & 4chan',
+    originYear: 2008,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: '4chan /b/ -> Más de 100 ciudades (EE. UU., Europa, Australia)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: false,
+    criteria: {
+      primaryDocs: 19,
+      independentCorroboration: 19,
+      falsifiability: 19,
+      empiricalConsistency: 19,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En enero de 2008 la filtración de un vídeo interno de la Iglesia de la Cienciología con Tom Cruise y los intentos legales de retirarlo de internet desataron un efecto Streisand masivo en 4chan /b/. El 21 de enero apareció en YouTube el vídeo «Message to Scientology» y, tras ataques DDoS iniciales, el 10 de febrero de 2008 miles de personas salieron a manifestarse simultáneamente frente a sedes de la organización en más de 100 ciudades portando máscaras de Guy Fawkes, fijando la iconografía moderna de Anonymous.',
+    whatWasTrue: [
+      'El vídeo de enero de 2008, los ataques DDoS y las protestas físicas coordinadas del 10 de febrero de 2008 en más de 100 ciudades fueron cubiertos por prensa internacional y convirtieron la máscara de Guy Fawkes en símbolo político de internet.'
+    ],
+    whatWasFalse: [
+      'No existía un «cuartel general» secreto ni una estructura militarizada detrás de Chanology: la coordinación se gestó abiertamente en foros públicos, wikis e IRC.'
+    ],
+    timeline: [
+      { year: 'Ene 2008', label: 'Polémica por la retirada del vídeo filtrado y publicación del manifiesto «Message to Scientology».', type: 'origen' },
+      { year: '10 Feb 2008', label: 'Jornada global de protestas presenciales con máscaras de Guy Fawkes en más de 100 ciudades.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia: Project Chanology', url: 'https://es.wikipedia.org/wiki/Proyecto_Chanology' },
+      { label: 'BBC News: Masked protesters march against Scientology (2008)', url: 'https://news.bbc.co.uk/2/hi/technology/7239306.stm' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-088',
+    title: '«Anonymous anuncia gran filtración inminente» (Cuentas virales vs. realidad)',
+    subtitle: 'Sí existen filtraciones reales bajo la etiqueta Anonymous, pero la mayoría de vídeos con máscara y cuentas atrás en TikTok/X son puro ruido sin verificación.',
+    status: 'parcial',
+    category: 'Internet Lore & 4chan',
+    originYear: 2011,
+    originSourceId: '4chan-x-pol',
+    originPlace: 'X / TikTok / YouTube / Canales IRC y DDoSecrets',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: true,
+    criteria: {
+      primaryDocs: 13,
+      independentCorroboration: 13,
+      falsifiability: 10,
+      empiricalConsistency: 12,
+      sourceTrackRecord: 10
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Cada pocos meses se viraliza en X, TikTok o YouTube un vídeo con máscara de Guy Fawkes y voz sintética anunciando que «Anonymous revelará secretos de la NASA, OVNI o élites en 48 horas», mientras otros especulan que las grandes cuentas «oficiales» son una operación psicológica. La realidad documental parte el fenómeno en dos: por un lado, colectivos reales bajo la bandera Anonymous sí han publicado filtraciones verificables (HBGary, Stratfor, BlueLeaks vía DDoSecrets en 2020 y bases rusas en 2022) y sufrieron infiltración policial probada (EXP-086); por otro, al no existir liderazgo central ni firma criptográfica oficial, cualquiera puede fabricar un aviso viral que nunca entrega un solo archivo.',
+    whatWasTrue: [
+      'Colectivos descentralizados bajo el nombre Anonymous han publicado filtraciones reales verificadas por periodistas e investigadores (HBGary, Stratfor, BlueLeaks 2020, campañas de 2022) y sí hubo infiltración del FBI en nodos clave.'
+    ],
+    whatWasFalse: [
+      'No existe una cuenta «oficial» ni un portavoz único de Anonymous; la inmensa mayoría de los vídeos virales de «ultimátum en 48 horas» o «la NASA va a anunciar extraterrestres» son señuelos para ganar visitas sin pruebas.'
+    ],
+    timeline: [
+      { year: '2011 - 2012', label: 'Filtraciones verificadas (HBGary, Stratfor) consolidan la fama global y atraen a imitadores en YouTube.', type: 'origen' },
+      { year: '2017 - 2020', label: 'Vídeos virales falsos («Anonymous dice que la NASA anunciará vida alien») conviven con filtraciones reales como BlueLeaks.', type: 'evidencia' },
+      { year: '2022 - 2027', label: 'Ciberoperaciones reales en conflictos geopolíticos junto a oleadas periódicas de avisos virales sin archivo adjunto.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Snopes: Did Anonymous Say NASA Is About to Announce Alien Life?', url: 'https://www.snopes.com/fact-check/anonymous-nasa-alien-life/' },
+      { label: 'Wired: BlueLeaks and the Modern Decentralized Anonymous Ecosystem', url: 'https://www.wired.com/story/blueleaks-anonymous-law-enforcement-hack/' },
+      { label: 'Wikipedia: Anonymous', url: 'https://es.wikipedia.org/wiki/Anonymous' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

@@ -813,6 +813,33 @@ export const ASCII_ART = {
       '-------'        LIFE_MAG_1969:
       BILLY_WHO?       ALIVE_&_TOURING
      [PAUL_DEAD::HOAX]`
+  },
+  'EXP-086': {
+    code: 'FBI//SABU_IRC',
+    glyph: '>:)',
+    art: String.raw`      .-------.        #LULZSEC_IRC
+     /  >   <  \       INFORMANT:SABU
+    |   \___/   |      FBI_SDNY_2011-14
+     \  /   \  /       STRATFOR_FILES
+      [MOLE::COURT_PROVEN]`
+  },
+  'EXP-087': {
+    code: 'ANON//CHANOLOGY',
+    glyph: '[#]',
+    art: String.raw`      .-------.        FEB_10_2008
+     /  o   o  \       100+_CITIES
+    |   \===/   |      4CHAN_/B/->IRL
+     \   \_/   /       GUY_FAWKES_MASK
+      [STREISAND::CONFIRMED]`
+  },
+  'EXP-088': {
+    code: 'ANON//MASK_NOISE',
+    glyph: '{?}',
+    art: String.raw`    +-[48H_ALERT]-+    NO_CENTRAL_KEY
+    |  / o   o \  |    REAL_LEAKS:YES
+    |  | \___/ |  |    VIRAL_CLIPS:NOISE
+    +-------------+    VERIFY_THE_HASH
+     [PARTIAL::OPEN_LABEL]`
   }
 };
 

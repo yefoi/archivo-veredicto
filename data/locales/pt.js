@@ -550,6 +550,24 @@ export default {
       subtitle: 'A lenda urbana mais famosa do rock começou como sátira universitária em 1969 procurando «pistas ocultas» nas capas dos Beatles.',
       originPlace: 'Drake University (Iowa) / Rádio WKNR Detroit / Reino Unido',
       summary: 'No outono de 1969 um artigo estudantil e um programa de rádio em Detroit espalharam o boato de que Paul McCartney morrera em 1966 e fora substituído por um sósia. A revista Life entrevistou McCartney vivo na Escócia semanas depois, seguido de quase seis décadas de carreira e identidade incontestável.'
+    },
+    'EXP-086': {
+      title: 'Anonymous, LulzSec e o informante do FBI («Sabu», 2011-2014)',
+      subtitle: 'O núcleo hacktivista saído do 4chan que vazou HBGary e Stratfor operou por meses com seu líder colaborando secretamente com o FBI.',
+      originPlace: 'Nova York / Canais IRC (SDNY / FBI)',
+      summary: 'Entre 2011 e 2012 os grupos LulzSec e AntiSec invadiram Sony, HBGary Federal e Stratfor. Sem que os colegas soubessem, Hector Xavier Monsegur («Sabu») fora preso em junho de 2011 e passou a cooperar secretamente com o FBI nos canais IRC, resultando em prisões nos EUA e Europa confirmadas nos autos federais de Nova York (2014).'
+    },
+    'EXP-087': {
+      title: 'Projeto Chanology (Anonymous salta do 4chan para as ruas, 2008)',
+      subtitle: 'A tentativa de censurar um vídeo vazado transformou um meme do 4chan /b/ em protestos com máscaras de Guy Fawkes em mais de 100 cidades.',
+      originPlace: '4chan /b/ -> Mais de 100 cidades',
+      summary: 'Em janeiro de 2008 tentativas de remover um vídeo interno vazado da Cientologia geraram um enorme efeito Streisand no 4chan /b/. Em 10 de fevereiro de 2008 milhares de pessoas protestaram de máscara de Guy Fawkes em mais de 100 cidades, consolidando o símbolo moderno do Anonymous.'
+    },
+    'EXP-088': {
+      title: '«Anonymous anuncia grande vazamento iminente» (Contas virais vs. realidade)',
+      subtitle: 'Existem vazamentos reais sob o nome Anonymous, mas a maioria dos vídeos com máscara e contagem regressiva no TikTok/X é apenas ruído sem provas.',
+      originPlace: 'X / TikTok / YouTube / IRC e DDoSecrets',
+      summary: 'A cada poucos meses viralizam vídeos com voz robótica prometendo revelações em 48 horas. Embora coletivos reais ligados ao Anonymous tenham publicado vazamentos verificados (HBGary, Stratfor, BlueLeaks 2020) e sofrido infiltração do FBI (EXP-086), não existe liderança central nem conta oficial: qualquer pessoa pode criar um aviso viral sem arquivos reais.'
     }
   }
 };

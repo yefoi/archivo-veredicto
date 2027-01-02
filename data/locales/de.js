@@ -550,6 +550,24 @@ export default {
       subtitle: 'Die berühmteste Rock-Legende entstand 1969 aus einem Studenten-Scherz auf der Suche nach «versteckten Hinweisen» auf Beatles-Covern.',
       originPlace: 'Drake University (Iowa) / Radio WKNR Detroit / Großbritannien',
       summary: 'Im Herbst 1969 entfachten eine satirische Studentenzeitung und ein Radio-DJ in Detroit das Gerücht, Paul McCartney sei 1966 verunglückt und durch einen Doppelgänger ersetzt worden. Das Magazin Life fand McCartney Wochen später lebendig in Schottland, gefolgt von fast sechs weiteren Jahrzehnten Musikgeschichte.'
+    },
+    'EXP-086': {
+      title: 'Anonymous, LulzSec & der FBI-Maulwurf («Sabu», 2011-2014)',
+      subtitle: 'Der aus 4chan stammende Hacktivisten-Kern hinter HBGary und Stratfor agierte monatelang, während sein Anführer geheim für das FBI arbeitete.',
+      originPlace: 'New York / IRC-Kanäle (SDNY / FBI)',
+      summary: '2011-2012 drangen LulzSec und AntiSec bei Sony, HBGary Federal und Stratfor ein. Ohne Wissen der Gruppe war Hector Xavier Monsegur («Sabu») im Juni 2011 vom FBI festgenommen worden und kooperierte verdeckt in den zentralen IRC-Kanälen, was laut New Yorker Bundesgerichtsakten (2014) zu internationalen Festnahmen führte.'
+    },
+    'EXP-087': {
+      title: 'Projekt Chanology (Anonymous wechselt von 4chan auf die Straße, 2008)',
+      subtitle: 'Der Versuch, ein geleaktes Video zu löschen, machte ein 4chan-/b/-Meme zu weltweiten Guy-Fawkes-Protesten in über 100 Städten.',
+      originPlace: '4chan /b/ -> Über 100 Städte weltweit',
+      summary: 'Im Januar 2008 lösten Löschforderungen gegen ein internes Scientology-Video einen massiven Streisand-Effekt auf 4chan /b/ aus. Am 10. Februar 2008 demonstrierten Tausende mit Guy-Fawkes-Masken in über 100 Städten und prägten das globale Symbol von Anonymous.'
+    },
+    'EXP-088': {
+      title: '«Anonymous kündigt großen Leak an» (Virale Accounts vs. Realität)',
+      subtitle: 'Echte Leaks unter dem Namen Anonymous gibt es, doch die meisten maskierten 48-Stunden-Videos auf X und TikTok sind reines Engagement-Rauschen.',
+      originPlace: 'X / TikTok / YouTube / IRC & DDoSecrets',
+      summary: 'Alle paar Monate gehen Videos mit Roboterstimme viral, die Enthüllungen binnen 48 Stunden versprechen. Zwar veröffentlichten reale Kollektive verifizierte Archive (HBGary, Stratfor, BlueLeaks 2020) und wurden teils vom FBI infiltriert (EXP-086), doch ohne zentrale Führung oder offiziellen Schlüssel kann jeder virale Drohungen ohne Belege hochladen.'
     }
   }
 };

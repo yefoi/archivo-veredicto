@@ -50,7 +50,8 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-066': 70, 'EXP-067': 78, 'EXP-068': 78, 'EXP-069': 85, 'EXP-070': 76,
   'EXP-071': 66, 'EXP-072': 64, 'EXP-073': 75, 'EXP-074': 74, 'EXP-075': 78,
   'EXP-076': 43, 'EXP-077': 83, 'EXP-078': 96, 'EXP-079': 94, 'EXP-080': 68,
-  'EXP-081': 72, 'EXP-082': 73, 'EXP-083': 76, 'EXP-084': 85, 'EXP-085': 79
+  'EXP-081': 72, 'EXP-082': 73, 'EXP-083': 76, 'EXP-084': 85, 'EXP-085': 79,
+  'EXP-086': 76, 'EXP-087': 74, 'EXP-088': 88
 };
 
 /**
@@ -179,6 +180,20 @@ export const EVIDENCE_HISTORY_BY_ID = {
     { label: '1934', score: 22, note: 'Foto Cirujano' },
     { label: '1994', score: 8, note: 'Confesión fraude' },
     { label: '2019', score: 4, note: 'eDNA Univ. Otago' }
+  ],
+  'EXP-086': [
+    { label: 'Jun 11', score: 18, note: 'Arresto secreto Sabu' },
+    { label: 'Mar 12', score: 78, note: 'Redada LulzSec' },
+    { label: 'May 14', score: 93, note: 'Autos SDNY / FBI' }
+  ],
+  'EXP-087': [
+    { label: 'Ene 08', score: 54, note: 'Vídeo YouTube 4chan' },
+    { label: 'Feb 08', score: 94, note: 'Protestas 100+ ciudades' }
+  ],
+  'EXP-088': [
+    { label: '2011', score: 66, note: 'HBGary & Stratfor' },
+    { label: '2017', score: 48, note: 'Oleada vídeos falsos' },
+    { label: '2027', score: 58, note: 'Leaks reales + ruido' }
   ]
 };
 
