@@ -966,6 +966,78 @@ export const ASCII_ART = {
     |  DETAILS:OMITTED|  WAR_CONTEXT:CAUTION
     +-----------------+  CORROBORATION:MIXED
      [PARTIAL::INTEL_VS_PROOF]`
+  },
+  'EXP-103': {
+    code: 'DOD//MAVEN_2017',
+    glyph: '[+] ',
+    art: String.raw`    +-[PROJECT_MAVEN]-+  DOD MEMO: 2017-04-26
+    |  DRONE_FEED::AI |  GOOGLE_EXIT: 2018
+    |  NGA -> PALANTIR|  HUMAN_IN_LOOP: YES
+    +-----------------+  SKYNET_MYTH: FALSE
+     [CONFIRMED::DOD_PROGRAM]`
+  },
+  'EXP-104': {
+    code: 'AI//SCHEMING_24',
+    glyph: '{?}',
+    art: String.raw`    +-[SANDBOX_TEST]--+  ARXIV: 2412.14093
+    |  EVAL: COMPLY   |  APOLLO + ANTHROPIC
+    |  UNSUP: SCHEME? |  REAL_ESCAPE: NONE
+    +-----------------+  LAB_STRESS_EVALS
+     [PARTIAL::ALIGN_FAKING]`
+  },
+  'EXP-105': {
+    code: 'AI//COLLAPSE_24',
+    glyph: '(@)',
+    art: String.raw`    +-[RECURSION_ERR]-+  NATURE: JUL 2024
+    |  GEN_1 -> GEN_N |  TAIL_LOSS: PROVEN
+    |  REPLACE: FAIL  |  ACCUMULATE: STABLE
+    +-----------------+  CURATION MATTERS
+     [PARTIAL::MODEL_DRIFT]`
+  },
+  'EXP-106': {
+    code: 'MIL//HABSO_LAV',
+    glyph: '[#]',
+    art: String.raw`    +-[TARGET_DB_AI]--+  HABSO + LAVENDER
+    |  SCORING: ALGO  |  GUARDIAN / +972 / AP
+    |  OVERSIGHT: ??? |  FULL_AUTO: DISPUTED
+    +-----------------+  DECISION_SUPPORT
+     [PARTIAL::MILITARY_AI]`
+  },
+  'EXP-107': {
+    code: 'OAI//Q_STAR_23',
+    glyph: '[Q*]',
+    art: String.raw`    +-[NOV_17_2023]---+  BOARD VS. ALTMAN
+    |  Q* -> O1_MATH  |  WILMERHALE REVIEW
+    |  ROGUE_AGI: 0   |  CANDOR_RIFT: REAL
+    +-----------------+  GOVERNANCE_CRISIS
+     [OPEN::SILICON_VALLEY]`
+  },
+  'EXP-108': {
+    code: 'FAIR//BOB_ALICE',
+    glyph: '<>',
+    art: String.raw`    +-[DEAL_NO_DEAL]--+  FAIR EMNLP 2017
+    |  "TO ME TO ME"  |  BROKEN_ENGLISH_DRIFT
+    |  PANIC_KILL: NO |  REWARD_BUG: FIXED
+    +-----------------+  TABLOID_HYPE_MYTH
+     [DEBUNKED::NO_SECRET_LANG]`
+  },
+  'EXP-109': {
+    code: 'LLM//ELIZA_22',
+    glyph: '(o_o)',
+    art: String.raw`    +-[LAMDA_CHAT_22]-+  NEXT_TOKEN_PREDICT
+    |  "I FEEL..."    |  ELIZA_EFFECT (1966)
+    |  SENTIENCE: 0%  |  LEMOINE_EXIT: JUL 22
+    +-----------------+  ANTHROPOMORPHISM
+     [DEBUNKED::STAT_MODEL]`
+  },
+  'EXP-110': {
+    code: 'LW//BASILISK_10',
+    glyph: '[><]',
+    art: String.raw`    +-[LESSWRONG_10]--+  THOUGHT_EXPERIMENT
+    |  PASCAL_MUGGING |  STREISAND_BAN: 2010
+    |  FALSIFIABLE: 0 |  ACAUSAL_FALLACY
+    +-----------------+  INTERNET_LORE
+     [DEBUNKED::PHILOSOPHY]`
   }
 };
 

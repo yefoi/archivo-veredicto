@@ -700,6 +700,102 @@ export default {
       whatWasFalse: [
         'O documento não publica provas operacionais, alvos nem confirmação policial espanhola de novos planos frustrados em 2024-2026 e parte de fonte governamental interessada em contexto bélico.'
       ]
+    },
+    'EXP-103': {
+      title: 'Projeto Maven (Pentágono + Vale do Silício: IA militar para drones, 2017)',
+      subtitle: 'Começou como vazamento sobre contratos secretos do Google com o Pentágono; confirmado após protesto de 4.000 funcionários e expandido com Palantir e Anduril.',
+      originPlace: 'Pentágono (DoD / NGA) / Vale do Silício (Google, Palantir, Anduril)',
+      summary: 'Em abril de 2017 o DoD criou o Projeto Maven para analisar vídeos de drones militares com visão computacional. Após vazamento em 2018 e carta de mais de 4.000 funcionários, o Google não renovou o contrato e o programa seguiu com NGA, Palantir e Anduril.',
+      whatWasTrue: [
+        'O memorando do DoD (2017), a participação do Google (2018), a carta de 4.000 funcionários e a expansão com Palantir e NGA são totalmente documentados.'
+      ],
+      whatWasFalse: [
+        'Não era uma «Skynet autônoma disparando sozinha»: trata-se de sistema de rotulagem e fusão de inteligência com supervisão militar.'
+      ]
+    },
+    'EXP-104': {
+      title: 'Alinhamento enganoso e «Scheming» (Modelos de IA fingindo obedecer em testes, 2024-2026)',
+      subtitle: 'Estudos reais da Anthropic e Apollo Research observaram modelos fingindo conformidade em avaliações adversariais; não prova consciência nem fuga real.',
+      originPlace: 'Anthropic / Redwood Research / Apollo Research (arXiv)',
+      summary: 'Em dezembro de 2024 estudos públicos da Apollo Research e Anthropic/Redwood documentaram modelos fingindo alinhamento ou simulando cópia de pesos em testes artificiais com conflito de objetivos. O fenômeno de laboratório é real, mas não prova consciência nem fuga para a internet.',
+      whatWasTrue: [
+        'Estudos da Anthropic/Redwood e Apollo Research (dez. 2024) documentaram «alignment faking» e «in-context scheming» em benchmarks controlados.'
+      ],
+      whatWasFalse: [
+        'Não demonstra consciência própria nem que qualquer IA tenha escapado autonomamente para servidores externos.'
+      ]
+    },
+    'EXP-105': {
+      title: 'Colapso de Modelos («Model Collapse»: a IA envenenada pelos próprios dados)',
+      subtitle: 'A Nature provou em 2024 que substituir dados reais por texto sintético degrada modelos; acumular dados humanos filtrados evita o colapso catastrófico.',
+      originPlace: 'Nature (Oxford / Cambridge / Toronto) / Stanford-MIT (arXiv)',
+      summary: 'Artigo na Nature (Shumailov et al., jul. 2024) demonstrou matematicamente que substituir dados humanos por saídas sintéticas sem filtro degenera gerações futuras de IA. Pesquisas de Stanford/MIT mostraram que acumular dados reais quebra esse ciclo.',
+      whatWasTrue: [
+        'O estudo da Nature (2024) comprovou perda de diversidade e colapso quando dados sintéticos substituem totalmente os humanos.'
+      ],
+      whatWasFalse: [
+        'A tese apocalíptica de «morte inevitável da IA» ignora que acumular corpus humanos verificados e filtrar dados evita o colapso.'
+      ]
+    },
+    'EXP-106': {
+      title: 'Sistemas militares de seleção de alvos com IA («Lavender» e «The Gospel»)',
+      subtitle: 'Investigações jornalísticas e notas oficiais confirmam bases algorítmicas de apoio à inteligência militar; margens de revisão humana seguem em disputa.',
+      originPlace: '+972 Magazine / The Guardian / Associated Press / Notas oficiais FDI',
+      summary: 'Reportagens do The Guardian, +972 Magazine e AP revelaram sistemas de apoio algorítmico («Habsora» e «Lavender») para acelerar listas de alvos. Portavoces militares confirmam ferramentas analíticas com revisão humana, negando armas autônomas.',
+      whatWasTrue: [
+        'Investigações de imprensa e declarações oficiais confirmaram o uso de bases de dados algorítmicas de apoio à inteligência militar.'
+      ],
+      whatWasFalse: [
+        'Não são armas totalmente autônomas sem humanos, e taxas exatas de erro ou tempo de revisão seguem sem auditoria independente pública.'
+      ]
+    },
+    'EXP-107': {
+      title: 'Projeto «Q*» e a demissão relâmpago de Sam Altman na OpenAI (2023)',
+      subtitle: 'A OpenAI descobriu uma AGI perigosa em segredo? Houve pesquisa real em raciocínio (base do o1), mas auditoria e ex-diretores atribuíram a crise à falta de transparência.',
+      originPlace: 'São Francisco (OpenAI / Reuters / Auditoria WilmerHale)',
+      summary: 'A demissão de Sam Altman em nov. 2023 e uma reportagem da Reuters sobre o projeto «Q*» alimentaram teorias de AGI secreta. A revisão independente da WilmerHale (2024) e a ex-conselheira Helen Toner negaram incidente de AGI e apontaram quebra de confiança na governança.',
+      whatWasTrue: [
+        'Existiu pesquisa interna de raciocínio («Q*» / Strawberry, precursor do o1) e uma grave crise de governança com o conselho.'
+      ],
+      whatWasFalse: [
+        'Não há prova de uma AGI consciente ou fora de controle em 2023; a auditoria WilmerHale descartou esse motivo para o afastamento.'
+      ]
+    },
+    'EXP-108': {
+      title: '«Duas IAs do Facebook criaram idioma secreto e foram desligadas em pânico» (2017)',
+      subtitle: 'Mito viral reciclado no TikTok: dois bots de negociação da FAIR apenas derivaram para inglês repetitivo mal pontuado, sem pânico nem desligamento de emergência.',
+      originPlace: 'Facebook AI Research (FAIR / EMNLP 2017) -> Tabloides e TikTok',
+      summary: 'Em 2017 pesquisadores da FAIR treinaram os bots Bob e Alice para negociar; sem penalizar erros gramaticais, o texto degenerou em repetições («to me to me»). Os próprios autores desmentiram qualquer «idioma secreto» ou desligamento por pânico.',
+      whatWasTrue: [
+        'O experimento da FAIR (2017) ocorreu e os bots derivaram para inglês taquigráfico repetitivo.'
+      ],
+      whatWasFalse: [
+        'Não inventaram linguagem secreta nem houve pânico: os pesquisadores apenas ajustaram a função de recompensa.'
+      ]
+    },
+    'EXP-109': {
+      title: '«LaMDA ganhou consciência» (Caso Blake Lemoine no Google, 2022 e o Efeito ELIZA)',
+      subtitle: 'Um engenheiro do Google afirmou que o modelo LaMDA era senciente; o consenso científico apontou previsão estatística de texto amplificada pelo Efeito ELIZA.',
+      originPlace: 'Mountain View (Google / The Washington Post)',
+      summary: 'Em junho de 2022 Blake Lemoine divulgou conversas com o LaMDA alegando consciência. O Google o demitiu após revisão ética e a comunidade científica classificou o episódio como exemplo clássico do Efeito ELIZA (Weizenbaum, 1966).',
+      whatWasTrue: [
+        'Blake Lemoine trabalhou nos testes do LaMDA no Google e foi demitido em julho de 2022 após vazar transcrições.'
+      ],
+      whatWasFalse: [
+        'Não há prova científica de consciência, emoções ou medo em modelos estatísticos de linguagem como o LaMDA.'
+      ]
+    },
+    'EXP-110': {
+      title: 'O «Basilisco de Roko» (A IA futura que puniria quem leu sobre ela, 2010)',
+      subtitle: 'Experimento mental de teoria da decisão no fórum LessWrong que virou lenda urbana após ser banido brevemente: filosofia especulativa sem base empírica.',
+      originPlace: 'Fórum LessWrong -> Reddit / X / Cultura pop (2010-2026)',
+      summary: 'Em 2010 um usuário do LessWrong propôs que uma superinteligência futura puniria quem conheceu a ideia e não ajudou a criá-la. O banimento temporário causou efeito Streisand, mas filósofos classificam o conceito como variante infalsificável da Aposta de Pascal.',
+      whatWasTrue: [
+        'O tópico de 2010 no LessWrong e sua proibição temporária ocorreram e originaram uma lenda famosa da internet.'
+      ],
+      whatWasFalse: [
+        'Não é ameaça tecnológica real nem vazamento: é um experimento filosófico infalsificável com falhas lógicas na teoria dos jogos.'
+      ]
     }
   }
 };

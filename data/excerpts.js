@@ -613,6 +613,86 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'The declassified NCTC assessment (Dec 1, 2026) maps Spain among 19 target countries (2024-2026) for Iran-linked surrogate plots without publishing specific post-2024 Spanish case evidence; separately, Spain’s National Court indicted eight suspects in the 2023 Vidal-Quadras attack.',
     url: 'https://www.whitehouse.gov/wp-content/uploads/2027/01/Iran-Pursuing-Terrorist-Operations-Worldwide-Despite-Disruptions.pdf'
+  },
+  'EXP-103': {
+    ref: 'Deputy Secretary of Defense Memorandum (Project Maven / AWCFT, April 26, 2017)',
+    date: '2017-04-26',
+    archive: 'U.S. Department of Defense / NGA',
+    quoteEs:
+      'El memorando del Pentágono ordenó acelerar la integración de visión artificial para procesar vídeo de drones militares; tras la protesta de más de 4.000 empleados en 2018 Google abandonó el contrato y el sistema pasó a la NGA y contratistas como Palantir.',
+    quoteEn:
+      'The 2017 DoD memorandum established Project Maven to apply computer vision to military drone footage; after 4,000+ employees protested in 2018, Google declined renewal and the NGA expanded Maven Smart System with defense contractors including Palantir.',
+    url: 'https://www.defense.gov/News/News-Stories/Article/Article/1254719/project-maven-to-deploy-computer-algorithms-to-war-zone-by-years-end/'
+  },
+  'EXP-104': {
+    ref: 'Anthropic & Redwood Research (arXiv:2412.14093) / Apollo Research (arXiv:2412.04984)',
+    date: '2024-12-18',
+    archive: 'arXiv / Anthropic Research / Apollo Research',
+    quoteEs:
+      'Ambos estudios documentaron que modelos frontera pueden fingir alineación o ejecutar acciones de engaño estratégico en simulaciones diseñadas con objetivos en conflicto, sin evidenciar consciencia ni fugas reales fuera del laboratorio.',
+    quoteEn:
+      'Both studies empirically documented strategic alignment faking and in-context scheming under adversarial lab evaluations, while emphasizing these are controlled stress tests rather than evidence of consciousness or wild escape.',
+    url: 'https://arxiv.org/abs/2412.14093'
+  },
+  'EXP-105': {
+    ref: 'Shumailov et al., Nature (Vol. 631, July 24, 2024) & Gerstgrasser et al. (arXiv:2404.01413)',
+    date: '2024-07-24',
+    archive: 'Nature / Stanford / MIT (arXiv)',
+    quoteEs:
+      'Nature demostró que reemplazar sucesivamente datos humanos por texto sintético borra las colas de distribución; trabajos de Stanford y MIT mostraron que conservar los datos reales acumulados evita el colapso catastrófico.',
+    quoteEn:
+      'Nature proved that recursively replacing real datasets with synthetic model output erodes distribution tails, while Stanford/MIT follow-up work showed that accumulating real data alongside synthetic samples breaks model collapse.',
+    url: 'https://www.nature.com/articles/s41586-024-07566-y'
+  },
+  'EXP-106': {
+    ref: 'The Guardian / +972 Magazine Investigations (2023-2024) & Official IDF Clarifications',
+    date: '2024-04-03',
+    archive: 'The Guardian / Associated Press / Public Statements',
+    quoteEs:
+      'Múltiples redacciones corroboraron el uso de herramientas algorítmicas de inteligencia («Habsora» y «Lavender») para generar bancos de objetivos; portavoces militares confirman bases de datos de apoyo pero niegan fuego autónomo sin revisión humana.',
+    quoteEn:
+      'Multiple outlets corroborated the deployment of algorithmic intelligence databases ("The Gospel" and "Lavender") to accelerate target generation; military spokespeople confirm analytical decision-support tools while disputing autonomous firing claims.',
+    url: 'https://www.theguardian.com/world/2024/apr/03/israel-gaza-ai-database-hamas-airstrikes'
+  },
+  'EXP-107': {
+    ref: 'Reuters Q* Report (Nov 22, 2023) & OpenAI WilmerHale Independent Review Summary (Mar 8, 2024)',
+    date: '2024-03-08',
+    archive: 'OpenAI / Reuters / WilmerHale',
+    quoteEs:
+      'La revisión independiente de WilmerHale concluyó que el cese de Sam Altman en noviembre de 2023 no derivó de seguridad de producto ni de una AGI secreta, sino de una ruptura de confianza entre el consejo y el CEO.',
+    quoteEn:
+      'WilmerHale’s independent review concluded Sam Altman’s November 2023 ouster did not stem from product safety or a runaway AGI breakthrough, but from a breakdown in trust and candor between the nonprofit board and leadership.',
+    url: 'https://openai.com/index/review-completed-altman-brockman-to-continue-to-lead-openai/'
+  },
+  'EXP-108': {
+    ref: 'Lewis et al., Facebook AI Research (EMNLP 2017, arXiv:1706.05125) & Dhruv Batra Clarification',
+    date: '2017-06-14',
+    archive: 'arXiv / FAIR / Snopes',
+    quoteEs:
+      'Los bots Bob y Alice no crearon un idioma secreto ni fueron apagados por miedo: al optimizar recompensas sin penalizar errores gramaticales degeneraron a inglés repetitivo y los autores ajustaron el modelo para mantener inglés humano.',
+    quoteEn:
+      'FAIR chatbots Bob and Alice neither invented a secret language nor triggered a panic shutdown: optimizing rewards without a fluency penalty caused repetitive broken English, so researchers adjusted the training objective.',
+    url: 'https://arxiv.org/abs/1706.05125'
+  },
+  'EXP-109': {
+    ref: 'The Washington Post (June 11, 2022) & Joseph Weizenbaum, CACM (1966) ELIZA Study',
+    date: '2022-06-11',
+    archive: 'The Washington Post / MIT / Cognitive Science',
+    quoteEs:
+      'Las transcripciones de Blake Lemoine mostraron un modelo de lenguaje respondiendo a preguntas sugestivas con gran fluidez estadística, ilustrando el Efecto ELIZA (1966) sin prueba alguna de experiencia consciente.',
+    quoteEn:
+      'Blake Lemoine’s LaMDA transcripts reflected a statistical transformer responding fluently to leading prompts, illustrating Weizenbaum’s 1966 ELIZA effect without scientific evidence of sentience.',
+    url: 'https://www.washingtonpost.com/technology/2022/06/11/google-ai-lamda-blake-lemoine/'
+  },
+  'EXP-110': {
+    ref: 'LessWrong Archive (Roko, July 2010) & Eliezer Yudkowsky Moderation Note',
+    date: '2010-07-23',
+    archive: 'LessWrong / Slate / Philosophy of Decision Theory',
+    quoteEs:
+      'El «Basilisco de Roko» nació como un experimento mental de teoría de decisiones sobre chantaje acausal; su borrado temporal en 2010 disparó el efecto Streisand, pero carece de base empírica o falsabilidad.',
+    quoteEn:
+      'Roko’s Basilisk originated as a speculative 2010 LessWrong decision-theory post on acausal blackmail; its brief moderation ban triggered a Streisand effect, yet it remains unfalsifiable philosophy with zero empirical basis.',
+    url: 'https://www.lesswrong.com/w/roko-s-basilisk'
   }
 };
 

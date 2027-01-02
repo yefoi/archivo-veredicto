@@ -58,7 +58,8 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-086': 76, 'EXP-087': 74, 'EXP-088': 88, 'EXP-089': 84, 'EXP-090': 79,
   'EXP-091': 82, 'EXP-092': 89, 'EXP-093': 87, 'EXP-094': 88, 'EXP-095': 95,
   'EXP-096': 78, 'EXP-097': 93, 'EXP-098': 82, 'EXP-099': 89, 'EXP-100': 86,
-  'EXP-101': 91, 'EXP-102': 86
+  'EXP-101': 91, 'EXP-102': 86, 'EXP-103': 74, 'EXP-104': 88, 'EXP-105': 81,
+  'EXP-106': 87, 'EXP-107': 93, 'EXP-108': 94, 'EXP-109': 89, 'EXP-110': 88
 };
 
 /**
@@ -267,6 +268,42 @@ export const EVIDENCE_HISTORY_BY_ID = {
     { label: 'Nov 23', score: 44, note: 'Ataque Vidal-Quadras Madrid' },
     { label: 'Jul 25', score: 60, note: 'Procesamiento Audiencia Nacional' },
     { label: 'Ene 27', score: 62, note: 'Mapa NCTC/ODNI sin detalle ESP' }
+  ],
+  'EXP-103': [
+    { label: 'Abr 17', score: 40, note: 'Memo DoD Proyecto Maven' },
+    { label: 'Jun 18', score: 88, note: 'Carta 4.000 empleados Google' },
+    { label: '2025', score: 95, note: 'Contratos NGA / Palantir' }
+  ],
+  'EXP-104': [
+    { label: 'Dic 24', score: 64, note: 'Papers Anthropic y Apollo' },
+    { label: '2025', score: 68, note: 'Tests replicados en laboratorio' },
+    { label: '2027', score: 68, note: 'Riesgo de eval, sin fuga real' }
+  ],
+  'EXP-105': [
+    { label: 'May 23', score: 56, note: 'Preprint Curse of Recursion' },
+    { label: 'Abr 24', score: 66, note: 'Mitigación por acumulación' },
+    { label: 'Jul 24', score: 72, note: 'Publicación en Nature' }
+  ],
+  'EXP-106': [
+    { label: 'Nov 23', score: 58, note: 'Reportaje Habsora' },
+    { label: 'Abr 24', score: 74, note: 'Corroboración prensa y notas FDI' }
+  ],
+  'EXP-107': [
+    { label: 'Nov 23', score: 34, note: 'Cese Altman y rumor Q*' },
+    { label: 'Mar 24', score: 44, note: 'Resumen WilmerHale' },
+    { label: 'Sep 24', score: 46, note: 'Lanzamiento o1 (Strawberry)' }
+  ],
+  'EXP-108': [
+    { label: 'Jul 17', score: 28, note: 'Titulares pánico FAIR' },
+    { label: 'Ago 17', score: 16, note: 'Desmentido autores y Snopes' }
+  ],
+  'EXP-109': [
+    { label: 'Jun 22', score: 24, note: 'Artículo WaPo / Lemoine' },
+    { label: 'Jul 22', score: 14, note: 'Consenso científico ELIZA' }
+  ],
+  'EXP-110': [
+    { label: 'Jul 10', score: 12, note: 'Hilo LessWrong y borrado' },
+    { label: '2014', score: 8, note: 'Análisis teoría de decisiones' }
   ]
 };
 

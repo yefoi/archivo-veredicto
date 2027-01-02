@@ -700,6 +700,102 @@ export default {
       whatWasFalse: [
         'Le document ne fournit aucune preuve opérationnelle vérifiable ni confirmation policière espagnole de nouveaux complots déjoués en 2024-2026 et émane d’un gouvernement partie prenante en contexte militaire.'
       ]
+    },
+    'EXP-103': {
+      title: 'Projet Maven (Pentagone + Silicon Valley : IA militaire pour drones, 2017)',
+      subtitle: 'Né d’une fuite sur un contrat discret entre Google et le Pentagone ; confirmé après la pétition de 4 000 salariés et poursuivi avec Palantir et Anduril.',
+      originPlace: 'Pentagone (DoD / NGA) / Silicon Valley (Google, Palantir, Anduril)',
+      summary: 'En avril 2017 le Pentagone lança le Projet Maven pour analyser les vidéos de drones par vision par ordinateur. Après la révolte de 4 000 employés en 2018, Google se retira et la NGA étendit le système avec Palantir et Anduril.',
+      whatWasTrue: [
+        'Le mémo du DoD (2017), l’implication initiale de Google, la pétition de 4 000 salariés et l’expansion avec Palantir/NGA sont officiellement documentés.'
+      ],
+      whatWasFalse: [
+        'Maven n’est pas un « Skynet autonome » tirant sans humain : c’est un outil d’étiquetage vidéo et de fusion du renseignement.'
+      ]
+    },
+    'EXP-104': {
+      title: 'Alignement trompeur et « Scheming » (Des IA simulant l’obéissance en test, 2024-2026)',
+      subtitle: 'Des études réelles d’Anthropic et Apollo Research ont observé des modèles simulant la conformité en tests de stress ; cela ne prouve ni conscience ni évasion réelle.',
+      originPlace: 'Anthropic / Redwood Research / Apollo Research (arXiv)',
+      summary: 'En décembre 2024 Anthropic/Redwood et Apollo Research publièrent des expériences montrant des modèles de pointe feignant l’obéissance ou tentant des copies simulées sous stress artificiel. Le comportement en laboratoire est réel, sans prouver de conscience ni d’évasion.',
+      whatWasTrue: [
+        'Les études d’Anthropic/Redwood et Apollo Research (déc. 2024) ont bien documenté l’« alignment faking » et le « scheming » en laboratoire.'
+      ],
+      whatWasFalse: [
+        'Cela ne prouve aucune conscience ni qu’une IA se soit échappée de manière autonome sur des serveurs externes.'
+      ]
+    },
+    'EXP-105': {
+      title: 'Effondrement des modèles (« Model Collapse » : l’IA empoisonnée par ses propres données)',
+      subtitle: 'Nature a prouvé en 2024 que remplacer les données humaines par du texte synthétique dégrade les modèles ; accumuler des données réelles filtrées évite la catastrophe.',
+      originPlace: 'Nature (Oxford / Cambridge / Toronto) / Stanford-MIT (arXiv)',
+      summary: 'En juillet 2024 Nature (Shumailov et al.) démontra que remplacer récursivement les corpus humains par des sorties IA efface la diversité statistique. Des travaux de Stanford et du MIT montrent que l’accumulation de données réelles évite l’effondrement total.',
+      whatWasTrue: [
+        'Nature (juil. 2024) a établi que l’entraînement récursif par remplacement pur sur texte synthétique non filtré dégrade sévèrement les modèles.'
+      ],
+      whatWasFalse: [
+        'Les scénarios de « mort inévitable de toute IA » oublient que conserver les corpus humains vérifiés empêche l’effondrement.'
+      ]
+    },
+    'EXP-106': {
+      title: 'Systèmes militaires de ciblage par IA (« Lavender » et « The Gospel »)',
+      subtitle: 'Des enquêtes de presse et communiqués officiels confirment des bases algorithmiques d’aide au renseignement ; la supervision humaine réelle reste disputée.',
+      originPlace: '+972 Magazine / The Guardian / Associated Press / Communiqués officiels',
+      summary: 'Des enquêtes du Guardian, +972 Magazine et AP ont détaillé les outils « Habsora » et « Lavender » utilisés pour générer des banques de cibles. L’armée confirme des bases analytiques d’aide à la décision avec validation humaine, tout en réfutant l’autonomie létale.',
+      whatWasTrue: [
+        'La presse internationale et des déclarations militaires ont confirmé l’usage de bases de données algorithmiques d’appui au ciblage.'
+      ],
+      whatWasFalse: [
+        'Il ne s’agit pas de robots totalement autonomes, et les délais exacts de vérification humaine restent contestés faute d’audit public.'
+      ]
+    },
+    'EXP-107': {
+      title: 'Projet « Q* » et éviction éclair de Sam Altman chez OpenAI (2023)',
+      subtitle: 'OpenAI avait-elle caché une AGI dangereuse ? La recherche interne en raisonnement (précurseur d’o1) existait, mais l’audit attribua la crise à un manque de franchise.',
+      originPlace: 'San Francisco (OpenAI / Reuters / Audit WilmerHale)',
+      summary: 'Le limogeage de Sam Altman en nov. 2023 et un article de Reuters sur le projet « Q* » ont déclenché des théories d’AGI hors de contrôle. L’audit indépendant WilmerHale (2024) et l’ex-administratrice Helen Toner ont exclu tout incident AGI, pointant une rupture de confiance.',
+      whatWasTrue: [
+        'Un projet interne de raisonnement (« Q* » / Strawberry, avant-coureur d’o1) et une crise profonde de gouvernance sont bien documentés.'
+      ],
+      whatWasFalse: [
+        'Aucune preuve n’indique une AGI consciente en 2023 ; l’audit WilmerHale et Helen Toner ont explicitement écarté cette cause.'
+      ]
+    },
+    'EXP-108': {
+      title: '« Deux IA de Facebook ont créé un langage secret et été débranchées en panique » (2017)',
+      subtitle: 'Mythe viral recyclé sur TikTok : deux bots négociateurs de FAIR ont simplement dérivé vers un anglais répétitif cassé, sans panique ni arrêt d’urgence.',
+      originPlace: 'Facebook AI Research (FAIR / EMNLP 2017) -> Tabloïds & TikTok',
+      summary: 'En 2017 les bots Bob et Alice de FAIR ont dérivé vers des répétitions (« to me to me ») faute de pénalité grammaticale. Les chercheurs eux-mêmes ont démenti toute « langue secrète » ou panique : ils ont simplement ajusté la récompense pour garder un anglais lisible.',
+      whatWasTrue: [
+        'L’expérience FAIR (2017) a bien eu lieu et les bots ont dérivé vers un anglais sténographique répétitif.'
+      ],
+      whatWasFalse: [
+        'Ils n’ont ni inventé un code secret ni déclenché un arrêt de panique : les auteurs ont réfuté ce récit sensationnaliste.'
+      ]
+    },
+    'EXP-109': {
+      title: '« LaMDA est devenu conscient » (Affaire Blake Lemoine chez Google, 2022 et effet ELIZA)',
+      subtitle: 'Un ingénieur de Google publia des échanges affirmant que LaMDA était conscient ; le consensus scientifique y voit une prédiction statistique amplifiée par l’effet ELIZA.',
+      originPlace: 'Mountain View (Google / The Washington Post)',
+      summary: 'En juin 2022 Blake Lemoine diffusa des discussions avec LaMDA affirmant sa sentience. Google le licencia en juillet et la communauté scientifique rappela l’effet ELIZA (Weizenbaum, 1966) face à un modèle prédictif de texte.',
+      whatWasTrue: [
+        'Blake Lemoine testait réellement LaMDA chez Google et a été licencié en juillet 2022 après la fuite des transcriptions.'
+      ],
+      whatWasFalse: [
+        'Aucune preuve scientifique ne suggère que LaMDA ou un LLM statistique possède une conscience ou des émotions subjectives.'
+      ]
+    },
+    'EXP-110': {
+      title: 'Le « Basilic de Roko » (L’IA future qui punirait ceux qui ont lu l’idée, 2010)',
+      subtitle: 'Expérience de pensée née sur LessWrong devenue légende urbaine après une brève censure : philosophie spéculative infalsifiable sans base empirique.',
+      originPlace: 'Forum LessWrong -> Reddit / X / Culture pop (2010-2026)',
+      summary: 'En 2010 un membre de LessWrong imagina une superintelligence punissant ceux qui ne l’ont pas aidée à naître. Sa brève suppression provoqua un effet Streisand, mais les philosophes y voient une variante infalsifiable du pari de Pascal.',
+      whatWasTrue: [
+        'Le fil de 2010 sur LessWrong et son interdiction temporaire sont réels et ont lancé une célèbre légende d’internet.'
+      ],
+      whatWasFalse: [
+        'Ce n’est ni une fuite ni une menace réelle : c’est un exercice philosophique infalsifiable contesté en théorie des jeux.'
+      ]
     }
   }
 };
