@@ -2544,8 +2544,7 @@ function buildGoogleCalendarUrl(dossier) {
   const nextDayDate = new Date(`${dossier.deadline}T00:00:00Z`);
   nextDayDate.setUTCDate(nextDayDate.getUTCDate() + 1);
   const nextYmd = nextDayDate.toISOString().slice(0, 10).replaceAll('-', '');
-  const lang = getLang();
-  const url = `${getDossierShareUrl(dossier.id)}${lang !== 'es' ? `?lang=${encodeURIComponent(lang)}` : ''}`;
+  const url = getDossierShareUrl(dossier.id);
   const title = `[TinfoilRadar] ${dossier.id}: ${dossier.title}`;
   const details = `${dossier.subtitle || ''}\n\n${url}`;
   const params = new URLSearchParams({
@@ -2572,8 +2571,7 @@ function downloadVerdictIcs(dossier) {
   nextDayDate.setUTCDate(nextDayDate.getUTCDate() + 1);
   const nextYmd = nextDayDate.toISOString().slice(0, 10).replaceAll('-', '');
   const stamp = `${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
-  const lang = getLang();
-  const url = `${getDossierShareUrl(dossier.id)}${lang !== 'es' ? `?lang=${encodeURIComponent(lang)}` : ''}`;
+  const url = getDossierShareUrl(dossier.id);
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
