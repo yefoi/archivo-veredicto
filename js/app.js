@@ -1369,14 +1369,17 @@ function formatRelativeVoteTime(iso) {
 }
 
 function buildRecentVotesBarMarkup() {
-  const recent = (state.recentVotes || []).slice(0, 5);
+  const recent = (state.recentVotes || []).slice(0, 4);
   if (recent.length === 0) return '';
   const itemsHtml = recent
     .map((v) => {
       const d = getDossierById(v.dossierId);
       const isYes = v.stance === 'yes';
-      const stanceText = isYes ? `▲ ${t('voteRealShort')}` : `▼ ${t('voteSmoke')}`;
-      const shortTitle = d ? (d.title.length > 24 ? `${d.title.slice(0, 23).trim()}…` : d.title) : '';
+      const isForecast = d?.status === 'en_curso';
+      const stanceText = isYes
+        ? `▲ ${isForecast ? t('recentVotesYesWill') : t('recentVotesYesReal')}`
+        : `▼ ${t('voteSmoke')}`;
+      const shortTitle = d ? (d.title.length > 20 ? `${d.title.slice(0, 19).trim()}…` : d.title) : '';
       const relTime = formatRelativeVoteTime(v.votedAt);
       const tooltip = d ? `${d.id} · ${d.title}` : v.dossierId;
       return `
