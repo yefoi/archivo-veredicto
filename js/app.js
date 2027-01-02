@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=6.0';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=6.0';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=6.0';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=6.0';
-import { getExcerptForDossier } from '../data/excerpts.js?v=6.0';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=6.1';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=6.1';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=6.1';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=6.1';
+import { getExcerptForDossier } from '../data/excerpts.js?v=6.1';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -28,7 +28,7 @@ import {
   computeCriticalEyeStats,
   getEvidenceHistory,
   getRecentMovements
-} from './scoring.js?v=6.0';
+} from './scoring.js?v=6.1';
 import {
   getVotes,
   getVoteMeta,
@@ -53,8 +53,8 @@ import {
   recordSiteVisit,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=6.0';
-import { renderMatrixChart } from './matrix.js?v=6.0';
+} from './storage.js?v=6.1';
+import { renderMatrixChart } from './matrix.js?v=6.1';
 import {
   drawShareCard,
   drawSourceCard,
@@ -68,10 +68,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=6.0';
-import { createQuizController } from './quiz.js?v=6.0';
-import { createCompareController } from './compare.js?v=6.0';
-import { createHigherLowerController } from './higherLower.js?v=6.0';
+} from './shareCard.js?v=6.1';
+import { createQuizController } from './quiz.js?v=6.1';
+import { createCompareController } from './compare.js?v=6.1';
+import { createHigherLowerController } from './higherLower.js?v=6.1';
 import {
   fetchBackendHealth,
   fetchLiveSignals,
@@ -85,13 +85,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=6.0';
+} from './api.js?v=6.1';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=6.0';
+} from './verifier.js?v=6.1';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -107,8 +107,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=6.0';
-import { renderHowItWorksView } from './guide.js?v=6.0';
+} from './i18n.js?v=6.1';
+import { renderHowItWorksView } from './guide.js?v=6.1';
 
 const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -156,6 +156,7 @@ const state = {
   matrixMode: 'matrix', // 'matrix' | 'compare'
   activeCollection: null,
   trendingDossiers: [],
+  recentVotes: [],
   watchlist: getWatchlist(),
   visited: getVisitedDossiers(),
   votes: getVotes(),
@@ -848,6 +849,7 @@ async function hydrateBackend() {
     state.remotePersistedVotes = true;
     state.remoteVoteDeltas = remoteVotes.data.counts || {};
     state.trendingDossiers = Array.isArray(remoteVotes.data.trending) ? remoteVotes.data.trending : [];
+    state.recentVotes = Array.isArray(remoteVotes.data.recentVotes) ? remoteVotes.data.recentVotes : [];
     needsRerender = true;
   }
 
@@ -1147,6 +1149,11 @@ async function castVote(dossierId, stance) {
     state.remoteVoteDeltas[dossierId] = next;
   }
 
+  if (nextStance === 'yes' || nextStance === 'no') {
+    const entry = { dossierId, stance: nextStance, votedAt: new Date().toISOString() };
+    state.recentVotes = [entry, ...(state.recentVotes || []).filter((v, idx) => !(idx === 0 && v.dossierId === dossierId))].slice(0, 8);
+  }
+
   rerenderVoteDependentViews(dossierId);
   if (state.votes[dossierId]) {
     const votedDossier = getDossierById(dossierId);
@@ -1164,12 +1171,22 @@ async function castVote(dossierId, stance) {
   if (res?.ok && res.data?.persisted) {
     state.remotePersistedVotes = true;
     state.remoteVoteDeltas[dossierId] = { yes: res.data.yes, no: res.data.no };
-    rerenderVoteDependentViews(dossierId);
+    if (nextStance === 'yes' || nextStance === 'no') {
+    const entry = { dossierId, stance: nextStance, votedAt: new Date().toISOString() };
+    state.recentVotes = [entry, ...(state.recentVotes || []).filter((v, idx) => !(idx === 0 && v.dossierId === dossierId))].slice(0, 8);
+  }
+
+  rerenderVoteDependentViews(dossierId);
   } else if (!res.unavailable && !res.ok) {
     state.votes = setVote(dossierId, prevVote || nextStance);
     state.voteMeta = getVoteMeta();
     if (prevDeltaSnapshot) state.remoteVoteDeltas[dossierId] = prevDeltaSnapshot;
-    rerenderVoteDependentViews(dossierId);
+    if (nextStance === 'yes' || nextStance === 'no') {
+    const entry = { dossierId, stance: nextStance, votedAt: new Date().toISOString() };
+    state.recentVotes = [entry, ...(state.recentVotes || []).filter((v, idx) => !(idx === 0 && v.dossierId === dossierId))].slice(0, 8);
+  }
+
+  rerenderVoteDependentViews(dossierId);
     showToast(res.data?.error || 'No se pudo sincronizar el voto');
   }
 }
@@ -1337,6 +1354,50 @@ function renderTermRadar() {
   });
 }
 
+function formatRelativeVoteTime(iso) {
+  if (!iso) return '';
+  const ts = Date.parse(iso);
+  if (!Number.isFinite(ts)) return '';
+  const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (diffSec < 60) return t('recentVotesJustNow');
+  const mins = Math.floor(diffSec / 60);
+  if (mins < 60) return t('recentVotesMinAgo', { n: mins });
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return t('recentVotesHourAgo', { n: hrs });
+  const days = Math.floor(hrs / 24);
+  return t('recentVotesDayAgo', { n: days });
+}
+
+function buildRecentVotesBarMarkup() {
+  const recent = (state.recentVotes || []).slice(0, 5);
+  if (recent.length === 0) return '';
+  const itemsHtml = recent
+    .map((v) => {
+      const d = getDossierById(v.dossierId);
+      const isYes = v.stance === 'yes';
+      const stanceText = isYes ? `▲ ${t('voteRealShort')}` : `▼ ${t('voteSmoke')}`;
+      const shortTitle = d ? (d.title.length > 24 ? `${d.title.slice(0, 23).trim()}…` : d.title) : '';
+      const relTime = formatRelativeVoteTime(v.votedAt);
+      const tooltip = d ? `${d.id} · ${d.title}` : v.dossierId;
+      return `
+        <button type="button" class="entry-vote-chip" data-entry-id="${escapeHtml(v.dossierId)}" title="${escapeHtml(tooltip)}">
+          <strong>${escapeHtml(v.dossierId)}</strong>
+          ${shortTitle ? `<span class="entry-vote-chip__title">${escapeHtml(shortTitle)}</span>` : ''}
+          <span class="entry-vote-chip__stance entry-vote-chip__stance--${isYes ? 'yes' : 'no'}">${escapeHtml(stanceText)}</span>
+          ${relTime ? `<span class="entry-vote-chip__time">${escapeHtml(relTime)}</span>` : ''}
+        </button>
+      `;
+    })
+    .join('');
+
+  return `
+    <div class="entry-votes-bar" aria-label="${escapeHtml(t('recentVotesLabel'))}">
+      <span class="entry-votes-bar__label"><span class="live-signal-dot" aria-hidden="true"></span> ${escapeHtml(t('recentVotesLabel'))}</span>
+      <div class="entry-votes-bar__list">${itemsHtml}</div>
+    </div>
+  `;
+}
+
 function renderEntryGaps() {
   syncEyeBadge();
   if (!els.gapsEntryStrip) return;
@@ -1381,9 +1442,11 @@ function renderEntryGaps() {
     </div>
   `;
 
+  const recentVotesBarHtml = buildRecentVotesBarMarkup();
+
   if (isCollapsed) {
     els.gapsEntryStrip.hidden = false;
-    els.gapsEntryStrip.innerHTML = movesBarHtml;
+    els.gapsEntryStrip.innerHTML = `${movesBarHtml}${recentVotesBarHtml}`;
     els.gapsEntryStrip.querySelector('#entry-show-btn')?.addEventListener('click', () => {
       state.hideEntryGaps = false;
       saveTerminalPrefs({ hideEntryGaps: false });
@@ -1466,6 +1529,7 @@ function renderEntryGaps() {
         .join('')}
     </div>
     ${movesBarHtml}
+    ${recentVotesBarHtml}
   `;
 
   els.gapsEntryStrip.querySelector('#entry-hide-btn')?.addEventListener('click', () => {

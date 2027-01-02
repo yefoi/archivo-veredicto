@@ -781,7 +781,12 @@ const DICT = {
     watchAlertSynced: '★ Siguiendo {id} · Te avisaremos por correo si cambia su veredicto',
     liveSignalTag: 'SEÑAL EN VIVO',
     liveSignalSource: 'Ver fuente',
-    liveSignalFootnote: 'Lectura externa automática (independiente de la nota editorial X/100)'
+    liveSignalFootnote: 'Lectura externa automática (independiente de la nota editorial X/100)',
+    recentVotesLabel: 'ÚLTIMOS VOTOS:',
+    recentVotesJustNow: 'ahora',
+    recentVotesMinAgo: 'hace {n}m',
+    recentVotesHourAgo: 'hace {n}h',
+    recentVotesDayAgo: 'hace {n}d'
   },
 
   en: {
@@ -1194,7 +1199,12 @@ const DICT = {
     watchAlertSynced: '★ Following {id} · You will get an email only if its verdict changes',
     liveSignalTag: 'LIVE SENSOR',
     liveSignalSource: 'View source',
-    liveSignalFootnote: 'Automated external reading (separate from editorial X/100 score)'
+    liveSignalFootnote: 'Automated external reading (separate from editorial X/100 score)',
+    recentVotesLabel: 'LATEST VOTES:',
+    recentVotesJustNow: 'now',
+    recentVotesMinAgo: '{n}m ago',
+    recentVotesHourAgo: '{n}h ago',
+    recentVotesDayAgo: '{n}d ago'
   },
 
   pt: {
@@ -1607,7 +1617,12 @@ const DICT = {
     watchAlertSynced: '★ Seguindo {id} · Avisaremos por e-mail se mudar',
     liveSignalTag: 'SINAL AO VIVO',
     liveSignalSource: 'Ver fonte',
-    liveSignalFootnote: 'Leitura externa automática (separada da nota editorial X/100)'
+    liveSignalFootnote: 'Leitura externa automática (separada da nota editorial X/100)',
+    recentVotesLabel: 'ÚLTIMOS VOTOS:',
+    recentVotesJustNow: 'agora',
+    recentVotesMinAgo: 'há {n}m',
+    recentVotesHourAgo: 'há {n}h',
+    recentVotesDayAgo: 'há {n}d'
   },
 
   fr: {
@@ -2020,7 +2035,12 @@ const DICT = {
     watchAlertSynced: '★ Suivi de {id} actif · Alerte e-mail en cas de changement',
     liveSignalTag: 'SIGNAL EN DIRECT',
     liveSignalSource: 'Voir source',
-    liveSignalFootnote: 'Mesure externe automatique (séparée de la note éditoriale X/100)'
+    liveSignalFootnote: 'Mesure externe automatique (séparée de la note éditoriale X/100)',
+    recentVotesLabel: 'DERNIERS VOTES :',
+    recentVotesJustNow: 'à l’inst.',
+    recentVotesMinAgo: 'il y a {n}m',
+    recentVotesHourAgo: 'il y a {n}h',
+    recentVotesDayAgo: 'il y a {n}j'
   },
 
   de: {
@@ -2433,7 +2453,12 @@ const DICT = {
     watchAlertSynced: '★ {id} wird verfolgt · E-Mail-Hinweis bei Änderung aktiv',
     liveSignalTag: 'LIVE-SENSOR',
     liveSignalSource: 'Quelle öffnen',
-    liveSignalFootnote: 'Automatischer externer Messwert (getrennt von der redaktionellen X/100-Note)'
+    liveSignalFootnote: 'Automatischer externer Messwert (getrennt von der redaktionellen X/100-Note)',
+    recentVotesLabel: 'LETZTE STIMMEN:',
+    recentVotesJustNow: 'jetzt',
+    recentVotesMinAgo: 'vor {n}m',
+    recentVotesHourAgo: 'vor {n}h',
+    recentVotesDayAgo: 'vor {n}T'
   }
 };
 
@@ -2506,7 +2531,7 @@ export async function loadLocaleData(lang = currentLang) {
   if (!SUPPORTED_SET.has(lang) || lang === 'es') return null;
   if (localeCache.has(lang)) return localeCache.get(lang);
   try {
-    const mod = await import(`../data/locales/${lang}.js?v=6.0`);
+    const mod = await import(`../data/locales/${lang}.js?v=6.1`);
     const payload = mod.default || mod;
     localeCache.set(lang, payload);
     return payload;

@@ -22,6 +22,7 @@ export default async function handler(req, res) {
         persisted: false,
         counts: {},
         trending: [],
+        recentVotes: [],
         note: 'Supabase no configurado; usando persistencia local en navegador.'
       },
       req
@@ -74,7 +75,19 @@ export default async function handler(req, res) {
         .sort((a, b) => b.score - a.score || b.recentVotes - a.recentVotes)
         .slice(0, 14);
 
-      return sendJson(res, 200, { ok: true, persisted: true, counts, trending }, req);
+      const recentVotes = rows
+        .filter((r) => r && r.dossier_id && (r.stance === 'yes' || r.stance === 'no'))
+        .map((r) => ({
+          dossierId: String(r.dossier_id).trim().toUpperCase(),
+          stance: r.stance,
+          votedAt: r.updated_at || null,
+          _ts: r.updated_at ? Date.parse(r.updated_at) || 0 : 0
+        }))
+        .sort((a, b) => b._ts - a._ts)
+        .slice(0, 8)
+        .map(({ dossierId, stance, votedAt }) => ({ dossierId, stance, votedAt }));
+
+      return sendJson(res, 200, { ok: true, persisted: true, counts, trending, recentVotes }, req);
     }
 
     if (req.method === 'POST') {

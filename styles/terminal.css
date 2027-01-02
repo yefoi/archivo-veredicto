@@ -3766,3 +3766,93 @@
   font-size: 0.62rem;
   color: var(--ink-muted);
 }
+
+/* Recent Community Votes Strip in Entry Header */
+.entry-votes-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 7px;
+  margin-top: 7px;
+  border-top: 1px dashed var(--rule-subtle);
+}
+
+[data-theme="terminal"] .entry-votes-bar {
+  border-top-color: #162f47;
+}
+
+.entry-votes-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #4ade80;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .entry-votes-bar__label {
+  color: #156534;
+}
+
+.entry-votes-bar__list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.entry-vote-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--rule-default);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+[data-theme="terminal"] .entry-vote-chip {
+  background: #0a1c2e;
+  border-color: #1b344d;
+}
+
+.entry-vote-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+.entry-vote-chip strong {
+  color: var(--accent);
+}
+
+.entry-vote-chip__title {
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+}
+
+.entry-vote-chip__stance {
+  font-weight: 700;
+  font-size: 0.61rem;
+}
+
+.entry-vote-chip__stance--yes {
+  color: var(--status-confirmada);
+}
+
+.entry-vote-chip__stance--no {
+  color: var(--status-desmentida);
+}
+
+.entry-vote-chip__time {
+  color: var(--ink-muted);
+  font-size: 0.6rem;
+}
