@@ -2,7 +2,7 @@
  * Archivo Veredicto — Lógica del Panel Editorial (/admin)
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=5.1';
+import { DOSSIERS } from '../data/dossiers.js?v=5.2';
 
 const TOKEN_KEY = 'av_admin_token_session';
 

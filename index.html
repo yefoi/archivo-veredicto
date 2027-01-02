@@ -43,9 +43,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=5.1" />
-  <link rel="stylesheet" href="./styles/main.css?v=5.1" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=5.1" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=5.2" />
+  <link rel="stylesheet" href="./styles/main.css?v=5.2" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=5.2" />
 </head>
 <body>
   <div class="app-shell">
@@ -184,6 +184,18 @@
               />
             </div>
 
+            <select id="sort-select" class="select-control select-control--primary" aria-label="Ordenar expedientes">
+              <option value="featured" data-i18n="sortFeatured">Ordenar: Destacados</option>
+              <option value="id_asc" data-i18n="sortIdAsc">Código: EXP-001 a 085</option>
+              <option value="id_desc" data-i18n="sortIdDesc">Recién añadidos (EXP-085 a 001)</option>
+              <option value="hype_gap" data-i18n="sortHypeGap">Mayor brecha Hype vs. Evidencia</option>
+              <option value="evidence_desc" data-i18n="sortEvidenceDesc">Mayor índice de evidencia</option>
+              <option value="evidence_asc" data-i18n="sortEvidenceAsc">Menor índice de evidencia</option>
+              <option value="deadline" data-i18n="sortDeadline">Próxima fecha límite</option>
+              <option value="newest" data-i18n="sortNewest">Origen más reciente</option>
+              <option value="alpha" data-i18n="sortAlpha">Alfabético (A-Z)</option>
+            </select>
+
             <button type="button" class="btn btn--subtle btn--sm filters-toggle-btn" id="filters-toggle-btn" aria-expanded="false">
               <span data-i18n="filtersToggleBtn">Filtros</span>
               <span class="filters-toggle-badge" id="filters-active-badge" hidden>0</span>
@@ -198,15 +210,6 @@
           <div class="toolbar__advanced" id="toolbar-advanced" hidden>
             <div class="toolbar__row">
               <select id="category-select" class="select-control" aria-label="Filtrar por categoría"></select>
-
-              <select id="sort-select" class="select-control" aria-label="Ordenar expedientes">
-                <option value="featured" data-i18n="sortFeatured">Ordenar: Destacados</option>
-                <option value="hype_gap" data-i18n="sortHypeGap">Mayor brecha Hype vs. Evidencia</option>
-                <option value="evidence_desc" data-i18n="sortEvidenceDesc">Mayor índice de evidencia</option>
-                <option value="evidence_asc" data-i18n="sortEvidenceAsc">Menor índice de evidencia</option>
-                <option value="deadline" data-i18n="sortDeadline">Próxima fecha de caducidad</option>
-                <option value="newest" data-i18n="sortNewest">Origen más reciente</option>
-              </select>
             </div>
 
             <div class="toolbar__subrow">
@@ -582,7 +585,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=5.1"></script>
+  <script type="module" src="./js/app.js?v=5.2"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

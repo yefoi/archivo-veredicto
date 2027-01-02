@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.1';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.1';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.1';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.1';
-import { getExcerptForDossier } from '../data/excerpts.js?v=5.1';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.2';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.2';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.2';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.2';
+import { getExcerptForDossier } from '../data/excerpts.js?v=5.2';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -28,7 +28,7 @@ import {
   computeCriticalEyeStats,
   getEvidenceHistory,
   getRecentMovements
-} from './scoring.js?v=5.1';
+} from './scoring.js?v=5.2';
 import {
   getVotes,
   getVoteMeta,
@@ -52,8 +52,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=5.1';
-import { renderMatrixChart } from './matrix.js?v=5.1';
+} from './storage.js?v=5.2';
+import { renderMatrixChart } from './matrix.js?v=5.2';
 import {
   drawShareCard,
   drawSourceCard,
@@ -67,10 +67,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=5.1';
-import { createQuizController } from './quiz.js?v=5.1';
-import { createCompareController } from './compare.js?v=5.1';
-import { createHigherLowerController } from './higherLower.js?v=5.1';
+} from './shareCard.js?v=5.2';
+import { createQuizController } from './quiz.js?v=5.2';
+import { createCompareController } from './compare.js?v=5.2';
+import { createHigherLowerController } from './higherLower.js?v=5.2';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -83,13 +83,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=5.1';
+} from './api.js?v=5.2';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=5.1';
+} from './verifier.js?v=5.2';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -105,12 +105,28 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=5.1';
-import { renderHowItWorksView } from './guide.js?v=5.1';
+} from './i18n.js?v=5.2';
+import { renderHowItWorksView } from './guide.js?v=5.2';
 
 const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
 const VIEW_ORDER = ['directorio', 'reto', 'verificador', 'matriz', 'fuentes', 'metodologia', 'guia'];
+const VALID_SORTS = new Set([
+  'featured',
+  'id_asc',
+  'id_desc',
+  'hype_gap',
+  'evidence_desc',
+  'evidence_asc',
+  'deadline',
+  'newest',
+  'alpha'
+]);
+
+function extractDossierNum(id) {
+  const m = String(id || '').match(/\d+/);
+  return m ? Number(m[0]) : 0;
+}
 
 const initialPrefs = getTerminalPrefs();
 
@@ -121,7 +137,7 @@ const state = {
   dossierType: 'all', // 'all' | 'historia' | 'teoria' | 'prediccion'
   status: 'all',
   category: 'all',
-  sort: 'featured',
+  sort: VALID_SORTS.has(initialPrefs.sort) ? initialPrefs.sort : 'featured',
   filtersOpen: false,
   hideEntryGaps: Boolean(initialPrefs.hideEntryGaps),
   highHypeOnly: Boolean(initialPrefs.highHypeOnly),
@@ -860,7 +876,6 @@ function syncAdvancedFiltersUI() {
   const activeCount =
     (state.status !== 'all' ? 1 : 0) +
     (state.category !== 'all' ? 1 : 0) +
-    (state.sort !== 'featured' ? 1 : 0) +
     (state.highHypeOnly ? 1 : 0) +
     (state.watchlistOnly ? 1 : 0);
 
@@ -881,6 +896,7 @@ function syncAdvancedFiltersUI() {
 }
 
 function syncToolbarControls() {
+  if (els.sortSelect) els.sortSelect.value = state.sort;
   if (els.hypeOnlyToggle) els.hypeOnlyToggle.checked = state.highHypeOnly;
   if (els.watchlistOnlyBtn) {
     els.watchlistOnlyBtn.setAttribute('aria-pressed', String(state.watchlistOnly));
@@ -1516,6 +1532,10 @@ function getFilteredDossiers() {
     const hypeB = getEffectiveHypeMetric(b, getCommunityStats(b)).value;
 
     switch (state.sort) {
+      case 'id_asc':
+        return extractDossierNum(a.id) - extractDossierNum(b.id);
+      case 'id_desc':
+        return extractDossierNum(b.id) - extractDossierNum(a.id);
       case 'evidence_desc':
         return evB - evA;
       case 'evidence_asc':
@@ -1529,6 +1549,8 @@ function getFilteredDossiers() {
       }
       case 'newest':
         return (b.originYear || 0) - (a.originYear || 0);
+      case 'alpha':
+        return String(a.title || '').localeCompare(String(b.title || ''), getLang(), { sensitivity: 'base' });
       case 'featured':
       default:
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || b.originYear - a.originYear;
@@ -1818,7 +1840,7 @@ function resetFilters() {
   state.sort = 'featured';
   state.highHypeOnly = false;
   state.watchlistOnly = false;
-  saveTerminalPrefs({ highHypeOnly: false, watchlistOnly: false });
+  saveTerminalPrefs({ highHypeOnly: false, watchlistOnly: false, sort: 'featured' });
   els.searchInput.value = '';
   els.categorySelect.value = 'all';
   els.sortSelect.value = 'featured';
@@ -2069,6 +2091,7 @@ function buildFilterSearchQuery() {
   if (state.dossierType !== 'all') params.set('type', state.dossierType);
   if (state.status !== 'all') params.set('status', state.status);
   if (state.category !== 'all') params.set('cat', state.category);
+  if (state.sort && state.sort !== 'featured') params.set('sort', state.sort);
   if (state.highHypeOnly) params.set('hype', '1');
   const qs = params.toString();
   return qs ? `?${qs}` : '';
@@ -2104,6 +2127,7 @@ function hydrateFiltersFromUrl() {
   const tp = params.get('type');
   const st = params.get('status');
   const cat = params.get('cat');
+  const sort = params.get('sort');
   const hype = params.get('hype');
   if (q) {
     state.search = q;
@@ -2121,6 +2145,10 @@ function hydrateFiltersFromUrl() {
     if (els.categorySelect) els.categorySelect.value = cat;
     if (cat !== 'all') state.filtersOpen = true;
   }
+  if (sort && VALID_SORTS.has(sort)) {
+    state.sort = sort;
+  }
+  if (els.sortSelect) els.sortSelect.value = state.sort;
   if (hype === '1') {
     state.highHypeOnly = true;
     state.filtersOpen = true;
@@ -3513,8 +3541,10 @@ function bindEvents() {
   });
 
   els.sortSelect.addEventListener('change', (e) => {
-    state.sort = e.target.value;
+    state.sort = VALID_SORTS.has(e.target.value) ? e.target.value : 'featured';
+    saveTerminalPrefs({ sort: state.sort });
     renderDirectory();
+    syncFilterParamsToUrl();
   });
 
   if (els.hypeOnlyToggle) {

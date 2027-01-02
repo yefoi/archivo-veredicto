@@ -232,6 +232,7 @@ export function getTerminalPrefs() {
     crt: true,
     compact: false,
     radarMode: 'hype',
+    sort: 'featured',
     highHypeOnly: false,
     watchlistOnly: false,
     hideEntryGaps: false,
