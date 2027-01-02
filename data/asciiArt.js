@@ -921,6 +921,33 @@ export const ASCII_ART = {
     | RADIO:BROKEN  |  INSIDE_JOB:NO_PROOF
     +---------------+  BLACKROCK:SCHOOL_AD
      [PARTIAL::FAILURES_PROVEN]`
+  },
+  'EXP-098': {
+    code: 'NASA//MARS_RAW',
+    glyph: '[o_o]',
+    art: String.raw`     .---[MARS_SOL_3924]---.
+     |  CYDONIA::MESA_ROCK |  HI-RES:NATURAL
+     |  NAVCAM::15PX_GLITCH|  NEXT_FRM:GONE
+     '---------------------'  COSMIC_RAY_HIT
+      [DEBUNKED::PAREIDOLIA]`
+  },
+  'EXP-099': {
+    code: 'FBI//NORJAK_71',
+    glyph: '[$]',
+    art: String.raw`        .---.          FLT_305::NOV_24_71
+       /_____\         RANSOM::$200,000
+        \ | /          TENA_BAR_80::$5,800
+         \|/  (o)      ID::UNRESOLVED_2016
+      [OPEN::FBI_VAULT_NORJAK]`
+  },
+  'EXP-100': {
+    code: 'VAT//ARCHIVE_85K',
+    glyph: '[†]',
+    art: String.raw`    +-[85 KM SHELVES]-+  SECRETUM=PRIVATE
+    |  EST.1612 / 1881|  SCHOLARS:1500+/YR
+    |  PIUS_XII:OPEN  |  POST_1958:EMBARGO
+    +-----------------+  ALIENS:ZERO_PROOF
+     [PARTIAL::RESTRICTED_REAL]`
   }
 };
 

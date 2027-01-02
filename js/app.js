@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=6.7';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=6.7';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=6.7';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=6.7';
-import { getExcerptForDossier } from '../data/excerpts.js?v=6.7';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=7.0';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=7.0';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=7.0';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=7.0';
+import { getExcerptForDossier } from '../data/excerpts.js?v=7.0';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -28,7 +28,7 @@ import {
   computeCriticalEyeStats,
   getEvidenceHistory,
   getRecentMovements
-} from './scoring.js?v=6.7';
+} from './scoring.js?v=7.0';
 import {
   getVotes,
   getVoteMeta,
@@ -53,8 +53,8 @@ import {
   recordSiteVisit,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=6.7';
-import { renderMatrixChart } from './matrix.js?v=6.7';
+} from './storage.js?v=7.0';
+import { renderMatrixChart } from './matrix.js?v=7.0';
 import {
   drawShareCard,
   drawSourceCard,
@@ -68,10 +68,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=6.7';
-import { createQuizController } from './quiz.js?v=6.7';
-import { createCompareController } from './compare.js?v=6.7';
-import { createHigherLowerController } from './higherLower.js?v=6.7';
+} from './shareCard.js?v=7.0';
+import { createQuizController } from './quiz.js?v=7.0';
+import { createCompareController } from './compare.js?v=7.0';
+import { createHigherLowerController } from './higherLower.js?v=7.0';
 import {
   fetchBackendHealth,
   fetchLiveSignals,
@@ -85,13 +85,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=6.7';
+} from './api.js?v=7.0';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=6.7';
+} from './verifier.js?v=7.0';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -107,8 +107,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=6.7';
-import { renderHowItWorksView } from './guide.js?v=6.7';
+} from './i18n.js?v=7.0';
+import { renderHowItWorksView } from './guide.js?v=7.0';
 
 const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -2538,6 +2538,72 @@ function isUuid(id) {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''));
 }
 
+function buildGoogleCalendarUrl(dossier) {
+  if (!dossier?.deadline) return '#';
+  const ymd = String(dossier.deadline).replaceAll('-', '');
+  const nextDayDate = new Date(`${dossier.deadline}T00:00:00Z`);
+  nextDayDate.setUTCDate(nextDayDate.getUTCDate() + 1);
+  const nextYmd = nextDayDate.toISOString().slice(0, 10).replaceAll('-', '');
+  const lang = getLang();
+  const url = `${getDossierShareUrl(dossier.id)}${lang !== 'es' ? `?lang=${encodeURIComponent(lang)}` : ''}`;
+  const title = `[TinfoilRadar] ${dossier.id}: ${dossier.title}`;
+  const details = `${dossier.subtitle || ''}\n\n${url}`;
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: title,
+    dates: `${ymd}/${nextYmd}`,
+    details
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function escapeIcsText(str) {
+  return String(str ?? '')
+    .replaceAll('\\', '\\\\')
+    .replaceAll(';', '\\;')
+    .replaceAll(',', '\\,')
+    .replace(/\r?\n/g, '\\n');
+}
+
+function downloadVerdictIcs(dossier) {
+  if (!dossier?.deadline) return;
+  const ymd = String(dossier.deadline).replaceAll('-', '');
+  const nextDayDate = new Date(`${dossier.deadline}T00:00:00Z`);
+  nextDayDate.setUTCDate(nextDayDate.getUTCDate() + 1);
+  const nextYmd = nextDayDate.toISOString().slice(0, 10).replaceAll('-', '');
+  const stamp = `${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
+  const lang = getLang();
+  const url = `${getDossierShareUrl(dossier.id)}${lang !== 'es' ? `?lang=${encodeURIComponent(lang)}` : ''}`;
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//TinfoilRadar//Verdict Day Calendar//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    `UID:${dossier.id}-${ymd}@tinfoilradar.vercel.app`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${ymd}`,
+    `DTEND;VALUE=DATE:${nextYmd}`,
+    `SUMMARY:${escapeIcsText(`[TinfoilRadar] ${dossier.id}: ${dossier.title}`)}`,
+    `DESCRIPTION:${escapeIcsText(`${dossier.subtitle || ''}\n\nVerdict dossier: ${url}`)}`,
+    `URL:${url}`,
+    'BEGIN:VALARM',
+    'TRIGGER:-PT0M',
+    'ACTION:DISPLAY',
+    `DESCRIPTION:${escapeIcsText(`Verdict Day: ${dossier.id}`)}`,
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ];
+  const blob = new Blob([`${lines.join('\r\n')}\r\n`], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `tinfoilradar-${dossier.id.toLowerCase()}-verdict.ics`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast(t('calIcsToast', { id: dossier.id }));
+}
+
 function renderLiveSignalStripMarkup(dossierId) {
   const sig = state.liveSignals?.[dossierId];
   if (!sig) return '';
@@ -2680,6 +2746,11 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           <div class="countdown__unit"><span class="countdown__num" data-cd="hours">--</span><span class="countdown__lbl">${escapeHtml(t('hoursUnit'))}</span></div>
           <div class="countdown__unit"><span class="countdown__num" data-cd="mins">--</span><span class="countdown__lbl">${escapeHtml(t('minUnit'))}</span></div>
           <div class="countdown__unit"><span class="countdown__num" data-cd="secs">--</span><span class="countdown__lbl">${escapeHtml(t('secUnit'))}</span></div>
+        </div>
+        <div class="countdown-cal-bar">
+          <span class="countdown-cal-bar__label">📅 ${escapeHtml(t('calRemindLabel'))}</span>
+          <a class="countdown-cal-btn" href="${escapeHtml(buildGoogleCalendarUrl(dossier))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('calGoogleBtn'))} ↗</a>
+          <button type="button" class="countdown-cal-btn" data-act="download-ics">↓ ${escapeHtml(t('calIcsBtn'))}</button>
         </div>
         ${
           !getSubscribedEmail()
@@ -3262,6 +3333,9 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
 
   const expandBtn = container.querySelector('[data-act="open-modal"]');
   if (expandBtn) expandBtn.addEventListener('click', () => openDossier(dossier.id, { forceModal: true }));
+
+  const icsBtn = container.querySelector('[data-act="download-ics"]');
+  if (icsBtn) icsBtn.addEventListener('click', () => downloadVerdictIcs(dossier));
 
   container.querySelectorAll('[data-rel-id]').forEach((btn) => {
     btn.addEventListener('click', () => openDossier(btn.dataset.relId));

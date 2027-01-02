@@ -3,9 +3,9 @@
  * Incluye expedientes, diploma del reto diario, verificaciones y fichas de fuentes.
  */
 
-import { computeSourceAccuracy } from '../data/sources.js?v=6.7';
-import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo, computeBrierScore } from './scoring.js?v=6.7';
-import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=6.7';
+import { computeSourceAccuracy } from '../data/sources.js?v=7.0';
+import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo, computeBrierScore } from './scoring.js?v=7.0';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=7.0';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },

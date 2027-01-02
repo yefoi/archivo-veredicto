@@ -640,6 +640,42 @@ export default {
       whatWasFalse: [
         'L’idée qu’aucun rapport officiel n’existe est fausse ; le lien avec BlackRock se résume à une brève figuration scolaire (2022) ; ni le FBI ni le Congrès n’ont trouvé de preuve de complicité ou de complot.'
       ]
+    },
+    'EXP-098': {
+      title: 'Anomalies sur Mars : du « Visage de Cydonia » (1976) à la « méduse » de Curiosity (2023)',
+      subtitle: 'Des photos brutes réelles de la NASA alimentent les récits de ruines ou de vie, mais la haute résolution et les clichés voisins montrent des reliefs naturels, de la paréidolie et des rayons cosmiques.',
+      originPlace: 'Cydonia / Cratère Gale (NASA Viking 1, MGS et Curiosity Sol 3924)',
+      summary: 'Depuis le cliché de Viking 1 à Cydonia (1976), les images brutes de la NASA nourrissent les théories de structures martiennes. Mars Global Surveyor (1998-2001) et Mars Express (2006) ont prouvé qu’il s’agissait d’une colline naturelle. De même, sur le cliché réel de Curiosity (Sol 3924, 20 août 2023), la tache sombre de ~15 pixels disparaît sur les images contiguës comme un impact de rayon cosmique sur le capteur.',
+      whatWasTrue: [
+        'Le cliché de Viking 1 à Cydonia (1976) et l’image RAW Navcam de Curiosity au Sol 3924 (2023) sont tous deux des fichiers authentiques et publics de la NASA.'
+      ],
+      whatWasFalse: [
+        'Il ne s’agit ni de sculptures ni d’organismes : la haute résolution a révélé une mesa rocheuse naturelle, et la tache de 2023 disparaît entre images consécutives comme un artefact capteur.'
+      ]
+    },
+    'EXP-099': {
+      title: 'D. B. Cooper : le seul détournement d’avion non élucidé aux États-Unis (1971)',
+      subtitle: 'Un pirate de l’air a sauté en parachute d’un Boeing 727 avec 200 000 $ avant de disparaître ; 5 800 $ furent retrouvés en 1980, mais le FBI a clos le dossier NORJAK en 2016.',
+      originPlace: 'Portland - Seattle (Vol Northwest Orient 305 / FBI Vault NORJAK)',
+      summary: 'Le 24 novembre 1971 un passager nommé « Dan Cooper » détourna le vol 305, obtint 200 000 $ et quatre parachutes à Seattle puis sauta du Boeing 727 de nuit. En 1980, 5 800 $ de billets authentiques de la rançon furent découverts sur les rives du fleuve Columbia (Tena Bar). En juillet 2016 le FBI suspendit l’enquête active sans qu’aucun suspect célèbre n’ait été confirmé.',
+      whatWasTrue: [
+        'Le détournement du vol 305 (1971), le saut en parachute avec 200 000 $ et la découverte en 1980 de 5 800 $ aux numéros de série vérifiés à Tena Bar figurent dans les archives officielles du FBI (NORJAK).'
+      ],
+      whatWasFalse: [
+        'Aucun des suspects médiatisés ni aveux tardifs n’a été validé par les preuves matérielles du FBI, et aucune preuve n’établit qu’il ait survécu au saut.'
+      ]
+    },
+    'EXP-100': {
+      title: 'Les « Archives secrètes du Vatican » (Archives apostoliques) : accès savant vs mythes',
+      subtitle: 'Le latin « Secretum » signifiait privé (du pape), non conspiratif ; plus de 1 500 chercheurs y travaillent chaque année, mais les pontificats après 1958 restent sous embargo.',
+      originPlace: 'Cité du Vatican (Archives apostoliques du Vatican)',
+      summary: 'Créées en 1612 sous le nom d’Archivum Secretum Vaticanum, le mot « secretum » désignait les archives privées du pape, raison pour laquelle le pape François les a rebaptisées Archives apostoliques du Vatican en 2019. Ouvertes aux chercheurs accrédités depuis 1881, leurs 85 km de rayons accueillent plus de 1 500 historiens par an et ont ouvert l’intégralité du pontificat de Pie XII en mars 2020.',
+      whatWasTrue: [
+        'Les Archives apostoliques du Vatican conservent ~85 km de documents réservés aux chercheurs accrédités, et les fonds postérieurs à Pie XII (1958) restent soumis au délai d’embargo.'
+      ],
+      whatWasFalse: [
+        'Ce n’est pas un bunker caché abritant des engins extraterrestres : elles sont ouvertes aux historiens depuis 1881 et les dossiers de Pie XII ont été ouverts en mars 2020.'
+      ]
     }
   }
 };

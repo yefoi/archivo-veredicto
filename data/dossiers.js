@@ -4043,5 +4043,134 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-098',
+    title: 'Anomalías en Marte: de la «Cara de Cydonia» (1976) a la «medusa» de Curiosity (2023)',
+    subtitle: 'Fotografías reales de la NASA disparan teorías de ruinas o vida marciana, pero las tomas en alta resolución y fotogramas adyacentes muestran mesas rocosas, pareidolia y rayos cósmicos.',
+    status: 'desmentida',
+    category: 'OVNI / UAP',
+    originYear: 1976,
+    originSourceId: 'profecias-virales',
+    originPlace: 'Cydonia / Cráter Gale (NASA Viking 1, MGS y Curiosity Navcam Sol 3924)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: false,
+    criteria: {
+      primaryDocs: 2,
+      independentCorroboration: 2,
+      falsifiability: 4,
+      empiricalConsistency: 2,
+      sourceTrackRecord: 2
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Desde que la sonda Viking 1 fotografió en julio de 1976 una colina erosionada en la región de Cydonia con iluminación oblicua que recordaba un rostro humano, las imágenes públicas sin procesar (RAW) de la NASA han alimentado decenas de virales sobre supuestas estructuras artificiales o seres en Marte. El caso de 1976 quedó resuelto cuando las sondas Mars Global Surveyor (1998 y 2001) y Mars Express (2006) cartografiaron la misma colina a resolución diez veces superior, revelando una mesa geológica natural. Un patrón idéntico se repitió con la «medusa OVNI» viralizada a partir de una foto RAW real del rover Curiosity en el cráter Gale (20 de agosto de 2023, Sol 3924, archivo NRB_745839057EDR_S1031528NCAM00594M_.JPG): la pequeña mancha oscura de ~15 píxeles desaparece por completo en los fotogramas inmediatamente anteriores y posteriores, comportamiento típico de un impacto de rayo cósmico o artefacto de lectura del sensor sin campo magnético global que lo bloquee.',
+    whatWasTrue: [
+      'Tanto la imagen de Viking 1 en Cydonia (1976) como la fotografía RAW de la cámara Navcam de Curiosity en Sol 3924 (20 de agosto de 2023) son archivos oficiales auténticos y públicos de la NASA.'
+    ],
+    whatWasFalse: [
+      'No corresponden a esculturas, naves ni organismos: la alta resolución de Mars Global Surveyor y Mars Express demostró una colina natural en Cydonia, y la mancha de Sol 3924 desaparece entre fotogramas consecutivos como artefacto de sensor/rayo cósmico.'
+    ],
+    timeline: [
+      { year: '25 Jul 1976', label: 'Viking 1 captura la mesa rocosa de Cydonia bajo sombras oblicuas, dando origen al mito de la «Cara de Marte».', type: 'origen' },
+      { year: '1998 - 2006', label: 'Mars Global Surveyor y Mars Express (ESA) muestran en alta resolución que se trata de una formación geológica natural.', type: 'veredicto' },
+      { year: '20 Ago 2023', label: 'Curiosity (Sol 3924) registra una mancha de ~15 píxeles ausente en fotogramas contiguos, viralizada luego como «medusa OVNI».', type: 'viral' }
+    ],
+    sources: [
+      { label: 'NASA Science: Unmasking the Face on Mars (MGS High-Resolution Views)', url: 'https://science.nasa.gov/resource/unmasking-the-face-on-mars/' },
+      { label: 'NASA Mars Curiosity Raw Images Archive (Sol 3924 / Navcam)', url: 'https://mars.nasa.gov/msl/multimedia/raw-images/' },
+      { label: 'Wikipedia: Cydonia (Mars)', url: 'https://en.wikipedia.org/wiki/Cydonia_(Mars)' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-099',
+    title: 'D. B. Cooper: el único secuestro aéreo sin resolver en la historia de EE. UU. (1971)',
+    subtitle: 'Un hombre saltó en paracaídas de un Boeing 727 con 200.000 dólares y desapareció; en 1980 aparecieron billetes del rescate en el río Columbia, pero el FBI cerró el caso NORJAK en 2016 sin culpable.',
+    status: 'abierto',
+    category: 'Inteligencia y Estado',
+    originYear: 1971,
+    originSourceId: 'foia-senado',
+    originPlace: 'Portland - Seattle (Vuelo Northwest Orient 305 / FBI Vault NORJAK)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: false,
+    criteria: {
+      primaryDocs: 15,
+      independentCorroboration: 12,
+      falsifiability: 9,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 6
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'El 24 de noviembre de 1971, un pasajero registrado como «Dan Cooper» secuestró el vuelo 305 de Northwest Orient entre Portland y Seattle afirmando llevar una bomba en su maletín. Tras cobrar 200.000 dólares en billetes de 20 y cuatro paracaídas en Seattle, ordenó volar hacia México a baja altitud y saltó por la escalerilla trasera del Boeing 727 en plena tormenta nocturna. Durante 45 años el FBI investigó más de mil pistas bajo el nombre en clave NORJAK. En febrero de 1980 un niño halló 5.800 dólares deteriorados con números de serie exactos del rescate en la playa fluvial de Tena Bar (río Columbia), pero nunca apareció el resto del dinero, el paracaídas ni ningún cuerpo. En julio de 2016 el FBI suspendió la investigación activa y publicó decenas de archivos desclasificados en FBI Vault; ninguno de los sospechosos célebres ni confesiones en documentales ha encajado con las pruebas físicas.',
+    whatWasTrue: [
+      'El secuestro del vuelo 305 (24 nov. 1971), el salto en paracaídas con 200.000 dólares y el hallazgo en 1980 de 5.800 dólares con números de serie verificados en Tena Bar constan íntegramente en los archivos oficiales del FBI (NORJAK).'
+    ],
+    whatWasFalse: [
+      'Ninguna de las identificaciones virales ni confesiones mediáticas (McCoy, Christiansen, Rackstraw u otros) ha sido corroborada por las pruebas forenses del FBI, y tampoco existe prueba de que sobreviviera al salto o recibiera ayuda de la CIA.'
+    ],
+    timeline: [
+      { year: '24 Nov 1971', label: '«Dan Cooper» secuestra el vuelo 305, cobra 200.000 dólares en Seattle y salta en paracaídas desde el Boeing 727.', type: 'origen' },
+      { year: '10 Feb 1980', label: 'Brian Ingram halla 5.800 dólares en billetes originales del rescate enterrados en la arena de Tena Bar (río Columbia).', type: 'evidencia' },
+      { year: '12 Jul 2016', label: 'El FBI suspende oficialmente la investigación activa tras 45 años y publica el archivo NORJAK en FBI Vault.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'FBI Vault: D. B. Cooper (NORJAK Official Declassified Files)', url: 'https://vault.fbi.gov/D-B-Cooper%20' },
+      { label: 'FBI History: D. B. Cooper Hijacking Case Summary', url: 'https://www.fbi.gov/history/famous-cases/db-cooper-hijacking' },
+      { label: 'Wikipedia: D. B. Cooper', url: 'https://en.wikipedia.org/wiki/D._B._Cooper' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-100',
+    title: 'Los «Archivos Secretos del Vaticano» (Archivo Apostólico): acceso académico vs. mitos',
+    subtitle: 'El nombre histórico «Secretum» significaba privado (del Papa), no conspirativo; hoy más de 1.500 investigadores al año consultan sus 85 km de estanterías, aunque los pontificados recientes siguen cerrados.',
+    status: 'parcial',
+    category: 'Inteligencia y Estado',
+    originYear: 1612,
+    originSourceId: 'foia-senado',
+    originPlace: 'Ciudad del Vaticano (Archivo Apostólico Vaticano)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: false,
+    criteria: {
+      primaryDocs: 17,
+      independentCorroboration: 15,
+      falsifiability: 12,
+      empiricalConsistency: 12,
+      sourceTrackRecord: 8
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Fundado formalmente en 1612 bajo el nombre latino Archivum Secretum Vaticanum, el archivo del Vaticano se convirtió en imán de mitos sobre reliquias alienígenas, crónicas prohibidas o máquinas del tiempo. En realidad, el término latino «secretum» significaba «privado» o «personal» del pontífice (igual que «secretario»), motivo por el que en octubre de 2019 el papa Francisco cambió su nombre oficial a Archivo Apostólico Vaticano mediante Carta Apostólica. Abierto a historiadores acreditados desde 1881 bajo León XIII, sus aproximadamente 85 kilómetros lineales de estanterías reciben cada año a más de 1.500 investigadores internacionales y en marzo de 2020 abrieron la documentación completa del pontificado de Pío XII (1939-1958). Lo que sí es real es que el acceso no es público general (exige credencial universitaria/académica) y que, como en la mayoría de archivos estatales, los fondos de pontificados posteriores a 1958 permanecen cerrados por regla de reserva temporal.',
+    whatWasTrue: [
+      'El Archivo Apostólico Vaticano custodia ~85 km de documentos históricos con acceso restringido a investigadores acreditados, y los expedientes posteriores al pontificado de Pío XII (1958) siguen bajo reserva temporal.'
+    ],
+    whatWasFalse: [
+      'No es un búnker cerrado al mundo ni guarda pruebas de naves extraterrestres o máquinas del tiempo: «secretum» significaba archivo privado, está abierto a académicos desde 1881 y en 2020 abrió íntegro el pontificado de Pío XII.'
+    ],
+    timeline: [
+      { year: '1612 / 1881', label: 'Pablo V formaliza el Archivo Privado («Secretum») en 1612; León XIII lo abre a investigadores en 1881.', type: 'origen' },
+      { year: '22 Oct 2019', label: 'Carta Apostólica del papa Francisco cambia la denominación oficial a Archivo Apostólico Vaticano para disipar el equívoco de «secreto».', type: 'evidencia' },
+      { year: '2 Mar 2020', label: 'Se abren a historiadores de todo el mundo los fondos completos del pontificado de Pío XII (1939-1958).', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'Archivio Apostolico Vaticano (Portal oficial de consulta e historia)', url: 'https://www.archivioapostolicovaticano.va/' },
+      { label: 'Vatican.va: Carta Apostólica en forma de Motu Proprio (22 oct. 2019)', url: 'https://www.vatican.va/' },
+      { label: 'Wikipedia: Vatican Apostolic Archive', url: 'https://en.wikipedia.org/wiki/Vatican_Apostolic_Archive' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

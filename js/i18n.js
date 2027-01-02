@@ -399,7 +399,7 @@ const DICT = {
     allCategories: 'Todas las categorías',
     sortFeatured: 'Ordenar: Destacados',
     sortIdAsc: 'Código: EXP-001 a 095',
-    sortIdDesc: 'Recién añadidos (EXP-097 a 001)',
+    sortIdDesc: 'Recién añadidos (EXP-100 a 001)',
     sortHypeGap: 'Mayor brecha Hype vs. Evidencia',
     sortEvidenceDesc: 'Mayor índice de evidencia',
     sortEvidenceAsc: 'Menor índice de evidencia',
@@ -433,7 +433,7 @@ const DICT = {
     rubricTitle: 'Escala de referencia (0 a 20 pts por criterio)',
     rubricBandsTitle: 'Bandas de clasificación',
     rubricDeadlineNote: 'Regla de calendario: toda predicción con fecha futura activa se marca como «En curso» al margen de su puntuación actual y se reevalúa al vencer el plazo.',
-    rubricTechNote: 'Nota sobre el verificador automático: las consultas en vivo cruzan 10 fuentes abiertas con un modelo calibrado de puntuación y filtro legal; los 97 expedientes del archivo se revisan manualmente con enlaces primarios.',
+    rubricTechNote: 'Nota sobre el verificador automático: las consultas en vivo cruzan 10 fuentes abiertas con un modelo calibrado de puntuación y filtro legal; los 100 expedientes del archivo se revisan manualmente con enlaces primarios.',
     redLinesTitle: 'Criterios editoriales y legales',
     redLine1Html: '<strong>Cero difamación contra personas vivas:</strong> Documentamos archivos desclasificados, hechos históricos, fenómenos culturales anónimos y pronósticos públicos verificables; nunca delitos no probados contra particulares.',
     redLine2Html: '<strong>Separación estricta Hechos vs. Hype:</strong> Un caso puede reunir 90 % de voto comunitario y 2 % de prueba documental; ambos datos se muestran separados.',
@@ -660,7 +660,7 @@ const DICT = {
     vHnEmpty: 'Sin hilos relevantes en Hacker News para esta consulta.',
     vHnComments: 'com.',
     collectionTag: 'COLECCIÓN TEMÁTICA',
-    collectionClearBtn: 'Ver todos los 97 expedientes',
+    collectionClearBtn: 'Ver todos los 100 expedientes',
     matrixModeTab: 'Matriz Evidencia vs. Hype',
     compareModeTab: 'Comparador cara a cara (A vs. B)',
     cmpPresetsLabel: 'Duelos rápidos:',
@@ -797,7 +797,11 @@ const DICT = {
     installIosStep2: '2. Baja y elige «Añadir a pantalla de inicio» y pulsa Añadir.',
     installDesktopStep1: '1. En Chrome, Edge o Brave: pulsa el icono Instalar (⊕) a la derecha de la barra de direcciones (o menú ⋮ → Guardar y compartir → Instalar TinfoilRadar).',
     installDesktopStep2: '2. En Safari (Mac): menú Archivo → «Añadir al Dock». En Android: menú ⋮ → «Instalar aplicación».',
-    installSuccessToast: 'TinfoilRadar instalada en tu dispositivo'
+    installSuccessToast: 'TinfoilRadar instalada en tu dispositivo',
+    calRemindLabel: 'Recordar Día del Veredicto:',
+    calGoogleBtn: 'Google Calendar',
+    calIcsBtn: 'Archivo .ics',
+    calIcsToast: 'Recordatorio .ics de {id} descargado'
   },
 
   en: {
@@ -828,7 +832,7 @@ const DICT = {
     allCategories: 'All categories',
     sortFeatured: 'Sort: Featured',
     sortIdAsc: 'Code: EXP-001 to 095',
-    sortIdDesc: 'Newest added (EXP-097 to 001)',
+    sortIdDesc: 'Newest added (EXP-100 to 001)',
     sortHypeGap: 'Biggest Hype vs. Evidence gap',
     sortEvidenceDesc: 'Highest evidence score',
     sortEvidenceAsc: 'Lowest evidence score',
@@ -862,7 +866,7 @@ const DICT = {
     rubricTitle: 'Reference Rubric (0 to 20 pts per criterion)',
     rubricBandsTitle: 'Status Score Bands',
     rubricDeadlineNote: 'Calendar rule: any forecast with an active future deadline is tracked as "Live Prediction" regardless of its current evidence score and re-scored once the deadline passes.',
-    rubricTechNote: 'Technical note: live checks query 10 public sources in parallel and apply a calibrated scoring and legal-screening model; the 97 curated archive dossiers are reviewed manually with primary links.',
+    rubricTechNote: 'Technical note: live checks query 10 public sources in parallel and apply a calibrated scoring and legal-screening model; the 100 curated archive dossiers are reviewed manually with primary links.',
     redLinesTitle: 'Editorial & Legal Standards',
     redLine1Html: '<strong>Zero defamation of living individuals:</strong> We document declassified files, historical events, anonymous internet lore, and public testable forecasts, never unproven crimes against private individuals.',
     redLine2Html: '<strong>Strict Facts vs. Hype separation:</strong> A dossier can show 90% community belief and 2% documentary proof; both metrics are displayed side by side.',
@@ -1089,7 +1093,7 @@ const DICT = {
     vHnEmpty: 'No relevant Hacker News discussions found for this query.',
     vHnComments: 'comments',
     collectionTag: 'CURATED COLLECTION',
-    collectionClearBtn: 'View all 97 dossiers',
+    collectionClearBtn: 'View all 100 dossiers',
     matrixModeTab: 'Evidence vs. Hype Matrix',
     compareModeTab: 'Head-to-Head Comparator (A vs. B)',
     cmpPresetsLabel: 'Quick matchups:',
@@ -1226,7 +1230,11 @@ const DICT = {
     installIosStep2: '2. Scroll down, tap "Add to Home Screen", and confirm.',
     installDesktopStep1: '1. On Chrome, Edge, or Brave: click the Install icon (⊕) in the address bar (or menu ⋮ -> Save and share -> Install TinfoilRadar).',
     installDesktopStep2: '2. On Safari (Mac): File -> "Add to Dock". On Android: browser menu ⋮ -> "Install app".',
-    installSuccessToast: 'TinfoilRadar installed on your device'
+    installSuccessToast: 'TinfoilRadar installed on your device',
+    calRemindLabel: 'Verdict Day reminder:',
+    calGoogleBtn: 'Google Calendar',
+    calIcsBtn: '.ics file',
+    calIcsToast: 'Verdict Day .ics reminder for {id} downloaded'
   },
 
   pt: {
@@ -1257,7 +1265,7 @@ const DICT = {
     allCategories: 'Todas as categorias',
     sortFeatured: 'Ordenar: Destaques',
     sortIdAsc: 'Código: EXP-001 a 095',
-    sortIdDesc: 'Recém-adicionados (EXP-097 a 001)',
+    sortIdDesc: 'Recém-adicionados (EXP-100 a 001)',
     sortHypeGap: 'Maior diferença Hype vs. Evidência',
     sortEvidenceDesc: 'Maior índice de evidência',
     sortEvidenceAsc: 'Menor índice de evidência',
@@ -1291,7 +1299,7 @@ const DICT = {
     rubricTitle: 'Escala de referência (0 a 20 pts por critério)',
     rubricBandsTitle: 'Faixas de classificação',
     rubricDeadlineNote: 'Regra de calendário: previsões com prazo futuro ativo ficam em «Em curso» e são reavaliadas quando a data vence.',
-    rubricTechNote: 'Nota técnica: o verificador consulta 10 fontes abertas em paralelo com modelo calibrado de pontuação e filtro legal; os 97 dossiês do arquivo são revisados manualmente com links primários.',
+    rubricTechNote: 'Nota técnica: o verificador consulta 10 fontes abertas em paralelo com modelo calibrado de pontuação e filtro legal; os 100 dossiês do arquivo são revisados manualmente com links primários.',
     redLinesTitle: 'Regras editoriais e legais',
     redLine1Html: '<strong>Zero difamação contra pessoas vivas:</strong> Documentamos fatos históricos, arquivos desclassificados, cultura anônima e previsões públicas verificáveis.',
     redLine2Html: '<strong>Separação estrita Fatos vs. Hype:</strong> Um dossiê pode ter 90% de voto comunitário e 2% de prova documental; ambos aparecem lado a lado.',
@@ -1518,7 +1526,7 @@ const DICT = {
     vHnEmpty: 'Nenhum fio relevante no Hacker News.',
     vHnComments: 'com.',
     collectionTag: 'COLEÇÃO TEMÁTICA',
-    collectionClearBtn: 'Ver todos os 97 dossiês',
+    collectionClearBtn: 'Ver todos os 100 dossiês',
     matrixModeTab: 'Matriz Evidência vs. Hype',
     compareModeTab: 'Comparador (A vs. B)',
     cmpPresetsLabel: 'Duelos rápidos:',
@@ -1655,7 +1663,11 @@ const DICT = {
     installIosStep2: '2. Escolha «Adicionar à Tela de Início» e confirme.',
     installDesktopStep1: '1. No Chrome, Edge ou Brave: clique no ícone Instalar (⊕) na barra de endereços.',
     installDesktopStep2: '2. No Safari (Mac): Arquivo → «Adicionar ao Dock». No Android: menu ⋮ → «Instalar app».',
-    installSuccessToast: 'TinfoilRadar instalado no seu dispositivo'
+    installSuccessToast: 'TinfoilRadar instalado no seu dispositivo',
+    calRemindLabel: 'Lembrar Dia do Veredicto:',
+    calGoogleBtn: 'Google Agenda',
+    calIcsBtn: 'Arquivo .ics',
+    calIcsToast: 'Lembrete .ics de {id} baixado'
   },
 
   fr: {
@@ -1686,7 +1698,7 @@ const DICT = {
     allCategories: 'Toutes les catégories',
     sortFeatured: 'Trier : À la une',
     sortIdAsc: 'Code : EXP-001 à 095',
-    sortIdDesc: 'Derniers ajoutés (EXP-097 à 001)',
+    sortIdDesc: 'Derniers ajoutés (EXP-100 à 001)',
     sortHypeGap: 'Plus grand écart Hype vs. Preuves',
     sortEvidenceDesc: 'Plus haut score de preuves',
     sortEvidenceAsc: 'Plus bas score de preuves',
@@ -1720,7 +1732,7 @@ const DICT = {
     rubricTitle: 'Barème de référence (0 à 20 pts par critère)',
     rubricBandsTitle: 'Seuils de classement',
     rubricDeadlineNote: 'Règle de calendrier : toute prédiction à échéance future active reste « En cours » quel que soit son score actuel, puis est réévaluée à l’expiration.',
-    rubricTechNote: 'Note technique : le vérificateur croise 10 sources ouvertes avec un modèle calibré de notation et de filtrage légal ; les 97 dossiers de l’archive sont révisés manuellement.',
+    rubricTechNote: 'Note technique : le vérificateur croise 10 sources ouvertes avec un modèle calibré de notation et de filtrage légal ; les 100 dossiers de l’archive sont révisés manuellement.',
     redLinesTitle: 'Règles éditoriales et légales',
     redLine1Html: '<strong>Zéro diffamation de personnes vivantes :</strong> Le radar documente faits historiques, archives déclassifiées, lore anonyme et prédictions publiques vérifiables.',
     redLine2Html: '<strong>Séparation stricte Faits vs. Hype :</strong> Un dossier peut afficher 90 % de vote communautaire et 2 % de preuves ; les deux chiffres restent séparés.',
@@ -1947,7 +1959,7 @@ const DICT = {
     vHnEmpty: 'Aucune discussion pertinente sur Hacker News.',
     vHnComments: 'comm.',
     collectionTag: 'COLLECTION THÉMATIQUE',
-    collectionClearBtn: 'Voir les 97 dossiers',
+    collectionClearBtn: 'Voir les 100 dossiers',
     matrixModeTab: 'Matrice Preuves vs. Hype',
     compareModeTab: 'Comparateur (A vs. B)',
     cmpPresetsLabel: 'Duels rapides :',
@@ -2084,7 +2096,11 @@ const DICT = {
     installIosStep2: '2. Choisissez « Sur l’écran d’accueil » puis validez.',
     installDesktopStep1: '1. Sur Chrome, Edge ou Brave : cliquez sur l’icône Installer (⊕) dans la barre d’adresse.',
     installDesktopStep2: '2. Sur Safari (Mac) : Fichier → « Ajouter au Dock ». Sur Android : menu ⋮ → « Installer l’application ».',
-    installSuccessToast: 'TinfoilRadar installé sur votre appareil'
+    installSuccessToast: 'TinfoilRadar installé sur votre appareil',
+    calRemindLabel: 'Rappel Jour du Verdict :',
+    calGoogleBtn: 'Google Agenda',
+    calIcsBtn: 'Fichier .ics',
+    calIcsToast: 'Rappel .ics pour {id} téléchargé'
   },
 
   de: {
@@ -2115,7 +2131,7 @@ const DICT = {
     allCategories: 'Alle Kategorien',
     sortFeatured: 'Sortieren: Empfohlen',
     sortIdAsc: 'Code: EXP-001 bis 095',
-    sortIdDesc: 'Zuletzt ergänzt (EXP-097 bis 001)',
+    sortIdDesc: 'Zuletzt ergänzt (EXP-100 bis 001)',
     sortHypeGap: 'Größte Lücke Hype vs. Evidenz',
     sortEvidenceDesc: 'Höchster Evidenz-Wert',
     sortEvidenceAsc: 'Niedrigster Evidenz-Wert',
@@ -2149,7 +2165,7 @@ const DICT = {
     rubricTitle: 'Referenz-Skala (0 bis 20 Pkt pro Kriterium)',
     rubricBandsTitle: 'Einstufungs-Bereiche',
     rubricDeadlineNote: 'Kalenderregel: Jede datierte Zukunftsprognose bleibt bis zum Fristablauf als «Laufend» markiert und wird danach neu bewertet.',
-    rubricTechNote: 'Technischer Hinweis: Live-Prüfungen fragen 10 offene Quellen parallel ab und nutzen ein kalibriertes Bewertungs- und Prüfmodell; die 97 Archiv-Akten werden manuell mit Primärlinks gepflegt.',
+    rubricTechNote: 'Technischer Hinweis: Live-Prüfungen fragen 10 offene Quellen parallel ab und nutzen ein kalibriertes Bewertungs- und Prüfmodell; die 100 Archiv-Akten werden manuell mit Primärlinks gepflegt.',
     redLinesTitle: 'Redaktionelle & rechtliche Regeln',
     redLine1Html: '<strong>Keine Verleumdung lebender Personen:</strong> Dokumentiert werden historische Fakten, freigegebene Akten, anonyme Internet-Lore und prüfbare öffentliche Prognosen.',
     redLine2Html: '<strong>Strikte Trennung Fakten vs. Hype:</strong> Eine Akte kann 90 % Community-Votum und 2 % Belege haben; beide Werte stehen getrennt nebeneinander.',
@@ -2376,7 +2392,7 @@ const DICT = {
     vHnEmpty: 'Keine relevanten Threads auf Hacker News gefunden.',
     vHnComments: 'Komm.',
     collectionTag: 'THEMEN-SAMMLUNG',
-    collectionClearBtn: 'Alle 97 Akten anzeigen',
+    collectionClearBtn: 'Alle 100 Akten anzeigen',
     matrixModeTab: 'Matrix: Evidenz vs. Hype',
     compareModeTab: 'Direktvergleich (A vs. B)',
     cmpPresetsLabel: 'Schnell-Duelle:',
@@ -2513,7 +2529,11 @@ const DICT = {
     installIosStep2: '2. Wähle „Zum Home-Bildschirm“ und bestätige.',
     installDesktopStep1: '1. In Chrome, Edge oder Brave: klicke auf das Installieren-Symbol (⊕) in der Adressleiste.',
     installDesktopStep2: '2. In Safari (Mac): Ablage → „Zum Dock hinzufügen“. Auf Android: Menü ⋮ → „App installieren“.',
-    installSuccessToast: 'TinfoilRadar auf deinem Gerät installiert'
+    installSuccessToast: 'TinfoilRadar auf deinem Gerät installiert',
+    calRemindLabel: 'Urteilstag-Erinnerung:',
+    calGoogleBtn: 'Google Kalender',
+    calIcsBtn: '.ics-Datei',
+    calIcsToast: 'Kalender-Datei (.ics) für {id} geladen'
   }
 };
 
@@ -2586,7 +2606,7 @@ export async function loadLocaleData(lang = currentLang) {
   if (!SUPPORTED_SET.has(lang) || lang === 'es') return null;
   if (localeCache.has(lang)) return localeCache.get(lang);
   try {
-    const mod = await import(`../data/locales/${lang}.js?v=6.7`);
+    const mod = await import(`../data/locales/${lang}.js?v=7.0`);
     const payload = mod.default || mod;
     localeCache.set(lang, payload);
     return payload;

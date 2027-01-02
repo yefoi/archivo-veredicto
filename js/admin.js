@@ -2,7 +2,9 @@
  * TinfoilRadar | Lógica del Panel Editorial (/admin)
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=6.6';
+import { DOSSIERS } from '../data/dossiers.js?v=7.0';
+import { computeEvidenceScore } from './scoring.js?v=7.0';
+import enLocale from '../data/locales/en.js?v=7.0';
 
 const TOKEN_KEY = 'av_admin_token_session';
 
@@ -40,6 +42,16 @@ const els = {
   watcherAllCheck: document.getElementById('admin-watcher-all'),
   watcherSubmitBtn: document.getElementById('admin-watcher-submit'),
   subscribersList: document.getElementById('admin-subscribers'),
+  socialDossier: document.getElementById('admin-social-dossier'),
+  socialLang: document.getElementById('admin-social-lang'),
+  socialMode: document.getElementById('admin-social-mode'),
+  socialImg: document.getElementById('admin-social-img'),
+  socialOpenImg: document.getElementById('admin-social-open-img'),
+  socialDownloadPng: document.getElementById('admin-social-download-png'),
+  socialText: document.getElementById('admin-social-text'),
+  socialCounter: document.getElementById('admin-social-counter'),
+  socialRegen: document.getElementById('admin-social-regen'),
+  socialCopy: document.getElementById('admin-social-copy'),
   logs: document.getElementById('admin-logs'),
   toast: document.getElementById('toast')
 };
@@ -88,6 +100,12 @@ function populateDossierSelect() {
   els.overrideSelect.innerHTML = optsHtml;
   if (els.watcherDossierSelect) {
     els.watcherDossierSelect.innerHTML = optsHtml;
+  }
+  if (els.socialDossier) {
+    els.socialDossier.innerHTML = [...DOSSIERS]
+      .reverse()
+      .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.id)} | ${escapeHtml(d.title.slice(0, 48))}</option>`)
+      .join('');
   }
 
   els.overrideSelect.addEventListener('change', () => {
@@ -667,7 +685,118 @@ if (els.notifyWatchersForm) {
   });
 }
 
+function countXChars(text) {
+  return String(text || '').replace(/https?:\/\/\S+/g, 'x'.repeat(23)).length;
+}
+
+function truncateClean(str, max) {
+  const s = String(str || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  return `${s.slice(0, max - 1).trim()}…`;
+}
+
+function updateSocialCounter() {
+  if (!els.socialText || !els.socialCounter) return;
+  const n = countXChars(els.socialText.value);
+  els.socialCounter.textContent = `${n} / 280 chars (X t.co=23)`;
+  els.socialCounter.style.color = n > 280 ? 'var(--status-desmentida)' : 'var(--status-confirmada)';
+}
+
+function buildSocialDraft(dossierId, lang = 'en', mode = 'reply') {
+  const d = DOSSIERS.find((x) => x.id === dossierId) || DOSSIERS[0];
+  if (!d) return '';
+  const isEn = lang === 'en';
+  const tr = isEn ? enLocale?.dossiers?.[d.id] : null;
+  const title = tr?.title || d.title;
+  const trueTxt = (tr?.whatWasTrue || d.whatWasTrue || [])[0] || '';
+  const falseTxt = (tr?.whatWasFalse || d.whatWasFalse || [])[0] || '';
+  const ev = computeEvidenceScore(d.criteria);
+  const statusMapEn = { confirmada: 'Confirmed', parcial: 'Partial', abierto: 'Open', en_curso: 'Tracking', desmentida: 'Debunked' };
+  const statusMapEs = { confirmada: 'Confirmada', parcial: 'Parcial', abierto: 'Abierto', en_curso: 'En curso', desmentida: 'Desmentida' };
+  const st = isEn ? statusMapEn[d.status] || 'Audited' : statusMapEs[d.status] || 'Auditado';
+  const url = `https://tinfoilradar.vercel.app/expediente/${encodeURIComponent(d.id)}${isEn ? '?lang=en' : ''}`;
+
+  if (mode === 'milestone') {
+    return isEn
+      ? `We just hit 100 audited dossiers on TinfoilRadar (0 frameworks, 0 display ads, live NOAA/Polymarket/Manifold sensors).\n\nFrom MKUltra (96/100) & PRISM (98/100) to the 1947 Twining Memo (72/100) & 2027 countdowns.\n\nhttps://tinfoilradar.vercel.app/?lang=en`
+      : `Acabamos de llegar a 100 expedientes auditados en TinfoilRadar (fuentes primarias, cuentas atrás 2027 y sensores en vivo de NOAA, Polymarket y Manifold).\n\nDe MKUltra (96/100) y PRISM (98/100) a Negreira (58/100) y el Archivo Vaticano (64/100).\n\nhttps://tinfoilradar.vercel.app/`;
+  }
+
+  if (mode === 'post') {
+    const head = isEn
+      ? `${d.id}: ${truncateClean(title, 66)} (${ev}/100 ${st})`
+      : `${d.id}: ${truncateClean(title, 66)} (${ev}/100 ${st})`;
+    const b1 = truncateClean(trueTxt, 68);
+    const b2 = truncateClean(falseTxt, 68);
+    return isEn
+      ? `${head}\n\n• Proven: ${b1}\n• Unproven: ${b2}\n\n${url}`
+      : `${head}\n\n• Probado: ${b1}\n• Sin prueba: ${b2}\n\n${url}`;
+  }
+
+  const head = isEn
+    ? `${truncateClean(title, 54)} (${ev}/100 ${st}):`
+    : `${truncateClean(title, 54)} (${ev}/100 ${st}):`;
+  const b1 = truncateClean(trueTxt, 72);
+  const b2 = truncateClean(falseTxt, 72);
+  return isEn
+    ? `${head}\n\n• Proven: ${b1}\n• Unproven: ${b2}\n\n${url}`
+    : `${head}\n\n• Probado: ${b1}\n• Sin prueba: ${b2}\n\n${url}`;
+}
+
+function refreshSocialGenerator() {
+  if (!els.socialDossier || !els.socialText) return;
+  const id = els.socialDossier.value || 'EXP-100';
+  const lang = els.socialLang?.value || 'en';
+  const mode = els.socialMode?.value || 'reply';
+  const ogUrl = `/api/og?id=${encodeURIComponent(id)}${lang !== 'es' ? `&lang=${encodeURIComponent(lang)}` : ''}`;
+  if (els.socialImg) els.socialImg.src = ogUrl;
+  if (els.socialOpenImg) els.socialOpenImg.href = ogUrl;
+  els.socialText.value = buildSocialDraft(id, lang, mode);
+  updateSocialCounter();
+}
+
+if (els.socialDossier) els.socialDossier.addEventListener('change', refreshSocialGenerator);
+if (els.socialLang) els.socialLang.addEventListener('change', refreshSocialGenerator);
+if (els.socialMode) els.socialMode.addEventListener('change', refreshSocialGenerator);
+if (els.socialRegen) els.socialRegen.addEventListener('click', refreshSocialGenerator);
+if (els.socialText) els.socialText.addEventListener('input', updateSocialCounter);
+
+if (els.socialCopy) {
+  els.socialCopy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(els.socialText?.value || '');
+      showToast('Texto social copiado al portapapeles');
+    } catch {
+      showToast('No se pudo copiar automáticamente');
+    }
+  });
+}
+
+if (els.socialDownloadPng) {
+  els.socialDownloadPng.addEventListener('click', async () => {
+    const id = els.socialDossier?.value || 'EXP-100';
+    const lang = els.socialLang?.value || 'en';
+    const ogUrl = `/api/og?id=${encodeURIComponent(id)}${lang !== 'es' ? `&lang=${encodeURIComponent(lang)}` : ''}`;
+    els.socialDownloadPng.disabled = true;
+    try {
+      const r = await fetch(ogUrl);
+      const blob = await r.blob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `tinfoilradar-${id.toLowerCase()}-${lang}-1200x630.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast(`Tarjeta PNG de ${id} (${lang.toUpperCase()}) descargada`);
+    } catch {
+      showToast('Error al descargar la tarjeta PNG');
+    } finally {
+      els.socialDownloadPng.disabled = false;
+    }
+  });
+}
+
 populateDossierSelect();
+refreshSocialGenerator();
 if (getToken()) {
   loadDashboard();
 }

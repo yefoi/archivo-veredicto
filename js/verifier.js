@@ -4,10 +4,10 @@
  * detección automática de fecha límite y exportación PNG.
  */
 
-import { CRITERIA_META } from './scoring.js?v=6.7';
-import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=6.7';
-import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=6.7';
-import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=6.7';
+import { CRITERIA_META } from './scoring.js?v=7.0';
+import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=7.0';
+import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=7.0';
+import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=7.0';
 
 function escapeHtml(str) {
   return String(str ?? '')

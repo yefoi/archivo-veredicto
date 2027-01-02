@@ -134,7 +134,44 @@
           </div>
 
           <div class="verify-box" style="grid-column: 1 / -1;">
-            <h2 class="admin-section-title">5. Boletín Semanal y Suscriptores (<code>newsletter_subscribers</code>)</h2>
+            <h2 class="admin-section-title">5. Generador Social (Tarjeta PNG 1200×630 + Hilo X / Reddit &lt;260 chars)</h2>
+            <div style="display:grid; grid-template-columns: minmax(260px, 380px) 1fr; gap:16px; align-items:start;">
+              <div>
+                <div style="border:1px solid var(--rule-default); border-radius:4px; overflow:hidden; background:#061320; margin-bottom:8px;">
+                  <img id="admin-social-img" alt="Vista previa PNG 1200x630" style="width:100%; height:auto; display:block;" />
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn--accent btn--sm" id="admin-social-download-png">Descargar PNG 1200×630 ↓</button>
+                  <a class="btn btn--subtle btn--sm" id="admin-social-open-img" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Abrir imagen ↗</a>
+                </div>
+              </div>
+              <div class="form-stack">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <select class="field-select" id="admin-social-dossier" style="flex:2 1 220px;"></select>
+                  <select class="field-select" id="admin-social-lang" style="max-width:96px;">
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                  </select>
+                  <select class="field-select" id="admin-social-mode" style="flex:1 1 160px;">
+                    <option value="reply">Respuesta rápida (&lt;260c)</option>
+                    <option value="post">Post original X / 5chan</option>
+                    <option value="milestone">Hito 100 expedientes</option>
+                  </select>
+                </div>
+                <textarea class="field-input" id="admin-social-text" rows="6" style="font-family:var(--font-mono); font-size:0.78rem; line-height:1.45; resize:vertical;"></textarea>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <span id="admin-social-counter" class="dossier-code">0 / 280 chars (X t.co=23)</span>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn--subtle btn--sm" id="admin-social-regen">Regenerar ↻</button>
+                    <button type="button" class="btn btn--primary btn--sm" id="admin-social-copy">Copiar texto</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verify-box" style="grid-column: 1 / -1;">
+            <h2 class="admin-section-title">6. Boletín Semanal y Suscriptores (<code>newsletter_subscribers</code>)</h2>
             <div id="admin-mailer-status" style="margin-bottom:12px; font-size:0.84rem;"></div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
               <input class="field-input" type="email" id="admin-test-email" placeholder="tu@correo.com (envío de prueba)" style="max-width:260px;" />
@@ -159,7 +196,7 @@
           </div>
 
           <div class="verify-box" style="grid-column: 1 / -1;">
-            <h2 class="admin-section-title">6. Auditorías recientes (<code>verification_logs</code>)</h2>
+            <h2 class="admin-section-title">7. Auditorías recientes (<code>verification_logs</code>)</h2>
             <div id="admin-logs"></div>
           </div>
         </div>
@@ -168,6 +205,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/js/admin.js?v=6.6"></script>
+  <script type="module" src="/js/admin.js?v=7.0"></script>
 </body>
 </html>

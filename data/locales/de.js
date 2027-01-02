@@ -640,6 +640,42 @@ export default {
       whatWasFalse: [
         'Die Behauptung fehlender offizieller Berichte ist falsch; der BlackRock-Bezug war nur ein unbezahlter Schüler-Statistenauftritt (2022); weder FBI noch Kongress fanden Hinweise auf Komplizen.'
       ]
+    },
+    'EXP-098': {
+      title: 'Mars-Fotoanomalien: Vom „Marsgesicht“ (1976) bis zu Curiositys „Qualle“ (2023)',
+      subtitle: 'Echte NASA-Rohbilder befeuern Theorien über Ruinen oder Mars-Leben, doch hochauflösende Aufnahmen und Nachbarbilder zeigen natürliche Felsen, Pareidolie und kosmische Strahlung.',
+      originPlace: 'Cydonia / Gale-Krater (NASA Viking 1, MGS & Curiosity Sol 3924)',
+      summary: 'Seit Viking 1 im Juli 1976 einen erodierten Hügel in Cydonia aufnahm, lösen öffentliche NASA-Rohbilder Spekulationen aus. Mars Global Surveyor (1998-2001) und Mars Express (2006) zeigten in hoher Auflösung eine natürliche Felsformation. Ähnlich verschwindet der ~15-Pixel-Fleck im echten Curiosity-Foto von Sol 3924 (20. Aug. 2023) in benachbarten Bildern wie ein Sensor-Artefakt durch kosmische Strahlung.',
+      whatWasTrue: [
+        'Sowohl das Viking-1-Foto aus Cydonia (1976) als auch die Navcam-Rohaufnahme von Curiosity an Sol 3924 (2023) sind echte, öffentlich archivierte NASA-Dateien.'
+      ],
+      whatWasFalse: [
+        'Sie zeigen weder Monumente noch Lebewesen: Hochauflösende Sondenaufnahmen belegten einen natürlichen Tafelberg, und der Sol-3924-Fleck verschwindet zwischen aufeinanderfolgenden Bildern.'
+      ]
+    },
+    'EXP-099': {
+      title: 'D. B. Cooper: Die einzige ungelöste Flugzeugentführung der US-Geschichte (1971)',
+      subtitle: 'Ein Entführer sprang mit 200.000 Dollar aus einer Boeing 727 und verschwand; 1980 tauchten 5.800 Dollar am Columbia River auf, 2016 stellte das FBI die Akte NORJAK ein.',
+      originPlace: 'Portland - Seattle (Flug Northwest Orient 305 / FBI Vault NORJAK)',
+      summary: 'Am 24. November 1971 entführte ein Mann unter dem Namen „Dan Cooper“ Flug 305, kassierte 200.000 Dollar und vier Fallschirme in Seattle und sprang nachts aus der Boeing 727. 1980 fand ein Junge 5.800 Dollar echte Lösegeldscheine am Ufer des Columbia River (Tena Bar). 2016 stellte das FBI die aktive Ermittlung ein; keiner der prominenten Verdächtigen passte zu den forensischen Beweisen.',
+      whatWasTrue: [
+        'Die Entführung von Flug 305 (1971), der Fallschirmsprung mit 200.000 Dollar und der Fund von 5.800 Dollar verifizierter Lösegeldscheine in Tena Bar (1980) sind in den offiziellen FBI-Akten (NORJAK) dokumentiert.'
+      ],
+      whatWasFalse: [
+        'Keiner der viralen Verdächtigen oder späten Geständnisse wurde durch FBI-Beweise bestätigt, und es gibt keinen Beleg, dass der Entführer den Sprung überlebte.'
+      ]
+    },
+    'EXP-100': {
+      title: 'Das „Vatikanische Geheimarchiv“ (Apostolisches Archiv): Forscherzugang vs. Mythen',
+      subtitle: 'Lateinisch „Secretum“ bedeutete privat (des Papstes), nicht konspirativ; über 1.500 Wissenschaftler pro Jahr nutzen die 85 Regalkilometer, Akten nach 1958 unterliegen Sperrfristen.',
+      originPlace: 'Vatikanstadt (Apostolisches Archiv des Vatikans)',
+      summary: '1612 als Archivum Secretum Vaticanum gegründet, stand „secretum“ schlicht für das Privatarchiv des Papstes; 2019 benannte Papst Franziskus es offiziell in Apostolisches Archiv um. Seit 1881 für akkreditierte Historiker geöffnet, besuchen jährlich über 1.500 Forscher die 85 Regalkilometer, und im März 2020 wurden sämtliche Akten des Pontifikats Pius’ XII. (1939-1958) freigegeben.',
+      whatWasTrue: [
+        'Das Apostolische Archiv umfasst rund 85 Regalkilometer mit Zugang für akkreditierte Wissenschaftler, und Bestände nach Pius XII. (1958) unterliegen üblichen Archivsperrfristen.'
+      ],
+      whatWasFalse: [
+        'Es ist kein hermetischer Geheimbunker für außerirdische Relikte: Es steht Historikern seit 1881 offen und gab im März 2020 das gesamte Pontifikat Pius’ XII. frei.'
+      ]
     }
   }
 };

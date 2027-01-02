@@ -3,9 +3,9 @@
  * Permite enfrentar dos expedientes criterio a criterio y descargar tarjeta duel PNG.
  */
 
-import { CRITERIA_META, computeEvidenceScore } from './scoring.js?v=6.7';
-import { drawCompareCard, downloadShareCard } from './shareCard.js?v=6.7';
-import { t, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=6.7';
+import { CRITERIA_META, computeEvidenceScore } from './scoring.js?v=7.0';
+import { drawCompareCard, downloadShareCard } from './shareCard.js?v=7.0';
+import { t, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=7.0';
 
 const COMPARE_PRESETS = [
   { idA: 'EXP-001', idB: 'EXP-013', label: 'MKUltra vs. Trantaloids' },

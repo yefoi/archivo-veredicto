@@ -640,6 +640,42 @@ export default {
       whatWasFalse: [
         'É falso que nunca houve relatório formal; a aparição na BlackRock foi apenas como estudante figurante em 2022; e nem o FBI nem o Congresso encontraram provas de cúmplices ou «inside job».'
       ]
+    },
+    'EXP-098': {
+      title: 'Anomalias em Marte: da «Face de Cydonia» (1976) à «água-viva» do Curiosity (2023)',
+      subtitle: 'Fotos RAW reais da NASA alimentam teorias de ruínas ou vida em Marte, mas imagens de alta resolução e quadros adjacentes mostram rochas naturais, pareidolia e raios cósmicos.',
+      originPlace: 'Cydonia / Cratera Gale (NASA Viking 1, MGS e Curiosity Sol 3924)',
+      summary: 'Desde a foto da Viking 1 em Cydonia (1976), imagens RAW da NASA geram virais de estruturas artificiais em Marte. A Mars Global Surveyor (1998-2001) e a Mars Express (2006) provaram tratar-se de uma colina natural. Na foto real do Curiosity no Sol 3924 (20 ago 2023), a mancha de ~15 pixels some nos quadros imediatamente anteriores e posteriores, padrão clássico de raio cósmico no sensor.',
+      whatWasTrue: [
+        'Tanto a foto da Viking 1 em Cydonia (1976) quanto o arquivo RAW da Navcam do Curiosity no Sol 3924 (2023) são registros oficiais reais da NASA.'
+      ],
+      whatWasFalse: [
+        'Não são monumentos nem seres vivos: a alta resolução provou uma formação rochosa natural em Cydonia, e a mancha de 2023 desaparece entre quadros consecutivos como artefato de sensor.'
+      ]
+    },
+    'EXP-099': {
+      title: 'D. B. Cooper: o único sequestro aéreo sem solução na história dos EUA (1971)',
+      subtitle: 'Um homem saltou de paraquedas de um Boeing 727 com US$ 200 mil e desapareceu; em 1980 notas do resgate surgiram no rio Columbia, mas o FBI encerrou o caso NORJAK em 2016 sem culpado.',
+      originPlace: 'Portland - Seattle (Voo Northwest Orient 305 / FBI Vault NORJAK)',
+      summary: 'Em 24 de novembro de 1971 um passageiro sob o nome «Dan Cooper» sequestrou o voo 305, recebeu US$ 200 mil e quatro paraquedas em Seattle e saltou do Boeing 727 durante uma tempestade noturna. Em 1980 um menino encontrou US$ 5.800 com números de série do resgate em Tena Bar (rio Columbia). Em 2016 o FBI suspendeu a investigação ativa sem que nenhum suspeito famoso tenha sido confirmado.',
+      whatWasTrue: [
+        'O sequestro do voo 305 (1971), o salto de paraquedas com US$ 200 mil e o achado de US$ 5.800 em notas autênticas do resgate em Tena Bar (1980) constam integralmente nos arquivos do FBI (NORJAK).'
+      ],
+      whatWasFalse: [
+        'Nenhum dos suspeitos virais ou confissões em documentários foi confirmado pelas provas forenses do FBI, nem há prova de que tenha sobrevivido ao salto.'
+      ]
+    },
+    'EXP-100': {
+      title: 'Os «Arquivos Secretos do Vaticano» (Arquivo Apostólico): acesso acadêmico vs. mitos',
+      subtitle: 'Em latim «Secretum» significava privado (do Papa), não secreto conspiratório; mais de 1.500 pesquisadores consultam seus 85 km por ano, com embargo para pontificados pós-1958.',
+      originPlace: 'Cidade do Vaticano (Arquivo Apostólico Vaticano)',
+      summary: 'Criado em 1612 como Archivum Secretum Vaticanum, o termo latino «secretum» significava apenas arquivo privado do pontífice, razão pela qual o papa Francisco alterou o nome oficial para Arquivo Apostólico Vaticano em 2019. Aberto a acadêmicos desde 1881, recebe mais de 1.500 historiadores por ano e abriu os arquivos completos de Pio XII em março de 2020, mantendo embargo temporal após 1958.',
+      whatWasTrue: [
+        'O Arquivo Apostólico Vaticano guarda ~85 km de documentos restritos a pesquisadores credenciados, e arquivos posteriores a Pio XII (1958) seguem sob embargo temporal.'
+      ],
+      whatWasFalse: [
+        'Não é um cofre fechado escondendo naves alienígenas ou máquinas do tempo: está aberto a historiadores desde 1881 e liberou os documentos de Pio XII em 2020.'
+      ]
     }
   }
 };

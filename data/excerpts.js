@@ -563,6 +563,36 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'The 180-page bipartisan House Final Report concluded the July 13, 2024 shooting in Butler was "preventable and should not have happened," citing cascading Secret Service planning, AGR-roof perimeter, and radio failures, while finding no evidence of accomplices or a coordinated plot.',
     url: 'https://en.wikipedia.org/wiki/Attempted_assassination_of_Donald_Trump_in_Pennsylvania'
+  },
+  'EXP-098': {
+    ref: 'NASA Mars Global Surveyor (MOC) High-Resolution Imaging & Curiosity Navcam Sol 3924 Raw Frame',
+    date: '2023-08-20',
+    archive: 'NASA Science / JPL Mars Raw Image Archive',
+    quoteEs:
+      'Las imágenes en alta resolución de Mars Global Surveyor y Mars Express mostraron que la «Cara de Marte» en Cydonia es una mesa erosionada natural. En Sol 3924 (NRB_745839057EDR_S1031528NCAM00594M_.JPG), la mancha oscura de ~15 píxeles desaparece en los fotogramas inmediatamente adyacentes.',
+    quoteEn:
+      'High-resolution Mars Global Surveyor and Mars Express imagery confirmed Cydonia’s "Face on Mars" is a natural eroded mesa. On Sol 3924 (NRB_745839057EDR_S1031528NCAM00594M_.JPG), the ~15-pixel dark smudge vanishes in immediately adjacent frames, matching a cosmic-ray sensor artifact.',
+    url: 'https://science.nasa.gov/resource/unmasking-the-face-on-mars/'
+  },
+  'EXP-099': {
+    ref: 'FBI Case File NORJAK ("D. B. Cooper" Hijacking) & Official 2016 Case Suspension Notice',
+    date: '2016-07-12',
+    archive: 'Federal Bureau of Investigation (FBI Vault)',
+    quoteEs:
+      'Tras 45 años de investigación, el FBI suspendió el rastreo activo en julio de 2016 manteniendo únicamente abiertas pruebas físicas concretas (paracaídas o billetes del rescate de 1971 coincidentes con los 5.800 dólares hallados en Tena Bar en 1980).',
+    quoteEn:
+      'After a 45-year investigation, the FBI redirected resources in July 2016, noting it would only reopen active inquiry for concrete physical evidence tied to the 1971 parachutes or ransom bills matching the $5,800 found at Tena Bar in 1980.',
+    url: 'https://www.fbi.gov/history/famous-cases/db-cooper-hijacking'
+  },
+  'EXP-100': {
+    ref: 'Apostolic Letter Motu Proprio on Changing the Name of the Vatican Secret Archive (Pope Francis)',
+    date: '2019-10-22',
+    archive: 'Archivio Apostolico Vaticano / Holy See',
+    quoteEs:
+      'La Carta Apostólica precisó que el adjetivo latino «secretum» significaba archivo privado o doméstico del Pontífice, cambiando su nombre a Archivo Apostólico Vaticano; en marzo de 2020 abrió a investigadores los fondos completos de Pío XII (1939-1958).',
+    quoteEn:
+      'The 2019 Apostolic Letter clarified that Latin "secretum" meant the Pope’s private archive and renamed it the Vatican Apostolic Archive; in March 2020 the full Pius XII pontificate files (1939-1958) opened to accredited scholars worldwide.',
+    url: 'https://www.archivioapostolicovaticano.va/'
   }
 };
 

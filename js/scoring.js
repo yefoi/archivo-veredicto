@@ -28,7 +28,8 @@ const HISTORICAL_PARTIAL_IDS = new Set([
   'EXP-079', // Asesinato de JFK (Warren / HSCA / NARA 2025)
   'EXP-091', // Mundial Argentina 1978 y el 6-0 a Perú
   'EXP-096', // Memorándum Twining 1947 (NARA id/643416815)
-  'EXP-097'  // Atentado de Butler 2024 (Informe bipartidista Cámara / Senado / DHS)
+  'EXP-097', // Atentado de Butler 2024 (Informe bipartidista Cámara / Senado / DHS)
+  'EXP-100'  // Archivo Apostólico Vaticano (acceso académico real vs. mitos)
 ]);
 
 /**
@@ -56,7 +57,7 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-081': 72, 'EXP-082': 73, 'EXP-083': 76, 'EXP-084': 85, 'EXP-085': 79,
   'EXP-086': 76, 'EXP-087': 74, 'EXP-088': 88, 'EXP-089': 84, 'EXP-090': 79,
   'EXP-091': 82, 'EXP-092': 89, 'EXP-093': 87, 'EXP-094': 88, 'EXP-095': 95,
-  'EXP-096': 78, 'EXP-097': 93
+  'EXP-096': 78, 'EXP-097': 93, 'EXP-098': 82, 'EXP-099': 89, 'EXP-100': 86
 };
 
 /**
@@ -240,6 +241,21 @@ export const EVIDENCE_HISTORY_BY_ID = {
     { label: 'Jul 24', score: 38, note: 'Fallos iniciales Butler' },
     { label: 'Sep 24', score: 54, note: 'Informe Senado HSGAC' },
     { label: 'Dic 24', score: 60, note: 'Informe Cámara 180 págs.' }
+  ],
+  'EXP-098': [
+    { label: '1976', score: 32, note: 'Foto Viking 1 Cydonia' },
+    { label: '2001', score: 12, note: 'Alta resolución MGS' },
+    { label: '2023', score: 12, note: 'Glitch Sol 3924 Navcam' }
+  ],
+  'EXP-099': [
+    { label: 'Nov 71', score: 34, note: 'Secuestro vuelo 305' },
+    { label: 'Feb 80', score: 52, note: 'Billetes en Tena Bar' },
+    { label: 'Jul 16', score: 50, note: 'FBI suspende NORJAK' }
+  ],
+  'EXP-100': [
+    { label: '1881', score: 48, note: 'Apertura a historiadores' },
+    { label: '2019', score: 58, note: 'Cambio a Archivo Apostólico' },
+    { label: '2020', score: 64, note: 'Apertura fondos Pío XII' }
   ]
 };
 
