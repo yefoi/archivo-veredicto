@@ -568,6 +568,42 @@ export default {
       subtitle: 'Existem vazamentos reais sob o nome Anonymous, mas a maioria dos vídeos com máscara e contagem regressiva no TikTok/X é apenas ruído sem provas.',
       originPlace: 'X / TikTok / YouTube / IRC e DDoSecrets',
       summary: 'A cada poucos meses viralizam vídeos com voz robótica prometendo revelações em 48 horas. Embora coletivos reais ligados ao Anonymous tenham publicado vazamentos verificados (HBGary, Stratfor, BlueLeaks 2020) e sofrido infiltração do FBI (EXP-086), não existe liderança central nem conta oficial: qualquer pessoa pode criar um aviso viral sem arquivos reais.'
+    },
+    'EXP-089': {
+      title: 'Escândalo FIFAgate (Subornos milionários e votos para sedes da Copa, 2015)',
+      subtitle: 'Anos de suspeitas sobre a cúpula da FIFA acabaram em prisões em Zurique, mais de 40 indiciados e condenações federais nos EUA.',
+      originPlace: 'Zurique (Suíça) / DOJ Federal de Brooklyn (EUA)',
+      summary: 'Em 27 de maio de 2015 a polícia suíça prendeu dirigentes da FIFA a pedido do Departamento de Justiça dos EUA. Processos federais provaram centenas de milhões em subornos por direitos de TV e compra de votos para sedes das Copas de 2010, 2018 e 2022.'
+    },
+    'EXP-090': {
+      title: 'Escândalo Calciopoli (Rede telefônica de arbitragem na Série A italiana, 2006)',
+      subtitle: 'Escutas judiciais comprovaram contatos sistemáticos de dirigentes com designadores de árbitros, rebaixando a Juventus à Série B.',
+      originPlace: 'Itália (Tribunais de Nápoles / Corte de Cassação / FIGC)',
+      summary: 'Em maio de 2006 grampos da promotoria de Nápoles revelaram ligações entre dirigentes italianos (com foco na Juventus, além de punições a Milan, Fiorentina e Lazio) e designadores de árbitros. A Juventus perdeu dois títulos e foi rebaixada, com confirmação judicial em 2015.'
+    },
+    'EXP-091': {
+      title: 'Copa de 1978: Argentina 6x0 Peru (Ditadura militar e suspeita política)',
+      subtitle: 'A visita de Videla e Kissinger ao vestiário peruano e a propaganda da Junta são documentadas, mas nunca houve condenação judicial por suborno a jogadores.',
+      originPlace: 'Rosário (Argentina) / Arquivos históricos e imprensa',
+      summary: 'Precisando vencer o Peru por quatro gols para superar o Brasil na Copa de 1978, a Argentina fez 6x0. A visita do ditador Videla e de Henry Kissinger ao vestiário peruano e acordos bilaterais posteriores são reais, mas nunca houve sentença provando suborno direto aos atletas.'
+    },
+    'EXP-092': {
+      title: '«Bolinhas quentes e frias» em sorteios da UEFA e da FIFA',
+      subtitle: 'Joseph Blatter admitiu em 2016 ter presenciado o truque em sorteios europeus antigos, mas não há prova forense nos sorteios auditados atuais.',
+      originPlace: 'Nyon / Zurique (Entrevista La Nación / Auditorias UEFA)',
+      summary: 'Em junho de 2016 o ex-presidente da FIFA Joseph Blatter declarou ao jornal La Nación ter testemunhado sorteios europeus manipulados com bolinhas frias no passado (negando uso na FIFA). Nos sorteios modernos auditados e assistidos por software não existe prova de fraude.'
+    },
+    'EXP-093': {
+      title: 'A convulsão de Ronaldo Fenômeno antes da final da Copa de 1998',
+      subtitle: 'A convulsão no hotel, a ida à clínica em Paris e a troca de escalação são fatos reais; teorias de envenenamento ou venda do jogo seguem sem prova.',
+      originPlace: 'Paris (Stade de France / CPI da Nike no Brasil)',
+      summary: 'Horas antes da final França x Brasil em 1998, Ronaldo sofreu uma convulsão real, foi examinado na Clinique des Lilas e ficou fora da primeira súmula antes de voltar ao time titular. A CPI da CBF/Nike investigou o caso em 2000-2001, mas nunca houve prova de sabotagem ou pacto.'
+    },
+    'EXP-094': {
+      title: 'Arbitragens da Coreia do Sul na Copa de 2002 (vs. Itália e Espanha)',
+      subtitle: 'Dois dos jogos mais polêmicos da história das Copas alimentam suspeitas desde 2002, mas jamais surgiu prova documental de suborno.',
+      originPlace: 'Daejeon e Gwangju (Coreia do Sul) / FIFA',
+      summary: 'A anfitriã Coreia do Sul eliminou Itália (Byron Moreno) e Espanha (Gamal Al-Ghandour) com erros graves registrados em vídeo. Apesar da prisão posterior de Moreno nos EUA em 2010 por um crime alheio ao futebol, nenhuma investigação encontrou provas de suborno em 2002.'
     }
   }
 };

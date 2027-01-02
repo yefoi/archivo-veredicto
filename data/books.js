@@ -617,6 +617,54 @@ export const EXTRA_BOOKS_BY_DOSSIER = {
       note: 'Análisis riguroso sobre cómo funcionan las campañas hacktivistas descentralizadas y por qué carecen de portavoz único.',
       noteEn: 'Rigorous analysis of decentralized hacktivist campaigns and why no single account speaks for Anonymous.'
     }
+  ],
+  'EXP-089': [
+    {
+      title: 'Red Card: How the U.S. Blew the Whistle on the World’s Biggest Sports Scandal',
+      author: 'Ken Bensinger',
+      note: 'Crónica judicial definitiva de la investigación del FBI y el DOJ que destapó el FIFAgate en 2015.',
+      noteEn: 'Definitive courtroom chronicle of the FBI and DOJ investigation that blew open FIFAgate in 2015.'
+    }
+  ],
+  'EXP-090': [
+    {
+      title: 'Calcio: A History of Italian Football',
+      author: 'John Foot',
+      note: 'Historia documentada del fútbol italiano con un capítulo esencial sobre las escuchas y sentencias de Calciopoli.',
+      noteEn: 'Documented history of Italian football featuring a comprehensive account of the Calciopoli wiretaps and rulings.'
+    }
+  ],
+  'EXP-091': [
+    {
+      title: 'Angels with Dirty Faces: How Argentinian Soccer Defined a Nation and Changed the Game Forever',
+      author: 'Jonathan Wilson',
+      note: 'Repaso histórico riguroso del Mundial de 1978, la Junta Militar y el controvertido 6-0 ante Perú.',
+      noteEn: 'Rigorous historical examination of the 1978 World Cup, the military junta, and the 6-0 match against Peru.'
+    }
+  ],
+  'EXP-092': [
+    {
+      title: 'How They Stole the Game',
+      author: 'David Yallop',
+      note: 'Investigación clásica sobre los entresijos políticos, comerciales y sorteos de la gobernanza futbolística internacional.',
+      noteEn: 'Classic investigative look into the political and commercial inner workings of international football governance.'
+    }
+  ],
+  'EXP-093': [
+    {
+      title: 'Ronaldo: The Journey of a Genius',
+      author: 'James Mosley',
+      note: 'Reconstrucción detallada de la final de Francia 1998, los testimonios médicos y la investigación parlamentaria posterior.',
+      noteEn: 'Detailed reconstruction of the France 1998 final, medical accounts, and the subsequent parliamentary inquiry.'
+    }
+  ],
+  'EXP-094': [
+    {
+      title: 'The Fix: Soccer and Organized Crime',
+      author: 'Declan Hill',
+      note: 'Investigación periodística sobre cómo funcionan realmente los amaños probados en el fútbol frente a los mitos de grada.',
+      noteEn: 'Investigative journalism distinguishing how real proven football match-fixing works from fan myths.'
+    }
   ]
 };
 

@@ -25,7 +25,8 @@ const HISTORICAL_PARTIAL_IDS = new Set([
   'EXP-058', // Stuxnet
   'EXP-059', // De Beers
   'EXP-078', // Archivos Epstein (fallos oficiales y EFTA)
-  'EXP-079'  // Asesinato de JFK (Warren / HSCA / NARA 2025)
+  'EXP-079', // Asesinato de JFK (Warren / HSCA / NARA 2025)
+  'EXP-091'  // Mundial Argentina 1978 y el 6-0 a Perú
 ]);
 
 /**
@@ -51,7 +52,8 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-071': 66, 'EXP-072': 64, 'EXP-073': 75, 'EXP-074': 74, 'EXP-075': 78,
   'EXP-076': 43, 'EXP-077': 83, 'EXP-078': 96, 'EXP-079': 94, 'EXP-080': 68,
   'EXP-081': 72, 'EXP-082': 73, 'EXP-083': 76, 'EXP-084': 85, 'EXP-085': 79,
-  'EXP-086': 76, 'EXP-087': 74, 'EXP-088': 88
+  'EXP-086': 76, 'EXP-087': 74, 'EXP-088': 88, 'EXP-089': 84, 'EXP-090': 79,
+  'EXP-091': 82, 'EXP-092': 89, 'EXP-093': 87, 'EXP-094': 88
 };
 
 /**
@@ -194,6 +196,33 @@ export const EVIDENCE_HISTORY_BY_ID = {
     { label: '2011', score: 66, note: 'HBGary & Stratfor' },
     { label: '2017', score: 48, note: 'Oleada vídeos falsos' },
     { label: '2027', score: 58, note: 'Leaks reales + ruido' }
+  ],
+  'EXP-089': [
+    { label: '2010', score: 26, note: 'Sospechas sedes' },
+    { label: 'May 15', score: 86, note: 'Redada Zúrich DOJ' },
+    { label: '2020', score: 96, note: 'Condenas firmes EDNY' }
+  ],
+  'EXP-090': [
+    { label: '2005', score: 18, note: 'Rumores arbitrales' },
+    { label: 'Jul 06', score: 88, note: 'Escuchas y Serie B' },
+    { label: '2015', score: 95, note: 'Corte de Casación' }
+  ],
+  'EXP-091': [
+    { label: '1978', score: 44, note: 'Visita Videla + 6-0' },
+    { label: '2012', score: 62, note: 'Testimonio Ledesma' }
+  ],
+  'EXP-092': [
+    { label: '2000s', score: 20, note: 'Rumores sorteos UEFA' },
+    { label: 'Jun 16', score: 62, note: 'Admisión de Blatter' },
+    { label: '2027', score: 55, note: 'Sin prueba en era actual' }
+  ],
+  'EXP-093': [
+    { label: 'Jul 98', score: 34, note: 'Convulsión en París' },
+    { label: '2001', score: 46, note: 'CPI Nike Brasil' }
+  ],
+  'EXP-094': [
+    { label: 'Jun 02', score: 38, note: 'Polémica ITA y ESP' },
+    { label: '2010', score: 42, note: 'Sin prueba de soborno' }
   ]
 };
 

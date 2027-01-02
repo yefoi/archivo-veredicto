@@ -3656,5 +3656,254 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-089',
+    title: 'Escándalo FIFAgate (Sobornos multimillonarios y votos mundialistas, 2015)',
+    subtitle: 'Lo que durante años se tachó de sospecha sobre la cúpula del fútbol mundial acabó en redadas en Zúrich, 40+ imputados y condenas firmes del DOJ.',
+    status: 'confirmada',
+    category: 'Tecnología y Economía',
+    originYear: 2015,
+    originSourceId: 'foia-senado',
+    originPlace: 'Zúrich (Suiza) / Fiscalía Federal de Brooklyn (DOJ, EE. UU.)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: true,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 20,
+      falsifiability: 19,
+      empiricalConsistency: 19,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'El 27 de mayo de 2015 la policía suiza, a petición del Departamento de Justicia de EE. UU. (Distrito Este de Nueva York), irrumpió en el hotel Baur au Lac de Zúrich y detuvo a altos directivos de la FIFA. Las actas judiciales federales y más de veinte declaraciones de culpabilidad probaron sobornos por cientos de millones de dólares en derechos de televisión y marketing, así como pagos ilícitos vinculados a votos para las sedes mundialistas de Sudáfrica 2010, Rusia 2018 y Qatar 2022, provocando la salida de Joseph Blatter y reformas de gobernanza.',
+    whatWasTrue: [
+      'Sentencias firmes y escritos federales del DOJ estadounidense (2015-2020) probaron sobornos sistemáticos en derechos comerciales y compra de votos en elecciones de sedes mundialistas.'
+    ],
+    whatWasFalse: [
+      'La investigación penal acreditó corrupción en adjudicaciones y contratos comerciales, no que los partidos de los Mundiales estuvieran «guionizados» sobre el césped.'
+    ],
+    timeline: [
+      { year: '27 May 2015', label: 'Redada en el hotel Baur au Lac de Zúrich y primera gran acusación federal del DOJ.', type: 'origen' },
+      { year: '2015 - 2018', label: 'Más de 40 imputados, decenas de acuerdos de culpabilidad y caída de la cúpula de FIFA.', type: 'evidencia' },
+      { year: 'Abr 2020', label: 'Nueva acusación federal del DOJ detalla sobornos en votos para Rusia 2018 y Qatar 2022.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'U.S. DOJ (EDNY): Nine FIFA Officials and Five Corporate Executives Indicted (2015)', url: 'https://www.justice.gov/archives/opa/pr/nine-fifa-officials-and-five-corporate-executives-indicted-racketeering-conspiracy-and' },
+      { label: 'Wikipedia: Caso de corrupción en la FIFA (FIFAgate)', url: 'https://es.wikipedia.org/wiki/Caso_de_corrupci%C3%B3n_en_la_FIFA' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-090',
+    title: 'Escándalo Calciopoli (Red telefónica para designar árbitros en Italia, 2006)',
+    subtitle: 'Escuchas judiciales de la policía italiana probaron contactos sistemáticos de directivos con designadores arbitrales, provocando el descenso de la Juventus.',
+    status: 'confirmada',
+    category: 'Tecnología y Economía',
+    originYear: 2006,
+    originSourceId: 'foia-senado',
+    originPlace: 'Italia (Tribunales de Nápoles / Corte de Casación / FIGC)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: true,
+    criteria: {
+      primaryDocs: 19,
+      independentCorroboration: 19,
+      falsifiability: 19,
+      empiricalConsistency: 19,
+      sourceTrackRecord: 19
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En mayo de 2006 la publicación de transcripciones policiales de la fiscalía de Nápoles destapó una red de llamadas telefónicas entre dirigentes de clubes italianos (encabezada por Luciano Moggi en la Juventus, con sanciones también para Milan, Fiorentina, Lazio y Reggina) y los encargados de asignar árbitros de la Serie A durante 2004-2006. La justicia deportiva revocó dos títulos de liga a la Juventus y decretó su descenso a Serie B, y la Corte de Casación italiana confirmó en 2015 la existencia de la asociación ilícita deportiva.',
+    whatWasTrue: [
+      'Las escuchas telefónicas judiciales y sentencias firmes (FIGC 2006 y Corte de Casación 2015) confirmaron la manipulación indebida de contactos con designadores arbitrales.'
+    ],
+    whatWasFalse: [
+      'No implicó únicamente a un club aislado: revisiones posteriores mostraron contactos irregulares también de otros dirigentes italianos, algunos ya prescritos penalmente.'
+    ],
+    timeline: [
+      { year: 'May 2006', label: 'Salen a la luz las escuchas telefónicas de la fiscalía de Nápoles a dirigentes y designadores.', type: 'origen' },
+      { year: 'Jul 2006', label: 'La FIGC desciende a la Juventus a Serie B, retira dos Scudetti y resta puntos a varios clubes.', type: 'evidencia' },
+      { year: 'Mar 2015', label: 'La Corte Suprema de Casación confirma los hechos probados del fraude deportivo.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia: Calciopoli', url: 'https://es.wikipedia.org/wiki/Calciopoli' },
+      { label: 'BBC Sport: Italian football match-fixing scandal archive (2006)', url: 'https://news.bbc.co.uk/sport2/hi/football/europe/5164194.stm' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-091',
+    title: 'Mundial Argentina 1978 y el 6-0 a Perú (Dictadura militar y presión política)',
+    subtitle: 'Está probada la propaganda de la Junta Militar y la visita de Videla y Kissinger al vestuario peruano, pero nunca hubo sentencia que probara soborno a jugadores.',
+    status: 'parcial',
+    category: 'Inteligencia y Estado',
+    originYear: 1978,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Rosario (Argentina) / Prensa e investigaciones históricas',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: false,
+    criteria: {
+      primaryDocs: 14,
+      independentCorroboration: 14,
+      falsifiability: 11,
+      empiricalConsistency: 12,
+      sourceTrackRecord: 11
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En la segunda fase del Mundial de Argentina 1978, la selección anfitriona necesitaba vencer a Perú por al menos cuatro goles de diferencia para superar a Brasil y llegar a la final; ganó 6-0 en Rosario. Está documentado que el dictador Jorge Rafael Videla entró antes del partido en el vestuario peruano junto a Henry Kissinger y que Argentina cerró poco después créditos y envíos de grano con el régimen militar peruano. En 2012 el exsenador peruano Genaro Ledesma afirmó ante la justicia argentina que existió un pacto político vinculado al Plan Cóndor, pero los jugadores peruanos siempre negaron cualquier soborno y jamás existió una condena judicial por amaño deportivo.',
+    whatWasTrue: [
+      'Están documentados la visita de Videla y Kissinger al vestuario peruano antes del partido, el uso propagandístico del torneo por la Junta Militar y los acuerdos económicos bilaterales posteriores.'
+    ],
+    whatWasFalse: [
+      'Nunca se aportó una prueba bancaria o judicial concluyente ni una sentencia firme que acreditara sobornos directos a los futbolistas peruanos en el campo.'
+    ],
+    timeline: [
+      { year: '21 Jun 1978', label: 'Visita de Videla y Kissinger al vestuario peruano y victoria 6-0 de Argentina en Rosario.', type: 'origen' },
+      { year: 'Feb 2012', label: 'El exsenador peruano Genaro Ledesma declara ante un juez sobre presuntas presiones políticas.', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'Wikipedia: Partido Argentina vs. Perú (Copa Mundial de 1978)', url: 'https://es.wikipedia.org/wiki/Argentina_vs._Per%C3%BA_(1978)' },
+      { label: 'The Guardian: Argentina 1978 World Cup controversy retrospective', url: 'https://www.theguardian.com/football/2012/feb/15/argentina-1978-world-cup-peru' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-092',
+    title: '«Bolas calientes y frías» en sorteos de UEFA y FIFA',
+    subtitle: 'Joseph Blatter admitió en 2016 haber visto el truco en sorteos europeos del pasado, aunque no existe prueba forense en sorteos modernos auditados.',
+    status: 'parcial',
+    category: 'Tecnología y Economía',
+    originYear: 2016,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Nyon / Zúrich (Entrevista La Nación / Auditorías UEFA)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: true,
+    criteria: {
+      primaryDocs: 11,
+      independentCorroboration: 13,
+      falsifiability: 10,
+      empiricalConsistency: 11,
+      sourceTrackRecord: 10
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'La teoría de las «bolas calientes» sostiene que los organizadores calientan o enfrían ciertas cápsulas antes de un sorteo para dirigir emparejamientos lucrativos. Durante décadas pareció puro folclore de bar hasta que en junio de 2016 el expresidente de la FIFA Joseph Blatter declaró al diario La Nación que era técnicamente posible y que él mismo lo había presenciado en torneos europeos años atrás (negando que se hiciera en la FIFA bajo su mando). Sin embargo, en los sorteos contemporáneos supervisados por auditores externos (Ernst & Young) y en el formato asistido por software de la Champions moderna no se ha demostrado amaño.',
+    whatWasTrue: [
+      'Joseph Blatter reconoció públicamente en junio de 2016 (La Nación / BBC / The Guardian) que el truco de enfriar bolas existió realmente en sorteos europeos del pasado.'
+    ],
+    whatWasFalse: [
+      'No existe ninguna prueba forense ni auditoría independiente que demuestre amaño mediante temperatura en sorteos modernos de Champions League o Mundiales de la FIFA.'
+    ],
+    timeline: [
+      { year: '1980s - 2010s', label: 'Rumores recurrentes en prensa y redes cada vez que salen cruces sospechosos en Champions.', type: 'origen' },
+      { year: '13 Jun 2016', label: 'Joseph Blatter admite a La Nación haber presenciado sorteos europeos con bolas frías.', type: 'evidencia' },
+      { year: '2024 - 2027', label: 'UEFA implanta sorteos híbridos asistidos por software auditado para el nuevo formato de liga.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'The Guardian: Sepp Blatter claims European draws fixed using hot and cold balls (2016)', url: 'https://www.theguardian.com/football/2016/jun/13/sepp-blatter-claims-european-draws-fixed-hot-and-cold-balls' },
+      { label: 'BBC Sport: Sepp Blatter says he witnessed rigged European draws (2016)', url: 'https://www.bbc.com/sport/football/36522563' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-093',
+    title: 'La convulsión de Ronaldo Nazário antes de la final del Mundial 1998',
+    subtitle: 'El colapso médico en el hotel, el traslado a la clínica y el cambio de acta a última hora son hechos reales; el supuesto envenenamiento o pacto sigue sin pruebas.',
+    status: 'abierto',
+    category: 'Salud y Ciencia',
+    originYear: 1998,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'París (Stade de France / Congreso de Brasil CPI da Nike)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: false,
+    criteria: {
+      primaryDocs: 11,
+      independentCorroboration: 11,
+      falsifiability: 8,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 8
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Horas antes de la final Francia-Brasil del 12 de julio de 1998, Ronaldo sufrió una convulsión real en la habitación que compartía con Roberto Carlos, fue llevado a la Clinique des Lilas de París y quedó inicialmente fuera de la alineación entregada a la prensa (reemplazado por Edmundo), antes de reaparecer en el once oficial 45 minutos antes del pitido inicial y jugar visiblemente mermado en la derrota 3-0. El episodio desató una comisión parlamentaria en Brasil (CPI da CBF/Nike, 2000-2001) y teorías virales de envenenamiento o presión comercial; los médicos atribuyeron el cuadro a estrés agudo o reacción neurológica sin que exista un consenso clínico definitivo ni prueba de sabotaje.',
+    whatWasTrue: [
+      'Están documentados la convulsión real en el hotel, las pruebas cardíacas y neurológicas en París, la primera acta sin Ronaldo y la investigación parlamentaria brasileña sobre el contrato de Nike.'
+    ],
+    whatWasFalse: [
+      'No existe ninguna prueba médica ni judicial de envenenamiento intencionado ni de un «pacto económico» para dejar ganar a Francia.'
+    ],
+    timeline: [
+      { year: '12 Jul 1998', label: 'Convulsión en el hotel, paso por Clinique des Lilas y cambio abrupto de alineación antes de la final.', type: 'origen' },
+      { year: '2000 - 2001', label: 'La comisión parlamentaria brasileña (CPI da CBF/Nike) toma declaración a jugadores, médicos y técnicos.', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'BBC Sport: World Cup 1998 final and the mystery of Ronaldo', url: 'https://www.bbc.com/sport/football/44816552' },
+      { label: 'Wikipedia: Final de la Copa Mundial de Fútbol de 1998', url: 'https://es.wikipedia.org/wiki/Final_de_la_Copa_Mundial_de_F%C3%BAtbol_de_1998' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-094',
+    title: 'Arbitrajes de Corea del Sur en el Mundial 2002 (vs. Italia y España)',
+    subtitle: 'Dos de los arbitrajes más polémicos de la historia de los Mundiales alimentan sospechas desde 2002, pero nunca apareció prueba documental de soborno.',
+    status: 'abierto',
+    category: 'Geopolítica y Predicción',
+    originYear: 2002,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Daejeon y Gwangju (Corea del Sur) / FIFA',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: false,
+    criteria: {
+      primaryDocs: 9,
+      independentCorroboration: 11,
+      falsifiability: 7,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 7
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En octavos y cuartos de final del Mundial 2002, la coanfitriona Corea del Sur eliminó a Italia (con un gol de oro anulado a Tommasi y la expulsión de Totti por Byron Moreno) y a España (con dos goles legales anulados por Gamal Al-Ghandour y sus asistentes). Los fallos fueron tan graves que la prensa mundial habló abiertamente de escándalo y el arresto posterior de Byron Moreno en EE. UU. en 2010 por un delito ajeno al fútbol (tráfico de heroína) reavivó todas las sospechas. Sin embargo, ni la FIFA ni ninguna fiscalía ha hallado jamás pruebas financieras o documentales de amaño en los partidos de 2002.',
+    whatWasTrue: [
+      'Los errores arbitrales decisivos contra Italia y España están registrados en vídeo y ampliamente reconocidos por exárbitros y prensa internacional, y Moreno fue sancionado después en Ecuador.'
+    ],
+    whatWasFalse: [
+      'No existe prueba documental, bancaria ni judicial que acredite un soborno organizado a los árbitros de Corea 2002; la condena penal de Moreno en 2010 en EE. UU. fue por un asunto ajeno al fútbol.'
+    ],
+    timeline: [
+      { year: '18 y 22 Jun 2002', label: 'Polémicas eliminaciones de Italia (Byron Moreno) y España (Gamal Al-Ghandour) ante Corea del Sur.', type: 'origen' },
+      { year: 'Sep 2010', label: 'Detención de Byron Moreno en Nueva York por un delito ajeno al fútbol reaviva el debate viral.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'The Guardian: Remembering the 2002 World Cup South Korea refereeing controversies', url: 'https://www.theguardian.com/football/blog/2014/jun/01/world-cup-stunning-moments-south-korea-italy-2002' },
+      { label: 'Wikipedia: Copa Mundial de Fútbol de 2002', url: 'https://es.wikipedia.org/wiki/Copa_Mundial_de_F%C3%BAtbol_de_2002' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

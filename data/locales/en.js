@@ -568,6 +568,42 @@ export default {
       subtitle: 'Real leaks under the Anonymous banner do exist, yet most masked 48-hour countdown videos on X and TikTok are unverified engagement bait.',
       originPlace: 'X / TikTok / YouTube / IRC & DDoSecrets',
       summary: 'Every few months a Guy Fawkes robotic-voice video goes viral promising an imminent bombshell on NASA, UFOs, or global elites within 48 hours, while critics suspect psyops. Court and press records split the truth: decentralized Anonymous collectives have released real verified archives (HBGary, Stratfor, BlueLeaks in 2020, 2022 Russian leaks) and faced proven FBI infiltration (EXP-086), yet because no central key or official spokesperson exists, anyone can post viral countdowns with zero files attached.'
+    },
+    'EXP-089': {
+      title: 'FIFAgate Scandal (Multimillion-Dollar Bribes & World Cup Host Votes, 2015)',
+      subtitle: 'Years of suspicion over world football’s leadership ended in Zurich dawn raids, 40+ indictments, and U.S. DOJ federal convictions.',
+      originPlace: 'Zurich (Switzerland) / U.S. DOJ EDNY (Brooklyn)',
+      summary: 'On May 27, 2015 Swiss police acting on a U.S. Justice Department request raided Zurich’s Baur au Lac hotel and arrested senior FIFA officials. Federal indictments and over twenty guilty pleas proved hundreds of millions in bribes over broadcast rights and votes for the 2010, 2018, and 2022 World Cup hosts.'
+    },
+    'EXP-090': {
+      title: 'Calciopoli Scandal (Italian Serie A Referee-Selection Wiretap Ring, 2006)',
+      subtitle: 'Police wiretaps proved Italian club executives systematically lobbied referee assignors, leading to Juventus’s relegation and supreme-court rulings.',
+      originPlace: 'Italy (Naples Prosecutors / Supreme Court / FIGC)',
+      summary: 'In May 2006 leaked Naples police wiretaps exposed systematic calls between Italian club executives (centered on Juventus’s Luciano Moggi, with sanctions also hitting Milan, Fiorentina, and Lazio) and Serie A referee assignors. Sports tribunals stripped two titles and relegated Juventus to Serie B, with Italy’s Supreme Court upholding the sports-fraud findings in 2015.'
+    },
+    'EXP-091': {
+      title: '1978 World Cup: Argentina 6-0 Peru (Military Junta & Political Pressure)',
+      subtitle: 'Videla and Kissinger’s visit to Peru’s locker room and junta propaganda are documented; direct player bribery was never proven in court.',
+      originPlace: 'Rosario (Argentina) / Historical & Press Archives',
+      summary: 'Needing a four-goal margin over Peru to reach the 1978 World Cup final ahead of Brazil, host Argentina won 6-0. Dictator Jorge Videla’s pre-match locker-room visit alongside Henry Kissinger, junta propaganda, and subsequent bilateral grain/credit deals are documented, yet Peruvian players have consistently denied bribery and no court ever proved match-fixing on the pitch.'
+    },
+    'EXP-092': {
+      title: '"Hot and Cold Balls" in UEFA & FIFA Football Draws',
+      subtitle: 'Former FIFA president Sepp Blatter admitted in 2016 he witnessed rigged European draws in the past, yet zero forensic proof exists in modern audited draws.',
+      originPlace: 'Nyon / Zurich (La Nación Interview / UEFA Audits)',
+      summary: 'For decades fans suspected draw balls were heated or chilled to steer marquee matchups. In June 2016 Sepp Blatter told La Nación the method was real and he had witnessed it in past European competitions (denying FIFA used it under his leadership). However, no forensic proof has ever emerged in modern Ernst & Young-audited or software-assisted Champions League draws.'
+    },
+    'EXP-093': {
+      title: 'Ronaldo’s Pre-Match Seizure Before the 1998 World Cup Final',
+      subtitle: 'The hotel seizure, Paris clinic exam, and abrupt team-sheet reversal are real; poisoning and match-fixing theories remain unproven.',
+      originPlace: 'Paris (Stade de France / Brazil CPI da Nike Inquiry)',
+      summary: 'Hours before the July 12, 1998 World Cup final, Brazil star Ronaldo suffered a real seizure in his hotel room, was examined at Clinique des Lilas, and was dropped from the initial team sheet before reappearing 45 minutes before kickoff in Brazil’s 3-0 loss. A 2000-2001 Brazilian congressional inquiry examined Nike’s contract, while poisoning or match-fixing claims remain completely unproven.'
+    },
+    'EXP-094': {
+      title: '2002 World Cup South Korea Refereeing Controversies (vs. Italy & Spain)',
+      subtitle: 'Two of the most disputed refereeing performances in World Cup history still fuel match-fixing claims, yet no documentary proof of bribery has ever emerged.',
+      originPlace: 'Daejeon & Gwangju (South Korea) / FIFA',
+      summary: 'Co-host South Korea eliminated Italy (Byron Moreno) and Spain (Gamal Al-Ghandour) amid glaring officiating errors captured on video, and Moreno’s unrelated 2010 U.S. arrest for drug smuggling revived suspicions. Still, neither FIFA nor any law-enforcement agency has ever uncovered financial or documentary evidence of bribery in those 2002 matches.'
     }
   }
 };

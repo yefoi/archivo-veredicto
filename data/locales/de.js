@@ -568,6 +568,42 @@ export default {
       subtitle: 'Echte Leaks unter dem Namen Anonymous gibt es, doch die meisten maskierten 48-Stunden-Videos auf X und TikTok sind reines Engagement-Rauschen.',
       originPlace: 'X / TikTok / YouTube / IRC & DDoSecrets',
       summary: 'Alle paar Monate gehen Videos mit Roboterstimme viral, die Enthüllungen binnen 48 Stunden versprechen. Zwar veröffentlichten reale Kollektive verifizierte Archive (HBGary, Stratfor, BlueLeaks 2020) und wurden teils vom FBI infiltriert (EXP-086), doch ohne zentrale Führung oder offiziellen Schlüssel kann jeder virale Drohungen ohne Belege hochladen.'
+    },
+    'EXP-089': {
+      title: 'FIFAgate-Skandal (Millionen-Schmiergelder & WM-Vergaben, 2015)',
+      subtitle: 'Jahrelange Verdächtigungen gegen die FIFA-Spitze endeten mit Razzien in Zürich, über 40 Anklagen und US-Bundesurteilen.',
+      originPlace: 'Zürich (Schweiz) / US-DOJ Brooklyn',
+      summary: 'Am 27. Mai 2015 verhaftete die Schweizer Polizei auf Antrag des US-Justizministeriums hochrangige FIFA-Funktionäre. Bundesanklagen und über zwanzig Schuldeingeständnisse belegten Schmiergelder bei TV-Rechten und WM-Vergaben (2010, 2018, 2022).'
+    },
+    'EXP-090': {
+      title: 'Calciopoli-Skandal (Abhör-Netzwerk für Schiedsrichter in Italien, 2006)',
+      subtitle: 'Polizeiliche Abhörprotokolle belegten gezielte Einflussnahme auf Schiedsrichteransetzungen und führten zum Zwangsabstieg von Juventus.',
+      originPlace: 'Italien (Staatsanwaltschaft Neapel / Kassationshof / FIGC)',
+      summary: 'Im Mai 2006 deckten Abhörprotokolle ein Telefonnetz zwischen italienischen Klubfunktionären (vor allem Juventus, sowie Strafen gegen Milan, Florenz und Lazio) und Schiedsrichteransetzern auf. Juventus verlor zwei Titel und stieg ab; 2015 bestätigte das oberste Gericht den Sportbetrug.'
+    },
+    'EXP-091': {
+      title: 'WM 1978: Argentinien 6:0 Peru (Militärjunta & politischer Druck)',
+      subtitle: 'Der Kabinenbesuch von Videla und Kissinger sowie Junta-Propaganda sind belegt; direkte Spielerbestechung wurde nie gerichtlich bewiesen.',
+      originPlace: 'Rosario (Argentinien) / Historische Archive',
+      summary: 'Um Brasilien bei der WM 1978 zu überholen, brauchte Gastgeber Argentinien vier Tore Vorsprung gegen Peru und gewann 6:0. Der Kabinenbesuch von Diktator Videla mit Henry Kissinger und bilaterale Handelsdeals sind dokumentiert, doch ein Gericht bewies nie direkte Bestechung der Spieler.'
+    },
+    'EXP-092': {
+      title: '«Heiße und kalte Kugeln» bei UEFA- und FIFA-Auslosungen',
+      subtitle: 'Sepp Blatter räumte 2016 ein, den Trick bei früheren Europacup-Auslosungen gesehen zu haben; bei modernen geprüften Ziehungen fehlen Belege.',
+      originPlace: 'Nyon / Zürich (La-Nación-Interview / UEFA-Audits)',
+      summary: 'Im Juni 2016 sagte Ex-FIFA-Chef Sepp Blatter der Zeitung La Nación, gekühlte Loskugeln seien real und er habe sie bei früheren europäischen Wettbewerben erlebt (nicht bei der FIFA). Für moderne, extern geprüfte und softwaregestützte Auslosungen gibt es keinerlei Manipulationsbeweise.'
+    },
+    'EXP-093': {
+      title: 'Ronaldos Krampfanfall vor dem WM-Finale 1998',
+      subtitle: 'Der medizinische Anfall im Hotel, die Klinik-Untersuchung und der späte Aufstellungswechsel sind real; Gift- oder Absprache-Theorien blieben unbelegt.',
+      originPlace: 'Paris (Stade de France / Brasilien CPI da Nike)',
+      summary: 'Stunden vor dem WM-Finale 1998 erlitt Ronaldo im Hotel einen realen Krampfanfall, wurde in Paris untersucht und zunächst aus der Startelf gestrichen, ehe er beim 0:3 doch auflief. Ein parlamentarischer Untersuchungsausschuss prüfte 2000-2001 den Nike-Vertrag; Sabotage blieb unbewiesen.'
+    },
+    'EXP-094': {
+      title: 'Schiedsrichter-Kontroversen um Südkorea bei der WM 2002 (vs. Italien & Spanien)',
+      subtitle: 'Zwei der umstrittensten Schiedsrichterleistungen der WM-Geschichte nähren seit 2002 Gerüchte, doch Belege für Bestechung fehlen bis heute.',
+      originPlace: 'Daejeon & Gwangju (Südkorea) / FIFA',
+      summary: 'Co-Gastgeber Südkorea schaltete Italien (Byron Moreno) und Spanien (Gamal Al-Ghandour) nach gravierenden, im Video dokumentierten Fehlentscheidungen aus. Trotz Morenos späterer US-Verurteilung 2010 wegen eines fußballfremden Delikts fanden Ermittler nie Belege für Bestechung 2002.'
     }
   }
 };

@@ -840,6 +840,60 @@ export const ASCII_ART = {
     |  | \___/ |  |    VIRAL_CLIPS:NOISE
     +-------------+    VERIFY_THE_HASH
      [PARTIAL::OPEN_LABEL]`
+  },
+  'EXP-089': {
+    code: 'DOJ//FIFAGATE15',
+    glyph: '[⚽$]',
+    art: String.raw`      .-------.        ZURICH_RAID_2015
+     /  \___/  \       40+_INDICTED
+    |   / $ \   |      TV_&_HOST_BRIBES
+     \  \___/  /       DOJ_EDNY_GUILTY
+      [FIFAGATE::CONFIRMED]`
+  },
+  'EXP-090': {
+    code: 'IT//CALCIOPOLI',
+    glyph: '☎⚽',
+    art: String.raw`    +-[WIRETAP]-+      SERIE_A_2006
+    |  REF_ASSIGN|     NAPLES_TAPES
+    |  ==> PHONE |     SERIE_B_VERDICT
+    +-----------+      CASSAZIONE_2015
+     [CALCIOPOLI::PROVEN]`
+  },
+  'EXP-091': {
+    code: 'WC78//ROSARIO60',
+    glyph: '[6:0]',
+    art: String.raw`    +-[ARG_6:0_PER]+   JUNTA_MILITAR_78
+    |  LOCKER_VISIT|   VIDELA+KISSINGER
+    |  NEEDED:+4   |   BRIBE:UNPROVEN
+    +--------------+   PRESSURE:LOGGED
+     [PARTIAL::POLITICAL_SHADOW]`
+  },
+  'EXP-092': {
+    code: 'DRAW//HOT_BALLS',
+    glyph: '(°C)',
+    art: String.raw`      .---.   .---.    BLATTER_2016:
+     ( HOT ) (COLD )   PAST_EU_DRAWS
+      '---'   '---'    MODERN_AUDIT:
+       \   V   /       NO_PROOF_FOUND
+      [PARTIAL::PAST_ADMITTED]`
+  },
+  'EXP-093': {
+    code: 'WC98//RONALDO9',
+    glyph: '[#9]',
+    art: String.raw`    +-[PARIS_1998]-+   SEIZURE_CONFIRMED
+    |  1ST_SHEET:NO|   CLINIQUE_DES_LILAS
+    |  2ND_SHEET:IN|   CPI_NIKE_2000
+    +--------------+   POISON:NO_PROOF
+     [OPEN::MEDICAL_MYSTERY]`
+  },
+  'EXP-094': {
+    code: 'WC02//WHISTLE',
+    glyph: '[!!]',
+    art: String.raw`      _________        ITA_&_ESP_2002
+     /  WHISTLE \___   DISALLOWED_GOALS
+    |   ( OFF )     |  ERRORS:VIDEO_CLEAR
+     \________/        BRIBE:NO_DOCS
+      [OPEN::CONTROVERSY]`
   }
 };
 

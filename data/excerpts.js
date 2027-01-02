@@ -493,6 +493,36 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'Because Anonymous has no central leadership or official signing key, any masked viral video must be judged solely by the verifiable files it releases rather than the logo attached.',
     url: 'https://www.wired.com/story/blueleaks-anonymous-law-enforcement-hack/'
+  },
+  'EXP-089': {
+    ref: 'U.S. Department of Justice (EDNY): FIFA Racketeering & Bribery Indictments (2015 / 2020)',
+    date: '2015-05-27',
+    archive: 'U.S. Department of Justice, Eastern District of New York',
+    quoteEs:
+      'La fiscalía federal de Brooklyn imputó a altos cargos de la FIFA y ejecutivos de marketing por sobornos sistemáticos en derechos televisivos y votos para sedes mundialistas.',
+    quoteEn:
+      'Federal prosecutors in Brooklyn indicted senior FIFA officials and sports-marketing executives for systematic bribery tied to broadcast rights and World Cup host votes.',
+    url: 'https://www.justice.gov/archives/opa/pr/nine-fifa-officials-and-five-corporate-executives-indicted-racketeering-conspiracy-and'
+  },
+  'EXP-090': {
+    ref: 'FIGC Sports Tribunal (2006) & Italian Supreme Court of Cassation Calciopoli Ruling (2015)',
+    date: '2015-03-23',
+    archive: 'Corte Suprema di Cassazione (Italy) / FIGC Archive',
+    quoteEs:
+      'Las escuchas telefónicas judiciales confirmaron la existencia de una red de directivos que condicionaba las designaciones arbitrales de la Serie A entre 2004 y 2006.',
+    quoteEn:
+      'Police wiretaps and supreme-court rulings confirmed an organized network of club executives seeking to influence Serie A referee assignments between 2004 and 2006.',
+    url: 'https://news.bbc.co.uk/sport2/hi/football/europe/5164194.stm'
+  },
+  'EXP-092': {
+    ref: 'Joseph Blatter On-the-Record Interview with La Nación / BBC Sport ("Hot and Cold Balls")',
+    date: '2016-06-13',
+    archive: 'La Nación / BBC Sport / The Guardian',
+    quoteEs:
+      '«Las bolas se ponían en el frigorífico antes del sorteo; al tocarlas se distinguía entre las frías y las calientes. Yo lo vi en competiciones europeas, pero nunca en la FIFA».',
+    quoteEn:
+      '"You put the balls in the refrigerator before the draw; by touching them you can tell the cold ones from the hot ones. I witnessed it at European level, never at FIFA."',
+    url: 'https://www.bbc.com/sport/football/36522563'
   }
 };
 

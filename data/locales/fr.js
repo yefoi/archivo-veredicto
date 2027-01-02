@@ -568,6 +568,42 @@ export default {
       subtitle: 'Des fuites réelles signées Anonymous existent, mais la majorité des vidéos masquées avec compte à rebours sur X/TikTok sont du bruit sans preuves.',
       originPlace: 'X / TikTok / YouTube / IRC & DDoSecrets',
       summary: 'Régulièrement des vidéos à voix robotique promettent des révélations sous 48 heures. Si des collectifs réels ont publié des archives vérifiées (HBGary, Stratfor, BlueLeaks 2020) et subi une infiltration du FBI (EXP-086), l’absence totale de direction centrale ou de clé officielle permet à n’importe qui de diffuser des ultimatums viraux sans aucun document.'
+    },
+    'EXP-089': {
+      title: 'Scandale FIFAgate (Pots-de-vin et votes pour les Mondiaux, 2015)',
+      subtitle: 'Des années de soupçons sur la FIFA ont abouti aux arrestations de Zurich, plus de 40 inculpations et des condamnations fédérales américaines.',
+      originPlace: 'Zurich (Suisse) / DOJ fédéral de Brooklyn (États-Unis)',
+      summary: 'Le 27 mai 2015 la police suisse a arrêté des dirigeants de la FIFA à la demande du DOJ américain. Les procédures fédérales ont prouvé des centaines de millions de pots-de-vin sur les droits TV et les votes des Mondiaux 2010, 2018 et 2022.'
+    },
+    'EXP-090': {
+      title: 'Scandale Calciopoli (Écoutes sur la désignation des arbitres en Serie A, 2006)',
+      subtitle: 'Des écoutes judiciaires ont prouvé des contacts systématiques entre dirigeants et désignateurs d’arbitres, reléguant la Juventus en Serie B.',
+      originPlace: 'Italie (Parquet de Naples / Cour de cassation / FIGC)',
+      summary: 'En mai 2006 des écoutes judiciaires révélèrent un réseau d’appels entre dirigeants italiens (autour de la Juventus, avec des sanctions aussi pour Milan, la Fiorentina et la Lazio) et les responsables de l’arbitrage. Deux titres furent retirés à la Juventus et la Cour de cassation confirma les faits en 2015.'
+    },
+    'EXP-091': {
+      title: 'Mondial 1978 : Argentine 6-0 Pérou (Junte militaire et pression politique)',
+      subtitle: 'La visite de Videla et Kissinger dans le vestiaire péruvien est documentée, mais aucun tribunal n’a prouvé de corruption directe des joueurs.',
+      originPlace: 'Rosario (Argentine) / Archives historiques et presse',
+      summary: 'Devant battre le Pérou par quatre buts d’écart pour devancer le Brésil en finale du Mondial 1978, l’Argentine l’emporta 6-0. La visite du dictateur Videla et d’Henry Kissinger dans le vestiaire péruvien et des accords commerciaux ultérieurs sont documentés, mais aucun jugement n’a prouvé d’achat de joueurs.'
+    },
+    'EXP-092': {
+      title: '« Boules chaudes et froides » lors des tirages UEFA et FIFA',
+      subtitle: 'Sepp Blatter a reconnu en 2016 avoir vu cette pratique dans d’anciens tirages européens, sans preuve forensique sur les tirages modernes audités.',
+      originPlace: 'Nyon / Zurich (Entretien La Nación / Audits UEFA)',
+      summary: 'En juin 2016 l’ex-président de la FIFA Sepp Blatter déclara à La Nación avoir vu des boules réfrigérées lors d’anciens tirages européens (tout en niant l’usage à la FIFA). Aucune preuve de trucage n’existe sur les tirages contemporains audités ou informatisés.'
+    },
+    'EXP-093': {
+      title: 'Le malaise convulsif de Ronaldo avant la finale du Mondial 1998',
+      subtitle: 'La crise à l’hôtel, les examens à Paris et le revirement de feuille de match sont réels ; les théories d’empoisonnement restent sans preuve.',
+      originPlace: 'Paris (Stade de France / Commission CPI Nike au Brésil)',
+      summary: 'Quelques heures avant la finale France-Brésil de 1998, Ronaldo fut victime d’une convulsion réelle, examiné en clinique et retiré de la première feuille de match avant de jouer la défaite 3-0. Une commission parlementaire brésilienne enquêta en 2000-2001, sans aucune preuve de sabotage ou de pacte.'
+    },
+    'EXP-094': {
+      title: 'Arbitrages de la Corée du Sud au Mondial 2002 (vs Italie et Espagne)',
+      subtitle: 'Deux des arbitrages les plus contestés de l’histoire nourrissent les soupçons depuis 2002, mais aucune preuve documentaire de corruption n’a émergé.',
+      originPlace: 'Daejeon et Gwangju (Corée du Sud) / FIFA',
+      summary: 'Pays co-organisateur en 2002, la Corée du Sud élimina l’Italie (Byron Moreno) puis l’Espagne (Gamal Al-Ghandour) sur des erreurs majeures filmées. Malgré l’arrestation ultérieure de Moreno en 2010 pour une affaire étrangère au football, aucune enquête n’a prouvé de pots-de-vin en 2002.'
     }
   }
 };
