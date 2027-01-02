@@ -912,6 +912,15 @@ export const ASCII_ART = {
     | 2f: SUBSONIC  |  3a: LAUNCH_STUDY
     +---------------+  NARA_ID::643416815
      [PARTIAL::AUTH_DOC_OMITTED_P2]`
+  },
+  'EXP-097': {
+    code: 'USSS//BUTLER_24',
+    glyph: '[!]',
+    art: String.raw`    +-[JUL 13 2024]-+  HOUSE_RPT::180_PGS
+    | AGR_ROOF:OPEN |  USSS_FAIL:PROVEN
+    | RADIO:BROKEN  |  INSIDE_JOB:NO_PROOF
+    +---------------+  BLACKROCK:SCHOOL_AD
+     [PARTIAL::FAILURES_PROVEN]`
   }
 };
 

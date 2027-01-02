@@ -628,6 +628,18 @@ export default {
       whatWasFalse: [
         'Das Memo bestätigt weder außerirdische Fluggeräte noch geborgene Wracks: Seite 2 (2h(2)) verweist ausdrücklich auf fehlende Absturzbeweise und erwägt geheime menschliche Flugprojekte.'
       ]
+    },
+    'EXP-097': {
+      title: 'Attentat in Butler (2024): Belegte Secret-Service-Pannen vs. „Inside Job“-Theorien',
+      subtitle: 'Drei überparteiliche Berichte belegten vermeidbare Sicherheitslücken am AGR-Dach, während virale Behauptungen (kein Bericht, BlackRock, Komplizen) falsch oder unbelegt sind.',
+      originPlace: 'Butler, Pennsylvania (US-Repräsentantenhaus / Senat HSGAC / DHS / FBI)',
+      summary: 'Am 13. Juli 2024 schoss Thomas Matthew Crooks in Butler, Pennsylvania, auf Donald Trump. Der 180-seitige überparteiliche Abschlussbericht des Repräsentantenhauses (Dez. 2024), der Senat (HSGAC) und das DHS-Gremium dokumentierten gravierende, vermeidbare Pannen bei Perimeter (AGR-Dach) und Funkkommunikation. Zugleich sind virale Behauptungen widerlegt oder unbelegt: Es gibt drei offizielle Berichte, der BlackRock-Spot war lediglich ein unbezahlter Schul-Statistenauftritt (2022), und weder FBI noch Kongress fanden Belege für Komplizen.',
+      whatWasTrue: [
+        'Der 180-seitige Abschlussbericht des Repräsentantenhauses (Dez. 2024), der Senat und das DHS belegten vermeidbare Secret-Service-Pannen beim AGR-Dach und der Funkkoordination.'
+      ],
+      whatWasFalse: [
+        'Die Behauptung fehlender offizieller Berichte ist falsch; der BlackRock-Bezug war nur ein unbezahlter Schüler-Statistenauftritt (2022); weder FBI noch Kongress fanden Hinweise auf Komplizen.'
+      ]
     }
   }
 };

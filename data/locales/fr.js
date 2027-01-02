@@ -628,6 +628,18 @@ export default {
       whatWasFalse: [
         'Le mémo ne confirme ni engins extraterrestres ni débris récupérés : la page 2 (2h(2)) souligne l’absence de preuves matérielles de crashs et envisage un appareil humain secret.'
       ]
+    },
+    'EXP-097': {
+      title: 'Attentat de Butler (2024) : failles avérées du Secret Service vs théories d’« inside job »',
+      subtitle: 'Trois rapports officiels bipartisans ont établi de graves failles évitables sur le toit AGR, tandis que plusieurs affirmations virales (absence de rapport, BlackRock, complices) sont fausses ou sans preuve.',
+      originPlace: 'Butler, Pennsylvanie (Chambre des représentants / Sénat HSGAC / DHS / FBI)',
+      summary: 'Le 13 juillet 2024 Thomas Matthew Crooks a tiré sur Donald Trump lors d’un meeting à Butler, Pennsylvanie. Le rapport final bipartisan de 180 pages de la Chambre (déc. 2024), le Sénat (HSGAC) et le panel indépendant du DHS ont prouvé des défaillances évitables de périmètre (toit AGR) et de communications radio. En revanche, trois rapports officiels publics existent bien, le spot BlackRock n’était qu’une figuration lycéenne non rémunérée (2022) et aucune enquête n’a trouvé de complices.',
+      whatWasTrue: [
+        'Le rapport bipartisan de 180 pages de la Chambre (déc. 2024), le Sénat et le DHS ont documenté des failles graves et évitables du Secret Service sur le périmètre AGR et les radios.'
+      ],
+      whatWasFalse: [
+        'L’idée qu’aucun rapport officiel n’existe est fausse ; le lien avec BlackRock se résume à une brève figuration scolaire (2022) ; ni le FBI ni le Congrès n’ont trouvé de preuve de complicité ou de complot.'
+      ]
     }
   }
 };

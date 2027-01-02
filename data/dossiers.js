@@ -3998,5 +3998,50 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-097',
+    title: 'Atentado de Butler (2024): fallos documentados del Servicio Secreto vs. teorías de «inside job»',
+    subtitle: 'Tres informes oficiales bipartidistas probaron fallos graves y evitables de seguridad en el tejado AGR, mientras varias afirmaciones virales (sin informe formal, BlackRock o cómplices) son falsas o carecen de prueba.',
+    status: 'parcial',
+    category: 'Inteligencia y Estado',
+    originYear: 2024,
+    originSourceId: 'foia-senado',
+    originPlace: 'Butler, Pensilvania (Task Force Cámara de Representantes / Senado HSGAC / DHS / FBI)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: false,
+    criteria: {
+      primaryDocs: 16,
+      independentCorroboration: 15,
+      falsifiability: 11,
+      empiricalConsistency: 10,
+      sourceTrackRecord: 8
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'El 13 de julio de 2024 Thomas Matthew Crooks disparó contra Donald Trump durante un mitin en Butler, Pensilvania, matando a un asistente e hiriendo a Trump y a otras dos personas antes de ser abatido. Las investigaciones oficiales bipartidistas (el informe final de 180 páginas de la Task Force de la Cámara de Representantes de diciembre de 2024 tras 46 entrevistas y 18.000 páginas, el Comité de Seguridad Nacional del Senado de septiembre de 2024 y el panel independiente del DHS de octubre de 2024) acreditaron fallos graves, sistémicos y evitables del Servicio Secreto y la coordinación policial (dejar el tejado del edificio AGR fuera del perímetro, fallos de radio y demora pese al avistamiento con telémetro), lo que llevó a la dimisión de la directora Kimberly Cheatle. Al mismo tiempo, varias afirmaciones virales recurrentes en redes y podcasts son falsas o no tienen respaldo documental: sí existen múltiples informes formales públicos; Crooks apareció solo unos segundos como alumno extra no remunerado en un anuncio de BlackRock rodado en su instituto (no era empleado ni BlackRock poseía el edificio AGR); no hay prueba de que su vivienda fuera «profesionalmente vaciada de cubiertos»; y ni el FBI ni los paneles bipartidistas hallaron cómplices ni conspiración coordinada.',
+    whatWasTrue: [
+      'El informe final bipartidista de 180 páginas de la Cámara de Representantes (dic. 2024), el Senado (HSGAC) y el panel del DHS probaron fallos graves y evitables del Servicio Secreto en el perímetro del edificio AGR y en las comunicaciones policiales.'
+    ],
+    whatWasFalse: [
+      'Es falso que nunca hubiera informes formales (existen tres informes oficiales públicos); el vínculo con BlackRock fue solo un cameo escolar sin sueldo (2022) y ni el FBI ni las investigaciones bipartidistas han encontrado pruebas de cómplices o de «inside job».'
+    ],
+    timeline: [
+      { year: '13 Jul 2024', label: 'Thomas Matthew Crooks dispara desde el tejado del edificio AGR en Butler, Pensilvania, y es abatido por francotiradores.', type: 'origen' },
+      { year: 'Jul - Oct 2024', label: 'Dimite la directora del Servicio Secreto Kimberly Cheatle; el Senado (HSGAC) y el panel independiente del DHS publican informes críticos.', type: 'evidencia' },
+      { year: 'Dic 2024', label: 'La Task Force bipartidista de la Cámara publica su informe final de 180 páginas calificando los fallos de seguridad de evitables.', type: 'veredicto' },
+      { year: '2025 - 2027', label: 'Persisten virales en X y podcasts sobre la huella digital de Crooks, BlackRock y supuestos cómplices sin respaldo judicial ni forense.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'U.S. House Bipartisan Task Force Final Report (Dec 2024) via Congress.gov', url: 'https://www.congress.gov/' },
+      { label: 'U.S. Department of Homeland Security (DHS) Independent Review Panel Report', url: 'https://www.dhs.gov/' },
+      { label: 'PolitiFact: Fact-checking viral claims about Thomas Crooks and BlackRock', url: 'https://www.politifact.com/' },
+      { label: 'Wikipedia: Attempted assassination of Donald Trump in Pennsylvania', url: 'https://en.wikipedia.org/wiki/Attempted_assassination_of_Donald_Trump_in_Pennsylvania' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

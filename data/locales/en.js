@@ -628,6 +628,18 @@ export default {
       whatWasFalse: [
         'The memo does not confirm extraterrestrial craft or recovered wreckage: page 2 (point 2h(2)) explicitly stresses "the lack of physical evidence in the shape of crash recovered exhibits," and points 2f / 2h evaluate domestic or foreign human-built aircraft.'
       ]
+    },
+    'EXP-097': {
+      title: 'Butler Rally Assassination Attempt (2024): Proven Secret Service Failures vs. "Inside Job" Claims',
+      subtitle: 'Three official bipartisan reviews documented severe, preventable security failures on the AGR roof, while key viral claims ("no formal report", BlackRock ties, accomplices) are false or unproven.',
+      originPlace: 'Butler, Pennsylvania (U.S. House Bipartisan Task Force / Senate HSGAC / DHS / FBI)',
+      summary: 'On July 13, 2024, Thomas Matthew Crooks fired at Donald Trump during a campaign rally in Butler, Pennsylvania, killing one attendee and wounding Trump and two others before counter-snipers killed him. Three official inquiries (the 180-page bipartisan House Task Force final report in Dec 2024 after 46 interviews and 18,000 pages, the Senate HSGAC report in Sept 2024, and the DHS independent panel in Oct 2024) documented severe, preventable Secret Service and local-police failures: leaving the AGR rooftop outside the secure perimeter, broken radio channels, and slow response after Crooks was spotted with a rangefinder, leading to Director Kimberly Cheatle’s resignation. Meanwhile, major viral talking points fail documentary checks: formal reports do exist; Crooks’ BlackRock link was merely a brief unpaid background appearance as a high-school student in a 2022 school ad (and BlackRock did not own the AGR building); no credible evidence backs "silverware scrubbed from his home"; and neither the FBI nor bipartisan panels found accomplices or an orchestrated plot.',
+      whatWasTrue: [
+        'The 180-page bipartisan House Task Force report (Dec 2024), Senate HSGAC report, and DHS panel proved preventable Secret Service failures on the AGR rooftop perimeter, radio communications, and threat escalation.'
+      ],
+      whatWasFalse: [
+        'Claims that "there was never a formal report" are false (three public official reports exist); the BlackRock ad was an unpaid high-school extra appearance (2022); and neither the FBI nor bipartisan probes found evidence of accomplices or an inside job.'
+      ]
     }
   }
 };

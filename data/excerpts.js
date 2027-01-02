@@ -553,6 +553,16 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'Page 1 (2a): "The phenomenon reported is something real and not visionary or fictitious." Page 2 (2h(2)): due consideration must be given to "the lack of physical evidence in the shape of crash recovered exhibits which would undeniably prove the existence of these objects," alongside domestic or foreign origin.',
     url: 'https://catalog.archives.gov/id/643416815'
+  },
+  'EXP-097': {
+    ref: 'U.S. House Bipartisan Task Force Final Report of Findings and Recommendations (180 pages)',
+    date: '2024-12-10',
+    archive: 'U.S. House of Representatives / DHS Independent Panel',
+    quoteEs:
+      'El informe final bipartidista de 180 páginas concluyó que lo ocurrido en Butler el 13 de julio de 2024 fue «evitable y no debió suceder», señalando fallos encadenados de planificación, perímetro (tejado AGR) y comunicaciones entre el Servicio Secreto y la policía local, sin hallar cómplices.',
+    quoteEn:
+      'The 180-page bipartisan House Final Report concluded the July 13, 2024 shooting in Butler was "preventable and should not have happened," citing cascading Secret Service planning, AGR-roof perimeter, and radio failures, while finding no evidence of accomplices or a coordinated plot.',
+    url: 'https://en.wikipedia.org/wiki/Attempted_assassination_of_Donald_Trump_in_Pennsylvania'
   }
 };
 

@@ -27,7 +27,8 @@ const HISTORICAL_PARTIAL_IDS = new Set([
   'EXP-078', // Archivos Epstein (fallos oficiales y EFTA)
   'EXP-079', // Asesinato de JFK (Warren / HSCA / NARA 2025)
   'EXP-091', // Mundial Argentina 1978 y el 6-0 a Perú
-  'EXP-096'  // Memorándum Twining 1947 (NARA id/643416815)
+  'EXP-096', // Memorándum Twining 1947 (NARA id/643416815)
+  'EXP-097'  // Atentado de Butler 2024 (Informe bipartidista Cámara / Senado / DHS)
 ]);
 
 /**
@@ -55,7 +56,7 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-081': 72, 'EXP-082': 73, 'EXP-083': 76, 'EXP-084': 85, 'EXP-085': 79,
   'EXP-086': 76, 'EXP-087': 74, 'EXP-088': 88, 'EXP-089': 84, 'EXP-090': 79,
   'EXP-091': 82, 'EXP-092': 89, 'EXP-093': 87, 'EXP-094': 88, 'EXP-095': 95,
-  'EXP-096': 78
+  'EXP-096': 78, 'EXP-097': 93
 };
 
 /**
@@ -234,6 +235,11 @@ export const EVIDENCE_HISTORY_BY_ID = {
     { label: 'Sep 47', score: 35, note: 'Memo secreto AMC' },
     { label: '1969', score: 68, note: 'Desclasificado USAF' },
     { label: '2027', score: 72, note: 'NARA id/643416815 (p.2)' }
+  ],
+  'EXP-097': [
+    { label: 'Jul 24', score: 38, note: 'Fallos iniciales Butler' },
+    { label: 'Sep 24', score: 54, note: 'Informe Senado HSGAC' },
+    { label: 'Dic 24', score: 60, note: 'Informe Cámara 180 págs.' }
   ]
 };
 

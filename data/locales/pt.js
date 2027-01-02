@@ -628,6 +628,18 @@ export default {
       whatWasFalse: [
         'O documento não confirma naves extraterrestres nem destroços recuperados: a página 2 (2h(2)) aponta explicitamente a falta de evidência física de quedas e considera aeronaves humanas.'
       ]
+    },
+    'EXP-097': {
+      title: 'Atentado de Butler (2024): falhas documentadas do Serviço Secreto vs. teorias de «inside job»',
+      subtitle: 'Três relatórios oficiais bipartidários comprovaram falhas graves e evitáveis no telhado AGR, enquanto afirmações virais (sem relatório formal, BlackRock ou cúmplices) são falsas ou sem prova.',
+      originPlace: 'Butler, Pensilvânia (Câmara dos Representantes / Senado HSGAC / DHS / FBI)',
+      summary: 'Em 13 de julho de 2024 Thomas Matthew Crooks disparou contra Donald Trump em Butler, Pensilvânia. O relatório final bipartidário de 180 páginas da Câmara (dez. 2024), o Senado (HSGAC) e o painel independente do DHS documentaram falhas graves e evitáveis de perímetro (telhado AGR) e comunicação do Serviço Secreto. Por outro lado, existem sim relatórios formais públicos, o comercial da BlackRock foi apenas uma figuração escolar não paga em 2022 e nenhuma investigação encontrou cúmplices ou conspiração coordenada.',
+      whatWasTrue: [
+        'Três relatórios oficiais bipartidários (Câmara, Senado e DHS) comprovaram falhas graves e evitáveis do Serviço Secreto no perímetro do edifício AGR e nas comunicações por rádio.'
+      ],
+      whatWasFalse: [
+        'É falso que nunca houve relatório formal; a aparição na BlackRock foi apenas como estudante figurante em 2022; e nem o FBI nem o Congresso encontraram provas de cúmplices ou «inside job».'
+      ]
     }
   }
 };

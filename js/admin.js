@@ -2,7 +2,7 @@
  * TinfoilRadar | Lógica del Panel Editorial (/admin)
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=6.4';
+import { DOSSIERS } from '../data/dossiers.js?v=6.6';
 
 const TOKEN_KEY = 'av_admin_token_session';
 
