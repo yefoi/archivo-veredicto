@@ -604,6 +604,12 @@ export default {
       subtitle: 'Zwei der umstrittensten Schiedsrichterleistungen der WM-Geschichte nähren seit 2002 Gerüchte, doch Belege für Bestechung fehlen bis heute.',
       originPlace: 'Daejeon & Gwangju (Südkorea) / FIFA',
       summary: 'Co-Gastgeber Südkorea schaltete Italien (Byron Moreno) und Spanien (Gamal Al-Ghandour) nach gravierenden, im Video dokumentierten Fehlentscheidungen aus. Trotz Morenos späterer US-Verurteilung 2010 wegen eines fußballfremden Delikts fanden Ermittler nie Belege für Bestechung 2002.'
+    },
+    'EXP-095': {
+      title: 'Fall Negreira: Steuerlich belegte Zahlungen vs. unbewiesene Spielmanipulations-Vorwürfe',
+      subtitle: 'Rein prozessuale Akte: belegte Zahlungen (2001-2018) an Firmen im Umfeld des früheren CTA-Vizepräsidenten, bei laufendem Ermittlungsverfahren ohne Urteil.',
+      originPlace: 'Barcelona (Finanzamt AEAT / Ermittlungsgericht Nr. 1 / Audiencia Provincial)',
+      summary: 'Im Februar 2023 deckte eine spanische Steuerprüfung Zahlungen des FC Barcelona von über 7 Mio. Euro (2001-2018) an Firmen im Umfeld des ehemaligen CTA-Vizepräsidenten auf. Das Provinzgericht Barcelona wies den Bestechungsvorwurf (cohecho) zurück; das Verfahren befindet sich ohne Hauptverhandlung oder Urteil weiter im Ermittlungsstadium bei voller Unschuldsvermutung.'
     }
   }
 };

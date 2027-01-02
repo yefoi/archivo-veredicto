@@ -3905,5 +3905,47 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-095',
+    title: 'Caso Negreira: pagos acreditados por Hacienda vs. acusación arbitral (sin sentencia)',
+    subtitle: 'Expediente estrictamente procesal: pagos acreditados fiscalmente al exvicepresidente del CTA (2001-2018), frente a una causa aún en instrucción sin juicio ni condena.',
+    status: 'parcial',
+    category: 'Tecnología y Economía',
+    originYear: 2023,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Barcelona (Agencia Tributaria / Juzgado de Instrucción n.º 1 / Audiencia Provincial)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: false,
+    criteria: {
+      primaryDocs: 15,
+      independentCorroboration: 14,
+      falsifiability: 10,
+      empiricalConsistency: 10,
+      sourceTrackRecord: 9
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En febrero de 2023 trascendió una inspección de la Agencia Tributaria que acreditó pagos superiores a 7 millones de euros del FC Barcelona entre 2001 y 2018 a sociedades vinculadas al entonces vicepresidente del Comité Técnico de Árbitros (CTA), José María Enríquez Negreira, lo que derivó en una denuncia de la Fiscalía y en una causa penal abierta en el Juzgado de Instrucción n.º 1 de Barcelona. En el plano procesal es imprescindible separar hechos y estado judicial: los pagos figuran en documentación fiscal y autos públicos, pero la Audiencia Provincial de Barcelona descartó el delito de cohecho, la causa continúa en fase de instrucción (por presunta corrupción en el deporte, administración desleal y falsedad documental), no existe juicio oral ni sentencia firme y rige plenamente la presunción de inocencia para todos los investigados.',
+    whatWasTrue: [
+      'La inspección de la Agencia Tributaria y las diligencias públicas del Juzgado de Instrucción n.º 1 de Barcelona acreditan pagos superiores a 7 millones de euros entre 2001 y 2018 a sociedades del entonces vicepresidente del CTA.'
+    ],
+    whatWasFalse: [
+      'No existe juicio ni sentencia firme que pruebe compra de árbitros o amaño de partidos concretos; la Audiencia Provincial de Barcelona descartó el delito de cohecho y rige íntegramente la presunción de inocencia.'
+    ],
+    timeline: [
+      { year: '2001 - 2018', label: 'Periodo de facturación entre el FC Barcelona y sociedades vinculadas al entonces vicepresidente del CTA, detectado luego por Hacienda.', type: 'origen' },
+      { year: 'Feb - Mar 2023', label: 'Sale a la luz la inspección de la AEAT y la Fiscalía presenta denuncia ante el Juzgado de Instrucción n.º 1 de Barcelona.', type: 'evidencia' },
+      { year: '2024 - 2026', label: 'La Audiencia Provincial descarta el delito de cohecho y la causa continúa en instrucción sin apertura de juicio ni sentencia.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Consejo General del Poder Judicial (CGPJ): Comunicados públicos de la Audiencia de Barcelona', url: 'https://www.poderjudicial.es/' },
+      { label: 'Wikipedia: Caso Negreira', url: 'https://es.wikipedia.org/wiki/Caso_Negreira' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

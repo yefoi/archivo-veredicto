@@ -53,7 +53,7 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-076': 43, 'EXP-077': 83, 'EXP-078': 96, 'EXP-079': 94, 'EXP-080': 68,
   'EXP-081': 72, 'EXP-082': 73, 'EXP-083': 76, 'EXP-084': 85, 'EXP-085': 79,
   'EXP-086': 76, 'EXP-087': 74, 'EXP-088': 88, 'EXP-089': 84, 'EXP-090': 79,
-  'EXP-091': 82, 'EXP-092': 89, 'EXP-093': 87, 'EXP-094': 88
+  'EXP-091': 82, 'EXP-092': 89, 'EXP-093': 87, 'EXP-094': 88, 'EXP-095': 95
 };
 
 /**
@@ -223,6 +223,10 @@ export const EVIDENCE_HISTORY_BY_ID = {
   'EXP-094': [
     { label: 'Jun 02', score: 38, note: 'Polémica ITA y ESP' },
     { label: '2010', score: 42, note: 'Sin prueba de soborno' }
+  ],
+  'EXP-095': [
+    { label: 'Feb 23', score: 54, note: 'Inspección AEAT 7M+' },
+    { label: 'May 24', score: 58, note: 'Descartado cohecho; sin juicio' }
   ]
 };
 

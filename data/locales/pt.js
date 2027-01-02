@@ -604,6 +604,12 @@ export default {
       subtitle: 'Dois dos jogos mais polêmicos da história das Copas alimentam suspeitas desde 2002, mas jamais surgiu prova documental de suborno.',
       originPlace: 'Daejeon e Gwangju (Coreia do Sul) / FIFA',
       summary: 'A anfitriã Coreia do Sul eliminou Itália (Byron Moreno) e Espanha (Gamal Al-Ghandour) com erros graves registrados em vídeo. Apesar da prisão posterior de Moreno nos EUA em 2010 por um crime alheio ao futebol, nenhuma investigação encontrou provas de suborno em 2002.'
+    },
+    'EXP-095': {
+      title: 'Caso Negreira: pagamentos registrados pelo Fisco vs. acusação arbitral (sem sentença)',
+      subtitle: 'Dossiê estritamente processual: pagamentos fiscais documentados (2001-2018) a empresas ligadas ao ex-vice do CTA, frente a uma investigação sem julgamento nem condenação.',
+      originPlace: 'Barcelona (Agência Tributária / Juizado de Instrução nº 1 / Audiência Provincial)',
+      summary: 'Em fevereiro de 2023 uma auditoria fiscal espanhola revelou pagamentos superiores a 7 milhões de euros do FC Barcelona (2001-2018) a empresas ligadas ao então vice-presidente do Comitê Técnico de Árbitros (CTA). A Audiência Provincial de Barcelona descartou o crime de suborno (cohecho), o caso segue em instrução sem julgamento ou sentença e vale integralmente a presunção de inocência.'
     }
   }
 };

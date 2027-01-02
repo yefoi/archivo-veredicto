@@ -523,6 +523,16 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       '"You put the balls in the refrigerator before the draw; by touching them you can tell the cold ones from the hot ones. I witnessed it at European level, never at FIFA."',
     url: 'https://www.bbc.com/sport/football/36522563'
+  },
+  'EXP-095': {
+    ref: 'Audiencia Provincial de Barcelona / Juzgado de Instrucción n.º 1: Estado procesal público (Caso Negreira)',
+    date: '2024-05-24',
+    archive: 'Consejo General del Poder Judicial (CGPJ)',
+    quoteEs:
+      'La Audiencia Provincial de Barcelona descartó el delito de cohecho en la causa sobre pagos a sociedades del exvicepresidente del CTA; el procedimiento sigue en fase de instrucción, sin juicio ni sentencia y bajo plena presunción de inocencia.',
+    quoteEn:
+      'The Provincial Court of Barcelona dismissed the public-bribery (cohecho) charge in the investigation into payments to firms tied to the former CTA vice president; the case remains at pre-trial investigation stage with no trial, no verdict, and full presumption of innocence.',
+    url: 'https://www.poderjudicial.es/'
   }
 };
 

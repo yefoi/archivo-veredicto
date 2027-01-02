@@ -894,6 +894,15 @@ export const ASCII_ART = {
     |   ( OFF )     |  ERRORS:VIDEO_CLEAR
      \________/        BRIBE:NO_DOCS
       [OPEN::CONTROVERSY]`
+  },
+  'EXP-095': {
+    code: 'ES//NEGREIRA_CT',
+    glyph: '[§]',
+    art: String.raw`    +-[JUZGADO_N1]-+   AEAT_PAYMENTS:7M+
+    |  PRE-TRIAL   |   COHECHO:DROPPED
+    |  NO_VERDICT  |   FIXING:UNPROVEN
+    +--------------+   INNOCENCE_PRESUMED
+     [PARTIAL::SUB_JUDICE]`
   }
 };
 

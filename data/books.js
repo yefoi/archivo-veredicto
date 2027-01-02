@@ -665,6 +665,14 @@ export const EXTRA_BOOKS_BY_DOSSIER = {
       note: 'Investigación periodística sobre cómo funcionan realmente los amaños probados en el fútbol frente a los mitos de grada.',
       noteEn: 'Investigative journalism distinguishing how real proven football match-fixing works from fan myths.'
     }
+  ],
+  'EXP-095': [
+    {
+      title: 'The Fix: Soccer and Organized Crime',
+      author: 'Declan Hill',
+      note: 'Contexto comparativo sobre estándares de prueba judicial e integridad deportiva en el fútbol profesional internacional.',
+      noteEn: 'Comparative background on legal proof standards and sporting-integrity investigations in international football.'
+    }
   ]
 };
 

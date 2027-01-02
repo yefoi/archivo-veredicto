@@ -604,6 +604,12 @@ export default {
       subtitle: 'Two of the most disputed refereeing performances in World Cup history still fuel match-fixing claims, yet no documentary proof of bribery has ever emerged.',
       originPlace: 'Daejeon & Gwangju (South Korea) / FIFA',
       summary: 'Co-host South Korea eliminated Italy (Byron Moreno) and Spain (Gamal Al-Ghandour) amid glaring officiating errors captured on video, and Moreno’s unrelated 2010 U.S. arrest for drug smuggling revived suspicions. Still, neither FIFA nor any law-enforcement agency has ever uncovered financial or documentary evidence of bribery in those 2002 matches.'
+    },
+    'EXP-095': {
+      title: 'Negreira Case: Tax-Documented Payments vs. Unproven Match-Fixing Claims (No Verdict)',
+      subtitle: 'Strictly procedural audit: over EUR 7M in tax-documented payments (2001-2018) to firms linked to Spain’s former refereeing VP, vs. an ongoing pre-trial probe with zero convictions.',
+      originPlace: 'Barcelona (Spanish Tax Agency / Court of Instruction No. 1 / Provincial Court)',
+      summary: 'In February 2023 a Spanish Tax Agency audit revealed FC Barcelona paid over EUR 7 million between 2001 and 2018 to companies tied to former Technical Committee of Referees (CTA) vice president José María Enríquez Negreira, triggering a criminal probe in Barcelona Court of Instruction No. 1. Legally, facts and status must stay separated: the payments are documented in tax and court records, yet the Barcelona Provincial Court dismissed the bribery (cohecho) charge, the case remains in pre-trial investigation with no trial or verdict, and full presumption of innocence applies to all parties.'
     }
   }
 };

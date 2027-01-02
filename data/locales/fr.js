@@ -604,6 +604,12 @@ export default {
       subtitle: 'Deux des arbitrages les plus contestés de l’histoire nourrissent les soupçons depuis 2002, mais aucune preuve documentaire de corruption n’a émergé.',
       originPlace: 'Daejeon et Gwangju (Corée du Sud) / FIFA',
       summary: 'Pays co-organisateur en 2002, la Corée du Sud élimina l’Italie (Byron Moreno) puis l’Espagne (Gamal Al-Ghandour) sur des erreurs majeures filmées. Malgré l’arrestation ultérieure de Moreno en 2010 pour une affaire étrangère au football, aucune enquête n’a prouvé de pots-de-vin en 2002.'
+    },
+    'EXP-095': {
+      title: 'Affaire Negreira : paiements établis par le fisc vs soupçons arbitraux (sans jugement)',
+      subtitle: 'Dossier strictement procédural : paiements fiscaux documentés (2001-2018) à des sociétés liées à l’ex-vice-président du CTA, face à une instruction sans procès ni condamnation.',
+      originPlace: 'Barcelone (Fisc espagnol / Tribunal d’instruction n° 1 / Audiencia Provincial)',
+      summary: 'En février 2023 un contrôle fiscal espagnol révéla plus de 7 millions d’euros versés par le FC Barcelone (2001-2018) à des sociétés liées à l’ex-vice-président du Comité technique des arbitres (CTA). L’Audiencia Provincial de Barcelone a écarté le délit de corruption publique (cohecho), la procédure reste en instruction sans procès ni verdict et la présomption d’innocence s’applique pleinement.'
     }
   }
 };
