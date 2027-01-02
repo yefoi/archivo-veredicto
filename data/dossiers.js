@@ -4216,5 +4216,50 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-102',
+    title: 'Informe desclasificado de EE. UU. sobre planes de atentado de Irán en España (2027)',
+    subtitle: 'La Casa Blanca publicó un informe NCTC/ODNI que incluye a España entre 19 países objetivo (2024-2026): existe una causa judicial española previa (caso Vidal-Quadras), pero el documento no aporta pruebas operativas públicas de nuevos planes.',
+    status: 'parcial',
+    category: 'Inteligencia y Estado',
+    originYear: 2027,
+    originSourceId: 'foia-senado',
+    originPlace: 'Casa Blanca (NCTC / ODNI) / Audiencia Nacional (Madrid) / Prensa española',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: false,
+    criteria: {
+      primaryDocs: 14,
+      independentCorroboration: 12,
+      falsifiability: 13,
+      empiricalConsistency: 12,
+      sourceTrackRecord: 11
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'El 2 de enero de 2027 la Casa Blanca difundió una evaluación desclasificada del Centro Nacional Antiterrorista de EE. UU. (NCTC, fechada el 1 de diciembre de 2026 y autorizada por la ODNI el 31 de diciembre) titulada «Iran Pursuing Terrorist Operations Worldwide Despite Disruptions», utilizada para justificar ataques militares contra Irán. Su mapa «TARGET COUNTRIES» incluye a España en la categoría «New (2024-2026)» dentro de 19 países donde atribuye tramas o disrupciones ligadas a Teherán mediante intermediarios criminales. Qué está acreditado: el informe oficial estadounidense existe, la Audiencia Nacional española ya procesó de forma independiente en 2025 a ocho presuntos miembros de una célula criminal por el intento de asesinato de Alejo Vidal-Quadras en Madrid (9 nov. 2023, causa aún pendiente de juicio y sentencia firme) vinculada en la instrucción a intereses iraníes, y fiscalías de Países Bajos y otros países europeos han documentado redes subcontratadas contra disidentes y objetivos israelíes. Qué falta por probar: el PDF desclasificado no detalla fechas, objetivos ni sumarios españoles concretos sobre supuestos planes posteriores a 2024, el Ministerio del Interior no ha confirmado públicamente una trama nueva y la publicación ocurre en pleno contexto bélico por una parte interesada.',
+    whatWasTrue: [
+      'El informe desclasificado NCTC/ODNI publicado en whitehouse.gov es auténtico e incluye a España en el mapa de países objetivo (2024-2026); además, la Audiencia Nacional procesó independientemente a ocho acusados por el atentado de 2023 contra Alejo Vidal-Quadras en Madrid (pendiente de juicio y sentencia firme).'
+    ],
+    whatWasFalse: [
+      'El documento no aporta pruebas operativas verificables, objetivos ni sumarios policiales españoles sobre supuestos planes frustrados nuevos en 2024-2026, y se difunde por la Casa Blanca como justificación de ataques militares (fuente interesada sin corroboración pública del Ministerio del Interior).'
+    ],
+    timeline: [
+      { year: '9 Nov 2023', label: 'Atentado con arma de fuego en Madrid contra Alejo Vidal-Quadras; la Audiencia Nacional abre investigación por terrorismo y organización criminal.', type: 'origen' },
+      { year: 'Jul - Sep 2025', label: 'El juez Santiago Pedraz procesa a 8 presuntos implicados y la Sala de lo Penal de la Audiencia Nacional confirma el procesamiento (pendiente de juicio).', type: 'evidencia' },
+      { year: '1 Dic 2026', label: 'El NCTC estadounidense redacta la evaluación «Iran Pursuing Terrorist Operations Worldwide Despite Disruptions» (desclasificada por ODNI el 31 dic. 2026).', type: 'evidencia' },
+      { year: '2 Ene 2027', label: 'La Casa Blanca publica el informe y el mapa con España entre 19 países objetivo para respaldar sus ataques militares; gran debate viral en España.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'White House / NCTC-ODNI (PDF desclasificado, Ene 2027): Iran Pursuing Terrorist Operations Worldwide Despite Disruptions', url: 'https://www.whitehouse.gov/wp-content/uploads/2027/01/Iran-Pursuing-Terrorist-Operations-Worldwide-Despite-Disruptions.pdf' },
+      { label: 'White House: Iran Evidence Portal (Ene 2027)', url: 'https://www.whitehouse.gov/iran-evidence/' },
+      { label: 'CGPJ / Audiencia Nacional: Procesamiento a ocho miembros del grupo criminal por el atentado contra Vidal-Quadras', url: 'https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Audiencia-Nacional/Oficina-de-Comunicacion/Notas-de-prensa/El-juez-de-la-Audiencia-Nacional-procesa-a-ocho-miembros-de-un-grupo-criminal-que-intento-asesinar-a-Alejo-Vidal-Quadras-de-un-disparo-en-la-cara' },
+      { label: 'CBS News (Ene 2027): White House declassifies intelligence report amid Iran strikes', url: 'https://www.cbsnews.com/news/trump-new-iran-strikes-white-house-declassifies-report/' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

@@ -688,6 +688,18 @@ export default {
       whatWasFalse: [
         'Die These, dass „nichts mehr überprüfbar sei“, übertreibt: Beweisketten, mehrere unabhängige Quellen und kryptografische C2PA-Herkunftsnachweise bleiben wirksam.'
       ]
+    },
+    'EXP-102': {
+      title: 'Freigegebener US-Geheimdienstbericht über angebliche iranische Anschlagspläne in Spanien (2027)',
+      subtitle: 'Ein vom Weißen Haus veröffentlichter NCTC/ODNI-Bericht listet Spanien unter 19 Zielländern (2024-2026): In Spanien läuft bereits ein Verfahren (Fall Vidal-Quadras), doch operative Belege für neue Pläne fehlen.',
+      originPlace: 'Weißes Haus (NCTC / ODNI) / Audiencia Nacional (Madrid) / Presse',
+      summary: 'Am 2. Januar 2027 veröffentlichte das Weiße Haus eine freigegebene NCTC-Einschätzung (1. Dez. 2026, freigegeben durch ODNI), die Spanien unter 19 Zielländern (2024-2026) iranischer Netzwerke aufführt. Die spanische Audiencia Nacional klagte unabhängig 8 Verdächtige im Anschlag von 2023 auf Alejo Vidal-Quadras in Madrid an (Urteil ausstehend), doch das US-PDF liefert keine öffentlichen operativen Beweise für neue Pläne 2024-2026 und dient der Rechtfertigung von Militärschlägen.',
+      whatWasTrue: [
+        'Der freigegebene NCTC/ODNI-Bericht auf whitehouse.gov ist echt und markiert Spanien auf der Karte (2024-2026); zudem klagte die Audiencia Nacional 8 Verdächtige wegen des Anschlags auf Vidal-Quadras 2023 an (noch ohne Urteil).'
+      ],
+      whatWasFalse: [
+        'Das Dokument liefert keine überprüfbaren operativen Beweise, Ziele oder spanische Polizeibestätigungen für neue vereitelte Pläne 2024-2026 und stammt von einer interessierten Regierung im Kriegskontext.'
+      ]
     }
   }
 };

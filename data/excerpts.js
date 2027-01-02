@@ -603,6 +603,16 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'The "Liar’s Dividend" warns that hyper-realistic synthetic audio and video let bad actors dismiss authentic evidence as AI; in February 2024 Hong Kong police confirmed a $25M fraud using a real-time deepfake executive video conference.',
     url: 'https://c2pa.org/'
+  },
+  'EXP-102': {
+    ref: 'NCTC / ODNI Declassified Assessment (Dec 1, 2026; released Jan 2027) & CGPJ Audiencia Nacional Press Note (2025)',
+    date: '2027-01-02',
+    archive: 'White House / ODNI-NCTC / CGPJ Audiencia Nacional',
+    quoteEs:
+      'La evaluación desclasificada del NCTC (1 dic. 2026) incluye a España en su mapa de 19 países objetivo (2024-2026) por redes subcontratadas iraníes, sin desclasificar casos españoles concretos; en paralelo, la Audiencia Nacional procesó a 8 acusados por el atentado de 2023 contra Vidal-Quadras.',
+    quoteEn:
+      'The declassified NCTC assessment (Dec 1, 2026) maps Spain among 19 target countries (2024-2026) for Iran-linked surrogate plots without publishing specific post-2024 Spanish case evidence; separately, Spain’s National Court indicted eight suspects in the 2023 Vidal-Quadras attack.',
+    url: 'https://www.whitehouse.gov/wp-content/uploads/2027/01/Iran-Pursuing-Terrorist-Operations-Worldwide-Despite-Disruptions.pdf'
   }
 };
 

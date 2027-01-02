@@ -688,6 +688,18 @@ export default {
       whatWasFalse: [
         'Affirmer qu’il est « désormais impossible de vérifier quoi que ce soit » est excessif : la chaîne de garde, les sources multiples et le standard C2PA permettent encore de recouper les faits.'
       ]
+    },
+    'EXP-102': {
+      title: 'Rapport déclassifié des États-Unis sur des projets d’attentat iraniens en Espagne (2027)',
+      subtitle: 'La Maison-Blanche a publié une évaluation NCTC/ODNI incluant l’Espagne parmi 19 pays ciblés (2024-2026) : une procédure espagnole existe déjà (affaire Vidal-Quadras), mais aucune preuve publique de nouveaux projets n’est fournie.',
+      originPlace: 'Maison-Blanche (NCTC / ODNI) / Audiencia Nacional (Madrid) / Presse',
+      summary: 'Le 2 janvier 2027 la Maison-Blanche a diffusé une évaluation déclassifiée du NCTC (1er déc. 2026, approuvée par l’ODNI) plaçant l’Espagne parmi 19 pays ciblés (2024-2026) par des réseaux liés à l’Iran. L’Audiencia Nacional a indépendamment inculpé 8 suspects pour l’attentat de 2023 contre Alejo Vidal-Quadras à Madrid (en attente de procès), mais le PDF américain ne publie ni cibles ni preuves opérationnelles de nouveaux complots en 2024-2026 et sert un argumentaire de frappes militaires.',
+      whatWasTrue: [
+        'Le rapport déclassifié NCTC/ODNI sur whitehouse.gov est authentique et inclut l’Espagne sur sa carte (2024-2026) ; l’Audiencia Nacional a également inculpé 8 suspects pour l’attaque de 2023 contre Vidal-Quadras (sans jugement définitif).'
+      ],
+      whatWasFalse: [
+        'Le document ne fournit aucune preuve opérationnelle vérifiable ni confirmation policière espagnole de nouveaux complots déjoués en 2024-2026 et émane d’un gouvernement partie prenante en contexte militaire.'
+      ]
     }
   }
 };

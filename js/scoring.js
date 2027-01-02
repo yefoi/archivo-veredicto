@@ -58,7 +58,7 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-086': 76, 'EXP-087': 74, 'EXP-088': 88, 'EXP-089': 84, 'EXP-090': 79,
   'EXP-091': 82, 'EXP-092': 89, 'EXP-093': 87, 'EXP-094': 88, 'EXP-095': 95,
   'EXP-096': 78, 'EXP-097': 93, 'EXP-098': 82, 'EXP-099': 89, 'EXP-100': 86,
-  'EXP-101': 91
+  'EXP-101': 91, 'EXP-102': 86
 };
 
 /**
@@ -262,6 +262,11 @@ export const EVIDENCE_HISTORY_BY_ID = {
     { label: '2019', score: 42, note: 'Tesis Dividendo Mentiroso' },
     { label: 'Feb 24', score: 68, note: 'Estafa deepfake $25M Arup' },
     { label: '2027', score: 76, note: 'Música/vídeo IA vs. C2PA' }
+  ],
+  'EXP-102': [
+    { label: 'Nov 23', score: 44, note: 'Ataque Vidal-Quadras Madrid' },
+    { label: 'Jul 25', score: 60, note: 'Procesamiento Audiencia Nacional' },
+    { label: 'Ene 27', score: 62, note: 'Mapa NCTC/ODNI sin detalle ESP' }
   ]
 };
 

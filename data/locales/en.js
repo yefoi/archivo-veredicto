@@ -1271,6 +1271,18 @@ export default {
       "whatWasFalse": [
         "Apocalyptic claims that \"verifying reality is now 100% impossible\" go too far: credible verification rests on chain of custody, independent corroboration, and expanding cryptographic provenance standards (C2PA Content Credentials)."
       ]
+    },
+    "EXP-102": {
+      "title": "Declassified U.S. Intelligence Report on Alleged Iranian Attack Plots in Spain (2027)",
+      "subtitle": "A White House-released NCTC/ODNI assessment maps Spain among 19 target countries (2024-2026): Spain’s National Court previously indicted 8 suspects in the 2023 Vidal-Quadras attack, but no operational proof of new post-2024 plots in Spain was published.",
+      "originPlace": "White House (NCTC / ODNI) / Spanish National Court (Audiencia Nacional) / Press",
+      "summary": "On January 2, 2027, the White House released a declassified National Counterterrorism Center (NCTC) assessment dated December 1, 2026 (cleared by ODNI on December 31) titled \"Iran Pursuing Terrorist Operations Worldwide Despite Disruptions\" to support military strikes against Iran. Its \"TARGET COUNTRIES\" map marks Spain under \"New (2024-2026)\" among 19 nations linked to disrupted Iran-backed surrogate plots. What is documented: the official U.S. PDF is genuine; independently, Spain’s National Court (Audiencia Nacional) indicted eight suspects in 2025 for the November 2023 shooting of former MEP Alejo Vidal-Quadras in Madrid (awaiting trial and final verdict) in a probe linking the criminal cell to Iranian interests; and European prosecutors (e.g., Netherlands) have documented criminal proxies targeting dissidents and Israeli sites. What remains unproven: the declassified summary publishes no dates, targets, or Spanish police case files verifying new post-2024 plots in Spain, Spain’s Interior Ministry has not publicly confirmed a new plot, and the release serves an interested government’s wartime case.",
+      "whatWasTrue": [
+        "The declassified NCTC/ODNI report on whitehouse.gov is genuine and maps Spain under target countries (2024-2026); separately, Spain’s National Court indicted eight suspects in the 2023 Vidal-Quadras attack in Madrid (awaiting trial and final verdict)."
+      ],
+      "whatWasFalse": [
+        "The published report provides no verifiable operational evidence, targets, or Spanish police confirmation for new disrupted plots in Spain during 2024-2026, and was released by the White House to justify military strikes."
+      ]
     }
   }
 };

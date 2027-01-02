@@ -957,6 +957,15 @@ export const ASCII_ART = {
     |  DENIAL:EASY    |  DEFENSE::C2PA_SIG
     +-----------------+  LIARS_DIVIDEND
      [PARTIAL::EPISTEMIC_RISK]`
+  },
+  'EXP-102': {
+    code: 'ODNI//NCTC_ESP27',
+    glyph: '[!]',
+    art: String.raw`    +-[NCTC_MAP_2027]-+  19 TARGET COUNTRIES
+    |  SPAIN:LISTED   |  VIDAL-QUADRAS:2023
+    |  DETAILS:OMITTED|  WAR_CONTEXT:CAUTION
+    +-----------------+  CORROBORATION:MIXED
+     [PARTIAL::INTEL_VS_PROOF]`
   }
 };
 
