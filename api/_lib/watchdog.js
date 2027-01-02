@@ -60,9 +60,11 @@ async function checkNoaaGeomagnetic() {
       kind: 'official_sensor',
       checkedAt,
       sourceUrl,
+      kpNow: currentKp,
+      gScaleNow: gScale,
       metric: `Kp ${currentKp.toFixed(1)} (${gLabel})`,
       maxMetric: `Máx. ene.: Kp ${maxKpJan.toFixed(1)}`,
-      level: hitG4 ? 'trigger' : maxKpJan >= 6 ? 'attention' : 'ok',
+      level: hitG4 ? 'verdict_suggested' : maxKpJan >= 6 ? 'attention' : 'ok',
       badgeEs: hitG4
         ? `NOAA SWPC: ALERTA G4+ DETECTADA (Kp ${maxKpJan.toFixed(1)})`
         : `NOAA SWPC ahora: Kp ${currentKp.toFixed(1)} (${gLabel}) · Máx. ene. Kp ${maxKpJan.toFixed(1)}`,
@@ -369,7 +371,7 @@ export async function runWatchdogScan() {
       labelEn: 'AGI before 2028'
     }),
     checkManifoldMarket({
-      dossierId: 'EXP-044',
+      dossierId: 'EXP-045',
       query: 'quantum computer break RSA',
       matchRe: /q-?day|rsa|quantum.*break/i,
       labelEs: 'Q-Day / ruptura RSA',
@@ -384,7 +386,29 @@ export async function runWatchdogScan() {
     })
   ]);
   const aaro = await checkAaroPressWatch(polyData?.exp073Poly || null);
-  const results = [noaa, griffin, artemis, polyData?.exp015 || null, agi, quantum, fusion, aaro];
+  const noaaCycle25 = noaa
+    ? {
+        dossierId: 'EXP-044',
+        sensor: 'NOAA SWPC (Ciclo 25)',
+        kind: 'noaa_swpc',
+        checkedAt: noaa.checkedAt,
+        sourceUrl: noaa.sourceUrl,
+        metric: noaa.metric,
+        level: Number(noaa.gScaleNow || 0) >= 5 ? 'attention' : 'ok',
+        badgeEs: `NOAA SWPC Ciclo 25 ahora: Kp ${Number(noaa.kpNow || 0).toFixed(1)} (G${noaa.gScaleNow || 0}) · Sin alerta G5 de apagón`,
+        badgeEn: `NOAA SWPC Cycle 25 live: Kp ${Number(noaa.kpNow || 0).toFixed(1)} (G${noaa.gScaleNow || 0}) · No G5 blackout alert`,
+        suggestion:
+          Number(noaa.gScaleNow || 0) >= 5
+            ? {
+                status: 'en_curso',
+                criteria: null,
+                editorialNote: `NOAA SWPC registra tormenta extrema G${noaa.gScaleNow} (Kp ${Number(noaa.kpNow || 0).toFixed(1)}). Comprobar si hubo caída global de internet.`,
+                reason: `Tormenta geomagnética extrema G${noaa.gScaleNow} detectada por NOAA SWPC.`
+              }
+            : null
+      }
+    : null;
+  const results = [noaa, noaaCycle25, griffin, artemis, polyData?.exp015 || null, agi, quantum, fusion, aaro];
 
   const signals = {};
   const suggestions = [];

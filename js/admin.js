@@ -377,7 +377,7 @@ function renderWatchdog(watchdog) {
     els.watchdogMeta.innerHTML =
       'Sin escaneo reciente guardado todavía. Pulsa <strong>Escanear fuentes en vivo (NOAA/Mercados) ↻</strong> arriba para consultar las 8 fuentes en tiempo real.';
     els.watchdogList.innerHTML =
-      '<p class="verify-muted">Sensores preparados: NOAA SWPC (EXP-071), Launch Library 2 (EXP-072, EXP-066), Polymarket (EXP-015, EXP-073), Manifold Markets (EXP-027, EXP-044, EXP-065) y prensa AARO.</p>';
+      '<p class="verify-muted">Sensores preparados: NOAA SWPC (EXP-071, EXP-044), Launch Library 2 (EXP-072, EXP-066), Polymarket (EXP-015, EXP-073), Manifold Markets (EXP-027, EXP-045, EXP-065) y prensa AARO.</p>';
     return;
   }
 
