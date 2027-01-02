@@ -676,6 +676,18 @@ export default {
       whatWasFalse: [
         'Ce n’est pas un bunker caché abritant des engins extraterrestres : elles sont ouvertes aux historiens depuis 1881 et les dossiers de Pie XII ont été ouverts en mars 2020.'
       ]
+    },
+    'EXP-101': {
+      title: 'Le « Dividende du menteur » et l’Infocalypse : deepfakes, musique et vidéo IA indiscernables',
+      subtitle: 'La thèse selon laquelle vidéo, voix et musique synthétiques effacent la frontière du réel : la fraude en temps réel existe déjà, mais la provenance cryptographique (C2PA) et la chaîne de preuve résistent.',
+      originPlace: 'California Law Review (Chesney & Citron) / FBI-CISA / Hong Kong / Plateformes IA',
+      summary: 'En 2019 Bobby Chesney et Danielle Citron ont théorisé le « Dividende du menteur » : plus les vidéos, voix et musiques IA sont réalistes, plus il devient facile de nier des preuves authentiques. En février 2024 la police de Hong Kong a confirmé une escroquerie de 25 millions de dollars chez Arup via une visioconférence deepfake en temps réel, tandis que des artistes 100 % IA trompent l’oreille humaine. Toutefois, la corroboration indépendante et les signatures cryptographiques C2PA limitent le scénario d’un effondrement total.',
+      whatWasTrue: [
+        'Le « Dividende du menteur » et les menaces concrètes des médias synthétiques sont prouvés par l’arnaque Arup de 25 M$ (2024), les alertes FBI/NSA/CISA et les vidéos/musiques IA hyperréalistes.'
+      ],
+      whatWasFalse: [
+        'Affirmer qu’il est « désormais impossible de vérifier quoi que ce soit » est excessif : la chaîne de garde, les sources multiples et le standard C2PA permettent encore de recouper les faits.'
+      ]
     }
   }
 };

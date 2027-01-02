@@ -676,6 +676,18 @@ export default {
       whatWasFalse: [
         'Es ist kein hermetischer Geheimbunker für außerirdische Relikte: Es steht Historikern seit 1881 offen und gab im März 2020 das gesamte Pontifikat Pius’ XII. frei.'
       ]
+    },
+    'EXP-101': {
+      title: 'Die „Lügner-Dividende“ & Infokalypse: Ununterscheidbare KI-Deepfakes, Videos & Musik',
+      subtitle: 'Die These, dass synthetische Videos, Stimmen und Musik die Realität unprüfbar machen: Echtzeit-Betrug ist bereits belegt, doch kryptografische Herkunftsnachweise (C2PA) und Quellenprüfung halten stand.',
+      originPlace: 'California Law Review (Chesney & Citron) / FBI-CISA / Hongkong / KI-Plattformen',
+      summary: '2019 prägten Bobby Chesney und Danielle Citron den Begriff „Liar’s Dividend“: Je täuschender KI-Videos, Stimmen und Musik werden, desto leichter lassen sich auch echte Aufnahmen als „Deepfake“ abtun. Im Februar 2024 bestätigte die Polizei in Hongkong einen 25-Mio.-Dollar-Betrug bei Arup per Echtzeit-Deepfake-Videokonferenz, und KI-Musikprojekte täuschen Hörer. Dennoch verhindern Beweisketten, unabhängige Zeugen und C2PA-Signaturen einen vollständigen Realitätskollaps.',
+      whatWasTrue: [
+        'Die „Lügner-Dividende“ und reale Risiken synthetischer Medien sind durch den 25-Mio.-Dollar-Arup-Betrug (2024), FBI/NSA/CISA-Warnungen und täuschend echte KI-Musik/Videos gut dokumentiert.'
+      ],
+      whatWasFalse: [
+        'Die These, dass „nichts mehr überprüfbar sei“, übertreibt: Beweisketten, mehrere unabhängige Quellen und kryptografische C2PA-Herkunftsnachweise bleiben wirksam.'
+      ]
     }
   }
 };

@@ -57,7 +57,8 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-081': 72, 'EXP-082': 73, 'EXP-083': 76, 'EXP-084': 85, 'EXP-085': 79,
   'EXP-086': 76, 'EXP-087': 74, 'EXP-088': 88, 'EXP-089': 84, 'EXP-090': 79,
   'EXP-091': 82, 'EXP-092': 89, 'EXP-093': 87, 'EXP-094': 88, 'EXP-095': 95,
-  'EXP-096': 78, 'EXP-097': 93, 'EXP-098': 82, 'EXP-099': 89, 'EXP-100': 86
+  'EXP-096': 78, 'EXP-097': 93, 'EXP-098': 82, 'EXP-099': 89, 'EXP-100': 86,
+  'EXP-101': 91
 };
 
 /**
@@ -256,6 +257,11 @@ export const EVIDENCE_HISTORY_BY_ID = {
     { label: '1881', score: 48, note: 'Apertura a historiadores' },
     { label: '2019', score: 58, note: 'Cambio a Archivo Apostólico' },
     { label: '2020', score: 64, note: 'Apertura fondos Pío XII' }
+  ],
+  'EXP-101': [
+    { label: '2019', score: 42, note: 'Tesis Dividendo Mentiroso' },
+    { label: 'Feb 24', score: 68, note: 'Estafa deepfake $25M Arup' },
+    { label: '2027', score: 76, note: 'Música/vídeo IA vs. C2PA' }
   ]
 };
 

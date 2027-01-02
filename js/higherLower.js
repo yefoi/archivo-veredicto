@@ -4,8 +4,8 @@
  * Guarda récord personal en localStorage (`av_hol_best_v1`).
  */
 
-import { computeEvidenceScore } from './scoring.js?v=7.1';
-import { t, getStatusText, getCategoryLabel } from './i18n.js?v=7.1';
+import { computeEvidenceScore } from './scoring.js?v=7.2';
+import { t, getStatusText, getCategoryLabel } from './i18n.js?v=7.2';
 
 const BEST_STORAGE_KEY = 'av_hol_best_v1';
 

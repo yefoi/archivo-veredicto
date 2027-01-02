@@ -2,9 +2,9 @@
  * TinfoilRadar | Lógica del Panel Editorial (/admin)
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=7.0';
-import { computeEvidenceScore } from './scoring.js?v=7.0';
-import enLocale from '../data/locales/en.js?v=7.0';
+import { DOSSIERS } from '../data/dossiers.js?v=7.2';
+import { computeEvidenceScore } from './scoring.js?v=7.2';
+import enLocale from '../data/locales/en.js?v=7.2';
 
 const TOKEN_KEY = 'av_admin_token_session';
 

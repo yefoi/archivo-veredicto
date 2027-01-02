@@ -593,6 +593,16 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'The 2019 Apostolic Letter clarified that Latin "secretum" meant the Pope’s private archive and renamed it the Vatican Apostolic Archive; in March 2020 the full Pius XII pontificate files (1939-1958) opened to accredited scholars worldwide.',
     url: 'https://www.archivioapostolicovaticano.va/'
+  },
+  'EXP-101': {
+    ref: 'R. Chesney & D. Citron, California Law Review (Vol. 107, 2019) & CISA/NSA/FBI Deepfake Advisory',
+    date: '2024-02-04',
+    archive: 'California Law Review / CISA / Hong Kong Police / C2PA',
+    quoteEs:
+      'El «Dividendo del Mentiroso» advierte que la abundancia de audio y vídeo sintético hiperrealista erosiona la confianza en pruebas reales; en febrero de 2024 el fraude de 25 millones de dólares en Hong Kong confirmó el salto a videollamadas clonadas en tiempo real.',
+    quoteEn:
+      'The "Liar’s Dividend" warns that hyper-realistic synthetic audio and video let bad actors dismiss authentic evidence as AI; in February 2024 Hong Kong police confirmed a $25M fraud using a real-time deepfake executive video conference.',
+    url: 'https://c2pa.org/'
   }
 };
 

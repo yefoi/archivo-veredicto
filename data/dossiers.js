@@ -4172,5 +4172,49 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-101',
+    title: 'El «Dividendo del Mentiroso» y el Infocalipsis: deepfakes, música y vídeo IA indistinguibles',
+    subtitle: 'La tesis de que vídeo, voz y música generativos colapsarán nuestra capacidad de discernir la realidad: el fraude en tiempo real ya ocurre, pero la verificación de origen (C2PA) y la cadena de custodia resisten.',
+    status: 'parcial',
+    category: 'Tecnología y Economía',
+    originYear: 2019,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'California Law Review (Chesney & Citron) / FBI-CISA / Hong Kong / Plataformas IA',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: false,
+    criteria: {
+      primaryDocs: 16,
+      independentCorroboration: 16,
+      falsifiability: 14,
+      empiricalConsistency: 16,
+      sourceTrackRecord: 14
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En 2019 los profesores de derecho Bobby Chesney y Danielle Citron acuñaron en la California Law Review el concepto del «Dividendo del Mentiroso» (Liar’s Dividend), paralelo a la idea del «Infocalipsis»: cuanto más realistas son los vídeos, voces y canciones sintéticas generadas por IA, menos difícil resulta falsificar pruebas y, sobre todo, más fácil resulta para cualquier culpable negar grabaciones auténticas alegando que son un deepfake. Entre 2024 y 2026 el fenómeno saltó de la teoría a los hechos documentados: la policía de Hong Kong confirmó una estafa de 25 millones de dólares a la ingeniería Arup mediante una videollamada grupal con directivos clonados en tiempo real, las plataformas musicales se llenaron de bandas sintéticas indistinguibles al oído medio y el FBI, la NSA y CISA emitieron alertas conjuntas sobre amenazas sintéticas. Al mismo tiempo, la tesis extrema de que «ya es imposible verificar qué es real» exagera el colapso total: la verdad documental nunca dependió solo de un clip suelto, y avanzan las firmas criptográficas de origen en cámara (estándar C2PA / Content Credentials), el análisis forense y la corroboración multi-fuente.',
+    whatWasTrue: [
+      'El «Dividendo del Mentiroso» (Chesney & Citron, 2019) y el peligro práctico de los medios sintéticos están ampliamente documentados: clonación de voz y videollamada en tiempo real confirmada en el fraude de 25 millones de dólares a Arup (2024), alertas conjuntas FBI/NSA/CISA y música/vídeo IA ya indistinguibles a simple vista o escucha casual.'
+    ],
+    whatWasFalse: [
+      'La tesis apocalíptica de que «ya no se puede verificar nada» es exagerada: los hechos verificables se sustentan en cadena de custodia, fuentes independientes y el despliegue de autenticación criptográfica de origen en cámaras y plataformas (estándar C2PA).'
+    ],
+    timeline: [
+      { year: '2019', label: 'Chesney y Citron publican en California Law Review el marco del «Dividendo del Mentiroso» ante el auge de los deepfakes.', type: 'origen' },
+      { year: 'Feb 2024', label: 'La policía de Hong Kong confirma el robo de 25 millones de dólares a Arup usando una videollamada con un director financiero deepfake.', type: 'evidencia' },
+      { year: '2025 - 2027', label: 'Explosión de música y videoclips 100 % generativos hiperrealistas mientras fabricantes y medios adoptan credenciales criptográficas C2PA.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'California Law Review (Chesney & Citron, 2019): Deep Fakes: A Looming Challenge', url: 'https://www.californialawreview.org/' },
+      { label: 'CNN / Hong Kong Police (Feb 2024): $25M deepfake CFO video-call scam at Arup', url: 'https://www.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html' },
+      { label: 'CISA / NSA / FBI Joint Advisory: Contextualizing Deepfake Threats to Organizations', url: 'https://www.cisa.gov/' },
+      { label: 'C2PA (Coalition for Content Provenance and Authenticity): Content Credentials', url: 'https://c2pa.org/' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

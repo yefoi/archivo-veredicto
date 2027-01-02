@@ -676,6 +676,18 @@ export default {
       whatWasFalse: [
         'Não é um cofre fechado escondendo naves alienígenas ou máquinas do tempo: está aberto a historiadores desde 1881 e liberou os documentos de Pio XII em 2020.'
       ]
+    },
+    'EXP-101': {
+      title: 'O «Dividendo do Mentiroso» e o Infocalipse: deepfakes, música e vídeo IA indistinguíveis',
+      subtitle: 'A tese de que vídeo, voz e música sintéticos colapsarão a fronteira entre real e falso: fraudes em tempo real já ocorrem, mas credenciais criptográficas (C2PA) e cadeia de custódia resistem.',
+      originPlace: 'California Law Review (Chesney & Citron) / FBI-CISA / Hong Kong / Plataformas IA',
+      summary: 'Em 2019 Bobby Chesney e Danielle Citron definiram o «Dividendo do Mentiroso»: quanto mais realistas são os deepfakes de vídeo, voz e música por IA, mais fácil fica negar gravações autênticas. Em fevereiro de 2024 a polícia de Hong Kong confirmou um golpe de US$ 25 milhões na Arup com videochamada deepfake em tempo real, e projetos musicais 100% sintéticos confundem ouvintes. Ainda assim, padrões de proveniência criptográfica (C2PA) e verificação independente impedem um colapso absoluto.',
+      whatWasTrue: [
+        'O «Dividendo do Mentiroso» e o risco real de deepfakes estão documentados pelo golpe de US$ 25 milhões na Arup (2024), alertas FBI/NSA/CISA e música/vídeo IA cada vez mais indistinguíveis.'
+      ],
+      whatWasFalse: [
+        'A ideia de que «já é 100% impossível verificar qualquer fato» exagera: cadeia de custódia, múltiplas fontes e assinaturas criptográficas C2PA seguem viáveis.'
+      ]
     }
   }
 };

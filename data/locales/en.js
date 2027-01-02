@@ -1259,6 +1259,18 @@ export default {
       "whatWasFalse": [
         "It is not a sealed vault hiding extraterrestrial craft or time machines: \"secretum\" meant private archive, scholars have worked inside since 1881, and the full Pius XII files opened in March 2020."
       ]
+    },
+    "EXP-101": {
+      "title": "The \"Liar's Dividend\" & Infocalypse: Hyper-Realistic AI Deepfakes, Video & Synthetic Music",
+      "subtitle": "The thesis that synthetic video, voice, and music will collapse our ability to tell reality from fiction: real-time fraud is already documented, while cryptographic provenance (C2PA) and chain-of-custody checks still hold.",
+      "originPlace": "California Law Review (Chesney & Citron) / FBI-CISA / Hong Kong / AI Platforms",
+      "summary": "In 2019 law professors Bobby Chesney and Danielle Citron coined the \"Liar's Dividend\" (parallel to the \"Infocalypse\"): as AI-generated video, voice, and music grow indistinguishable to human senses, not only do fabrications become cheap, but guilty actors can dismiss genuine recordings as \"just AI.\" Between 2024 and 2026 the risk moved from theory to documented reality: Hong Kong police confirmed a $25 million scam against engineering firm Arup using a real-time deepfake video call, streaming platforms filled with synthetic AI bands indistinguishable to casual listeners, and the FBI, NSA, and CISA issued joint deepfake warnings. Still, claims that \"nothing can be verified anymore\" overstate total collapse: verification relies on chain of custody, multi-source corroboration, and growing camera-level cryptographic provenance (C2PA / Content Credentials).",
+      "whatWasTrue": [
+        "The \"Liar's Dividend\" (Chesney & Citron, 2019) and practical risks of synthetic media are well documented: real-time deepfake video/voice cloning confirmed in the $25M Arup fraud (2024), joint FBI/NSA/CISA advisories, and AI music/video now routinely fooling casual eyes and ears."
+      ],
+      "whatWasFalse": [
+        "Apocalyptic claims that \"verifying reality is now 100% impossible\" go too far: credible verification rests on chain of custody, independent corroboration, and expanding cryptographic provenance standards (C2PA Content Credentials)."
+      ]
     }
   }
 };

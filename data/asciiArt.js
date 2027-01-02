@@ -948,6 +948,15 @@ export const ASCII_ART = {
     |  PIUS_XII:OPEN  |  POST_1958:EMBARGO
     +-----------------+  ALIENS:ZERO_PROOF
      [PARTIAL::RESTRICTED_REAL]`
+  },
+  'EXP-101': {
+    code: 'AI//LIARS_DIV',
+    glyph: '[0/1]',
+    art: String.raw`    +-[SYNTH_REALITY]-+  VIDEO/VOICE/MUSIC
+    |  HUMAN_EYE:FAIL |  HK_ARUP_24::$25M
+    |  DENIAL:EASY    |  DEFENSE::C2PA_SIG
+    +-----------------+  LIARS_DIVIDEND
+     [PARTIAL::EPISTEMIC_RISK]`
   }
 };
 
