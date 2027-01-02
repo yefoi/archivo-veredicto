@@ -3,9 +3,9 @@
  * Incluye expedientes, diploma del reto diario, verificaciones y fichas de fuentes.
  */
 
-import { computeSourceAccuracy } from '../data/sources.js?v=5.7';
-import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo, computeBrierScore } from './scoring.js?v=5.7';
-import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=5.7';
+import { computeSourceAccuracy } from '../data/sources.js?v=5.8';
+import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo, computeBrierScore } from './scoring.js?v=5.8';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=5.8';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
@@ -511,7 +511,7 @@ export function drawSourceCard(canvas, source) {
   canvas.height = H;
 
   const acc = computeSourceAccuracy(source);
-  const accentColor = acc >= 75 ? '#0f7a4a' : acc >= 30 ? '#b45309' : '#991b1b';
+  const accentColor = acc === null ? '#d97706' : acc >= 75 ? '#0f7a4a' : acc >= 30 ? '#b45309' : '#991b1b';
 
   ctx.fillStyle = '#f3eee2';
   ctx.fillRect(0, 0, W, H);
@@ -544,9 +544,9 @@ export function drawSourceCard(canvas, source) {
   }
 
   ctx.fillStyle = accentColor;
-  ctx.font = '700 92px "IBM Plex Mono", monospace';
+  ctx.font = acc === null ? '700 46px "IBM Plex Mono", monospace' : '700 92px "IBM Plex Mono", monospace';
   ctx.textAlign = 'right';
-  ctx.fillText(`${acc}%`, W - 68, 188);
+  ctx.fillText(acc === null ? 'EN CURSO' : `${acc}%`, W - 68, 188);
   ctx.fillStyle = '#696257';
   ctx.font = '700 15px "IBM Plex Mono", monospace';
   ctx.fillText('TASA DE ACIERTO VERIFICADA', W - 68, 218);

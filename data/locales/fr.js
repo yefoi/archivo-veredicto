@@ -33,6 +33,12 @@ export default {
       origin: '4chan / Archives 4plebs',
       reliabilityNote: 'Moteur inégalé de science-fiction collective ; comme source prédictive réelle, son taux vérifiable avoisine 4 %.'
     },
+    '5chan-p2p': {
+      name: 'Fils anonymes de 5chan (/x/, /g/ et /pol/ P2P)',
+      type: 'Imageboard décentralisé P2P / Bitsocial',
+      origin: '5chan.app (P2P / Bitsocial)',
+      reliabilityNote: 'Source émergente en suivi initial (0 verdict clos pour l’instant) : suivi en direct face au taux historique de ~4 % de 4chan.'
+    },
     'profecias-virales': {
       name: 'Prophéties apocalyptiques & best-sellers complotistes',
       type: 'Littérature ésotérique / Canulars',

@@ -33,6 +33,12 @@ export default {
       origin: '4chan / 4plebs-Archive',
       reliabilityNote: 'Unübertroffene Sci-Fi- und Viral-Fabrik; als reale Prognosequelle liegt die überprüfbare Quote bei rund 4 %.'
     },
+    '5chan-p2p': {
+      name: 'Anonyme 5chan-Threads (/x/, /g/ & /pol/ P2P)',
+      type: 'Dezentrales P2P-Imageboard / Bitsocial',
+      origin: '5chan.app (P2P / Bitsocial)',
+      reliabilityNote: 'Neue dezentrale Quelle in Erstbeobachtung (noch 0 abgeschlossene Urteile): Live-Vergleich gegenüber den ~4 % von 4chan.'
+    },
     'profecias-virales': {
       name: 'Apokalyptische Prophezeiungen & Verschwörungs-Bestseller',
       type: 'Esoterik / Hoaxes',

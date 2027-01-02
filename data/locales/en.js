@@ -33,6 +33,12 @@ export default {
       origin: '4chan / 4plebs Archives',
       reliabilityNote: 'Unmatched engine of collective sci-fi and virality; as an actual predictive source its verified hit rate hovers near 4%.'
     },
+    '5chan-p2p': {
+      name: 'Anonymous 5chan Threads (/x/, /g/ & /pol/ P2P)',
+      type: 'Decentralized P2P Imageboard / Bitsocial',
+      origin: '5chan.app (P2P / Bitsocial)',
+      reliabilityNote: 'Newly tracked decentralized imageboard (0 resolved verdicts so far): live benchmark comparing P2P predictions against 4chan’s ~4% baseline.'
+    },
     'profecias-virales': {
       name: 'Apocalyptic Prophecies & Conspiracy Bestsellers',
       type: 'Esoteric literature / Hoaxes',

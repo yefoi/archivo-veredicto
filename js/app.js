@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.7';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.7';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.7';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.7';
-import { getExcerptForDossier } from '../data/excerpts.js?v=5.7';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.8';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.8';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.8';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.8';
+import { getExcerptForDossier } from '../data/excerpts.js?v=5.8';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -28,7 +28,7 @@ import {
   computeCriticalEyeStats,
   getEvidenceHistory,
   getRecentMovements
-} from './scoring.js?v=5.7';
+} from './scoring.js?v=5.8';
 import {
   getVotes,
   getVoteMeta,
@@ -53,8 +53,8 @@ import {
   recordSiteVisit,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=5.7';
-import { renderMatrixChart } from './matrix.js?v=5.7';
+} from './storage.js?v=5.8';
+import { renderMatrixChart } from './matrix.js?v=5.8';
 import {
   drawShareCard,
   drawSourceCard,
@@ -68,10 +68,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=5.7';
-import { createQuizController } from './quiz.js?v=5.7';
-import { createCompareController } from './compare.js?v=5.7';
-import { createHigherLowerController } from './higherLower.js?v=5.7';
+} from './shareCard.js?v=5.8';
+import { createQuizController } from './quiz.js?v=5.8';
+import { createCompareController } from './compare.js?v=5.8';
+import { createHigherLowerController } from './higherLower.js?v=5.8';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -84,13 +84,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=5.7';
+} from './api.js?v=5.8';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=5.7';
+} from './verifier.js?v=5.8';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -106,8 +106,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=5.7';
-import { renderHowItWorksView } from './guide.js?v=5.7';
+} from './i18n.js?v=5.8';
+import { renderHowItWorksView } from './guide.js?v=5.8';
 
 const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -1963,13 +1963,24 @@ function renderMatrixView() {
 }
 
 function renderSourcesView() {
-  const sorted = [...SOURCES].map((s) => localizeSource(s)).sort((a, b) => computeSourceAccuracy(b) - computeSourceAccuracy(a));
+  const sorted = [...SOURCES].map((s) => localizeSource(s)).sort((a, b) => {
+    const accA = computeSourceAccuracy(a);
+    const accB = computeSourceAccuracy(b);
+    if (accA === null && accB === null) return (b.pending || 0) - (a.pending || 0);
+    if (accA === null) return 1;
+    if (accB === null) return -1;
+    return accB - accA;
+  });
 
   els.sourcesList.innerHTML = sorted
     .map((src) => {
       const acc = computeSourceAccuracy(src);
+      const accDisplay = acc === null ? t('srcPending') : `${acc}%`;
+      const barWidth = acc === null ? 0 : acc;
       const rateColor =
-        acc >= 75
+        acc === null
+          ? 'var(--status-en-curso)'
+          : acc >= 75
           ? 'var(--status-confirmada)'
           : acc >= 30
           ? 'var(--status-parcial)'
@@ -1991,10 +2002,10 @@ function renderSourcesView() {
           <div class="source-stats">
             <div class="source-stats__rate">
               <span class="meter__label">${escapeHtml(t('srcAccuracy'))}</span>
-              <span class="source-stats__pct" style="color: ${rateColor};">${acc}%</span>
+              <span class="source-stats__pct" style="color: ${rateColor};">${escapeHtml(accDisplay)}</span>
             </div>
             <div class="meter__track">
-              <div class="meter__fill" style="width: ${acc}%; background: ${rateColor};"></div>
+              <div class="meter__fill" style="width: ${barWidth}%; background: ${rateColor};"></div>
             </div>
             <div class="source-stats__breakdown">
               <div class="source-stats__cell"><strong>${src.verifiedHits}</strong>${escapeHtml(t('srcHits'))}</div>
@@ -2744,7 +2755,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         <div class="detail-block">
           <h3 class="detail-block__title">${escapeHtml(t('navSources'))} · ${escapeHtml(t('srcAccuracy'))}</h3>
           <div class="book-item">
-            <strong>${escapeHtml(sourceObj.name)} · ${computeSourceAccuracy(sourceObj)}%</strong>
+            <strong>${escapeHtml(sourceObj.name)} · ${computeSourceAccuracy(sourceObj) === null ? escapeHtml(t('srcPending')) : `${computeSourceAccuracy(sourceObj)}%`}</strong>
             <span>${escapeHtml(sourceObj.reliabilityNote)}</span>
           </div>
         </div>

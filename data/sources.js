@@ -75,6 +75,20 @@ export const SOURCES = [
       'Motor insuperable de ciencia ficción colectiva y viralidad; como fuente predictiva real su tasa histórica verificable ronda el 4 %.'
   },
   {
+    id: '5chan-p2p',
+    name: 'Hilos anónimos de 5chan (/x/, /g/ y /pol/ P2P)',
+    type: 'Imageboard descentralizado P2P / Bitsocial',
+    description:
+      'Alternativa descentralizada y sin servidor central a 4chan (5chan.app sobre Bitsocial/IPFS) donde empiezan a circular hilos de ufología, distopía tecnológica y predicciones.',
+    origin: '5chan.app (P2P / Bitsocial)',
+    verifiedHits: 0,
+    partialHits: 0,
+    misses: 0,
+    pending: 3,
+    reliabilityNote:
+      'Fuente emergente en seguimiento inicial (0 veredictos cerrados aún): mediremos su historial real frente al ~4 % histórico de 4chan.'
+  },
+  {
     id: 'profecias-virales',
     name: 'Profecías apocalípticas y bestsellers conspiranoicos',
     type: 'Literatura esotérica / Hoaxes',
@@ -95,8 +109,8 @@ export function getSourceById(sourceId) {
 }
 
 export function computeSourceAccuracy(source) {
-  const resolved = source.verifiedHits + source.partialHits + source.misses;
-  if (resolved === 0) return 0;
-  const weighted = source.verifiedHits + source.partialHits * 0.5;
+  const resolved = (source.verifiedHits || 0) + (source.partialHits || 0) + (source.misses || 0);
+  if (resolved === 0) return null;
+  const weighted = (source.verifiedHits || 0) + (source.partialHits || 0) * 0.5;
   return Math.round((weighted / resolved) * 100);
 }
