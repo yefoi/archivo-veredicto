@@ -796,6 +796,42 @@ export default {
       whatWasFalse: [
         'Es ist weder ein Leak noch eine reale Gefahr, sondern ein unfalsifizierbares Gedankenexperiment mit logischen Schwächen.'
       ]
+    },
+    'EXP-111': {
+      title: 'Hunter Bidens Laptop (2019-2026): Gerichtliche Authentifizierung vs. FBI-Vorwürfe',
+      subtitle: 'Das FBI übernahm das Gerät im Dez. 2019 und Bundesanwälte authentifizierten es im Prozess von Delaware (2024); Fakten trennen die Gerichtsverwendung von Behauptungen dauerhafter Vertuschung.',
+      originPlace: 'Wilmington (Delaware) / FBI / US-Bundesgerichte',
+      summary: 'Im Dez. 2019 stellte das FBI Hunter Bidens MacBook sicher; im Juni 2024 authentifizierten Bundesanwälte die Daten offiziell vor Gericht im Prozess von Delaware. Während der Umgang 2020 parlamentarisch geprüft wurde, widerlegt die Gerichtsverwendung die These ewiger Geheimhaltung.',
+      whatWasTrue: [
+        'Das FBI verwahrte den Laptop seit Dez. 2019, und Bundesanwälte authentifizierten seine Daten im Prozess von Delaware (Juni 2024).'
+      ],
+      whatWasFalse: [
+        'Das FBI hielt ihn nicht dauerhaft geheim (er diente 2024 als Beweismittel), und spätere Anklagen gegen Ex-FBI-Beamte wurden von Bundesrichtern abgewiesen.'
+      ]
+    },
+    'EXP-112': {
+      title: 'Anthony Weiners Laptop & Huma Abedins E-Mails (2016) + DOJ-OIG-Bericht 2018',
+      subtitle: 'Der Generalinspekteur des DOJ (2018) kritisierte eine einmonatige interne FBI-Verzögerung scharf, bestätigte jedoch die Vorab-Meldung an den Kongress und dass fast alle Mails Duplikate waren.',
+      originPlace: 'New York / Washington, D.C. (FBI / DOJ Office of the Inspector General)',
+      summary: 'Im Sept. 2016 beschlagnahmte das FBI Anthony Weiners Laptop mit Mails von Huma Abedin. James Comey informierte den Kongress 11 Tage vor der Wahl; der OIG-Bericht (Juni 2018) rügte die Verzögerung, fand aber fast nur Duplikate ohne neue Anklagegründe.',
+      whatWasTrue: [
+        'Der DOJ-OIG-Bericht (2018) bestätigte Huma Abedins Mails auf Weiners Laptop und kritisierte die fast einmonatige Verzögerung beim FBI.'
+      ],
+      whatWasFalse: [
+        'Das FBI versteckte den Laptop nicht vor dem Kongress: Comey meldete ihn 11 Tage vor der Wahl 2016, und fast alle dienstlichen Mails waren Duplikate.'
+      ]
+    },
+    'EXP-113': {
+      title: 'Seth Richs Laptop & die FOIA-Klage gegen das FBI (2016-2026)',
+      subtitle: 'Im Verfahren Huddleston v. FBI (Texas) räumte das FBI den Besitz des Dienstlaptops und von Kopien ein; offizielle Ermittlungen fanden keinerlei Verbindung zu WikiLeaks.',
+      originPlace: 'Washington, D.C. / US-Bezirksgericht Eastern District of Texas (FOIA)',
+      summary: 'In der FOIA-Klage Huddleston v. FBI bestätigte das FBI den Besitz von Seth Richs Arbeitslaptop und CD-Kopien des Privatgeräts, wobei Gerichtsbeschlüsse zu Vaughn-Indizes bis 2026 andauern. Mueller-Bericht und Senat schrieben den DNC-Hack dem russischen GRU zu, ohne Belege für Rich.',
+      whatWasTrue: [
+        'Im Verfahren Huddleston v. FBI (E.D. Tex.) räumte das FBI den Besitz des Dienstlaptops und von Kopien ein; der Richter ordnete Vaughn-Indizes an (2022-2026).'
+      ],
+      whatWasFalse: [
+        'Die FOIA-Streitigkeiten belegen nicht, dass Seth Rich DNC-Mails an WikiLeaks weitergab; D.C.-Polizei, Mueller-Bericht und Senat machten den russischen GRU verantwortlich.'
+      ]
     }
   }
 };

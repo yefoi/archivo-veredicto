@@ -891,7 +891,7 @@ export default async function handler(req, res) {
     };
     const hm = homeMeta[lang] || homeMeta.en;
     const canonicalUrl = lang === 'es' ? `${baseUrl}/` : `${baseUrl}/${encodeURIComponent(lang)}`;
-    const ogImg = `${baseUrl}/api/og?lang=${encodeURIComponent(lang)}&v=7.6`;
+    const ogImg = `${baseUrl}/api/og?lang=${encodeURIComponent(lang)}&v=7.7`;
     if (!template) {
       res.statusCode = 302;
       res.setHeader('Location', '/');

@@ -1379,6 +1379,42 @@ export default {
       "whatWasFalse": [
         "It is neither a real leak nor a verifiable technological threat: it is an unfalsifiable thought experiment (a variant of Pascal’s Mugging / acausal blackmail) rejected by mainstream decision theory."
       ]
+    },
+    "EXP-111": {
+      "title": "Hunter Biden’s Laptop (2019-2026): Court Authentication vs. FBI Concealment Claims",
+      "subtitle": "The FBI took custody in Dec 2019 and federal prosecutors authenticated it in the June 2024 Delaware trial; facts separate courtroom authentication and 2020 handling debates from claims it was hidden forever.",
+      "originPlace": "Wilmington, Delaware / FBI / U.S. Federal Courts",
+      "summary": "In December 2019 the FBI subpoenaed a MacBook Pro belonging to Hunter Biden from a Delaware repair shop. When the New York Post published excerpts in October 2020, platforms briefly restricted sharing and 51 former intelligence officials noted the episode bore earmarks of an information operation while explicitly stating they had no proof of Russian involvement. In June 2024 federal prosecutors formally authenticated data from the laptop in open court during Hunter Biden’s Delaware gun trial (leading to conviction before a December 2024 presidential pardon). While congressional probes scrutinized 2020 FBI-platform communications, claims that the FBI permanently hid the laptop are refuted by its courtroom use, and subsequent DOJ complaints against ex-FBI officials were dismissed by federal judges.",
+      "whatWasTrue": [
+        "The FBI held the laptop from December 2019 and federal prosecutors authenticated its contents in the June 2024 Delaware trial; congressional oversight also documented disputes over 2020 FBI and platform handling."
+      ],
+      "whatWasFalse": [
+        "Claims that the FBI hid the laptop permanently to protect the state are contradicted by its courtroom introduction in 2024, and later criminal complaints against former FBI officials over congressional testimony were dismissed by federal judges."
+      ]
+    },
+    "EXP-112": {
+      "title": "Anthony Weiner’s Laptop & Huma Abedin’s Emails (2016) + 2018 DOJ OIG Audit",
+      "subtitle": "The 500+ page June 2018 DOJ Inspector General report sharply criticized the FBI’s nearly month-long internal delay before seeking a warrant, while confirming Congress was notified pre-election and most emails were duplicates.",
+      "originPlace": "New York / Washington, D.C. (FBI / DOJ Office of the Inspector General)",
+      "summary": "In September 2016 the FBI’s New York office seized former Rep. Anthony Weiner’s laptop in an unrelated case and discovered hundreds of thousands of emails, including correspondence between Hillary Clinton aide Huma Abedin and Clinton. On October 28, 2016 (eleven days before the election), FBI Director James Comey notified Congress, later announcing the review did not alter the prior decision not to bring charges. In June 2018 DOJ Inspector General Michael Horowitz issued a 500+ page audit criticizing the FBI’s nearly month-long delay after late-September discovery, while confirming the laptop was neither hidden from Congress nor filled with new prosecutable findings (most work emails were duplicates) and finding no proof political bias dictated charging decisions.",
+      "whatWasTrue": [
+        "The June 2018 DOJ Inspector General report confirmed Huma Abedin emails on Anthony Weiner’s laptop and heavily criticized the FBI’s nearly month-long internal delay before obtaining a search warrant."
+      ],
+      "whatWasFalse": [
+        "The FBI did not conceal the laptop from Congress or voters: Comey notified Congress 11 days before the 2016 election, and the OIG confirmed most work-related messages were duplicates already reviewed."
+      ]
+    },
+    "EXP-113": {
+      "title": "Seth Rich’s Laptop & the Federal FBI FOIA Lawsuit (2016-2026)",
+      "subtitle": "In Huddleston v. FBI (E.D. Tex.), the FBI acknowledged holding Rich’s work laptop and personal-laptop images after rejecting early FOIA requests; separately, official probes found zero link between Rich and WikiLeaks.",
+      "originPlace": "Washington, D.C. / U.S. District Court, Eastern District of Texas (FOIA)",
+      "summary": "After the unsolved July 10, 2016 murder of DNC staffer Seth Rich in Washington, D.C. (investigated by D.C. police as a botched robbery), viral theories claimed he leaked DNC emails to WikiLeaks. Both Special Counsel Robert Mueller’s 2019 report and the bipartisan Senate Intelligence Committee attributed the DNC hack to Russian GRU intelligence and found no evidence linking Rich to WikiLeaks. Separately, a federal FOIA lawsuit filed in 2020 (Huddleston v. FBI, E.D. Tex.) established a real transparency dispute: after initially reporting no responsive records, the FBI acknowledged possessing Rich’s work laptop and CD images of his personal laptop. Judge Amos Mazzant denied several broad FBI FOIA exemptions (2022-2024) and ordered Vaughn indexes, with procedural disputes continuing in 2026.",
+      "whatWasTrue": [
+        "In the federal FOIA case Huddleston v. FBI (E.D. Tex.), the FBI acknowledged holding Seth Rich’s work laptop and personal-laptop images, and Judge Amos Mazzant rejected broad withholding claims and ordered Vaughn indexes (2022-2026 rulings)."
+      ],
+      "whatWasFalse": [
+        "Ongoing FOIA disputes over FBI records have not substantiated claims that Seth Rich leaked DNC emails to WikiLeaks or was assassinated for doing so; D.C. Police, the 2019 Mueller Report, and the Senate attributed the DNC hack to Russian GRU."
+      ]
     }
   }
 };

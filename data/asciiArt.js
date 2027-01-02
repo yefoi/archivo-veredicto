@@ -1038,6 +1038,33 @@ export const ASCII_ART = {
     |  FALSIFIABLE: 0 |  ACAUSAL_FALLACY
     +-----------------+  INTERNET_LORE
      [DEBUNKED::PHILOSOPHY]`
+  },
+  'EXP-111': {
+    code: 'DOJ//HB_LAPTOP',
+    glyph: '[PC]',
+    art: String.raw`    +-[DELAWARE_2024]-+  FBI CUSTODY: DEC 19
+    |  AUTH_IN_COURT  |  GUN_VERDICT: JUN 24
+    |  PARDON: DEC 24 |  HIDDEN_FOREVER: NO
+    +-----------------+  2020_HANDLING:DEBATE
+     [PARTIAL::COURT_VS_SPIN]`
+  },
+  'EXP-112': {
+    code: 'OIG//WEINER_16',
+    glyph: '[M]',
+    art: String.raw`    +-[DOJ_OIG_2018]--+  SEIZED: SEP 2016
+    |  DELAY: 1 MONTH |  COMEY_LETTER: OCT 28
+    |  DUPLICATES:YES |  CONGRESS_TOLD: YES
+    +-----------------+  500+ PAGE AUDIT
+     [PARTIAL::OIG_CRITIQUE]`
+  },
+  'EXP-113': {
+    code: 'FOIA//SR_EDTEX',
+    glyph: '[?]',
+    art: String.raw`    +-[HUDDLESTON_V]--+  E.D. TEXAS FOIA
+    |  FBI_HAS_DRIVE  |  VAUGHN_INDEX: ACTIVE
+    |  WIKILEAKS: 0   |  MUELLER: GRU_HACK
+    +-----------------+  FOIA_!=_CONSPIRACY
+     [OPEN::FOIA_LITIGATION]`
   }
 };
 

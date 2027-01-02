@@ -4605,5 +4605,135 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-111',
+    title: 'El portátil de Hunter Biden (2019-2026): autenticación judicial vs. polémicas del FBI',
+    subtitle: 'El FBI obtuvo el equipo en dic. 2019 y la fiscalía federal lo autenticó como prueba en el juicio de Delaware (2024); el debate real separa ese hecho de las teorías de ocultación total o conspiración sin fallo judicial.',
+    status: 'parcial',
+    category: 'Inteligencia y Estado',
+    originYear: 2019,
+    originSourceId: 'foia-senado',
+    originPlace: 'Wilmington (Delaware) / FBI / Tribunales Federales de EE. UU.',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: false,
+    criteria: {
+      primaryDocs: 15,
+      independentCorroboration: 14,
+      falsifiability: 14,
+      empiricalConsistency: 12,
+      sourceTrackRecord: 11
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En diciembre de 2019 el FBI obtuvo mediante citación un MacBook Pro entregado en una tienda de reparaciones de Delaware perteneciente a Hunter Biden. Cuando el New York Post publicó copias de su contenido en octubre de 2020, plataformas sociales restringieron brevemente el enlace y 51 exfuncionarios de inteligencia firmaron una carta advirtiendo que el episodio presentaba rasgos compatibles con una operación de información (aunque aclarando que no tenían pruebas de implicación rusa). En junio de 2024 los fiscales federales autenticaron formalmente los datos del portátil y los usaron como prueba en el tribunal federal de Delaware, donde un jurado condenó a Hunter Biden por delitos relacionados con la compra de un arma (antes del indulto presidencial concedido en diciembre de 2024). Qué está probado: el dispositivo era auténtico, estuvo bajo custodia del FBI desde 2019 y las comunicaciones entre agencias y plataformas en 2020 fueron objeto de escrutinio parlamentario. Qué es exagerado o no probado: la idea de que el FBI «ocultó para siempre» el portátil queda desmentida por su uso en el juicio federal de 2024, y acusaciones posteriores contra exmandos del FBI por falso testimonio fueron desestimadas por jueces federales.',
+    whatWasTrue: [
+      'El FBI custodió el portátil desde diciembre de 2019 y la fiscalía federal autenticó judicialmente sus datos en el juicio de Delaware (jun. 2024); también está documentado el escrutinio parlamentario sobre la gestión del FBI y las plataformas en 2020.'
+    ],
+    whatWasFalse: [
+      'Afirmar que el FBI «lo ocultó permanentemente para proteger al Estado» contradice su presentación pública como prueba en el juicio federal de 2024; además, causas penales posteriores contra exfuncionarios del FBI por ese caso fueron desestimadas por tribunales federales.'
+    ],
+    timeline: [
+      { year: 'Dic 2019', label: 'El FBI incauta mediante citación el portátil de Hunter Biden en una tienda de Delaware.', type: 'origen' },
+      { year: 'Oct 2020', label: 'Publicación del New York Post, limitación temporal en redes sociales y carta de 51 exfuncionarios de inteligencia.', type: 'viral' },
+      { year: 'Jun - Dic 2024', label: 'Fiscales federales autentican el portátil en el juicio de Delaware (veredicto de culpabilidad); indulto presidencial en diciembre.', type: 'evidencia' },
+      { year: '2025 - 2026', label: 'Jueces federales desestiman denuncias posteriores del DOJ contra exmandos del FBI vinculadas a comparecencias sobre el portátil.', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'PBS NewsHour: Federal judge scolds DOJ over case against ex-FBI officials on Hunter Biden laptop', url: 'https://www.pbs.org/newshour/nation/judge-scolds-doj-over-case-against-ex-fbi-officials-accused-of-false-statements-about-hunter-bidens-laptop' },
+      { label: 'Associated Press: FBI, Hunter Biden laptop and Justice Department rulings', url: 'https://apnews.com/article/fbi-hunter-biden-laptop-justice-department-101ccd65d10b5f779985747eb0045b52' },
+      { label: 'Wikipedia: Hunter Biden laptop controversy', url: 'https://en.wikipedia.org/wiki/Hunter_Biden_laptop_controversy' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-112',
+    title: 'El portátil de Anthony Weiner / correos de Huma Abedin (2016) e informe OIG del DOJ',
+    subtitle: 'El Inspector General del DOJ (2018) documentó que el FBI tardó casi un mes en revisar los correos hallados en el portátil de Weiner; no se ocultó al Congreso y la mayoría resultaron duplicados.',
+    status: 'parcial',
+    category: 'Inteligencia y Estado',
+    originYear: 2016,
+    originSourceId: 'foia-senado',
+    originPlace: 'Nueva York / Washington D. C. (FBI / DOJ Office of the Inspector General)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: false,
+    criteria: {
+      primaryDocs: 17,
+      independentCorroboration: 16,
+      falsifiability: 14,
+      empiricalConsistency: 13,
+      sourceTrackRecord: 12
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En septiembre de 2016 la oficina del FBI en Nueva York incautó el portátil del excongresista Anthony Weiner (entonces esposo de Huma Abedin, asesora principal de Hillary Clinton) en una investigación ajena y halló cientos de miles de correos potencialmente vinculados al servidor privado de Clinton («Midyear Exam»). El 28 de octubre de 2016, once días antes de las elecciones presidenciales, el director del FBI James Comey notificó el hallazgo al Congreso y días después anunció que la revisión no cambiaba la conclusión previa de no presentar cargos. En junio de 2018 el Inspector General del Departamento de Justicia (Michael Horowitz) publicó un informe de más de 500 páginas: criticó severamente la inacción interna del FBI durante casi un mes tras detectar los correos, pero concluyó que el portátil no fue ocultado al público ni al Congreso, que la gran mayoría de mensajes laborales eran duplicados ya examinados y que no halló pruebas de que el sesgo político dictara las decisiones procesales.',
+    whatWasTrue: [
+      'El informe oficial del Inspector General del DOJ (jun. 2018) confirmó el hallazgo de correos de Huma Abedin en el portátil de Anthony Weiner y criticó con dureza el retraso interno de casi un mes antes de solicitar la orden de registro.'
+    ],
+    whatWasFalse: [
+      'El FBI no «escondió» el portátil al público ni al Congreso: Comey lo notificó por carta al Congreso 11 días antes de las elecciones de 2016, y el OIG determinó que casi todos los correos laborales eran duplicados sin nuevos motivos de imputación.'
+    ],
+    timeline: [
+      { year: 'Sep 2016', label: 'El FBI de Nueva York incauta el portátil de Anthony Weiner y detecta correos de Huma Abedin.', type: 'origen' },
+      { year: '28 Oct - 6 Nov 2016', label: 'James Comey notifica el hallazgo al Congreso, obtiene orden de registro y concluye días después que no altera el archivo previo.', type: 'evidencia' },
+      { year: '14 Jun 2018', label: 'El DOJ OIG publica su informe de más de 500 páginas criticando la demora de septiembre pero descartando encubrimiento procesal.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'DOJ Office of the Inspector General (Jun 2018): Review of FBI & DOJ Actions in Advance of the 2016 Election', url: 'https://oig.justice.gov/news/doj-oig-releases-report-various-actions-federal-bureau-investigation-and-department-justice' },
+      { label: 'Wikipedia: Hillary Clinton email controversy (Weiner laptop & OIG report)', url: 'https://en.wikipedia.org/wiki/Hillary_Clinton_email_controversy' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-113',
+    title: 'El portátil de Seth Rich y el litigio FOIA contra el FBI (2016-2026)',
+    subtitle: 'En la demanda federal Huddleston v. FBI la agencia acabó reconociendo custodiar el portátil laboral y copias del personal tras disputas FOIA; ninguna investigación oficial vinculó a Rich con la filtración a WikiLeaks.',
+    status: 'abierto',
+    category: 'Inteligencia y Estado',
+    originYear: 2016,
+    originSourceId: 'foia-senado',
+    originPlace: 'Washington D. C. / Tribunal Federal del Distrito Este de Texas (FOIA)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'teoria',
+    featured: false,
+    criteria: {
+      primaryDocs: 12,
+      independentCorroboration: 10,
+      falsifiability: 10,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 8
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Tras el asesinato aún sin resolver del empleado del Comité Nacional Demócrata (DNC) Seth Rich en Washington D. C. el 10 de julio de 2016 (investigado por la Policía Metropolitana como posible robo fallido), circularon teorías virales afirmando que Rich habría filtrado correos del DNC a WikiLeaks. Tanto el informe del fiscal especial Robert Mueller (2019) como la comisión bipartidista de Inteligencia del Senado concluyeron que los correos del DNC fueron robados por la inteligencia militar rusa (GRU) y no hallaron pruebas de vínculo alguno con Rich. En paralelo, una demanda FOIA iniciada en 2020 (Huddleston v. FBI, Tribunal Federal del Distrito Este de Texas, juez Amos Mazzant) reveló un hecho procesal real: tras responder inicialmente que carecía de registros, el FBI reconoció poseer el portátil laboral de Rich y copias en CD de su portátil personal, y el juez rechazó varias exenciones amplias de privacidad y reserva policial (2022-2024) ordenando índices Vaughn, con disputas procesales todavía abiertas en 2026.',
+    whatWasTrue: [
+      'En el litigio federal FOIA Huddleston v. FBI (E.D. Tex.), el FBI reconoció custodiar el portátil laboral de Seth Rich y copias de su portátil personal, y el juez Amos Mazzant rechazó varias negativas iniciales de entrega y ordenó índices Vaughn (autos públicos 2022-2026).'
+    ],
+    whatWasFalse: [
+      'El litigio FOIA sobre los archivos del FBI no respalda la teoría de que Seth Rich filtrara correos del DNC a WikiLeaks ni que su asesinato fuera un encargo político: la Policía de D. C., el Informe Mueller (2019) y el Senado atribuyeron el robo informático al GRU ruso.'
+    ],
+    timeline: [
+      { year: '10 Jul 2016', label: 'Asesinato de Seth Rich en Washington D. C. (investigación policial abierta sin detenidos).', type: 'origen' },
+      { year: 'Abr 2019', label: 'El Informe Mueller documenta la intrusión del GRU ruso en el DNC y descarta pruebas de implicación de Rich.', type: 'evidencia' },
+      { year: '2022 - 2024', label: 'En Huddleston v. FBI, el tribunal federal ordena procesar registros de los portátiles tras rechazar exenciones FOIA 6, 7(C) y 7(A).', type: 'evidencia' },
+      { year: '2025 - 2026', label: 'Continúan las órdenes procesales sobre índices Vaughn y búsquedas complementarias en el Distrito Este de Texas.', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'U.S. District Court E.D. Tex. (GovInfo PDF): Huddleston v. FBI (4:20-cv-00447)', url: 'https://www.govinfo.gov/content/pkg/USCOURTS-txed-4_20-cv-00447/pdf/USCOURTS-txed-4_20-cv-00447-12.pdf' },
+      { label: 'Justia Federal Courts (Mar 2026): Huddleston v. FBI Order #214 (4:20-cv-00447)', url: 'https://law.justia.com/cases/federal/district-courts/texas/txedce/4:2020cv00447/197917/214/' },
+      { label: 'Wikipedia: Murder of Seth Rich (Police probe, Mueller report & FOIA litigation)', url: 'https://en.wikipedia.org/wiki/Murder_of_Seth_Rich' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

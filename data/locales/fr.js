@@ -796,6 +796,42 @@ export default {
       whatWasFalse: [
         'Ce n’est ni une fuite ni une menace réelle : c’est un exercice philosophique infalsifiable contesté en théorie des jeux.'
       ]
+    },
+    'EXP-111': {
+      title: 'L’ordinateur portable de Hunter Biden (2019-2026) : authentification judiciaire vs polémiques FBI',
+      subtitle: 'Le FBI a saisi l’ordinateur en déc. 2019 et le parquet fédéral l’a authentifié au procès du Delaware (2024) ; les faits distinguent l’usage en justice des récits de dissimulation totale.',
+      originPlace: 'Wilmington (Delaware) / FBI / Tribunaux fédéraux américains',
+      summary: 'Saisi par le FBI en déc. 2019, l’ordinateur de Hunter Biden a été authentifié et présenté comme preuve par les procureurs fédéraux lors du procès de juin 2024. Si la gestion de 2020 a fait l’objet d’enquêtes parlementaires, l’idée d’une dissimulation permanente est réfutée par le procès.',
+      whatWasTrue: [
+        'Le FBI détenait l’ordinateur depuis déc. 2019 et le parquet fédéral l’a authentifié au tribunal du Delaware en juin 2024.'
+      ],
+      whatWasFalse: [
+        'Il n’a pas été caché indéfiniment par le FBI (utilisé comme preuve en justice en 2024), et des poursuites ultérieures contre d’ex-responsables du FBI ont été classées par des juges fédéraux.'
+      ]
+    },
+    'EXP-112': {
+      title: 'L’ordinateur d’Anthony Weiner / e-mails d’Huma Abedin (2016) et rapport OIG du DOJ',
+      subtitle: 'L’Inspecteur général du DOJ (2018) a critiqué le retard d’un mois du FBI avant d’obtenir un mandat, tout en confirmant que le Congrès fut averti avant le vote et que la plupart étaient des doublons.',
+      originPlace: 'New York / Washington D.C. (FBI / DOJ Office of the Inspector General)',
+      summary: 'En sept. 2016 le FBI saisit l’ordinateur d’Anthony Weiner contenant des e-mails d’Huma Abedin. James Comey en informa le Congrès 11 jours avant l’élection ; le rapport de l’OIG (juin 2018) critiqua le retard interne mais confirma qu’il s’agissait surtout de doublons sans nouvelles poursuites.',
+      whatWasTrue: [
+        'Le rapport de l’OIG (juin 2018) a confirmé les e-mails d’Huma Abedin sur l’ordinateur de Weiner et critiqué le retard interne d’un mois du FBI.'
+      ],
+      whatWasFalse: [
+        'Le FBI n’a pas caché l’ordinateur au Congrès ni au public : Comey l’a signalé 11 jours avant l’élection de 2016 et la plupart des messages étaient des doublons.'
+      ]
+    },
+    'EXP-113': {
+      title: 'L’ordinateur de Seth Rich et le litige FOIA contre le FBI (2016-2026)',
+      subtitle: 'Dans Huddleston v. FBI (Texas), le FBI a reconnu détenir l’ordinateur professionnel et des copies du personnel ; aucune enquête officielle n’a lié Rich à WikiLeaks.',
+      originPlace: 'Washington D.C. / Tribunal fédéral du district Est du Texas (FOIA)',
+      summary: 'Dans le procès FOIA Huddleston v. FBI, le FBI a fini par reconnaître posséder l’ordinateur professionnel de Seth Rich et des images du personnel, avec des ordonnances sur les index Vaughn toujours en cours en 2026. Parallèlement, le rapport Mueller et le Sénat ont attribué le piratage du DNC au GRU russe.',
+      whatWasTrue: [
+        'Dans Huddleston v. FBI (E.D. Tex.), le FBI a admis détenir l’ordinateur professionnel et des copies du personnel, et le juge a ordonné des index Vaughn (2022-2026).'
+      ],
+      whatWasFalse: [
+        'Les litiges FOIA n’étayent pas la thèse d’une fuite de Seth Rich vers WikiLeaks ; la police de D.C., le rapport Mueller et le Sénat attribuent le piratage au GRU russe.'
+      ]
     }
   }
 };

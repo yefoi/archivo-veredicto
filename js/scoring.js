@@ -59,7 +59,8 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-091': 82, 'EXP-092': 89, 'EXP-093': 87, 'EXP-094': 88, 'EXP-095': 95,
   'EXP-096': 78, 'EXP-097': 93, 'EXP-098': 82, 'EXP-099': 89, 'EXP-100': 86,
   'EXP-101': 91, 'EXP-102': 86, 'EXP-103': 74, 'EXP-104': 88, 'EXP-105': 81,
-  'EXP-106': 87, 'EXP-107': 93, 'EXP-108': 94, 'EXP-109': 89, 'EXP-110': 88
+  'EXP-106': 87, 'EXP-107': 93, 'EXP-108': 94, 'EXP-109': 89, 'EXP-110': 88,
+  'EXP-111': 94, 'EXP-112': 86, 'EXP-113': 90
 };
 
 /**
@@ -304,6 +305,20 @@ export const EVIDENCE_HISTORY_BY_ID = {
   'EXP-110': [
     { label: 'Jul 10', score: 12, note: 'Hilo LessWrong y borrado' },
     { label: '2014', score: 8, note: 'Análisis teoría de decisiones' }
+  ],
+  'EXP-111': [
+    { label: 'Oct 20', score: 38, note: 'Publicación NYP y disputa' },
+    { label: 'Jun 24', score: 66, note: 'Autenticación juicio Delaware' },
+    { label: '2026', score: 66, note: 'Causa ex-FBI desestimada' }
+  ],
+  'EXP-112': [
+    { label: 'Oct 16', score: 54, note: 'Carta Comey al Congreso' },
+    { label: 'Jun 18', score: 72, note: 'Informe 500+ págs DOJ OIG' }
+  ],
+  'EXP-113': [
+    { label: '2019', score: 22, note: 'Informe Mueller (GRU)' },
+    { label: '2022', score: 42, note: 'FBI admite custodia FOIA' },
+    { label: '2026', score: 48, note: 'Autos activos E.D. Texas' }
   ]
 };
 

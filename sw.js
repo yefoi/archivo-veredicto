@@ -3,7 +3,7 @@
  * Habilita la instalación nativa como PWA en escritorio y móvil sin atrapar versiones antiguas.
  */
 
-const CACHE_NAME = 'tinfoilradar-shell-v7.6';
+const CACHE_NAME = 'tinfoilradar-shell-v7.7';
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',

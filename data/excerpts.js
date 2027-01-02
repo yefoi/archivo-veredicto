@@ -693,6 +693,36 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'Roko’s Basilisk originated as a speculative 2010 LessWrong decision-theory post on acausal blackmail; its brief moderation ban triggered a Streisand effect, yet it remains unfalsifiable philosophy with zero empirical basis.',
     url: 'https://www.lesswrong.com/w/roko-s-basilisk'
+  },
+  'EXP-111': {
+    ref: 'U.S. v. Robert Hunter Biden (D. Del., June 2024) & AP / PBS Federal Court Coverage',
+    date: '2024-06-11',
+    archive: 'U.S. District Court Delaware / AP / PBS',
+    quoteEs:
+      'Fiscales federales autenticaron en tribunal el portátil incautado por el FBI en dic. 2019 durante el juicio de Delaware (jun. 2024), desmintiendo que fuera ocultado permanentemente; causas posteriores contra exmandos del FBI fueron desestimadas por jueces federales.',
+    quoteEn:
+      'Federal prosecutors formally authenticated the FBI-held laptop in open court during the June 2024 Delaware trial, refuting claims it was permanently concealed; subsequent DOJ charges against ex-FBI officials were dismissed by federal judges.',
+    url: 'https://apnews.com/article/fbi-hunter-biden-laptop-justice-department-101ccd65d10b5f779985747eb0045b52'
+  },
+  'EXP-112': {
+    ref: 'DOJ Office of the Inspector General Report (June 14, 2018, 500+ pages)',
+    date: '2018-06-14',
+    archive: 'U.S. Department of Justice OIG',
+    quoteEs:
+      'El Inspector General Michael Horowitz criticó el retraso interno de casi un mes del FBI tras hallar correos de Huma Abedin en el portátil de Weiner (sep. 2016), pero confirmó que Comey informó al Congreso antes de votar y que casi todos eran duplicados.',
+    quoteEn:
+      'Inspector General Michael Horowitz criticized the FBI’s nearly month-long internal delay after discovering Abedin emails on Anthony Weiner’s laptop (Sept 2016), while confirming Comey notified Congress pre-election and most work emails were duplicates.',
+    url: 'https://oig.justice.gov/news/doj-oig-releases-report-various-actions-federal-bureau-investigation-and-department-justice'
+  },
+  'EXP-113': {
+    ref: 'Huddleston v. FBI, Civil Action No. 4:20-cv-00447 (U.S. District Court, E.D. Texas)',
+    date: '2024-08-15',
+    archive: 'GovInfo USCOURTS / Justia Federal Courts',
+    quoteEs:
+      'En Huddleston v. FBI, el juez federal Amos Mazzant rechazó varias exenciones amplias del FBI sobre los registros del portátil laboral y copias del personal de Seth Rich y ordenó índices Vaughn; en paralelo, el Informe Mueller descartó vínculos de Rich con WikiLeaks.',
+    quoteEn:
+      'In Huddleston v. FBI, U.S. District Judge Amos Mazzant rejected broad FBI FOIA withholdings over Seth Rich’s work laptop and personal-laptop images and ordered Vaughn indexes; separately, the Mueller Report found no evidence linking Rich to WikiLeaks.',
+    url: 'https://www.govinfo.gov/content/pkg/USCOURTS-txed-4_20-cv-00447/pdf/USCOURTS-txed-4_20-cv-00447-12.pdf'
   }
 };
 

@@ -796,6 +796,42 @@ export default {
       whatWasFalse: [
         'Não é ameaça tecnológica real nem vazamento: é um experimento filosófico infalsificável com falhas lógicas na teoria dos jogos.'
       ]
+    },
+    'EXP-111': {
+      title: 'O notebook de Hunter Biden (2019-2026): autenticação judicial vs. polêmicas do FBI',
+      subtitle: 'O FBI obteve o equipamento em dez. 2019 e promotores federais o autenticaram no julgamento de Delaware (2024); fatos separam o uso em tribunal de alegações de ocultação permanente.',
+      originPlace: 'Wilmington (Delaware) / FBI / Tribunais Federais dos EUA',
+      summary: 'Em dez. 2019 o FBI recolheu o MacBook de Hunter Biden e em jun. 2024 promotores federais autenticaram seus dados em tribunal no julgamento de Delaware. O escrutínio sobre a atuação em 2020 existiu, mas a tese de ocultação eterna é contradita pelo uso judicial.',
+      whatWasTrue: [
+        'O FBI custodiou o notebook desde dez. 2019 e promotores federais autenticaram seus dados no julgamento de Delaware (jun. 2024).'
+      ],
+      whatWasFalse: [
+        'Não foi ocultado para sempre pelo FBI (serviu de prova no tribunal em 2024), e ações posteriores contra ex-agentes foram rejeitadas por juízes federais.'
+      ]
+    },
+    'EXP-112': {
+      title: 'O notebook de Anthony Weiner / e-mails de Huma Abedin (2016) e relatório OIG do DOJ',
+      subtitle: 'O Inspetor-Geral do DOJ (2018) criticou o atraso de quase um mês do FBI antes do mandado, mas confirmou que o Congresso foi avisado antes da eleição e quase todos eram duplicatas.',
+      originPlace: 'Nova York / Washington, D.C. (FBI / DOJ Office of the Inspector General)',
+      summary: 'Em set. 2016 o FBI apreendeu o notebook de Anthony Weiner com e-mails de Huma Abedin. James Comey notificou o Congresso 11 dias antes da eleição e o relatório do DOJ OIG (jun. 2018) criticou o atraso interno, mas confirmou que a maioria eram duplicatas sem novas acusações.',
+      whatWasTrue: [
+        'O relatório do DOJ OIG (2018) confirmou os e-mails de Huma Abedin no notebook de Weiner e criticou o atraso interno de quase um mês do FBI.'
+      ],
+      whatWasFalse: [
+        'O FBI não escondeu o notebook do Congresso nem do público: Comey o comunicou 11 dias antes da votação e quase todos os e-mails eram duplicatas.'
+      ]
+    },
+    'EXP-113': {
+      title: 'O notebook de Seth Rich e a ação FOIA contra o FBI (2016-2026)',
+      subtitle: 'No processo federal Huddleston v. FBI, a agência admitiu possuir o notebook profissional e imagens do pessoal após disputas FOIA; investigações oficiais não ligaram Rich ao WikiLeaks.',
+      originPlace: 'Washington, D.C. / Tribunal Federal do Distrito Leste do Texas (FOIA)',
+      summary: 'No processo FOIA Huddleston v. FBI (Texas), o FBI reconheceu possuir o notebook de trabalho de Seth Rich e cópias do pessoal, com ordens judiciais de índices Vaughn ainda ativas em 2026. Em paralelo, o Relatório Mueller e o Senado atribuíram o hack do DNC ao GRU russo, sem provas contra Rich.',
+      whatWasTrue: [
+        'No processo Huddleston v. FBI (E.D. Tex.), o FBI admitiu deter o notebook profissional e imagens do pessoal, com decisões judiciais ordenando índices Vaughn (2022-2026).'
+      ],
+      whatWasFalse: [
+        'As disputas FOIA não comprovam que Seth Rich vazou e-mails do DNC ao WikiLeaks; Polícia de D.C., Relatório Mueller e Senado atribuíram a invasão ao GRU russo.'
+      ]
     }
   }
 };
