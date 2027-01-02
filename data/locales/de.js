@@ -121,9 +121,9 @@ export default {
     },
     'EXP-013': {
       title: 'MJ-12 Fake-Alien-Invasion (PLF) vs. Trantaloids',
-      subtitle: 'Der virale 4chan-Thread (Juni 2025) über eine falsche Alien-Invasion zum Beitritt in eine Galaktische Föderation.',
-      originPlace: '4chan (/x/ & /pol/) → Blogs & Social Media',
-      summary: 'Aus Threads auf /x/ und /pol/ (Juni 2025, 2026 neu aufgeflammt): Angeblich inszeniert Majestic 12 eine Fake-Invasion («PLF»), um die Menschheit gegen «echte» Invasoren namens Trantaloids in eine Föderation zu zwingen.'
+      subtitle: 'Der virale 4chan-Thread vom Juni 2025 (#507977706) über WW3 & Fake-Invasion, dessen «Bis 2027»-Meilensteine Anfang 2027 bereits gescheitert sind.',
+      originPlace: '4chan (/x/ & /pol/ #507977706) -> Reddit r/UFOB & X',
+      summary: 'Auf 4plebs archiviert (/pol/ #507977706 und Zusammenfassung No. 508296436 vom 22.06.2025), prophezeit der Text versenkte US-Flugzeugträger, US-Bürgerkrieg, taktische Atomwaffen, synthetische MJ-12-Soldaten («PLFs») und «5 Milliarden Tote bis 2027». Zum Jahresstart 2027 sind sämtliche Vorab-Meilensteine ausgeblieben.'
     },
     'EXP-014': {
       title: 'Geopolitik-Prognosen von «Professor Jiang»',

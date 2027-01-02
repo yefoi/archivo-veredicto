@@ -121,9 +121,9 @@ export default {
     },
     'EXP-013': {
       title: 'MJ-12 Fake Alien Invasion (PLF) vs. Trantaloids',
-      subtitle: 'The viral June 2025 4chan thread about a staged alien false flag to join a Galactic Federation.',
-      originPlace: '4chan (/x/ & /pol/) → blogs & social media',
-      summary: 'Born in /x/ and /pol/ threads in June 2025 and revived in March 2026 with satirical framing, the lore claims Majestic 12 will stage a fake alien invasion ("PLF") to shock humanity into joining a Galactic Federation against "real" invaders called Trantaloids.'
+      subtitle: 'The viral June 2025 4chan WW3 & alien-invasion blueprint (#507977706) whose "By 2027" milestones have already missed as 2027 begins.',
+      originPlace: '4chan (/x/ & /pol/ #507977706) -> Reddit r/UFOB & X',
+      summary: 'Archived on 4plebs (/pol/ #507977706 and June 22, 2025 summary No. 508296436) and revived across Reddit r/UFOB and X, this viral greentext chains a U.S.-Iran strike into 2 sunken U.S. aircraft carriers, U.S. civil war, invasions of Taiwan and Poland, 50-150 tactical nukes, MJ-12 synthetic alien soldiers ("PLFs"), and "By 2027, 5 billion dead" before "real" aliens (Trantaloids) appear. As January 2027 opens, every pre-2027 milestone in the blueprint has failed.'
     },
     'EXP-014': {
       title: '"Professor Jiang" Geopolitical Forecasts',

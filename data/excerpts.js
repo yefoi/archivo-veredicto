@@ -533,6 +533,16 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'The Provincial Court of Barcelona dismissed the public-bribery (cohecho) charge in the investigation into payments to firms tied to the former CTA vice president; the case remains at pre-trial investigation stage with no trial, no verdict, and full presumption of innocence.',
     url: 'https://www.poderjudicial.es/'
+  },
+  'EXP-013': {
+    ref: '4plebs /pol/ Archive #507977706 & Viral Summary Post No. 508296436 (June 22, 2025)',
+    date: '2025-06-22',
+    archive: '4plebs /pol/ Public Archive',
+    quoteEs:
+      'Texto original archivado (22/06/2025): «>Fake alien invasion begins >MJ12 releases synthetic alien soldiers (PLFs) >By 2027, 5 billion dead >One world government under MJ12 and the UN». Ninguno de los hitos previos a 2027 se ha cumplido.',
+    quoteEn:
+      'Archived original greentext (June 22, 2025): ">Fake alien invasion begins >MJ12 releases synthetic alien soldiers (PLFs) >By 2027, 5 billion dead >One world government under MJ12 and the UN." None of its pre-2027 milestones occurred.',
+    url: 'https://archive.4plebs.org/pol/thread/507977706/'
   }
 };
 

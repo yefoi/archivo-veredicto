@@ -121,9 +121,9 @@ export default {
     },
     'EXP-013': {
       title: 'Invasão Falsa PLF do MJ-12 vs. Trantaloids',
-      subtitle: 'O fio viral do 4chan (junho 2025) sobre falsa bandeira alienígena para entrar numa Federação Galáctica.',
-      originPlace: '4chan (/x/ e /pol/) → blogs e redes',
-      summary: 'Nascido em tópicos de /x/ e /pol/ em junho de 2025 e resgatado em 2026, o relato afirma que o Majestic 12 simulará uma invasão alienígena («PLF») para forçar a entrada humana numa Federação Galáctica contra os «Trantaloids».'
+      subtitle: 'O fio viral do 4chan de jun. 2025 (#507977706) sobre 3ª Guerra e invasão falsa cujos marcos «para 2027» já falharam ao entrar em 2027.',
+      originPlace: '4chan (/x/ e /pol/ #507977706) -> Reddit r/UFOB e X',
+      summary: 'Arquivado no 4plebs (/pol/ #507977706 e resumo No. 508296436 de 22/06/2025) e viralizado no Reddit r/UFOB e X, o texto prevê porta-aviões afundados, guerra civil nos EUA, ataques nucleares, soldados sintéticos do MJ-12 («PLFs») e «5 bilhões de mortos até 2027». Ao iniciar janeiro de 2027, todos os marcos prévios falharam.'
     },
     'EXP-014': {
       title: 'Previsões Geopolíticas do «Professor Jiang»',

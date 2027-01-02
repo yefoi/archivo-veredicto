@@ -55,8 +55,9 @@ export const DOSSIERS = [
     category: 'Internet Lore & 4chan',
     originYear: 2025,
     originSourceId: '4chan-x-pol',
-    originPlace: '4chan (/x/ y /pol/) → blogs y redes',
+    originPlace: '4chan (/x/ y /pol/ #507977706) -> blogs, Reddit y X',
     deadline: '2027-06-30',
+    lastReviewed: '2027-01-02',
     featured: true,
     criteria: {
       primaryDocs: 0,
@@ -68,24 +69,31 @@ export const DOSSIERS = [
     communityYes: 0,
     communityNo: 0,
     summary:
-      'Nacido en una cadena de hilos en /x/ y /pol/ desde junio de 2025 y rescatado en marzo de 2026 con tono satírico, el relato afirma que el supuesto comité Majestic 12 simulará una invasión alienígena («PLF») para provocar un shock global, forzar la adhesión humana a una Federación Galáctica y frenar a unos invasores «reales» llamados Trantaloids.',
+      'Nacido en una cadena de hilos en /x/ y /pol/ en junio de 2025 (hilo archivado en 4plebs #507977706 y resumen viral No. 508296436 del 22/06/2025, popularizado luego como el «blueprint de WW3 e invasión alienígena» en Reddit r/UFOB y X), el relato encadena una escalada EE. UU.-Irán con el hundimiento de 2 portaaviones, guerra civil estadounidense, invasiones de Taiwán y Polonia, 50-150 armas nucleares tácticas, fin del tráfico aéreo y la liberación por Majestic 12 de soldados alienígenas sintéticos («PLF») para provocar 5.000 millones de muertos «para 2027» antes de la aparición de alienígenas «reales» (Trantaloids). Al arrancar enero de 2027, los hitos previos de esa cronología ya han fallado por completo.',
     whatWasTrue: [
-      'La cadena de hilos archivados en 4plebs existe realmente y muestra la arquitectura clásica de viralización de 4chan.',
-      'Reutiliza tropos culturales reales y muy reconocibles de la Guerra Fría (MJ-12, falsa bandera, Proyecto Blue Beam).'
+      'La cadena de hilos archivados en 4plebs (/pol/ #507977706 y No. 508296436, 22 jun 2025) existe realmente y reutiliza tropos clásicos de la Guerra Fría (MJ-12, Proyecto Blue Beam) junto a tensiones geopolíticas reales de 2025.'
     ],
     whatWasFalse: [
-      'No existe ningún documento verificable, fuente identificable ni rastro astronómico o gubernamental de «PLF» ni «Trantaloids».',
-      'Comparte estructura narrativa idéntica con docenas de LARPs de ciencia ficción publicados semanalmente en /x/.'
+      'Al entrar en enero de 2027 han fallado todos los hitos «By 2027» de la lista: 0 portaaviones estadounidenses hundidos, 0 guerra civil en EE. UU., 0 invasiones de Taiwán o Polonia, 0 ataques nucleares tácticos, tráfico aéreo normal y ningún rastro de soldados sintéticos «PLF» ni «Trantaloids».'
+    ],
+    revisions: [
+      {
+        date: '2027-01-02',
+        shortLabel: 'Hitos pre-2027 fallidos',
+        note: 'Incorporada referencia exacta del archivo 4plebs (#507977706 / No. 508296436, 22 jun 2025) y auditoría de entrada en 2027: todos los hitos «By 2027» (5.000 millones de muertos, 2 portaaviones hundidos, guerra civil EE. UU., ataques nucleares y PLF) han fallado; se mantiene el reloj abierto hasta cierre de ventana el 30 jun 2027.',
+        noteEn: 'Added exact 4plebs archive reference (#507977706 / No. 508296436, June 22, 2025) and Jan 2027 checkpoint: every "By 2027" milestone (5B dead, 2 sunken carriers, US civil war, tactical nukes, synthetic PLFs) has failed; countdown remains locked until June 30, 2027 final verdict.'
+      }
     ],
     timeline: [
-      { year: 'Jun 2025', label: 'Primeros hilos anónimos en /x/ y /pol/ mencionando PLF, MJ-12 y Trantaloids.', type: 'origen' },
-      { year: 'Mar 2026', label: 'Recopilación en blogs hispanos conectándolo con predicciones virales y nostalgia de Espacio en Blanco.', type: 'viral' },
-      { year: 'Dic 2026', label: 'Sin rastro de invasión simulada ni comunicado galáctico; expediente bajo seguimiento hasta cierre de ventana.', type: 'evidencia' },
-      { year: 'Jun 2027', label: 'Fecha límite de revisión para pasar automáticamente a «Desmentida / LARP» si no ocurre.', type: 'veredicto' }
+      { year: '22 Jun 2025', label: 'Hilo archivado en 4plebs (/pol/ #507977706 y resumen No. 508296436) detallando WW3, MJ-12, soldados PLF y «By 2027, 5 billion dead».', type: 'origen' },
+      { year: 'Mar 2026', label: 'Recopilación viral en blogs, Reddit r/UFOB y X conectándolo con predicciones de 4chan y Espacio en Blanco.', type: 'viral' },
+      { year: 'Ene 2027', label: 'Chequeo de entrada en 2027: los hitos previos (portaaviones hundidos, guerra civil EE. UU., bombas nucleares, 5.000M muertos) no se han cumplido.', type: 'evidencia' },
+      { year: '30 Jun 2027', label: 'Día del Veredicto: cierre definitivo de la ventana en seguimiento para pasar a «Desmentida / LARP».', type: 'veredicto' }
     ],
     sources: [
-      { label: 'Wikipedia: Majestic 12 (contexto histórico del documento original)', url: 'https://es.wikipedia.org/wiki/Majestic_12' },
-      { label: 'FBI Vault: Archivos sobre los documentos MJ-12 («Bogus»)', url: 'https://vault.fbi.gov/Majestic%2012' }
+      { label: '4plebs Archive: /pol/ Thread #507977706 (Resumen viral No. 508296436, 22 jun 2025)', url: 'https://archive.4plebs.org/pol/thread/507977706/' },
+      { label: 'FBI Vault: Archivos sobre los documentos MJ-12 («Bogus»)', url: 'https://vault.fbi.gov/Majestic%2012' },
+      { label: 'Wikipedia: Majestic 12 (contexto histórico del documento original)', url: 'https://es.wikipedia.org/wiki/Majestic_12' }
     ],
     books: [
       { title: 'Mirage Men', author: 'Mark Pilkington', note: 'Cómo la desinformación y la ufología se retroalimentaron desde los años 80.' }
