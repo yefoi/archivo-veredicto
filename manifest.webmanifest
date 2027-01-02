@@ -1,0 +1,59 @@
+{
+  "id": "/",
+  "name": "TinfoilRadar",
+  "short_name": "TinfoilRadar",
+  "description": "Declassified files vs. internet hype. Audited dossiers, live 2027 countdowns, and real-time external sensors.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#061320",
+  "theme_color": "#061320",
+  "categories": ["news", "reference", "education"],
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/assets/logo-radar.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Real or Smoke (Daily Quiz)",
+      "short_name": "Daily Quiz",
+      "url": "/?view=reto",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "2027 Live Countdowns",
+      "short_name": "Countdowns",
+      "url": "/coleccion/cuentas-atras",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Declassified FOIA Files",
+      "short_name": "FOIA Files",
+      "url": "/coleccion/confirmadas",
+      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=6.6';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=6.6';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=6.6';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=6.6';
-import { getExcerptForDossier } from '../data/excerpts.js?v=6.6';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=6.7';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=6.7';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=6.7';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=6.7';
+import { getExcerptForDossier } from '../data/excerpts.js?v=6.7';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -28,7 +28,7 @@ import {
   computeCriticalEyeStats,
   getEvidenceHistory,
   getRecentMovements
-} from './scoring.js?v=6.6';
+} from './scoring.js?v=6.7';
 import {
   getVotes,
   getVoteMeta,
@@ -53,8 +53,8 @@ import {
   recordSiteVisit,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=6.6';
-import { renderMatrixChart } from './matrix.js?v=6.6';
+} from './storage.js?v=6.7';
+import { renderMatrixChart } from './matrix.js?v=6.7';
 import {
   drawShareCard,
   drawSourceCard,
@@ -68,10 +68,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=6.6';
-import { createQuizController } from './quiz.js?v=6.6';
-import { createCompareController } from './compare.js?v=6.6';
-import { createHigherLowerController } from './higherLower.js?v=6.6';
+} from './shareCard.js?v=6.7';
+import { createQuizController } from './quiz.js?v=6.7';
+import { createCompareController } from './compare.js?v=6.7';
+import { createHigherLowerController } from './higherLower.js?v=6.7';
 import {
   fetchBackendHealth,
   fetchLiveSignals,
@@ -85,13 +85,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=6.6';
+} from './api.js?v=6.7';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=6.6';
+} from './verifier.js?v=6.7';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -107,8 +107,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=6.6';
-import { renderHowItWorksView } from './guide.js?v=6.6';
+} from './i18n.js?v=6.7';
+import { renderHowItWorksView } from './guide.js?v=6.7';
 
 const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -215,6 +215,10 @@ const els = {
   eyeBackdrop: document.getElementById('eye-backdrop'),
   closeEyeBtn: document.getElementById('close-eye-btn'),
   eyeModalBody: document.getElementById('eye-modal-body'),
+  installAppBtn: document.getElementById('install-app-btn'),
+  installBackdrop: document.getElementById('install-backdrop'),
+  closeInstallBtn: document.getElementById('close-install-btn'),
+  installModalBody: document.getElementById('install-modal-body'),
   termTelemetry: document.getElementById('term-telemetry'),
   liveCounterBar: document.getElementById('live-counter-bar'),
   guideContainer: document.getElementById('guide-container'),
@@ -271,6 +275,7 @@ let compareController = null;
 let countdownTimer = null;
 let inspectorCountdownTimer = null;
 let asciiDecryptTimer = null;
+let deferredInstallPrompt = null;
 
 function isTerminalTheme() {
   return state.theme === 'terminal';
@@ -595,6 +600,120 @@ function closeEyeModal() {
   if (!els.eyeBackdrop) return;
   els.eyeBackdrop.classList.remove('is-open');
   els.eyeBackdrop.setAttribute('aria-hidden', 'true');
+}
+
+function isStandalonePwa() {
+  try {
+    return (
+      window.matchMedia?.('(display-mode: standalone)')?.matches ||
+      window.matchMedia?.('(display-mode: window-controls-overlay)')?.matches ||
+      window.navigator.standalone === true
+    );
+  } catch {
+    return false;
+  }
+}
+
+function isIosSafariDevice() {
+  const ua = navigator.userAgent || '';
+  return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function syncInstallButtonState() {
+  if (!els.installAppBtn) return;
+  if (isStandalonePwa()) {
+    els.installAppBtn.hidden = true;
+    return;
+  }
+  els.installAppBtn.hidden = false;
+  els.installAppBtn.classList.toggle('is-ready', Boolean(deferredInstallPrompt));
+}
+
+function renderInstallModal() {
+  if (!els.installModalBody) return;
+  const isIos = isIosSafariDevice();
+  const hasNative = Boolean(deferredInstallPrompt);
+  const stepsHtml = isIos
+    ? `<div>${escapeHtml(t('installIosStep1'))}</div><div>${escapeHtml(t('installIosStep2'))}</div>`
+    : `<div>${escapeHtml(t('installDesktopStep1'))}</div><div>${escapeHtml(t('installDesktopStep2'))}</div>`;
+
+  els.installModalBody.innerHTML = `
+    <div class="install-modal__head-preview">
+      <img src="/assets/icon-192.png" alt="TinfoilRadar" width="44" height="44" />
+      <div>
+        <strong>TinfoilRadar</strong>
+        <span>tinfoilradar.vercel.app · PWA</span>
+      </div>
+    </div>
+    <p class="install-modal__lead">${escapeHtml(t('installModalLead'))}</p>
+    ${
+      hasNative
+        ? `<button type="button" class="btn btn--primary" id="install-native-trigger" style="width:100%; margin-bottom:10px;">↓ ${escapeHtml(t('installNativeBtn'))}</button>`
+        : ''
+    }
+    <div class="install-steps">${stepsHtml}</div>
+  `;
+
+  els.installModalBody.querySelector('#install-native-trigger')?.addEventListener('click', () => {
+    triggerNativeInstallPrompt();
+  });
+}
+
+function openInstallModal() {
+  if (!els.installBackdrop) return;
+  renderInstallModal();
+  els.installBackdrop.classList.add('is-open');
+  els.installBackdrop.setAttribute('aria-hidden', 'false');
+}
+
+function closeInstallModal() {
+  if (!els.installBackdrop) return;
+  els.installBackdrop.classList.remove('is-open');
+  els.installBackdrop.setAttribute('aria-hidden', 'true');
+}
+
+async function triggerNativeInstallPrompt() {
+  if (!deferredInstallPrompt) {
+    openInstallModal();
+    return;
+  }
+  const promptEvt = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  syncInstallButtonState();
+  try {
+    await promptEvt.prompt();
+    const choice = await promptEvt.userChoice;
+    if (choice?.outcome === 'accepted') {
+      closeInstallModal();
+      showToast(t('installSuccessToast'));
+    }
+  } catch {
+    openInstallModal();
+  }
+}
+
+function initPwaInstall() {
+  syncInstallButtonState();
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    syncInstallButtonState();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    syncInstallButtonState();
+    closeInstallModal();
+    showToast(t('installSuccessToast'));
+  });
+
+  if (
+    'serviceWorker' in navigator &&
+    (window.location.protocol === 'https:' || window.location.hostname === 'localhost')
+  ) {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+  }
 }
 
 function applyEditorialOverride(dossier) {
@@ -3796,6 +3915,19 @@ function bindEvents() {
     });
   }
 
+  if (els.installAppBtn) {
+    els.installAppBtn.addEventListener('click', () => {
+      if (deferredInstallPrompt) triggerNativeInstallPrompt();
+      else openInstallModal();
+    });
+  }
+  if (els.closeInstallBtn) els.closeInstallBtn.addEventListener('click', closeInstallModal);
+  if (els.installBackdrop) {
+    els.installBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.installBackdrop) closeInstallModal();
+    });
+  }
+
   els.resetFiltersBtn.addEventListener('click', resetFilters);
 
   if (els.langSelect) {
@@ -3844,6 +3976,7 @@ function bindEvents() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (els.eyeBackdrop?.classList.contains('is-open')) closeEyeModal();
+      if (els.installBackdrop?.classList.contains('is-open')) closeInstallModal();
       if (els.shortcutsBackdrop?.classList.contains('is-open')) closeShortcutsModal();
       if (state.activeDossierId) closeDossierDrawer();
       if (els.proposeBackdrop.classList.contains('is-open')) closeProposeModal();
@@ -3995,6 +4128,7 @@ async function init() {
   renderGuideView();
   initMethodologyCalculator();
   initNewsletter();
+  initPwaInstall();
   startTelemetryClock();
   initVerifierPanel({
     formEl: els.verifyForm,

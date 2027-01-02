@@ -788,7 +788,16 @@ const DICT = {
     recentVotesJustNow: 'ahora',
     recentVotesMinAgo: 'hace {n}m',
     recentVotesHourAgo: 'hace {n}h',
-    recentVotesDayAgo: 'hace {n}d'
+    recentVotesDayAgo: 'hace {n}d',
+    btnInstallApp: 'Instalar app',
+    installModalTitle: 'INSTALAR TINFOILRADAR',
+    installModalLead: 'Abre TinfoilRadar en ventana propia desde tu escritorio o pantalla de inicio del móvil, sin barra del navegador.',
+    installNativeBtn: 'Instalar app ahora',
+    installIosStep1: '1. Pulsa el icono Compartir (⎋) en la barra inferior de Safari.',
+    installIosStep2: '2. Baja y elige «Añadir a pantalla de inicio» y pulsa Añadir.',
+    installDesktopStep1: '1. En Chrome, Edge o Brave: pulsa el icono Instalar (⊕) a la derecha de la barra de direcciones (o menú ⋮ → Guardar y compartir → Instalar TinfoilRadar).',
+    installDesktopStep2: '2. En Safari (Mac): menú Archivo → «Añadir al Dock». En Android: menú ⋮ → «Instalar aplicación».',
+    installSuccessToast: 'TinfoilRadar instalada en tu dispositivo'
   },
 
   en: {
@@ -1208,7 +1217,16 @@ const DICT = {
     recentVotesJustNow: 'now',
     recentVotesMinAgo: '{n}m ago',
     recentVotesHourAgo: '{n}h ago',
-    recentVotesDayAgo: '{n}d ago'
+    recentVotesDayAgo: '{n}d ago',
+    btnInstallApp: 'Install app',
+    installModalTitle: 'INSTALL TINFOILRADAR',
+    installModalLead: 'Launch TinfoilRadar in its own standalone window from your desktop or phone home screen.',
+    installNativeBtn: 'Install app now',
+    installIosStep1: '1. Tap the Share button (⎋) in Safari’s bottom toolbar.',
+    installIosStep2: '2. Scroll down, tap "Add to Home Screen", and confirm.',
+    installDesktopStep1: '1. On Chrome, Edge, or Brave: click the Install icon (⊕) in the address bar (or menu ⋮ -> Save and share -> Install TinfoilRadar).',
+    installDesktopStep2: '2. On Safari (Mac): File -> "Add to Dock". On Android: browser menu ⋮ -> "Install app".',
+    installSuccessToast: 'TinfoilRadar installed on your device'
   },
 
   pt: {
@@ -1628,7 +1646,16 @@ const DICT = {
     recentVotesJustNow: 'agora',
     recentVotesMinAgo: 'há {n}m',
     recentVotesHourAgo: 'há {n}h',
-    recentVotesDayAgo: 'há {n}d'
+    recentVotesDayAgo: 'há {n}d',
+    btnInstallApp: 'Instalar app',
+    installModalTitle: 'INSTALAR TINFOILRADAR',
+    installModalLead: 'Abra o TinfoilRadar em janela própria no computador ou na tela inicial do celular.',
+    installNativeBtn: 'Instalar app agora',
+    installIosStep1: '1. Toque no botão Compartilhar (⎋) na barra inferior do Safari.',
+    installIosStep2: '2. Escolha «Adicionar à Tela de Início» e confirme.',
+    installDesktopStep1: '1. No Chrome, Edge ou Brave: clique no ícone Instalar (⊕) na barra de endereços.',
+    installDesktopStep2: '2. No Safari (Mac): Arquivo → «Adicionar ao Dock». No Android: menu ⋮ → «Instalar app».',
+    installSuccessToast: 'TinfoilRadar instalado no seu dispositivo'
   },
 
   fr: {
@@ -2048,7 +2075,16 @@ const DICT = {
     recentVotesJustNow: 'à l’inst.',
     recentVotesMinAgo: 'il y a {n}m',
     recentVotesHourAgo: 'il y a {n}h',
-    recentVotesDayAgo: 'il y a {n}j'
+    recentVotesDayAgo: 'il y a {n}j',
+    btnInstallApp: 'Installer l’app',
+    installModalTitle: 'INSTALLER TINFOILRADAR',
+    installModalLead: 'Ouvrez TinfoilRadar dans sa propre fenêtre sur ordinateur ou depuis l’écran d’accueil de votre mobile.',
+    installNativeBtn: 'Installer maintenant',
+    installIosStep1: '1. Appuyez sur Partager (⎋) dans la barre inférieure de Safari.',
+    installIosStep2: '2. Choisissez « Sur l’écran d’accueil » puis validez.',
+    installDesktopStep1: '1. Sur Chrome, Edge ou Brave : cliquez sur l’icône Installer (⊕) dans la barre d’adresse.',
+    installDesktopStep2: '2. Sur Safari (Mac) : Fichier → « Ajouter au Dock ». Sur Android : menu ⋮ → « Installer l’application ».',
+    installSuccessToast: 'TinfoilRadar installé sur votre appareil'
   },
 
   de: {
@@ -2468,7 +2504,16 @@ const DICT = {
     recentVotesJustNow: 'jetzt',
     recentVotesMinAgo: 'vor {n}m',
     recentVotesHourAgo: 'vor {n}h',
-    recentVotesDayAgo: 'vor {n}T'
+    recentVotesDayAgo: 'vor {n}T',
+    btnInstallApp: 'App installieren',
+    installModalTitle: 'TINFOILRADAR INSTALLIEREN',
+    installModalLead: 'Starte TinfoilRadar als eigenständige App auf dem Desktop oder Smartphone-Startbildschirm.',
+    installNativeBtn: 'App jetzt installieren',
+    installIosStep1: '1. Tippe in Safari unten auf das Teilen-Symbol (⎋).',
+    installIosStep2: '2. Wähle „Zum Home-Bildschirm“ und bestätige.',
+    installDesktopStep1: '1. In Chrome, Edge oder Brave: klicke auf das Installieren-Symbol (⊕) in der Adressleiste.',
+    installDesktopStep2: '2. In Safari (Mac): Ablage → „Zum Dock hinzufügen“. Auf Android: Menü ⋮ → „App installieren“.',
+    installSuccessToast: 'TinfoilRadar auf deinem Gerät installiert'
   }
 };
 
@@ -2541,7 +2586,7 @@ export async function loadLocaleData(lang = currentLang) {
   if (!SUPPORTED_SET.has(lang) || lang === 'es') return null;
   if (localeCache.has(lang)) return localeCache.get(lang);
   try {
-    const mod = await import(`../data/locales/${lang}.js?v=6.6`);
+    const mod = await import(`../data/locales/${lang}.js?v=6.7`);
     const payload = mod.default || mod;
     localeCache.set(lang, payload);
     return payload;
