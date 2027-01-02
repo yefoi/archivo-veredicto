@@ -2,9 +2,9 @@
  * TinfoilRadar | Lógica del Panel Editorial (/admin)
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=7.2';
-import { computeEvidenceScore } from './scoring.js?v=7.2';
-import enLocale from '../data/locales/en.js?v=7.2';
+import { DOSSIERS } from '../data/dossiers.js?v=7.3';
+import { computeEvidenceScore } from './scoring.js?v=7.3';
+import enLocale from '../data/locales/en.js?v=7.3';
 
 const TOKEN_KEY = 'av_admin_token_session';
 
@@ -19,6 +19,7 @@ const els = {
   runWatchdogBtn: document.getElementById('admin-run-watchdog-btn'),
   runCronBtn: document.getElementById('admin-run-cron-btn'),
   kpis: document.getElementById('admin-kpis'),
+  analyticsBox: document.getElementById('admin-analytics'),
   watchdogMeta: document.getElementById('admin-watchdog-meta'),
   watchdogList: document.getElementById('admin-watchdog'),
   submissions: document.getElementById('admin-submissions'),
@@ -144,6 +145,7 @@ async function loadDashboard() {
     overrides = [],
     alerts = [],
     watchdog = null,
+    analytics = null,
     subscribers = [],
     subscriberCount = 0,
     emailDelivery = false,
@@ -157,12 +159,53 @@ async function loadDashboard() {
   const watchdogSuggestions = watchdog?.suggestionCount ?? (watchdog?.suggestions?.length || 0);
 
   els.kpis.innerHTML = `
-    <div class="verify-kpi"><span class="verify-kpi__label">Sugerencias en vivo</span><strong class="verify-kpi__val">${watchdogSuggestions}</strong></div>
-    <div class="verify-kpi"><span class="verify-kpi__label">Propuestas pendientes</span><strong class="verify-kpi__val">${pendingSubs}</strong></div>
-    <div class="verify-kpi"><span class="verify-kpi__label">Notas comunitarias</span><strong class="verify-kpi__val">${notes.length}</strong></div>
-    <div class="verify-kpi"><span class="verify-kpi__label">Alertas caducidad</span><strong class="verify-kpi__val">${openAlerts}</strong></div>
+    <div class="verify-kpi"><span class="verify-kpi__label">Visitantes (24h / Total)</span><strong class="verify-kpi__val">${analytics ? `${analytics.visitors24h} / ${analytics.visitorsTotal}` : '--'}</strong></div>
+    <div class="verify-kpi"><span class="verify-kpi__label">Votos / Reto diario</span><strong class="verify-kpi__val">${analytics ? `${analytics.votesTotal} / ${analytics.quizTotal}` : '--'}</strong></div>
     <div class="verify-kpi"><span class="verify-kpi__label">Suscriptores boletín</span><strong class="verify-kpi__val">${subscriberCount}</strong></div>
+    <div class="verify-kpi"><span class="verify-kpi__label">Sugerencias / Alertas</span><strong class="verify-kpi__val">${watchdogSuggestions} / ${openAlerts}</strong></div>
   `;
+
+  if (els.analyticsBox && analytics) {
+    const langsHtml = Object.entries(analytics.langBreakdown || {})
+      .sort((a, b) => b[1] - a[1])
+      .map(([lg, count]) => `<span class="dossier-code" style="padding:2px 7px; border:1px solid var(--rule-default); border-radius:3px;">${escapeHtml(lg.toUpperCase())}: <strong>${count}</strong></span>`)
+      .join(' ');
+    const topVotedHtml =
+      (analytics.topVoted || []).length === 0
+        ? '<span class="verify-muted">Sin votos registrados aún.</span>'
+        : analytics.topVoted
+            .map((v) => {
+              const d = DOSSIERS.find((x) => x.id === v.id);
+              const pctYes = v.total > 0 ? Math.round((v.yes / v.total) * 100) : 0;
+              return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 8px; border:1px solid var(--rule-subtle); border-radius:3px; font-size:0.8rem;">
+                <span><strong>${escapeHtml(v.id)}</strong> · ${escapeHtml((d?.title || '').slice(0, 44))}</span>
+                <span class="dossier-code">${v.total} votos (▲${pctYes}%)</span>
+              </div>`;
+            })
+            .join('');
+
+    els.analyticsBox.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; gap:10px 18px; font-size:0.82rem; margin-bottom:10px;">
+        <span>● Online (5m): <strong>${analytics.onlineNow}</strong></span>
+        <span>Últimas 24h: <strong>${analytics.visitors24h}</strong></span>
+        <span>Únicos totales: <strong>${analytics.visitorsTotal}</strong></span>
+        <span>Votos 7d: <strong>${analytics.votes7d}</strong></span>
+        <span>Reto hoy: <strong>${analytics.quizToday}</strong> (media ${analytics.quizAvgScore}/6)</span>
+        <span>Conv. boletín: <strong>${analytics.newsletterConversionPct}%</strong></span>
+        <span>Propuestas pendientes: <strong>${pendingSubs}</strong> · Notas: <strong>${notes.length}</strong></span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px; font-size:0.78rem;">
+        <span class="verify-muted">Idiomas (visitantes):</span>
+        ${langsHtml || '<span class="verify-muted">Sin datos</span>'}
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:6px;">
+        ${topVotedHtml}
+      </div>
+      <p class="verify-muted" style="margin:10px 0 0; font-size:0.76rem;">
+        Vercel Web Analytics (sin cookies ni banner RGPD) ya está activo en <code>/_vercel/insights/script.js</code> para ver orígenes (X, 5chan, Google, blogs), países, dispositivos y expedientes más visitados.
+      </p>
+    `;
+  }
 
   renderWatchdog(watchdog);
 

@@ -67,7 +67,18 @@
           </div>
         </div>
 
-        <div class="verify-kpis" id="admin-kpis" style="margin-bottom:24px;"></div>
+        <div class="verify-kpis" id="admin-kpis" style="margin-bottom:18px;"></div>
+
+        <div class="verify-box" style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <h2 class="admin-section-title" style="margin:0;">Analítica en vivo (Vercel Web Analytics + Embudo Supabase)</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm" style="text-decoration:none;">Abrir Vercel Web Analytics ↗</a>
+              <a href="https://search.google.com/search-console?resource_id=https%3A%2F%2Ftinfoilradar.vercel.app%2F" target="_blank" rel="noopener noreferrer" class="btn btn--subtle btn--sm" style="text-decoration:none;">Google Search Console ↗</a>
+            </div>
+          </div>
+          <div id="admin-analytics"></div>
+        </div>
 
         <div class="admin-grid">
           <div class="verify-box" style="grid-column: 1 / -1;">
@@ -205,6 +216,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/js/admin.js?v=7.2"></script>
+  <script type="module" src="/js/admin.js?v=7.3"></script>
 </body>
 </html>

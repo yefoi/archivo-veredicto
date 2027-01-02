@@ -16,7 +16,8 @@ import {
   supabaseSelect,
   supabaseInsert,
   supabasePatch,
-  supabaseDelete
+  supabaseDelete,
+  supabaseCount
 } from './_lib/supabase.js';
 import { enforceRateLimit } from './_lib/rateLimit.js';
 import { getMailerConfig, buildDossierUpdateEmail, sendEmail } from './_lib/mailer.js';
@@ -67,7 +68,27 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const [submissions, notes, logs, overrides, alerts, subscribers, watchdog] = await Promise.all([
+      const nowMs = Date.now();
+      const since5m = new Date(nowMs - 5 * 60 * 1000).toISOString();
+      const since24h = new Date(nowMs - 24 * 60 * 60 * 1000).toISOString();
+      const since7dMs = nowMs - 7 * 24 * 60 * 60 * 1000;
+      const todayIso = new Date(nowMs).toISOString().slice(0, 10);
+
+      const [
+        submissions,
+        notes,
+        logs,
+        overrides,
+        alerts,
+        subscribers,
+        watchdog,
+        onlineNow,
+        visitors24h,
+        visitorsTotal,
+        visitLangRows,
+        voteRows,
+        quizRows
+      ] = await Promise.all([
         supabaseSelect('dossier_submissions', 'select=*&order=created_at.desc&limit=50').catch(() => []),
         supabaseSelect('community_notes', 'select=*&order=created_at.desc&limit=50').catch(() => []),
         supabaseSelect(
@@ -84,8 +105,59 @@ export default async function handler(req, res) {
             () => []
           )
         ),
-        readLatestWatchdogSnapshot({ maxAgeMs: 6 * 60 * 60 * 1000, allowLiveFallback: false }).catch(() => null)
+        readLatestWatchdogSnapshot({ maxAgeMs: 6 * 60 * 60 * 1000, allowLiveFallback: false }).catch(() => null),
+        supabaseCount('site_visits', `last_seen=gte.${encodeURIComponent(since5m)}`, { timeoutMs: 2800 }).catch(() => 0),
+        supabaseCount('site_visits', `last_seen=gte.${encodeURIComponent(since24h)}`, { timeoutMs: 2800 }).catch(() => 0),
+        supabaseCount('site_visits', '', { timeoutMs: 2800 }).catch(() => 0),
+        supabaseSelect('site_visits', 'select=lang&limit=2000', { timeoutMs: 3000 }).catch(() => []),
+        supabaseSelect('dossier_votes', 'select=dossier_id,stance,updated_at&limit=5000', { timeoutMs: 3000 }).catch(() => []),
+        supabaseSelect('quiz_attempts', 'select=challenge_date,score,total&limit=2000', { timeoutMs: 3000 }).catch(() => [])
       ]);
+
+      const langBreakdown = {};
+      for (const row of visitLangRows) {
+        const lg = String(row?.lang || 'es').toLowerCase().slice(0, 5);
+        langBreakdown[lg] = (langBreakdown[lg] || 0) + 1;
+      }
+
+      const votesByDossier = new Map();
+      let votes7d = 0;
+      for (const v of voteRows) {
+        const id = String(v?.dossier_id || '').trim().toUpperCase();
+        if (!id) continue;
+        const entry = votesByDossier.get(id) || { id, yes: 0, no: 0, total: 0 };
+        if (v.stance === 'yes') entry.yes += 1;
+        else if (v.stance === 'no') entry.no += 1;
+        entry.total = entry.yes + entry.no;
+        votesByDossier.set(id, entry);
+        const ts = v.updated_at ? Date.parse(v.updated_at) : 0;
+        if (ts && ts >= since7dMs) votes7d += 1;
+      }
+      const topVoted = [...votesByDossier.values()]
+        .sort((a, b) => b.total - a.total || b.yes - a.yes)
+        .slice(0, 6);
+
+      const quizToday = quizRows.filter((q) => q.challenge_date === todayIso).length;
+      const quizAvgScore =
+        quizRows.length > 0
+          ? Number((quizRows.reduce((acc, q) => acc + Number(q.score || 0), 0) / quizRows.length).toFixed(1))
+          : 0;
+
+      const activeSubs = subscribers.filter((s) => s.status === 'active').length;
+      const analytics = {
+        onlineNow,
+        visitors24h,
+        visitorsTotal,
+        langBreakdown,
+        votesTotal: voteRows.length,
+        votes7d,
+        topVoted,
+        quizTotal: quizRows.length,
+        quizToday,
+        quizAvgScore,
+        newsletterConversionPct:
+          visitorsTotal > 0 ? Number(((activeSubs / visitorsTotal) * 100).toFixed(1)) : 0
+      };
 
       const mailer = getMailerConfig();
 
@@ -100,8 +172,9 @@ export default async function handler(req, res) {
           overrides,
           alerts,
           watchdog,
+          analytics,
           subscribers,
-          subscriberCount: subscribers.filter((s) => s.status === 'active').length,
+          subscriberCount: activeSubs,
           emailDelivery: mailer.configured,
           emailProvider: mailer.provider,
           emailFrom: mailer.fromEmail || null
