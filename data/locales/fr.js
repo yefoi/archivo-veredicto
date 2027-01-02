@@ -621,7 +621,13 @@ export default {
       title: 'Mémorandum Twining (1947) : « AMC Opinion Concerning Flying Discs » (NARA)',
       subtitle: 'Le mémo secret de l’USAF de septembre 1947 est 100 % authentique aux Archives nationales (NARA), mais les posts viraux omettent sa page 2 : « absence de débris matériels de crash ».',
       originPlace: 'Wright Field, Dayton, Ohio (USAF Air Materiel Command / NARA id/643416815)',
-      summary: 'Le 23 septembre 1947, le lieutenant-général Nathan F. Twining signa une note secrète sur les « disques volants », aujourd’hui archivée à la NARA (id/643416815). Si la page 1 (2a) qualifie le phénomène rapporté de « réel et non visionnaire ou fictif », lançant les projets Sign puis Blue Book, la page 2 (2h(2)) souligne explicitement l’absence de preuves matérielles issues de crashs (deux mois après Roswell) et évoque un possible programme secret américain ou étranger.'
+      summary: 'Le 23 septembre 1947, le lieutenant-général Nathan F. Twining signa une note secrète sur les « disques volants », aujourd’hui archivée à la NARA (id/643416815). Si la page 1 (2a) qualifie le phénomène rapporté de « réel et non visionnaire ou fictif », lançant les projets Sign puis Blue Book, la page 2 (2h(2)) souligne explicitement l’absence de preuves matérielles issues de crashs (deux mois après Roswell) et évoque un possible programme secret américain ou étranger.',
+      whatWasTrue: [
+        'Le mémorandum Twining du 23 septembre 1947 (NARA id/643416815) est un document officiel authentique de l’USAF qualifiant le phénomène rapporté de « réel et non visionnaire ou fictif ».'
+      ],
+      whatWasFalse: [
+        'Le mémo ne confirme ni engins extraterrestres ni débris récupérés : la page 2 (2h(2)) souligne l’absence de preuves matérielles de crashs et envisage un appareil humain secret.'
+      ]
     }
   }
 };

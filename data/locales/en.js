@@ -621,7 +621,13 @@ export default {
       title: 'The 1947 Twining Memo: "AMC Opinion Concerning Flying Discs" (NARA)',
       subtitle: 'The September 1947 USAF memo is 100% authentic and archived at NARA, yet viral posts omit its own page 2: "lack of physical evidence in the shape of crash recovered exhibits."',
       originPlace: 'Wright Field, Dayton, Ohio (USAF Air Materiel Command / NARA id/643416815)',
-      summary: 'On September 23, 1947, Lt. Gen. Nathan F. Twining (Air Materiel Command, Wright Field) signed a SECRET memo to Brig. Gen. George Schulgen assessing "flying discs." The document is genuine, declassified decades ago, and cataloged at the U.S. National Archives (NARA id/643416815). Page 1 (2a) famously states the reported phenomenon is "something real and not visionary or fictitious," prompting formal USAF study (Project Sign and later Blue Book). Viral threads routinely omit page 2: point 2h(2) explicitly cites "the lack of physical evidence in the shape of crash recovered exhibits which would undeniably prove the existence of these objects" (two months after Roswell), while 2f and 2h(1)/(3) note a piloted subsonic craft could be built within existing U.S. knowledge or stem from a secret domestic or foreign project.'
+      summary: 'On September 23, 1947, Lt. Gen. Nathan F. Twining (Air Materiel Command, Wright Field) signed a SECRET memo to Brig. Gen. George Schulgen assessing "flying discs." The document is genuine, declassified decades ago, and cataloged at the U.S. National Archives (NARA id/643416815). Page 1 (2a) famously states the reported phenomenon is "something real and not visionary or fictitious," prompting formal USAF study (Project Sign and later Blue Book). Viral threads routinely omit page 2: point 2h(2) explicitly cites "the lack of physical evidence in the shape of crash recovered exhibits which would undeniably prove the existence of these objects" (two months after Roswell), while 2f and 2h(1)/(3) note a piloted subsonic craft could be built within existing U.S. knowledge or stem from a secret domestic or foreign project.',
+      whatWasTrue: [
+        'The September 23, 1947 Twining Memo (ref. U-39552 / NARA id/643416815) is a 100% authentic declassified USAF memorandum calling the reported phenomenon "something real and not visionary or fictitious" and initiating formal military investigation.'
+      ],
+      whatWasFalse: [
+        'The memo does not confirm extraterrestrial craft or recovered wreckage: page 2 (point 2h(2)) explicitly stresses "the lack of physical evidence in the shape of crash recovered exhibits," and points 2f / 2h evaluate domestic or foreign human-built aircraft.'
+      ]
     }
   }
 };

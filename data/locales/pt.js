@@ -621,7 +621,13 @@ export default {
       title: 'Memorando Twining (1947): «AMC Opinion Concerning Flying Discs» (NARA)',
       subtitle: 'O memorando secreto da USAF de setembro de 1947 é 100% autêntico e está no NARA, mas virais omitem a página 2: «falta de evidência física de destroços recuperados».',
       originPlace: 'Wright Field, Dayton, Ohio (USAF Air Materiel Command / NARA id/643416815)',
-      summary: 'Em 23 de setembro de 1947, o tenente-general Nathan F. Twining assinou um memorando secreto sobre «discos voadores», hoje catalogado nos Arquivos Nacionais dos EUA (NARA id/643416815). Na página 1 (2a) afirma que o fenômeno relatado é «algo real e não visionário nem fictício», originando os projetos Sign e Blue Book. Contudo, na página 2 (2h(2)) registra explicitamente a ausência de restos físicos recuperados de quedas (dois meses após Roswell) e aponta possível origem tecnológica humana doméstica ou estrangeira.'
+      summary: 'Em 23 de setembro de 1947, o tenente-general Nathan F. Twining assinou um memorando secreto sobre «discos voadores», hoje catalogado nos Arquivos Nacionais dos EUA (NARA id/643416815). Na página 1 (2a) afirma que o fenômeno relatado é «algo real e não visionário nem fictício», originando os projetos Sign e Blue Book. Contudo, na página 2 (2h(2)) registra explicitamente a ausência de restos físicos recuperados de quedas (dois meses após Roswell) e aponta possível origem tecnológica humana doméstica ou estrangeira.',
+      whatWasTrue: [
+        'O Memorando Twining de 23 de setembro de 1947 (NARA id/643416815) é um documento oficial autêntico da USAF que classificou o fenômeno relatado como «real e não visionário nem fictício».'
+      ],
+      whatWasFalse: [
+        'O documento não confirma naves extraterrestres nem destroços recuperados: a página 2 (2h(2)) aponta explicitamente a falta de evidência física de quedas e considera aeronaves humanas.'
+      ]
     }
   }
 };

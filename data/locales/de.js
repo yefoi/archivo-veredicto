@@ -621,7 +621,13 @@ export default {
       title: 'Twining-Memo (1947): „AMC Opinion Concerning Flying Discs“ (NARA)',
       subtitle: 'Das geheime USAF-Memo vom September 1947 ist 100 % authentisch (NARA id/643416815), doch virale Posts lassen Seite 2 weg: „Fehlen physischer Absturz-Beweise“.',
       originPlace: 'Wright Field, Dayton, Ohio (USAF Air Materiel Command / NARA id/643416815)',
-      summary: 'Am 23. September 1947 unterzeichnete Generalleutnant Nathan F. Twining ein geheimes USAF-Memorandum zu „fliegenden Scheiben“, das heute im US-Nationalarchiv (NARA id/643416815) liegt. Seite 1 (2a) bezeichnet das gemeldete Phänomen als „real und nicht visionär oder fiktiv“ und gab den Anstoß zu Project Sign und Blue Book. Seite 2 (2h(2)) betont jedoch ausdrücklich das Fehlen physischer Wrackteile (zwei Monate nach Roswell) und nennt ein geheimes US- oder Auslandsprojekt als plausible Erklärung.'
+      summary: 'Am 23. September 1947 unterzeichnete Generalleutnant Nathan F. Twining ein geheimes USAF-Memorandum zu „fliegenden Scheiben“, das heute im US-Nationalarchiv (NARA id/643416815) liegt. Seite 1 (2a) bezeichnet das gemeldete Phänomen als „real und nicht visionär oder fiktiv“ und gab den Anstoß zu Project Sign und Blue Book. Seite 2 (2h(2)) betont jedoch ausdrücklich das Fehlen physischer Wrackteile (zwei Monate nach Roswell) und nennt ein geheimes US- oder Auslandsprojekt als plausible Erklärung.',
+      whatWasTrue: [
+        'Das Twining-Memo vom 23. September 1947 (NARA id/643416815) ist ein authentisches, freigegebenes USAF-Dokument, das das gemeldete Phänomen als „real und nicht visionär oder fiktiv“ einstuft.'
+      ],
+      whatWasFalse: [
+        'Das Memo bestätigt weder außerirdische Fluggeräte noch geborgene Wracks: Seite 2 (2h(2)) verweist ausdrücklich auf fehlende Absturzbeweise und erwägt geheime menschliche Flugprojekte.'
+      ]
     }
   }
 };
