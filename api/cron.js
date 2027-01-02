@@ -18,6 +18,7 @@ import {
 } from './_lib/http.js';
 import { isSupabaseConfigured, supabaseSelect, supabaseInsert, supabasePatch } from './_lib/supabase.js';
 import { getMailerConfig, buildWeeklyDispatchEmail, sendEmail } from './_lib/mailer.js';
+import { runWatchdogScan, persistWatchdogSnapshot } from './_lib/watchdog.js';
 
 function isAuthorizedCron(req) {
   const cronSecret = String(process.env.CRON_SECRET || '').trim();
@@ -165,6 +166,21 @@ export default async function handler(req, res) {
     }
   }
 
+  // Rastreo semi-autónomo de fuentes en vivo (NOAA, Launch Library 2, Polymarket, Manifold, AARO)
+  let watchdogSummary = { count: 0, suggestionCount: 0, persisted: false };
+  try {
+    const scan = await runWatchdogScan();
+    const persisted = await persistWatchdogSnapshot(scan);
+    watchdogSummary = {
+      count: scan.count,
+      suggestionCount: scan.suggestionCount,
+      persisted,
+      updatedAt: scan.updatedAt
+    };
+  } catch {
+    // No bloquear el cron si falla una fuente externa
+  }
+
   // Envío automático del Parte Semanal los domingos (09:00 UTC) o manual con ?sendDigest=1 / body.sendDigest
   const isSundayUtc = now.getUTCDay() === 0;
   const forceDigest = urlObj.searchParams.get('sendDigest') === '1' || Boolean(body.sendDigest);
@@ -231,6 +247,7 @@ export default async function handler(req, res) {
       persistedAlerts,
       expired,
       upcoming,
+      watchdog: watchdogSummary,
       weeklyDigest: digestReport
     },
     req

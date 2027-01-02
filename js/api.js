@@ -51,6 +51,10 @@ export async function fetchBackendHealth() {
   return apiFetch('/api/health', { method: 'GET' });
 }
 
+export async function fetchLiveSignals() {
+  return apiFetch('/api/health?signals=1', { method: 'GET' });
+}
+
 export async function sendVisitorHeartbeat(lang = 'es') {
   return apiFetch('/api/health', {
     method: 'POST',

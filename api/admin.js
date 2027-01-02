@@ -20,6 +20,7 @@ import {
 } from './_lib/supabase.js';
 import { enforceRateLimit } from './_lib/rateLimit.js';
 import { getMailerConfig, buildDossierUpdateEmail, sendEmail } from './_lib/mailer.js';
+import { runWatchdogScan, persistWatchdogSnapshot, readLatestWatchdogSnapshot } from './_lib/watchdog.js';
 import { DOSSIERS } from '../data/dossiers.js';
 import { computeEvidenceScore } from '../js/scoring.js';
 
@@ -66,12 +67,12 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const [submissions, notes, logs, overrides, alerts, subscribers] = await Promise.all([
+      const [submissions, notes, logs, overrides, alerts, subscribers, watchdog] = await Promise.all([
         supabaseSelect('dossier_submissions', 'select=*&order=created_at.desc&limit=50').catch(() => []),
         supabaseSelect('community_notes', 'select=*&order=created_at.desc&limit=50').catch(() => []),
         supabaseSelect(
           'verification_logs',
-          'select=id,dossier_id,claim,source_url,engine,evidence_score,suggested_status,defamation_risk,needs_human_review,created_at&order=created_at.desc&limit=40'
+          'select=id,dossier_id,claim,source_url,engine,evidence_score,suggested_status,defamation_risk,needs_human_review,created_at&engine=neq.watchdog_live&order=created_at.desc&limit=40'
         ).catch(() => []),
         supabaseSelect('dossier_overrides', 'select=*&order=updated_at.desc').catch(() => []),
         supabaseSelect('deadline_alerts', 'select=*&order=deadline.asc&limit=50').catch(() => []),
@@ -82,7 +83,8 @@ export default async function handler(req, res) {
           supabaseSelect('newsletter_subscribers', 'select=id,email,source,created_at,status&order=created_at.desc&limit=500').catch(
             () => []
           )
-        )
+        ),
+        readLatestWatchdogSnapshot({ maxAgeMs: 6 * 60 * 60 * 1000, allowLiveFallback: false }).catch(() => null)
       ]);
 
       const mailer = getMailerConfig();
@@ -97,6 +99,7 @@ export default async function handler(req, res) {
           logs,
           overrides,
           alerts,
+          watchdog,
           subscribers,
           subscriberCount: subscribers.filter((s) => s.status === 'active').length,
           emailDelivery: mailer.configured,
@@ -176,6 +179,12 @@ export default async function handler(req, res) {
           { upsert: true, onConflict: 'dossier_id' }
         );
         return sendJson(res, 200, { ok: true, override: saved }, req);
+      }
+
+      if (action === 'run_watchdog') {
+        const scan = await runWatchdogScan();
+        const persisted = await persistWatchdogSnapshot(scan);
+        return sendJson(res, 200, { ok: true, watchdog: { ...scan, persisted } }, req);
       }
 
       if (action === 'resolve_alert') {

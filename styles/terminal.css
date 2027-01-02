@@ -3640,3 +3640,129 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Semi-Autonomous Live External Sensor Strip (NOAA, Launch Library 2, Polymarket, Manifold) */
+@keyframes liveSignalPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+
+.live-signal-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(34, 197, 94, 0.34);
+  border-left: 3px solid #22c55e;
+  background: rgba(34, 197, 94, 0.07);
+}
+
+.live-signal-strip--attention {
+  border-color: rgba(254, 167, 54, 0.42);
+  border-left-color: #fea736;
+  background: rgba(254, 167, 54, 0.08);
+}
+
+.live-signal-strip--verdict_suggested {
+  border-color: rgba(239, 68, 68, 0.5);
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="light"] .live-signal-strip {
+  background: rgba(22, 128, 61, 0.06);
+  border-color: rgba(22, 128, 61, 0.28);
+  border-left-color: #16803d;
+}
+
+[data-theme="light"] .live-signal-strip--attention {
+  background: rgba(180, 100, 12, 0.07);
+  border-color: rgba(180, 100, 12, 0.34);
+  border-left-color: #c26d0b;
+}
+
+[data-theme="light"] .live-signal-strip--verdict_suggested {
+  background: rgba(185, 28, 28, 0.07);
+  border-color: rgba(185, 28, 28, 0.36);
+  border-left-color: #b91c1c;
+}
+
+.live-signal-strip__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+}
+
+.live-signal-strip__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4ade80;
+}
+
+.live-signal-strip--attention .live-signal-strip__pill {
+  color: #fea736;
+}
+
+.live-signal-strip--verdict_suggested .live-signal-strip__pill {
+  color: #f87171;
+}
+
+[data-theme="light"] .live-signal-strip__pill {
+  color: #156534;
+}
+
+[data-theme="light"] .live-signal-strip--attention .live-signal-strip__pill {
+  color: #9a5308;
+}
+
+[data-theme="light"] .live-signal-strip--verdict_suggested .live-signal-strip__pill {
+  color: #991b1b;
+}
+
+.live-signal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  animation: liveSignalPulse 2.2s ease-in-out infinite;
+}
+
+.live-signal-strip__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-muted);
+}
+
+.live-signal-strip__meta a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.live-signal-strip__meta a:hover {
+  text-decoration: underline;
+}
+
+.live-signal-strip__reading {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-primary);
+}
+
+.live-signal-strip__foot {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink-muted);
+}

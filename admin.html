@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Editorial — TinfoilRadar</title>
+  <title>Panel Editorial | TinfoilRadar</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#061320" />
   <link rel="icon" type="image/svg+xml" href="/assets/logo-radar.svg?v=4.4" />
@@ -58,9 +58,10 @@
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
           <div>
             <h1 style="font-family: var(--font-serif); margin:0;">Panel de Moderación y Veredictos</h1>
-            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--ink-muted);">Conectado en vivo a Supabase + Guardrails Jev + Cron de caducidades.</p>
+            <p style="margin:4px 0 0; font-size:0.86rem; color:var(--ink-muted);">Conectado en vivo a Supabase + Guardrails Jev + Vigilante NOAA/Mercados + Cron diario.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn--accent btn--sm" id="admin-run-watchdog-btn">Escanear fuentes en vivo (NOAA/Mercados) ↻</button>
             <button type="button" class="btn btn--sm" id="admin-run-cron-btn">Ejecutar revisión de caducidades ↻</button>
             <button type="button" class="btn btn--primary btn--sm" id="admin-refresh-btn">Refrescar datos</button>
           </div>
@@ -69,6 +70,12 @@
         <div class="verify-kpis" id="admin-kpis" style="margin-bottom:24px;"></div>
 
         <div class="admin-grid">
+          <div class="verify-box" style="grid-column: 1 / -1;">
+            <h2 class="admin-section-title">0. Vigilante Semi-Autónomo de Fuentes (NOAA · Launch Library 2 · Polymarket · Manifold · AARO)</h2>
+            <div id="admin-watchdog-meta" style="margin-bottom:10px; font-size:0.82rem; color:var(--ink-muted);"></div>
+            <div id="admin-watchdog"></div>
+          </div>
+
           <div class="verify-box">
             <h2 class="admin-section-title">1. Propuestas de expedientes (<code>dossier_submissions</code>)</h2>
             <div id="admin-submissions"></div>
@@ -104,8 +111,8 @@
                 </label>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn btn--sm" id="admin-verdict-confirm-btn">✓ Preset: Cerrar CONFIRMADA (90%)</button>
-                <button type="button" class="btn btn--subtle btn--sm" id="admin-verdict-debunk-btn">✕ Preset: Cerrar DESMENTIDA (2%)</button>
+                <button type="button" class="btn btn--sm" id="admin-verdict-confirm-btn">✓ Preset: Cerrar CONFIRMADA (90/100)</button>
+                <button type="button" class="btn btn--subtle btn--sm" id="admin-verdict-debunk-btn">✕ Preset: Cerrar DESMENTIDA (2/100)</button>
               </div>
               <div class="form-row-2" style="grid-template-columns: repeat(5, 1fr);">
                 <label class="field-label">Docs <input class="field-input" type="number" name="primaryDocs" min="0" max="20" value="10" /></label>
@@ -161,6 +168,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/js/admin.js?v=5.9"></script>
+  <script type="module" src="/js/admin.js?v=6.0"></script>
 </body>
 </html>

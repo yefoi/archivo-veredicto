@@ -10,6 +10,7 @@ import { handleOptions, sendJson, readJsonBody, getClientIp, hashIdentifier, res
 import { isSupabaseConfigured, supabaseInsert, supabaseCount } from './_lib/supabase.js';
 import { isJevConfigured, getJevModel } from './_lib/jev.js';
 import { getMailerConfig } from './_lib/mailer.js';
+import { readLatestWatchdogSnapshot } from './_lib/watchdog.js';
 
 const BOT_UA_RE = /(bot|crawler|spider|slurp|curl|wget|python-requests|go-http-client|lighthouse|pingdom|uptimerobot)/i;
 
@@ -108,6 +109,24 @@ export default async function handler(req, res) {
 
   if (req.method !== 'GET') {
     return sendJson(res, 405, { error: 'Method not allowed' }, req);
+  }
+
+  const urlObj = new URL(req.url, 'https://localhost');
+  if (urlObj.searchParams.get('signals') === '1') {
+    const snap = await readLatestWatchdogSnapshot({ maxAgeMs: 15 * 60 * 1000, allowLiveFallback: true });
+    res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
+    return sendJson(
+      res,
+      200,
+      {
+        ok: true,
+        updatedAt: snap?.updatedAt || new Date().toISOString(),
+        cached: Boolean(snap?.cached),
+        count: snap?.count || 0,
+        signals: snap?.signals || {}
+      },
+      req
+    );
   }
 
   const visitors = await readVisitorMetrics();

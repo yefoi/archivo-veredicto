@@ -1,8 +1,8 @@
 /**
- * Archivo Veredicto — Lógica del Panel Editorial (/admin)
+ * TinfoilRadar | Lógica del Panel Editorial (/admin)
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=5.9';
+import { DOSSIERS } from '../data/dossiers.js?v=6.0';
 
 const TOKEN_KEY = 'av_admin_token_session';
 
@@ -14,8 +14,11 @@ const els = {
   dashboard: document.getElementById('admin-dashboard'),
   logoutBtn: document.getElementById('admin-logout-btn'),
   refreshBtn: document.getElementById('admin-refresh-btn'),
+  runWatchdogBtn: document.getElementById('admin-run-watchdog-btn'),
   runCronBtn: document.getElementById('admin-run-cron-btn'),
   kpis: document.getElementById('admin-kpis'),
+  watchdogMeta: document.getElementById('admin-watchdog-meta'),
+  watchdogList: document.getElementById('admin-watchdog'),
   submissions: document.getElementById('admin-submissions'),
   alerts: document.getElementById('admin-alerts'),
   notes: document.getElementById('admin-notes'),
@@ -42,6 +45,7 @@ const els = {
 };
 
 let lastSubscribers = [];
+let lastWatchdog = null;
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -121,6 +125,7 @@ async function loadDashboard() {
     logs = [],
     overrides = [],
     alerts = [],
+    watchdog = null,
     subscribers = [],
     subscriberCount = 0,
     emailDelivery = false,
@@ -128,15 +133,20 @@ async function loadDashboard() {
     emailFrom = null
   } = res.data;
   lastSubscribers = subscribers;
+  lastWatchdog = watchdog;
   const pendingSubs = submissions.filter((s) => s.moderation_status === 'pending').length;
   const openAlerts = alerts.filter((a) => a.status === 'open').length;
+  const watchdogSuggestions = watchdog?.suggestionCount ?? (watchdog?.suggestions?.length || 0);
 
   els.kpis.innerHTML = `
+    <div class="verify-kpi"><span class="verify-kpi__label">Sugerencias en vivo</span><strong class="verify-kpi__val">${watchdogSuggestions}</strong></div>
     <div class="verify-kpi"><span class="verify-kpi__label">Propuestas pendientes</span><strong class="verify-kpi__val">${pendingSubs}</strong></div>
     <div class="verify-kpi"><span class="verify-kpi__label">Notas comunitarias</span><strong class="verify-kpi__val">${notes.length}</strong></div>
     <div class="verify-kpi"><span class="verify-kpi__label">Alertas caducidad</span><strong class="verify-kpi__val">${openAlerts}</strong></div>
     <div class="verify-kpi"><span class="verify-kpi__label">Suscriptores boletín</span><strong class="verify-kpi__val">${subscriberCount}</strong></div>
   `;
+
+  renderWatchdog(watchdog);
 
   els.submissions.innerHTML =
     submissions.length === 0
@@ -248,7 +258,7 @@ async function loadDashboard() {
         <div class="admin-item">
           <div class="admin-item__top">
             <strong>${escapeHtml(l.claim)}</strong>
-            <span class="dossier-code">${escapeHtml(l.engine)} · EV ${l.evidence_score}% · ${escapeHtml(l.suggested_status)} ${l.needs_human_review ? '· ⚠ REVISIÓN' : ''}</span>
+            <span class="dossier-code">${escapeHtml(l.engine)} · EV ${l.evidence_score}/100 · ${escapeHtml(l.suggested_status)} ${l.needs_human_review ? '· ⚠ REVISIÓN' : ''}</span>
           </div>
           <span class="verify-muted">${escapeHtml(String(l.created_at || '').slice(0, 19).replace('T', ' '))} · Difamación: ${Math.round((l.defamation_risk || 0) * 100)}%</span>
         </div>
@@ -336,12 +346,169 @@ els.logoutBtn.addEventListener('click', () => {
 
 els.refreshBtn.addEventListener('click', () => loadDashboard());
 
+function loadSignalIntoVerdictForm(sig) {
+  if (!sig || !els.overrideForm) return;
+  els.overrideSelect.value = sig.dossierId;
+  els.overrideSelect.dispatchEvent(new Event('change'));
+  const sug = sig.suggestion || null;
+  if (sug?.status) {
+    els.overrideForm.querySelector('[name="status"]').value = sug.status;
+  }
+  if (sug?.criteria && typeof sug.criteria === 'object') {
+    for (const [k, v] of Object.entries(sug.criteria)) {
+      const inp = els.overrideForm.querySelector(`[name="${k}"]`);
+      if (inp) inp.value = String(v);
+    }
+  }
+  const noteInp = els.overrideForm.querySelector('[name="editorialNote"]');
+  if (noteInp) {
+    noteInp.value = sug?.editorialNote || `${sig.sensor}: ${sig.badgeEs}`;
+  }
+  els.overrideForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  showToast(`Cargado ${sig.dossierId} en el formulario de veredicto`);
+}
+
+function renderWatchdog(watchdog) {
+  if (!els.watchdogList || !els.watchdogMeta) return;
+  const sigMap = watchdog?.signals && typeof watchdog.signals === 'object' ? watchdog.signals : null;
+  const list = sigMap ? Object.values(sigMap) : [];
+
+  if (list.length === 0) {
+    els.watchdogMeta.innerHTML =
+      'Sin escaneo reciente guardado todavía. Pulsa <strong>Escanear fuentes en vivo (NOAA/Mercados) ↻</strong> arriba para consultar las 8 fuentes en tiempo real.';
+    els.watchdogList.innerHTML =
+      '<p class="verify-muted">Sensores preparados: NOAA SWPC (EXP-071), Launch Library 2 (EXP-072, EXP-066), Polymarket (EXP-015, EXP-073), Manifold Markets (EXP-027, EXP-044, EXP-065) y prensa AARO.</p>';
+    return;
+  }
+
+  const ts = String(watchdog.updatedAt || '').slice(0, 19).replace('T', ' ');
+  const sugCount = watchdog.suggestionCount ?? list.filter((s) => s.suggestion && !s.suggestion.informationalOnly).length;
+  els.watchdogMeta.innerHTML = `Último escaneo: <code>${escapeHtml(ts || 'ahora')} UTC</code> · <strong>${list.length}</strong> sensores activos · <strong>${sugCount}</strong> sugerencia(s) editoriales · Las lecturas se muestran automáticamente en la ficha pública de cada expediente sin alterar tu nota X/100 hasta que apruebes un cambio.`;
+
+  // Sort actionable alerts first
+  const order = { verdict_suggested: 0, attention: 1, ok: 2 };
+  list.sort((a, b) => (order[a.level] ?? 9) - (order[b.level] ?? 9) || a.dossierId.localeCompare(b.dossierId));
+
+  els.watchdogList.innerHTML = `
+    <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:10px;">
+      ${list
+        .map((sig) => {
+          const dossier = DOSSIERS.find((d) => d.id === sig.dossierId);
+          const hasSug = Boolean(sig.suggestion && !sig.suggestion.informationalOnly);
+          const levelLabel =
+            sig.level === 'verdict_suggested'
+              ? '⚡ VEREDICTO SUGERIDO'
+              : sig.level === 'attention'
+              ? '⚠ ATENCIÓN'
+              : '● OK';
+          const borderCol =
+            sig.level === 'verdict_suggested'
+              ? 'var(--status-confirmada)'
+              : sig.level === 'attention'
+              ? 'var(--status-en-curso)'
+              : 'var(--rule-default)';
+          return `
+            <div class="admin-item" style="border-left: 3px solid ${borderCol}; padding-left:10px; margin:0;">
+              <div class="admin-item__top">
+                <strong>${escapeHtml(sig.dossierId)} · ${escapeHtml(sig.sensor)}</strong>
+                <span class="dossier-code">${escapeHtml(levelLabel)}</span>
+              </div>
+              ${dossier ? `<div class="verify-muted" style="font-size:0.76rem; margin-top:2px;">${escapeHtml(dossier.title.slice(0, 62))}</div>` : ''}
+              <p style="margin:6px 0 6px; font-size:0.82rem; font-weight:600;">${escapeHtml(sig.badgeEs)}</p>
+              ${
+                sig.suggestion?.reason
+                  ? `<p class="verify-muted" style="margin:0 0 8px; font-size:0.76rem;">Sugerencia: ${escapeHtml(sig.suggestion.reason)}</p>`
+                  : ''
+              }
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <a href="${escapeHtml(sig.sourceUrl || '#')}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;">Fuente ↗</a>
+                <button type="button" class="btn btn--subtle btn--sm" data-wd-load="${escapeHtml(sig.dossierId)}">Cargar en Veredicto ↓</button>
+                ${
+                  hasSug && sig.suggestion?.status && sig.suggestion?.editorialNote
+                    ? `<button type="button" class="btn btn--sm" data-wd-apply="${escapeHtml(sig.dossierId)}">Aplicar nota ✓</button>`
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
+
+  els.watchdogList.querySelectorAll('[data-wd-load]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sig = sigMap[btn.dataset.wdLoad];
+      loadSignalIntoVerdictForm(sig);
+    });
+  });
+
+  els.watchdogList.querySelectorAll('[data-wd-apply]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const sig = sigMap[btn.dataset.wdApply];
+      if (!sig?.suggestion) return;
+      const base = DOSSIERS.find((d) => d.id === sig.dossierId);
+      const nextCriteria = sig.suggestion.criteria || base?.criteria || null;
+      if (
+        !confirm(
+          `¿Publicar actualización en Supabase para ${sig.dossierId}?\n\nEstado: ${sig.suggestion.status}\nNota: ${sig.suggestion.editorialNote}`
+        )
+      ) {
+        return;
+      }
+      btn.disabled = true;
+      const r = await adminFetch('/api/admin', {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'upsert_override',
+          dossierId: sig.dossierId,
+          status: sig.suggestion.status,
+          editorialNote: sig.suggestion.editorialNote,
+          criteria: nextCriteria
+        })
+      });
+      btn.disabled = false;
+      if (r.ok) {
+        showToast(`Actualización publicada en ${sig.dossierId}`);
+        loadDashboard();
+      } else {
+        showToast(r.data?.error || 'Error al aplicar sugerencia');
+      }
+    });
+  });
+}
+
+if (els.runWatchdogBtn) {
+  els.runWatchdogBtn.addEventListener('click', async () => {
+    els.runWatchdogBtn.disabled = true;
+    const orig = els.runWatchdogBtn.textContent;
+    els.runWatchdogBtn.textContent = 'Escaneando NOAA / Mercados...';
+    const r = await adminFetch('/api/admin', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'run_watchdog' })
+    });
+    els.runWatchdogBtn.disabled = false;
+    els.runWatchdogBtn.textContent = orig;
+    if (r.ok && r.data?.watchdog) {
+      lastWatchdog = r.data.watchdog;
+      renderWatchdog(lastWatchdog);
+      showToast(
+        `Escaneo listo: ${lastWatchdog.count || 0} sensores · ${lastWatchdog.suggestionCount || 0} sugerencia(s)`
+      );
+      loadDashboard();
+    } else {
+      showToast(r.data?.error || 'Error al escanear fuentes en vivo');
+    }
+  });
+}
+
 els.runCronBtn.addEventListener('click', async () => {
   els.runCronBtn.disabled = true;
   const r = await adminFetch('/api/cron', { method: 'POST' });
   els.runCronBtn.disabled = false;
   if (r.ok) {
-    showToast(`Cron ejecutado: ${r.data.expiredCount || 0} vencidas, ${r.data.upcoming7dCount || 0} próximas`);
+    const wdPart = r.data.watchdog ? ` · ${r.data.watchdog.count || 0} sensores` : '';
+    showToast(`Cron ejecutado: ${r.data.expiredCount || 0} vencidas, ${r.data.upcoming7dCount || 0} próximas${wdPart}`);
     loadDashboard();
   } else {
     showToast(r.data?.error || 'Error al ejecutar cron');

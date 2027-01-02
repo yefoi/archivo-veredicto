@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.9';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.9';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.9';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.9';
-import { getExcerptForDossier } from '../data/excerpts.js?v=5.9';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=6.0';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=6.0';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=6.0';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=6.0';
+import { getExcerptForDossier } from '../data/excerpts.js?v=6.0';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -28,7 +28,7 @@ import {
   computeCriticalEyeStats,
   getEvidenceHistory,
   getRecentMovements
-} from './scoring.js?v=5.9';
+} from './scoring.js?v=6.0';
 import {
   getVotes,
   getVoteMeta,
@@ -53,8 +53,8 @@ import {
   recordSiteVisit,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=5.9';
-import { renderMatrixChart } from './matrix.js?v=5.9';
+} from './storage.js?v=6.0';
+import { renderMatrixChart } from './matrix.js?v=6.0';
 import {
   drawShareCard,
   drawSourceCard,
@@ -68,12 +68,13 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=5.9';
-import { createQuizController } from './quiz.js?v=5.9';
-import { createCompareController } from './compare.js?v=5.9';
-import { createHigherLowerController } from './higherLower.js?v=5.9';
+} from './shareCard.js?v=6.0';
+import { createQuizController } from './quiz.js?v=6.0';
+import { createCompareController } from './compare.js?v=6.0';
+import { createHigherLowerController } from './higherLower.js?v=6.0';
 import {
   fetchBackendHealth,
+  fetchLiveSignals,
   sendVisitorHeartbeat,
   fetchRemoteVoteCounts,
   pushVoteToBackend,
@@ -84,13 +85,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=5.9';
+} from './api.js?v=6.0';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=5.9';
+} from './verifier.js?v=6.0';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -106,8 +107,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=5.9';
-import { renderHowItWorksView } from './guide.js?v=5.9';
+} from './i18n.js?v=6.0';
+import { renderHowItWorksView } from './guide.js?v=6.0';
 
 const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -175,6 +176,8 @@ const state = {
   shareFormat: 'landscape',
   spotlightIdx: 0,
   backendHealth: null,
+  liveSignals: {},
+  liveSignalsUpdatedAt: null,
   visitors: { persisted: false, onlineNow: 1, last24h: 1, total: 1 },
   pendingPrefillCriteria: null
 };
@@ -776,6 +779,24 @@ function startTelemetryClock() {
    -------------------------------------------------------------------------- */
 
 async function hydrateBackend() {
+  // Cargar señales externas en paralelo sin bloquear la hidratación principal
+  fetchLiveSignals()
+    .then((sigRes) => {
+      if (sigRes?.ok && sigRes.data?.signals && typeof sigRes.data.signals === 'object') {
+        state.liveSignals = sigRes.data.signals;
+        state.liveSignalsUpdatedAt = sigRes.data.updatedAt || null;
+        if (isTerminalSplitDesktop() && state.selectedDossierId && state.liveSignals[state.selectedDossierId]) {
+          const sel = getDossierById(state.selectedDossierId);
+          if (sel) renderTerminalInspector(sel, { skipScrollTop: true });
+        }
+        if (state.activeDossierId && state.liveSignals[state.activeDossierId]) {
+          const active = getDossierById(state.activeDossierId);
+          if (active) renderDossierDetailInto(els.drawerContent, active, { isInline: false });
+        }
+      }
+    })
+    .catch(() => {});
+
   const [health, remoteVotes, publicSubs] = await Promise.all([
     fetchBackendHealth(),
     fetchRemoteVoteCounts(),
@@ -2331,6 +2352,43 @@ function isUuid(id) {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''));
 }
 
+function renderLiveSignalStripMarkup(dossierId) {
+  const sig = state.liveSignals?.[dossierId];
+  if (!sig) return '';
+  const lang = getLang();
+  const reading = lang === 'es' ? sig.badgeEs : sig.badgeEn || sig.badgeEs;
+  const href = safeUrl(sig.sourceUrl);
+  const tsIso = sig.checkedAt || state.liveSignalsUpdatedAt || '';
+  const timeUtc = tsIso ? `${String(tsIso).slice(11, 16)} UTC` : '';
+  const levelCls =
+    sig.level === 'verdict_suggested'
+      ? 'verdict_suggested'
+      : sig.level === 'attention'
+      ? 'attention'
+      : 'ok';
+
+  return `
+    <div class="live-signal-strip live-signal-strip--${levelCls}" data-live-signal="${escapeHtml(dossierId)}">
+      <div class="live-signal-strip__head">
+        <span class="live-signal-strip__pill">
+          <span class="live-signal-dot" aria-hidden="true"></span>
+          ${escapeHtml(t('liveSignalTag'))} · ${escapeHtml(sig.sensor || 'Live')}
+        </span>
+        <span class="live-signal-strip__meta">
+          ${timeUtc ? `<span>${escapeHtml(timeUtc)}</span>` : ''}
+          ${
+            href
+              ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('liveSignalSource'))} ↗</a>`
+              : ''
+          }
+        </span>
+      </div>
+      <div class="live-signal-strip__reading">${escapeHtml(reading)}</div>
+      <div class="live-signal-strip__foot">${escapeHtml(t('liveSignalFootnote'))}</div>
+    </div>
+  `;
+}
+
 function renderDossierDetailInto(container, dossier, { isInline = false } = {}) {
   if (!container || !dossier) return;
   const ev = computeEvidenceScore(dossier.criteria);
@@ -2453,6 +2511,9 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
       `
           : ''
       }
+
+      <!-- Automated External Live Sensor Strip (NOAA, Launch Library 2, Polymarket, Manifold, AARO) -->
+      ${renderLiveSignalStripMarkup(dossier.id)}
 
       <!-- Verdict Day Banner (Resolved Forecasts) or Expired Countdown Notice -->
       ${

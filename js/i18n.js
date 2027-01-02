@@ -778,7 +778,10 @@ const DICT = {
     evoTitle: 'Evolución de la evidencia',
     watchAlertAsk: '¿Aviso por correo SOLO cuando cambie {id}?',
     watchAlertBtn: 'Activar aviso',
-    watchAlertSynced: '★ Siguiendo {id} · Te avisaremos por correo si cambia su veredicto'
+    watchAlertSynced: '★ Siguiendo {id} · Te avisaremos por correo si cambia su veredicto',
+    liveSignalTag: 'SEÑAL EN VIVO',
+    liveSignalSource: 'Ver fuente',
+    liveSignalFootnote: 'Lectura externa automática (independiente de la nota editorial X/100)'
   },
 
   en: {
@@ -1188,7 +1191,10 @@ const DICT = {
     evoTitle: 'Evidence trajectory',
     watchAlertAsk: 'Email alert ONLY when {id} changes?',
     watchAlertBtn: 'Enable alert',
-    watchAlertSynced: '★ Following {id} · You will get an email only if its verdict changes'
+    watchAlertSynced: '★ Following {id} · You will get an email only if its verdict changes',
+    liveSignalTag: 'LIVE SENSOR',
+    liveSignalSource: 'View source',
+    liveSignalFootnote: 'Automated external reading (separate from editorial X/100 score)'
   },
 
   pt: {
@@ -1598,7 +1604,10 @@ const DICT = {
     evoTitle: 'Evolução da evidência',
     watchAlertAsk: 'Aviso por e-mail APENAS quando {id} mudar?',
     watchAlertBtn: 'Ativar aviso',
-    watchAlertSynced: '★ Seguindo {id} · Avisaremos por e-mail se mudar'
+    watchAlertSynced: '★ Seguindo {id} · Avisaremos por e-mail se mudar',
+    liveSignalTag: 'SINAL AO VIVO',
+    liveSignalSource: 'Ver fonte',
+    liveSignalFootnote: 'Leitura externa automática (separada da nota editorial X/100)'
   },
 
   fr: {
@@ -2008,7 +2017,10 @@ const DICT = {
     evoTitle: 'Évolution des preuves',
     watchAlertAsk: 'Alerte e-mail UNIQUEMENT si {id} change ?',
     watchAlertBtn: 'Activer l’alerte',
-    watchAlertSynced: '★ Suivi de {id} actif · Alerte e-mail en cas de changement'
+    watchAlertSynced: '★ Suivi de {id} actif · Alerte e-mail en cas de changement',
+    liveSignalTag: 'SIGNAL EN DIRECT',
+    liveSignalSource: 'Voir source',
+    liveSignalFootnote: 'Mesure externe automatique (séparée de la note éditoriale X/100)'
   },
 
   de: {
@@ -2418,7 +2430,10 @@ const DICT = {
     evoTitle: 'Verlauf der Evidenz',
     watchAlertAsk: 'E-Mail-Hinweis NUR wenn sich {id} ändert?',
     watchAlertBtn: 'Hinweis aktivieren',
-    watchAlertSynced: '★ {id} wird verfolgt · E-Mail-Hinweis bei Änderung aktiv'
+    watchAlertSynced: '★ {id} wird verfolgt · E-Mail-Hinweis bei Änderung aktiv',
+    liveSignalTag: 'LIVE-SENSOR',
+    liveSignalSource: 'Quelle öffnen',
+    liveSignalFootnote: 'Automatischer externer Messwert (getrennt von der redaktionellen X/100-Note)'
   }
 };
 
@@ -2491,7 +2506,7 @@ export async function loadLocaleData(lang = currentLang) {
   if (!SUPPORTED_SET.has(lang) || lang === 'es') return null;
   if (localeCache.has(lang)) return localeCache.get(lang);
   try {
-    const mod = await import(`../data/locales/${lang}.js?v=5.9`);
+    const mod = await import(`../data/locales/${lang}.js?v=6.0`);
     const payload = mod.default || mod;
     localeCache.set(lang, payload);
     return payload;
