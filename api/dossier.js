@@ -767,7 +767,7 @@ async function serveSitemap(req, res) {
 
   const homeAlts = [
     { lang: 'es', href: `${baseUrl}/` },
-    { lang: 'en', href: `${baseUrl}/?lang=en` },
+    { lang: 'en', href: `${baseUrl}/en` },
     { lang: 'x-default', href: `${baseUrl}/` }
   ];
   const guideAlts = [
@@ -778,6 +778,7 @@ async function serveSitemap(req, res) {
 
   const urls = [
     { loc: `${baseUrl}/`, lastmod: today, priority: '1.0', changefreq: 'daily', alts: homeAlts },
+    { loc: `${baseUrl}/en`, lastmod: today, priority: '1.0', changefreq: 'daily', alts: homeAlts },
     { loc: `${baseUrl}/como-funciona`, lastmod: today, priority: '0.9', changefreq: 'weekly', alts: guideAlts },
     { loc: `${baseUrl}/how-it-works`, lastmod: today, priority: '0.9', changefreq: 'weekly', alts: guideAlts },
     ...collectionUrls,
@@ -889,7 +890,7 @@ export default async function handler(req, res) {
       }
     };
     const hm = homeMeta[lang] || homeMeta.en;
-    const canonicalUrl = lang === 'es' ? `${baseUrl}/` : `${baseUrl}/?lang=${encodeURIComponent(lang)}`;
+    const canonicalUrl = lang === 'es' ? `${baseUrl}/` : `${baseUrl}/${encodeURIComponent(lang)}`;
     const ogImg = `${baseUrl}/api/og?lang=${encodeURIComponent(lang)}&v=7.5`;
     if (!template) {
       res.statusCode = 302;
@@ -901,7 +902,7 @@ export default async function handler(req, res) {
   <base href="/" />
   <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
   <link rel="alternate" hreflang="es" href="${escapeAttr(`${baseUrl}/`)}" />
-  <link rel="alternate" hreflang="en" href="${escapeAttr(`${baseUrl}/?lang=en`)}" />
+  <link rel="alternate" hreflang="en" href="${escapeAttr(`${baseUrl}/en`)}" />
   <link rel="alternate" hreflang="x-default" href="${escapeAttr(`${baseUrl}/`)}" />
   <meta property="og:locale" content="${escapeAttr(hm.locale)}" />
   <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />

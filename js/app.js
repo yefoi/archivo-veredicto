@@ -4332,11 +4332,14 @@ async function init() {
   const pathLower = window.location.pathname.toLowerCase();
   const viewParam = new URLSearchParams(window.location.search).get('view');
 
+  const pathLangMatch = pathLower.match(/^\/(en|pt|fr|de)\/?$/);
+  const initialForcedLang = window.__INITIAL_LANG__ || (pathLangMatch ? pathLangMatch[1] : null);
+  if (initialForcedLang && initialForcedLang !== getLang()) {
+    await handleLanguageChange(initialForcedLang, false, { manual: false });
+  }
+
   if (window.__INITIAL_COLLECTION__) {
     const col = window.__INITIAL_COLLECTION__;
-    if (window.__INITIAL_LANG__ && window.__INITIAL_LANG__ !== getLang()) {
-      await handleLanguageChange(window.__INITIAL_LANG__, false, { manual: false });
-    }
     state.activeCollection = col;
     if (col.filter?.status) state.status = col.filter.status;
     if (col.filter?.category) {

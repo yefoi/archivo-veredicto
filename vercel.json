@@ -8,12 +8,10 @@
     }
   },
   "rewrites": [
-    {
-      "source": "/",
-      "has": [{ "type": "query", "key": "lang", "value": "(?<lang>en|pt|fr|de)" }],
-      "destination": "/api/dossier?format=home&lang=:lang"
-    },
     { "source": "/en", "destination": "/api/dossier?format=home&lang=en" },
+    { "source": "/pt", "destination": "/api/dossier?format=home&lang=pt" },
+    { "source": "/fr", "destination": "/api/dossier?format=home&lang=fr" },
+    { "source": "/de", "destination": "/api/dossier?format=home&lang=de" },
     { "source": "/expediente/:id", "destination": "/api/dossier?id=:id" },
     { "source": "/embed/:id", "destination": "/api/dossier?format=embed&id=:id" },
     { "source": "/rss.xml", "destination": "/api/dossier?format=rss" },
