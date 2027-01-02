@@ -3,8 +3,8 @@
  * Incluye detección de colisiones para etiquetas y colocación limpia de cuadrantes.
  */
 
-import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap } from './scoring.js?v=5.4';
-import { t, getStatusText } from './i18n.js?v=5.4';
+import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap } from './scoring.js?v=5.5';
+import { t, getStatusText } from './i18n.js?v=5.5';
 
 const STATUS_COLORS = {
   confirmada: 'var(--status-confirmada)',
@@ -317,7 +317,7 @@ export function renderMatrixChart(container, dossiers, votes, onSelectDossier, g
       </div>
       <div class="matrix-tooltip__title">${pt.dossier.title}</div>
       <div class="matrix-tooltip__scores">
-        <span>${t('evLabelShort')}: <strong>${pt.ev}%</strong></span>
+        <span>${t('evLabelShort')}: <strong>${pt.ev}/100</strong></span>
         <span>${yLabel}</span>
       </div>
       <div class="matrix-tooltip__gap">Δ ${gapSign} pts · ${pt.hasQuorum ? t('matrixSourceCommunity') : t('matrixSourceBuzz')}</div>

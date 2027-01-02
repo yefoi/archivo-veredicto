@@ -131,8 +131,8 @@ export const EVIDENCE_HISTORY_BY_ID = {
     { label: '1 Ene', score: 40, note: 'NOAA SWPC tranquilo' }
   ],
   'EXP-072': [
-    { label: '2026', score: 56, note: 'Integración CLPS' },
-    { label: '1 Ene', score: 52, note: 'Ventana ene-feb 27' }
+    { label: '2026', score: 52, note: 'Ventana ene-feb' },
+    { label: '2 Ene', score: 24, note: 'Deslice a feb. 2027' }
   ],
   'EXP-073': [
     { label: '2026', score: 28, note: 'Ritmo lento aaro.mil' },
@@ -404,7 +404,8 @@ export function getQuadrantLabel(evidence, hypeValue, tr = null) {
   if (hypeValue === null || hypeValue === undefined || Number.isNaN(hypeValue)) {
     return tr ? tr('quadPendingVotes') : 'Sin quórum comunitario aún';
   }
-  if (evidence >= 50 && hypeValue >= 50) return tr ? tr('quadTrue') : 'Verdad contrastada';
+  if (evidence >= 85 && hypeValue >= 50) return tr ? tr('quadTrue') : 'Verdad contrastada';
+  if (evidence >= 50 && hypeValue >= 50) return tr ? tr('quadPartialBuzz') : 'Base real parcial con alto ruido';
   if (evidence < 50 && hypeValue >= 50) return tr ? tr('quadHype') : 'Alto hype, baja evidencia';
   if (evidence >= 50 && hypeValue < 50) return tr ? tr('quadUnderrated') : 'Hecho real subestimado';
   return tr ? tr('quadNoise') : 'Bulo o ruido enterrado';
@@ -547,16 +548,17 @@ export function getRecentMovements(dossiers) {
       seen.add(d.id);
       const hist = getEvidenceHistory(d);
       const delta = hist.length >= 2 ? hist[hist.length - 1].score - hist[hist.length - 2].score : 0;
-      list.push({ dossier: d, kind: 'override', delta, label: d.editorialNote || `${computeEvidenceScore(d.criteria)}%` });
+      list.push({ dossier: d, kind: 'override', delta, label: d.editorialNote || `${computeEvidenceScore(d.criteria)}/100` });
     }
   }
-  // 2) Curated explicit revisions (e.g. EXP-066 Artemis III -> IV)
+  // 2) Curated explicit revisions (e.g. EXP-072 Griffin-1, EXP-066 Artemis III -> IV)
   for (const d of dossiers) {
     if (!seen.has(d.id) && Array.isArray(d.revisions) && d.revisions.length > 0) {
       seen.add(d.id);
       const hist = getEvidenceHistory(d);
       const delta = hist.length >= 2 ? hist[hist.length - 1].score - hist[0].score : 0;
-      list.push({ dossier: d, kind: 'revision', delta, label: 'Artemis III → IV' });
+      const revLabel = d.revisions[0]?.shortLabel || 'Revisión';
+      list.push({ dossier: d, kind: 'revision', delta, label: revLabel });
     }
   }
   // 3) Short-term flash forecasts (14-30d)

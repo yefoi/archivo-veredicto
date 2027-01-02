@@ -16,6 +16,7 @@ const KEYS = {
   QUIZ_STREAK: 'av_quiz_streak_v1',
   WATCHLIST: 'av_watchlist_v1',
   VISITED: 'av_visited_v1',
+  VISIT_COUNT: 'av_visit_count_v1',
   TERM_PREFS: 'av_term_prefs_v1'
 };
 
@@ -227,6 +228,17 @@ export function markDossierVisited(dossierId) {
   return list;
 }
 
+export function recordSiteVisit() {
+  try {
+    const prev = Number(localStorage.getItem(KEYS.VISIT_COUNT) || '0') || 0;
+    const next = prev + 1;
+    localStorage.setItem(KEYS.VISIT_COUNT, String(next));
+    return next;
+  } catch {
+    return 1;
+  }
+}
+
 export function getTerminalPrefs() {
   return {
     crt: true,
@@ -234,7 +246,7 @@ export function getTerminalPrefs() {
     radarMode: 'hype',
     highHypeOnly: false,
     watchlistOnly: false,
-    hideEntryGaps: false,
+    hideEntryGaps: null,
     ...safeRead(KEYS.TERM_PREFS, {})
   };
 }

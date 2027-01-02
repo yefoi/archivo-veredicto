@@ -211,9 +211,9 @@ export default {
     },
     'EXP-029': {
       title: 'John Titor, le « voyageur temporel » de 2036',
-      subtitle: 'Le LARP fondateur d’internet (2000) : guerre civile US en 2008 et guerre nucléaire en 2015. Tout a échoué.',
+      subtitle: 'Il prétendait venir de 2036, mais ses prédictions vérifiables (guerre civile 2008 et guerre nucléaire 2015) ont expiré en 2015 : démentie.',
       originPlace: 'Forums Time Travel Institute / Art Bell BBS',
-      summary: 'En 2000–2001 un anonyme nommé John Titor prétendit venir de 2036 chercher un IBM 5100. Toutes ses prédictions vérifiables (guerre civile 2008, fin des JO, guerre nucléaire 2015) ont échoué.'
+      summary: 'En 2000-2001 un anonyme nommé John Titor prétendit venir de 2036 chercher un IBM 5100. Toutes ses prédictions vérifiables (guerre civile 2008, fin des JO, guerre nucléaire 2015) ont échoué avant fin 2015.'
     },
     'EXP-030': {
       title: 'HAARP comme arme climatique et sismique',
@@ -469,9 +469,9 @@ export default {
     },
     'EXP-072': {
       title: 'Décollage en janvier 2027 de l’atterrisseur lunaire Griffin-1 (NASA CLPS)',
-      subtitle: 'Prédiction courte (30 jours) : Astrobotic vise une fenêtre janvier-février 2027 sur Falcon Heavy vers le pôle Sud lunaire.',
+      subtitle: 'Prédiction courte (30 jours) : Wikipédia vise déjà février 2027 et le Post-Gazette n’évoque que 2027 sans date confirmée en janvier.',
       originPlace: 'Cap Canaveral LC-39A (NASA CLPS / Astrobotic / SpaceX)',
-      summary: 'La mission commerciale Griffin-1 d’Astrobotic (NASA CLPS) doit décoller sur Falcon Heavy en janvier/février 2027. Confirmée si le tir a lieu avant le 31 janvier 2027 à 23h59 UTC.'
+      summary: 'La mission Griffin-1 d’Astrobotic (NASA CLPS, Falcon Heavy) n’a pas de date confirmée en janvier : Wikipédia indique février 2027 et le Pittsburgh Post-Gazette de fin décembre mentionne seulement 2027. Confirmée uniquement si le tir a lieu avant le 31 janvier 2027 à 23h59 UTC.'
     },
     'EXP-073': {
       title: 'Le Pentagone / AARO publie une nouvelle vidéo ou un rapport PAN avant le 22 janv.',

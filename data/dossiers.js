@@ -1222,7 +1222,7 @@ export const DOSSIERS = [
   {
     id: 'EXP-029',
     title: 'John Titor, el «viajero en el tiempo» del año 2036',
-    subtitle: 'El LARP fundacional de internet (2000): predijo guerra civil en EE. UU. en 2008 y guerra nuclear en 2015… todo falló.',
+    subtitle: 'Decía venir de 2036, pero sus predicciones comprobables (guerra civil en EE. UU. en 2008 y guerra nuclear en 2015) vencieron en 2015: desmentida.',
     status: 'desmentida',
     category: 'Internet Lore & 4chan',
     originYear: 2000,
@@ -2724,6 +2724,7 @@ export const DOSSIERS = [
     revisions: [
       {
         date: '2027-01-01',
+        shortLabel: 'Artemis III -> IV',
         note: 'Actualizado tras la reestructuración oficial de la NASA (feb 2026): Artemis III dejó de ser un alunizaje (pasa a prueba de acoplamiento en órbita terrestre baja en 2027) y el objetivo de alunizaje tripulado pasó a Artemis IV (plazo 31 dic 2028).',
         noteEn: 'Updated after NASA’s February 2026 restructuring: Artemis III was reprofiled into a 2027 low Earth orbit docking test flight, shifting the first crewed lunar landing to Artemis IV (2028-12-31 deadline).'
       }
@@ -2943,41 +2944,50 @@ export const DOSSIERS = [
   {
     id: 'EXP-072',
     title: 'Despegue en enero de 2027 de la misión lunar comercial Griffin-1 (NASA CLPS)',
-    subtitle: 'Pronóstico corto (30 días): Astrobotic prepara el módulo Griffin-1 en un Falcon Heavy rumbo al Polo Sur lunar en ventana enero-febrero de 2027.',
+    subtitle: 'Pronóstico corto (30 días): aunque el calendario previo contemplaba enero, Wikipedia ya apunta a febrero de 2027 y el Post-Gazette solo confirma lanzamiento en 2027.',
     status: 'en_curso',
     category: 'Geopolítica y Predicción',
     originYear: 2027,
     originSourceId: 'foia-senado',
     originPlace: 'Cabo Cañaveral LC-39A (NASA CLPS / Astrobotic / SpaceX)',
     deadline: '2027-01-31',
-    lastReviewed: '2027-01-01',
+    lastReviewed: '2027-01-02',
     shortTerm: true,
     featured: true,
     criteria: {
-      primaryDocs: 14,
-      independentCorroboration: 12,
-      falsifiability: 10,
-      empiricalConsistency: 9,
-      sourceTrackRecord: 7
+      primaryDocs: 8,
+      independentCorroboration: 6,
+      falsifiability: 5,
+      empiricalConsistency: 2,
+      sourceTrackRecord: 3
     },
     communityYes: 0,
     communityNo: 0,
     summary:
-      'Predicción a 30 días sobre un hito espacial verificable en vivo. La misión comercial Griffin Mission One de Astrobotic (contrato NASA CLPS), equipada con el rover FLIP de Venturi Astrolab y CubeRover hacia Mons Mouton en el Polo Sur lunar, tiene ventana objetivo de lanzamiento en enero/febrero de 2027 a bordo de un Falcon Heavy de SpaceX desde el Complejo 39A. Este expediente se resuelve como Confirmada si el Falcon Heavy despega con Griffin-1 antes del 31 de enero de 2027 a las 23:59 UTC, y como Desmentida si se aplaza a febrero o más tarde.',
+      'Predicción a 30 días sobre un hito espacial verificable en vivo. La misión comercial Griffin Mission One de Astrobotic (contrato NASA CLPS, con el rover FLIP de Venturi Astrolab rumbo al Polo Sur lunar en un Falcon Heavy desde LC-39A) partió con ventana objetivo a inicios de 2027, pero sin fecha cerrada en enero: Wikipedia ya la sitúa en febrero de 2027 y una crónica del Pittsburgh Post-Gazette de finales de diciembre de 2026 solo indica que despegará en algún momento de 2027. Este expediente se resuelve como Confirmada únicamente si el Falcon Heavy despega con Griffin-1 antes del 31 de enero de 2027 (23:59 UTC), y como Desmentida si se desliza a febrero o más tarde.',
     whatWasTrue: [
-      'La misión Griffin-1 está contratada oficialmente dentro del programa NASA CLPS con lanzador Falcon Heavy asignado y carga útil comercial confirmada (>445 kg).'
+      'La misión Griffin-1 existe con contrato NASA CLPS, lanzador SpaceX Falcon Heavy asignado y carga útil comercial confirmada (>445 kg).'
     ],
     whatWasFalse: [
-      'Las ventanas lunares comerciales sufren frecuentes aplazamientos técnicos y meteorológicos de última hora, por lo que deslizarse de enero a febrero es muy habitual.'
+      'No existe fecha oficial cerrada para enero de 2027: los calendarios públicos ya apuntan a febrero de 2027 y la prensa especializada de finales de diciembre solo confirma el año 2027.'
+    ],
+    revisions: [
+      {
+        date: '2027-01-02',
+        shortLabel: 'Ventana feb. 2027',
+        note: 'Revisión editorial (52 -> 24/100): Wikipedia ya sitúa el lanzamiento en febrero de 2027 y la cobertura del Pittsburgh Post-Gazette de finales de diciembre solo confirma despegue en 2027 sin fecha de enero.',
+        noteEn: 'Editorial review (52 -> 24/100): Wikipedia now points to February 2027 and late-December Pittsburgh Post-Gazette coverage only cites a general 2027 launch with no January date.'
+      }
     ],
     timeline: [
       { year: '2025 - 2026', label: 'Integración de carga útil comercial (FLIP rover y CubeRover) tras el rediseño de objetivos CLPS.', type: 'evidencia' },
-      { year: '1 Ene 2027', label: 'Arranca la ventana enero-febrero 2027 para lanzamiento desde Cabo Cañaveral LC-39A.', type: 'origen' },
+      { year: 'Dic 2026 - Ene 2027', label: 'Sin fecha firme de enero: Wikipedia apunta a febrero de 2027 y el Pittsburgh Post-Gazette solo cita 2027.', type: 'evidencia' },
       { year: '31 Ene 2027', label: 'Día del Veredicto: registro oficial de despegue en NASA / SpaceX.', type: 'prediccion' }
     ],
     sources: [
-      { label: 'NASA: Commercial Lunar Payload Services (CLPS)', url: 'https://www.nasa.gov/commercial-lunar-payload-services/' },
-      { label: 'Wikipedia: Griffin Mission One', url: 'https://en.wikipedia.org/wiki/Griffin_Mission_One' }
+      { label: 'Pittsburgh Post-Gazette: Astrobotic Griffin Mission Update (Dec 2026)', url: 'https://www.post-gazette.com/business/technology/astrobotic-griffin-voyager-nasa-moon-base-lunar-lander-spacex-GCNVF3PHZVEHPEP4L53VORGOEI/' },
+      { label: 'Wikipedia: Griffin Mission One (Feb 2027 Window)', url: 'https://en.wikipedia.org/wiki/Griffin_Mission_One' },
+      { label: 'NASA: Commercial Lunar Payload Services (CLPS)', url: 'https://www.nasa.gov/commercial-lunar-payload-services/' }
     ],
     books: [],
     communityNotes: []

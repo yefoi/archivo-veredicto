@@ -3,9 +3,9 @@
  * Incluye expedientes, diploma del reto diario, verificaciones y fichas de fuentes.
  */
 
-import { computeSourceAccuracy } from '../data/sources.js?v=5.4';
-import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo, computeBrierScore } from './scoring.js?v=5.4';
-import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=5.4';
+import { computeSourceAccuracy } from '../data/sources.js?v=5.5';
+import { computeEvidenceScore, computeCommunityScore, getEffectiveHypeMetric, computeGap, formatDeadlineInfo, computeBrierScore } from './scoring.js?v=5.5';
+import { t, getStatusText, getCategoryLabel, getDateLocale, getLang } from './i18n.js?v=5.5';
 
 const STAMP_COLORS = {
   confirmada: { fg: '#0f7a4a', bg: '#dff4e9' },
@@ -140,7 +140,7 @@ function drawLandscapeCard(canvas, dossier, userVote, communityOverride) {
 
   ctx.fillStyle = '#0f7a4a';
   ctx.font = '700 68px "IBM Plex Mono", monospace';
-  ctx.fillText(`${ev}%`, 92, boxY + 116);
+  ctx.fillText(`${ev}/100`, 92, boxY + 116);
 
   ctx.fillStyle = '#e8e1d2';
   ctx.fillRect(92, boxY + 140, boxW - 48, 14);
@@ -270,7 +270,7 @@ function drawStoryCard(canvas, dossier, userVote, communityOverride) {
 
   ctx.fillStyle = '#0f7a4a';
   ctx.font = '700 112px "IBM Plex Mono", monospace';
-  ctx.fillText(`${ev}%`, 146, bY1 + 178);
+  ctx.fillText(`${ev}/100`, 146, bY1 + 178);
 
   ctx.fillStyle = '#e8e1d2';
   ctx.fillRect(146, bY1 + 206, W - 292, 24);
@@ -386,7 +386,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
     const statsY = 278;
     const cardW = (W - 136 - 36) / 3;
     const kpis = [
-      { label: 'EVIDENCIA SUGERIDA', val: `${score}%`, color: '#0f7a4a' },
+      { label: 'EVIDENCIA SUGERIDA', val: `${score}/100`, color: '#0f7a4a' },
       { label: 'CONFIANZA CALIBRADA', val: `${confPct}%`, color: '#1d5d8c' },
       { label: 'RIESGO DIFAMACIÓN', val: `${defPct}%`, color: defPct >= 35 ? '#991b1b' : '#0f7a4a' }
     ];
@@ -479,7 +479,7 @@ export function drawVerifierCard(canvas, report, format = 'landscape') {
   ctx.fillText('ÍNDICE DE EVIDENCIA AUDITADO', 146, 998);
   ctx.fillStyle = '#0f7a4a';
   ctx.font = '700 116px "IBM Plex Mono", monospace';
-  ctx.fillText(`${score}%`, 146, 1126);
+  ctx.fillText(`${score}/100`, 146, 1126);
   ctx.fillStyle = '#e8e1d2';
   ctx.fillRect(146, 1158, W - 292, 24);
   ctx.fillStyle = '#0f7a4a';
@@ -761,7 +761,7 @@ export function drawAsciiPosterCard(canvas, dossier, asciiObj, communityOverride
   const barY = 358;
   ctx.fillStyle = '#839bb2';
   ctx.font = '700 14px "IBM Plex Mono", monospace';
-  ctx.fillText(`${t('evMeterTitle')}: ${ev}%`, rx, barY);
+  ctx.fillText(`${t('evMeterTitle')}: ${ev}/100`, rx, barY);
   ctx.fillStyle = '#152d46';
   ctx.fillRect(rx, barY + 10, rw, 16);
   ctx.fillStyle = '#fea736';
@@ -808,7 +808,7 @@ export function buildAsciiShareText(dossier, asciiObj, communityOverride = null)
     asciiObj?.art || '',
     '```',
     `${dossier.title} | ${statusLabel}`,
-    `${t('evLabelShort')}: ${ev}% | ${commText}`,
+    `${t('evLabelShort')}: ${ev}/100 | ${commText}`,
     pageUrl
   ].join('\n');
 }
@@ -831,8 +831,8 @@ export function buildSocialShareLinks(dossier, userVote, communityOverride = nul
   const gap = computeGap(ev, hype.value);
   const pageUrl = getDossierShareUrl(dossier.id);
   const commLine = hasComm
-    ? `${t('evLabelShort')}: ${ev}% | ${t('hpLabelShort')}: ${comm.percent}% (${gap > 0 ? '+' + gap : gap} pts)`
-    : `${t('evLabelShort')}: ${ev}% | ${t('buzzLabelShort')}: ${hype.value}/100 (${gap > 0 ? '+' + gap : gap} pts)`;
+    ? `${t('evLabelShort')}: ${ev}/100 | ${t('hpLabelShort')}: ${comm.percent}% (${gap > 0 ? '+' + gap : gap} pts)`
+    : `${t('evLabelShort')}: ${ev}/100 | ${t('buzzLabelShort')}: ${hype.value}/100 (${gap > 0 ? '+' + gap : gap} pts)`;
   const text = `${dossier.id} · ${dossier.title}\n${commLine}\nTinfoilRadar | ${t('navQuiz')}`;
   return {
     pageUrl,
@@ -895,7 +895,7 @@ export function drawCompareCard(canvas, dossierA, dossierB) {
 
     ctx.fillStyle = isHigher ? '#22c55e' : '#fea736';
     ctx.font = '700 84px "IBM Plex Mono", monospace';
-    ctx.fillText(`${ev}%`, x + 24, 378);
+    ctx.fillText(`${ev}/100`, x + 24, 378);
 
     ctx.fillStyle = '#6f879f';
     ctx.font = '700 13px "IBM Plex Mono", monospace';
@@ -1106,7 +1106,7 @@ export function drawVoteReceiptCard(canvas, dossier, stance, votedAtIso = null, 
 
   ctx.fillStyle = '#fea736';
   ctx.font = '800 72px "IBM Plex Mono", monospace';
-  ctx.fillText(`${ev}%`, box2X + 24, boxY + 118);
+  ctx.fillText(`${ev}/100`, box2X + 24, boxY + 118);
 
   ctx.fillStyle = '#152d46';
   ctx.fillRect(box2X + 24, boxY + 140, boxW - 48, 14);
@@ -1216,7 +1216,7 @@ export function drawVerdictDayCard(canvas, dossier, comm, userForecast = null) {
   ctx.fillText(`${vp.isConfirmed ? '✓' : '✕'} ${vp.statusLabel}`, 82, 148);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#fea736';
-  ctx.fillText(`EV ${vp.ev}%`, W - 82, 148);
+  ctx.fillText(`EV ${vp.ev}/100`, W - 82, 148);
   ctx.textAlign = 'left';
 
   // Title & Subtitle
@@ -1245,7 +1245,7 @@ export function drawVerdictDayCard(canvas, dossier, comm, userForecast = null) {
   ctx.fillText(t('commMeterTitle', { n: comm.total }), 82, boxY + 36);
   ctx.fillStyle = '#fea736';
   ctx.font = '800 60px "IBM Plex Mono", monospace';
-  ctx.fillText(vp.hitPct !== null ? `${vp.hitPct}%` : `${vp.ev}%`, 82, boxY + 114);
+  ctx.fillText(vp.hitPct !== null ? `${vp.hitPct}%` : `${vp.ev}/100`, 82, boxY + 114);
   ctx.fillStyle = '#b6c7d8';
   ctx.font = '600 15px "IBM Plex Mono", monospace';
   const commLine = vp.hitPct !== null

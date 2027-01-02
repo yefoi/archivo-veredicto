@@ -211,9 +211,9 @@ export default {
     },
     'EXP-029': {
       title: 'John Titor, "Time Traveler" from 2036',
-      subtitle: 'The foundational internet LARP (2000): predicted U.S. civil war in 2008 and nuclear war in 2015. Every forecast missed.',
+      subtitle: 'Claimed to arrive from 2036, yet every testable forecast (2008 U.S. civil war and 2015 nuclear war) expired in 2015: debunked.',
       originPlace: 'Time Travel Institute / Art Bell BBS',
-      summary: 'Between Nov 2000 and Mar 2001 an anonymous poster called John Titor claimed to be a soldier from 2036 sent back for an IBM 5100. His faux technical manuals captivated the web, yet every testable forecast (2008 civil war, no Olympics after 2004, WW3 in 2015) failed.'
+      summary: 'Between Nov 2000 and Mar 2001 an anonymous poster called John Titor claimed to be a soldier from 2036 sent back for an IBM 5100. His faux technical manuals captivated the web, yet every testable forecast (2008 civil war, no Olympics after 2004, WW3 in 2015) failed by 2015.'
     },
     'EXP-030': {
       title: 'HAARP as a Weather & Earthquake Weapon',
@@ -469,9 +469,9 @@ export default {
     },
     'EXP-072': {
       title: 'NASA CLPS Griffin-1 Lunar Lander Launches Before End of January 2027',
-      subtitle: '30-day short forecast: Astrobotic targets a Jan/Feb 2027 Falcon Heavy window to carry the FLIP rover to the lunar South Pole.',
+      subtitle: '30-day short forecast: Wikipedia already points toward February 2027 and late-December Post-Gazette reporting only cites a 2027 launch.',
       originPlace: 'Kennedy Space Center LC-39A (NASA CLPS / Astrobotic / SpaceX)',
-      summary: 'A 30-day live spaceflight benchmark. Astrobotic’s NASA CLPS Griffin Mission One, carrying Venturi Astrolab’s FLIP rover and CubeRover aboard a SpaceX Falcon Heavy, targets a January/February 2027 launch window. Resolves Confirmed if liftoff occurs by Jan 31, 2027 23:59 UTC, and Debunked if it slips to February or later.'
+      summary: 'A 30-day live spaceflight check. Astrobotic’s NASA CLPS Griffin Mission One (carrying Astrolab’s FLIP rover aboard a SpaceX Falcon Heavy) has no confirmed January launch date: Wikipedia already lists February 2027 and late-December Pittsburgh Post-Gazette coverage only says sometime in 2027. Resolves Confirmed only if liftoff occurs by Jan 31, 2027 23:59 UTC.'
     },
     'EXP-073': {
       title: 'Pentagon / AARO Releases New Official UAP Video or Report Before Jan 22',

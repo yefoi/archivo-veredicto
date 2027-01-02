@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.4';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.4';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.4';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.4';
-import { getExcerptForDossier } from '../data/excerpts.js?v=5.4';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.5';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.5';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.5';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.5';
+import { getExcerptForDossier } from '../data/excerpts.js?v=5.5';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -28,7 +28,7 @@ import {
   computeCriticalEyeStats,
   getEvidenceHistory,
   getRecentMovements
-} from './scoring.js?v=5.4';
+} from './scoring.js?v=5.5';
 import {
   getVotes,
   getVoteMeta,
@@ -50,10 +50,11 @@ import {
   toggleWatchlistItem,
   getVisitedDossiers,
   markDossierVisited,
+  recordSiteVisit,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=5.4';
-import { renderMatrixChart } from './matrix.js?v=5.4';
+} from './storage.js?v=5.5';
+import { renderMatrixChart } from './matrix.js?v=5.5';
 import {
   drawShareCard,
   drawSourceCard,
@@ -67,10 +68,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=5.4';
-import { createQuizController } from './quiz.js?v=5.4';
-import { createCompareController } from './compare.js?v=5.4';
-import { createHigherLowerController } from './higherLower.js?v=5.4';
+} from './shareCard.js?v=5.5';
+import { createQuizController } from './quiz.js?v=5.5';
+import { createCompareController } from './compare.js?v=5.5';
+import { createHigherLowerController } from './higherLower.js?v=5.5';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -83,13 +84,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=5.4';
+} from './api.js?v=5.5';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=5.4';
+} from './verifier.js?v=5.5';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -105,8 +106,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=5.4';
-import { renderHowItWorksView } from './guide.js?v=5.4';
+} from './i18n.js?v=5.5';
+import { renderHowItWorksView } from './guide.js?v=5.5';
 
 const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -129,6 +130,11 @@ function extractDossierNum(id) {
 }
 
 const initialPrefs = getTerminalPrefs();
+const siteVisitCount = recordSiteVisit();
+const initialHideEntryGaps =
+  initialPrefs.hideEntryGaps === true || initialPrefs.hideEntryGaps === false
+    ? initialPrefs.hideEntryGaps
+    : siteVisitCount >= 2;
 
 const state = {
   theme: 'terminal',
@@ -139,7 +145,7 @@ const state = {
   category: 'all',
   sort: 'featured',
   filtersOpen: false,
-  hideEntryGaps: Boolean(initialPrefs.hideEntryGaps),
+  hideEntryGaps: initialHideEntryGaps,
   highHypeOnly: Boolean(initialPrefs.highHypeOnly),
   watchlistOnly: Boolean(initialPrefs.watchlistOnly),
   compactFeed: Boolean(initialPrefs.compact),
@@ -467,7 +473,7 @@ function renderEvolutionSparklineMarkup(dossier) {
     <div class="evo-spark-box">
       <div class="evo-spark-box__head">
         <span>${escapeHtml(t('evoTitle'))}</span>
-        <span class="evo-spark-box__delta ${deltaCls}">${escapeHtml(first.label)}: ${first.score}% → ${escapeHtml(last.label)}: ${last.score}% (${escapeHtml(deltaStr)})</span>
+        <span class="evo-spark-box__delta ${deltaCls}">${escapeHtml(first.label)}: ${first.score}/100 → ${escapeHtml(last.label)}: ${last.score}/100 (${escapeHtml(deltaStr)})</span>
       </div>
       <svg class="evo-spark-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${escapeHtml(t('evoTitle'))}">
         <path d="${areaD}" class="evo-spark-area"></path>
@@ -476,7 +482,7 @@ function renderEvolutionSparklineMarkup(dossier) {
           .map(
             (p, idx) => `
           <circle cx="${p.x}" cy="${p.y}" r="${idx === coords.length - 1 ? 3.4 : 2.3}" class="evo-spark-dot ${idx === coords.length - 1 ? 'is-last' : ''}">
-            <title>${escapeHtml(p.label)}: ${p.score}% (${escapeHtml(p.note || '')})</title>
+            <title>${escapeHtml(p.label)}: ${p.score}/100 (${escapeHtml(p.note || '')})</title>
           </circle>
         `
           )
@@ -535,7 +541,7 @@ function renderEyeModal() {
                 </div>
                 <div class="eye-row__foot">
                   <span>◎ <strong>${it.prob}%</strong></span>
-                  <span>${escapeHtml(t('evLabelShort'))} ${ev}%</span>
+                  <span>${escapeHtml(t('evLabelShort'))} ${ev}/100</span>
                   ${badge}
                 </div>
               </button>
@@ -891,7 +897,7 @@ function syncAdvancedFiltersUI() {
     els.filtersActiveBadge.hidden = activeCount === 0;
   }
   if (els.entryReopenBtn) {
-    els.entryReopenBtn.hidden = !state.hideEntryGaps || Boolean(state.activeCollection);
+    els.entryReopenBtn.hidden = true;
   }
 }
 
@@ -957,7 +963,7 @@ function renderWireTicker() {
           <button type="button" class="wire-item" data-wire-id="${escapeHtml(d.id)}">
             <span class="wire-item__code">${escapeHtml(d.id)}</span>
             <span>${escapeHtml(d.title)}</span>
-            <span>[${st} · ${t('evLabelShort')} ${ev}% / ${commLabel}]</span>
+            <span>[${st} · ${t('evLabelShort')} ${ev}/100 / ${commLabel}]</span>
             <span class="wire-item__sep">///</span>
           </button>
         `;
@@ -1044,7 +1050,7 @@ function renderSpotlight() {
     <div class="duel-strip">
       <div>
         <div class="duel-side__label">${escapeHtml(t('evLabelShort'))}</div>
-        <div class="duel-side__val duel-side__val--ev">${ev}%</div>
+        <div class="duel-side__val duel-side__val--ev">${ev}/100</div>
       </div>
       <span class="duel-vs">${gap > 0 ? `+${gap} HYPE` : `${gap} PTS`}</span>
       <div style="text-align: right;">
@@ -1220,7 +1226,12 @@ function renderTermRadar() {
   } else if (state.radarMode === 'reloj') {
     ranked = ranked
       .filter((x) => x.d.deadline)
-      .sort((a, b) => new Date(a.d.deadline).getTime() - new Date(b.d.deadline).getTime());
+      .sort((a, b) => {
+        const aLive = a.d.status === 'en_curso' ? 0 : 1;
+        const bLive = b.d.status === 'en_curso' ? 0 : 1;
+        if (aLive !== bLive) return aLive - bLive;
+        return new Date(a.d.deadline).getTime() - new Date(b.d.deadline).getTime();
+      });
   } else if (state.radarMode === 'real') {
     ranked = ranked.sort((a, b) => b.ev - a.ev);
   } else {
@@ -1261,14 +1272,22 @@ function renderTermRadar() {
             rightMetric = trend.recentVotes > 0 ? `${trend.recentVotes}v` : `${trend.recentChecks}chk`;
             metricCls = 'term-radar__gap';
           } else {
-            rightMetric = comm.total > 0 ? `${comm.total}v` : dl ? `${dl.days}d` : `${ev}%`;
+            rightMetric = comm.total > 0 ? `${comm.total}v` : dl && d.status === 'en_curso' ? `${dl.days}d` : `${ev}/100`;
             metricCls = 'term-radar__gap term-radar__gap--ok';
           }
         } else if (state.radarMode === 'reloj' && dl) {
-          rightMetric = dl.expired ? 'VENC.' : `${dl.days}d`;
-          metricCls = 'term-radar__gap';
+          if (d.status === 'desmentida') {
+            rightMetric = t('radarResolvedDebunked');
+            metricCls = 'term-radar__gap';
+          } else if (d.status === 'confirmada') {
+            rightMetric = t('radarResolvedConfirmed');
+            metricCls = 'term-radar__gap term-radar__gap--ok';
+          } else {
+            rightMetric = dl.expired ? 'VENC.' : `${dl.days}d`;
+            metricCls = 'term-radar__gap';
+          }
         } else if (state.radarMode === 'real') {
-          rightMetric = `${ev}%`;
+          rightMetric = `${ev}/100`;
           metricCls = 'term-radar__gap term-radar__gap--ok';
         }
         return `
@@ -1300,9 +1319,60 @@ function renderTermRadar() {
 function renderEntryGaps() {
   syncEyeBadge();
   if (!els.gapsEntryStrip) return;
-  if (state.hideEntryGaps || state.activeCollection) {
+  if (state.activeCollection) {
     els.gapsEntryStrip.hidden = true;
     els.gapsEntryStrip.innerHTML = '';
+    syncAdvancedFiltersUI();
+    return;
+  }
+
+  const moves = getRecentMovements(getAllDossiers());
+  const eyeStats = syncEyeBadge();
+  const isCollapsed = Boolean(state.hideEntryGaps);
+  els.gapsEntryStrip.classList.toggle('is-collapsed', isCollapsed);
+
+  const movesBarHtml = `
+    <div class="entry-moves-bar">
+      <div class="entry-moves-bar__list">
+        <span class="entry-moves-bar__label">${escapeHtml(t('movesLabel'))}</span>
+        ${moves
+          .map((m) => {
+            const dl = fmtDeadline(m.dossier.deadline);
+            const tag =
+              m.kind === 'flash'
+                ? `${t('flashTag')} · ${dl ? dl.shortLabel : m.label}`
+                : m.delta !== 0
+                ? `${m.delta > 0 ? '+' : ''}${m.delta} pts · ${m.label}`
+                : m.label;
+            return `<button type="button" class="entry-move-chip" data-entry-id="${escapeHtml(m.dossier.id)}"><strong>${escapeHtml(m.dossier.id)}</strong> <span>${escapeHtml(tag)}</span></button>`;
+          })
+          .join('')}
+      </div>
+      <div class="entry-moves-bar__ctas">
+        <button type="button" class="entry-cta-chip" id="entry-eye-btn">◎ ${escapeHtml(t('eyeBtnLabel'))}${eyeStats.total > 0 ? ` (${eyeStats.total})` : ''}</button>
+        <button type="button" class="entry-cta-chip entry-cta-chip--quiz" id="entry-quiz-btn">🟩 ${escapeHtml(t('entryQuizCta'))} →</button>
+        ${
+          isCollapsed
+            ? `<button type="button" class="entry-cta-chip" id="entry-show-btn">${escapeHtml(t('entryShowBtn'))} ▾</button>`
+            : ''
+        }
+      </div>
+    </div>
+  `;
+
+  if (isCollapsed) {
+    els.gapsEntryStrip.hidden = false;
+    els.gapsEntryStrip.innerHTML = movesBarHtml;
+    els.gapsEntryStrip.querySelector('#entry-show-btn')?.addEventListener('click', () => {
+      state.hideEntryGaps = false;
+      saveTerminalPrefs({ hideEntryGaps: false });
+      renderEntryGaps();
+    });
+    els.gapsEntryStrip.querySelector('#entry-eye-btn')?.addEventListener('click', openEyeModal);
+    els.gapsEntryStrip.querySelector('#entry-quiz-btn')?.addEventListener('click', () => switchView('reto'));
+    els.gapsEntryStrip.querySelectorAll('[data-entry-id]').forEach((btn) => {
+      btn.addEventListener('click', () => openDossier(btn.dataset.entryId));
+    });
     syncAdvancedFiltersUI();
     return;
   }
@@ -1342,9 +1412,6 @@ function renderEntryGaps() {
     topLiveCard && { ...topLiveCard, tag: t('entryCardLiveTag'), tone: 'live' }
   ].filter(Boolean);
 
-  const moves = getRecentMovements(getAllDossiers());
-  const eyeStats = syncEyeBadge();
-
   els.gapsEntryStrip.hidden = false;
   els.gapsEntryStrip.innerHTML = `
     <div class="entry-gaps__head">
@@ -1352,12 +1419,12 @@ function renderEntryGaps() {
         <strong class="entry-gaps__title">${escapeHtml(t('entryHeadline'))}</strong>
         <span class="entry-gaps__sub">${escapeHtml(t('entrySub'))}</span>
       </div>
-      <button type="button" class="btn btn--subtle btn--sm" id="entry-hide-btn">${escapeHtml(t('entryHideBtn'))}</button>
+      <button type="button" class="btn btn--subtle btn--sm" id="entry-hide-btn">${escapeHtml(t('entryHideBtn'))} ▴</button>
     </div>
     <div class="entry-gaps__grid">
       ${cards
         .map((c) => {
-          const hypeLabel = c.hype.hasQuorum ? `${t('hpLabelShort')} ${c.hype.value}%` : `${t('buzzLabelShort')} ${c.hype.value}`;
+          const hypeLabel = c.hype.hasQuorum ? `${t('hpLabelShort')} ${c.hype.value}%` : `${t('buzzLabelShort')} ${c.hype.value}/100`;
           const deltaStr = c.gap > 0 ? `+${c.gap} pts` : `${c.gap} pts`;
           return `
             <button type="button" class="entry-gap-card entry-gap-card--${c.tone}" data-entry-id="${escapeHtml(c.d.id)}">
@@ -1367,7 +1434,7 @@ function renderEntryGaps() {
               </div>
               <div class="entry-gap-card__name">${escapeHtml(c.d.id)} · ${escapeHtml(c.d.title)}</div>
               <div class="entry-gap-card__foot">
-                <span class="entry-gap-card__ev">${escapeHtml(t('evLabelShort'))} <strong>${c.ev}%</strong></span>
+                <span class="entry-gap-card__ev">${escapeHtml(t('evLabelShort'))} <strong>${c.ev}/100</strong></span>
                 <span class="entry-gap-card__vs">vs</span>
                 <span class="entry-gap-card__hp">${escapeHtml(hypeLabel)}</span>
                 <span class="entry-gap-card__cta">${escapeHtml(t('entryOpenDossier'))} →</span>
@@ -1377,27 +1444,7 @@ function renderEntryGaps() {
         })
         .join('')}
     </div>
-    <div class="entry-moves-bar">
-      <div class="entry-moves-bar__list">
-        <span class="entry-moves-bar__label">${escapeHtml(t('movesLabel'))}</span>
-        ${moves
-          .map((m) => {
-            const dl = fmtDeadline(m.dossier.deadline);
-            const tag =
-              m.kind === 'flash'
-                ? `${t('flashTag')} · ${dl ? dl.shortLabel : m.label}`
-                : m.delta !== 0
-                ? `${m.delta > 0 ? '+' : ''}${m.delta} pts · ${m.label}`
-                : m.label;
-            return `<button type="button" class="entry-move-chip" data-entry-id="${escapeHtml(m.dossier.id)}"><strong>${escapeHtml(m.dossier.id)}</strong> <span>${escapeHtml(tag)}</span></button>`;
-          })
-          .join('')}
-      </div>
-      <div class="entry-moves-bar__ctas">
-        <button type="button" class="entry-cta-chip" id="entry-eye-btn">◎ ${escapeHtml(t('eyeBtnLabel'))}${eyeStats.total > 0 ? ` (${eyeStats.total})` : ''}</button>
-        <button type="button" class="entry-cta-chip entry-cta-chip--quiz" id="entry-quiz-btn">🟩 ${escapeHtml(t('entryQuizCta'))} →</button>
-      </div>
-    </div>
+    ${movesBarHtml}
   `;
 
   els.gapsEntryStrip.querySelector('#entry-hide-btn')?.addEventListener('click', () => {
@@ -1543,6 +1590,9 @@ function getFilteredDossiers() {
       case 'hype_gap':
         return computeGap(evB, hypeB) - computeGap(evA, hypeA);
       case 'deadline': {
+        const aLive = a.status === 'en_curso' && a.deadline ? 0 : a.deadline ? 1 : 2;
+        const bLive = b.status === 'en_curso' && b.deadline ? 0 : b.deadline ? 1 : 2;
+        if (aLive !== bLive) return aLive - bLive;
         const da = a.deadline ? new Date(a.deadline).getTime() : Number.MAX_SAFE_INTEGER;
         const db = b.deadline ? new Date(b.deadline).getTime() : Number.MAX_SAFE_INTEGER;
         return da - db;
@@ -1663,7 +1713,7 @@ function renderDirectory() {
 
             <div class="term-row__right">
               <div class="term-row__nums">
-                <span class="term-num-ev" title="${escapeHtml(evTip)}">${escapeHtml(t('evLabelShort'))} ${ev}%</span>
+                <span class="term-num-ev" title="${escapeHtml(evTip)}">${escapeHtml(t('evLabelShort'))} ${ev}/100</span>
                 <span class="term-num-hype" title="${escapeHtml(hpTip)}">${escapeHtml(hpLabel)}</span>
               </div>
               <div class="term-spark" title="${escapeHtml(evTip)}">
@@ -1728,7 +1778,7 @@ function renderDirectory() {
               <div title="${escapeHtml(evTip)}">
                 <div class="meter__row">
                   <span class="meter__label">${escapeHtml(t('evMeterTitle'))}</span>
-                  <span class="meter__value" style="color: var(--meter-evidence);">${ev}%</span>
+                  <span class="meter__value" style="color: var(--meter-evidence);">${ev}/100</span>
                 </div>
                 <div class="meter__track">
                   <div class="meter__fill meter__fill--evidence" style="width: ${ev}%"></div>
@@ -1898,7 +1948,7 @@ function renderMatrixView() {
             (x) => `
           <li class="gap-highlight__item" data-open-id="${escapeHtml(x.d.id)}">
             <span class="gap-highlight__name">${escapeHtml(x.d.title)}</span>
-            <span class="gap-highlight__delta" style="color: var(--status-confirmada);">${x.ev}% ${escapeHtml(t('evLabelShort'))}</span>
+            <span class="gap-highlight__delta" style="color: var(--status-confirmada);">${x.ev}/100 ${escapeHtml(t('evLabelShort'))}</span>
           </li>
         `
           )
@@ -1983,7 +2033,7 @@ function initMethodologyCalculator() {
 
   function updateCalc() {
     const score = computeEvidenceScore(values);
-    els.calcTotal.textContent = `${score}%`;
+    els.calcTotal.textContent = `${score}/100`;
 
     let statusKey = 'desmentida';
     let badgeClass = 'stamp--desmentida';
@@ -2035,12 +2085,16 @@ function initMethodologyCalculator() {
             (b) => `
             <div class="rubric-band">
               <span class="stamp stamp--${b.key}">${escapeHtml(getStatusText(b.key, false))}</span>
-              <span class="dossier-code">${b.min}-${b.max}%</span>
+              <span class="dossier-code">${b.min}-${b.max}/100</span>
             </div>
           `
           ).join('')}
         </div>
         <p class="rubric-deadline-note">${escapeHtml(t('rubricDeadlineNote'))}</p>
+        <div class="buzz-methodology-box">
+          <strong>${escapeHtml(t('buzzMethodologyTitle'))}</strong>
+          <p>${escapeHtml(t('buzzMethodologyText'))}</p>
+        </div>
       </div>
 
       <h3 class="rubric-subhead">${escapeHtml(t('rubricTitle'))}</h3>
@@ -2491,7 +2545,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
       <div class="verdict-panel">
         <div class="score-box">
           <div class="score-box__label">${escapeHtml(t('evMeterTitle'))}</div>
-          <div class="score-box__num score-box__num--ev">${ev}%</div>
+          <div class="score-box__num score-box__num--ev">${ev}<span class="score-box__denom">/100</span></div>
           <div class="meter__track">
             <div class="meter__fill meter__fill--evidence" style="width: ${ev}%"></div>
           </div>
@@ -2545,7 +2599,13 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           `
               : ''
           }
-          <div class="score-box__buzz-ref">${escapeHtml(t('buzzRefNote', { buzz: hype.buzz }))}</div>
+          <details class="buzz-explain">
+            <summary class="score-box__buzz-ref">
+              <span>${escapeHtml(t('buzzRefNote', { buzz: hype.buzz }))}</span>
+              <span class="buzz-explain__toggle">${escapeHtml(t('buzzHowMeasuredBtn'))}</span>
+            </summary>
+            <p class="buzz-explain__body">${escapeHtml(t('buzzMethodologyText'))}</p>
+          </details>
         </div>
       </div>
       </div>
@@ -2578,8 +2638,8 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         </div>
 
         <ul class="why-reasons">
-          ${whyTrue ? `<li><span class="why-bullet why-bullet--yes">✓</span><span>${escapeHtml(whyTrue)}</span></li>` : ''}
-          ${whyFalse ? `<li><span class="why-bullet why-bullet--no">✕</span><span>${escapeHtml(whyFalse)}</span></li>` : ''}
+          ${whyTrue ? `<li><span class="why-bullet why-bullet--yes">✓</span><span><strong class="why-reason-tag why-reason-tag--yes">${escapeHtml(t('whyProvenTag'))}</strong> ${escapeHtml(whyTrue)}</span></li>` : ''}
+          ${whyFalse ? `<li><span class="why-bullet why-bullet--no">✕</span><span><strong class="why-reason-tag why-reason-tag--no">${escapeHtml(t('whyUnprovenTag'))}</strong> ${escapeHtml(whyFalse)}</span></li>` : ''}
         </ul>
 
         ${evoSparkHtml}
@@ -2780,7 +2840,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
             dossier.updatedAt || dossier.editorialNote
               ? `<li class="revision-log__item revision-log__item--update">
                    <span class="dossier-code">${escapeHtml(String(dossier.updatedAt || ARCHIVE_LAST_REVIEWED).slice(0, 10))}</span>
-                   <span><strong>${escapeHtml(t('revOverrideLabel'))}</strong> (${escapeHtml(statusLabel)} · ${ev}%)${dossier.editorialNote ? `: ${escapeHtml(dossier.editorialNote)}` : ''}</span>
+                   <span><strong>${escapeHtml(t('revOverrideLabel'))}</strong> (${escapeHtml(statusLabel)} · ${ev}/100)${dossier.editorialNote ? `: ${escapeHtml(dossier.editorialNote)}` : ''}</span>
                  </li>`
               : ''
           }
@@ -2797,7 +2857,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
             .join('')}
           <li class="revision-log__item">
             <span class="dossier-code">${escapeHtml(dossier.lastReviewed || ARCHIVE_LAST_REVIEWED)}</span>
-            <span>${escapeHtml(t('revInitialLabel'))} · ${ev}%</span>
+            <span>${escapeHtml(t('revInitialLabel'))} · ${ev}/100</span>
           </li>
         </ul>
       </div>
@@ -2814,7 +2874,7 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
                 <button type="button" class="related-chip" data-rel-id="${escapeHtml(r.id)}">
                   <span class="related-chip__top">
                     <span>${escapeHtml(r.id)} ${escapeHtml(rAscii.glyph)}</span>
-                    <span>${escapeHtml(t('evLabelShort'))} ${rEv}%</span>
+                    <span>${escapeHtml(t('evLabelShort'))} ${rEv}/100</span>
                   </span>
                   <span class="related-chip__title">${escapeHtml(r.title)}</span>
                 </button>

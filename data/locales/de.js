@@ -211,9 +211,9 @@ export default {
     },
     'EXP-029': {
       title: 'John Titor, der «Zeitreisende» aus dem Jahr 2036',
-      subtitle: 'Das Gründungs-LARP des Internets (2000): US-Bürgerkrieg 2008, Atomkrieg 2015 – alles ging daneben.',
+      subtitle: 'Behauptete aus 2036 zu stammen, doch alle prüfbaren Prognosen (Bürgerkrieg 2008, Atomkrieg 2015) liefen 2015 ab: widerlegt.',
       originPlace: 'Time Travel Institute / Art Bell BBS',
-      summary: '2000–2001 behauptete ein Anonymer namens John Titor, als Soldat aus 2036 einen IBM 5100 zu holen. Sämtliche prüfbaren Prognosen (2008 Bürgerkrieg, 2015 Atomkrieg) scheiterten komplett.'
+      summary: '2000-2001 behauptete ein Anonymer namens John Titor, als Soldat aus 2036 einen IBM 5100 zu holen. Sämtliche prüfbaren Prognosen (2008 Bürgerkrieg, 2015 Atomkrieg) scheiterten bis Ende 2015 komplett.'
     },
     'EXP-030': {
       title: 'HAARP als Wetter- und Erdbebenwaffe',
@@ -469,9 +469,9 @@ export default {
     },
     'EXP-072': {
       title: 'Start der kommerziellen Mondmission Griffin-1 (NASA CLPS) im Januar 2027',
-      subtitle: 'Kurzfrist-Prognose (30 Tage): Astrobotic peilt ein Jan./Feb.-2027-Startfenster auf einer Falcon Heavy zum Mondsüdpol an.',
+      subtitle: 'Kurzfrist-Prognose (30 Tage): Wikipedia nennt bereits Februar 2027 und die Post-Gazette spricht nur allgemein von 2027.',
       originPlace: 'Cape Canaveral LC-39A (NASA CLPS / Astrobotic / SpaceX)',
-      summary: 'Astrobotics NASA-CLPS-Mission Griffin-1 soll im Jan./Feb. 2027 per Falcon Heavy starten. Bestätigt, falls der Start bis 31. Januar 2027 23:59 UTC erfolgt.'
+      summary: 'Astrobotics NASA-CLPS-Mission Griffin-1 auf Falcon Heavy hat keinen bestätigten Januar-Termin: Wikipedia nennt bereits Februar 2027 und die Pittsburgh Post-Gazette von Ende Dezember nur 2027. Bestätigt nur bei Start bis 31. Januar 2027 23:59 UTC.'
     },
     'EXP-073': {
       title: 'Pentagon / AARO veröffentlicht neues offizielles UAP-Video oder Bericht vor 22. Jan.',

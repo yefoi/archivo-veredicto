@@ -4,10 +4,10 @@
  * detección automática de fecha límite y exportación PNG.
  */
 
-import { CRITERIA_META } from './scoring.js?v=5.4';
-import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=5.4';
-import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=5.4';
-import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=5.4';
+import { CRITERIA_META } from './scoring.js?v=5.5';
+import { runLiveVerification, fetchRecentVerifications, triggerWaybackFreeze } from './api.js?v=5.5';
+import { drawVerifierCard, downloadShareCard } from './shareCard.js?v=5.5';
+import { t, getLang, getStatusText, getCategoryLabel, getCriteriaText } from './i18n.js?v=5.5';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -110,7 +110,7 @@ export function renderVerificationReportMarkup(payload, { showCreateButton = fal
       <div class="verify-kpis">
         <div class="verify-kpi">
           <span class="verify-kpi__label">${escapeHtml(t('vScoreLabel'))}</span>
-          <strong class="verify-kpi__val" style="color: var(--meter-evidence);">${ev.evidenceScore}%</strong>
+          <strong class="verify-kpi__val" style="color: var(--meter-evidence);">${ev.evidenceScore}/100</strong>
         </div>
         <div class="verify-kpi">
           <span class="verify-kpi__label">${escapeHtml(t('vConfLabel'))}</span>
@@ -426,7 +426,7 @@ export function bindReportInteractiveActions(container, payload, { onRefresh, on
     copyBtn.addEventListener('click', async () => {
       const ev = payload.evaluation;
       const st = getStatusText(ev.classification?.suggestedStatus, false);
-      const txt = `TinfoilRadar · ${t('vAuditHeading')}\n"${payload.claim}"\n${st} (${ev.evidenceScore}% ${t('evLabelShort')})\n${window.location.origin}/`;
+      const txt = `TinfoilRadar · ${t('vAuditHeading')}\n"${payload.claim}"\n${st} (${ev.evidenceScore}/100 ${t('evLabelShort')})\n${window.location.origin}/`;
       try {
         await navigator.clipboard.writeText(txt);
         if (onToast) onToast('Resumen de auditoría copiado');
@@ -470,7 +470,7 @@ export async function renderRecentVerifications(container, onSelectItem) {
               >
                 <span class="stamp stamp--${escapeHtml(item.suggestedStatus)}">${escapeHtml(stShort)}</span>
                 <span class="recent-audit-row__claim">${escapeHtml(item.claim)}</span>
-                <span class="dossier-code">${item.evidenceScore}% ${t('evLabelShort')} · ${escapeHtml(dateStr)}</span>
+                <span class="dossier-code">${item.evidenceScore}/100 ${t('evLabelShort')} · ${escapeHtml(dateStr)}</span>
               </button>
             `;
           })

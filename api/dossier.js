@@ -199,7 +199,7 @@ function buildClaimReviewJsonLd(dossier, baseUrl) {
       ratingValue: mapEvidenceToRatingValue(ev),
       bestRating: 5,
       worstRating: 1,
-      alternateName: `${status.label} (Índice de Evidencia ${ev}%)`
+      alternateName: `${status.label} (Índice de Evidencia ${ev}/100)`
     }
   };
 }
@@ -432,8 +432,8 @@ async function serveEmbedWidget(req, res, id, ssrLang) {
     </div>
     <div class="meters">
       <div class="meter">
-        <div class="meter-head"><span>${isEn ? 'EVIDENCE INDEX' : 'EVIDENCIA'}</span><span>0-100%</span></div>
-        <div class="meter-val ev">${ev}%</div>
+        <div class="meter-head"><span>${isEn ? 'EVIDENCE INDEX' : 'EVIDENCIA'}</span><span>0-100</span></div>
+        <div class="meter-val ev">${ev}/100</div>
         <div class="track"><div class="fill-ev"></div></div>
       </div>
       <div class="meter">
@@ -508,12 +508,12 @@ async function serveRssFeed(req, res) {
       const ev = computeEvidenceScore(ov.criteria || base.criteria);
       const st = STATUS_META[ov.status || base.status]?.label || ov.status || base.status;
       items.push({
-        title: `[Actualizado · ${ev}%] ${base.id}: ${base.title}`,
+        title: `[Actualizado · ${ev}/100] ${base.id}: ${base.title}`,
         link: `${baseUrl}/expediente/${encodeURIComponent(base.id)}`,
         guid: `${baseUrl}/expediente/${encodeURIComponent(base.id)}#upd-${String(ov.updated_at || '').slice(0, 10)}`,
         pubDate: ov.updated_at ? new Date(ov.updated_at).toUTCString() : nowUtc,
         category: base.category,
-        description: `${st} (${ev}%). ${ov.editorial_note || base.subtitle}`
+        description: `${st} (${ev}/100). ${ov.editorial_note || base.subtitle}`
       });
     }
 
@@ -522,7 +522,7 @@ async function serveRssFeed(req, res) {
       seen.add(sub.code);
       const ev = computeEvidenceScore(sub.criteria || {});
       items.push({
-        title: `[Comunidad · ${ev}%] ${sub.code}: ${sub.title}`,
+        title: `[Comunidad · ${ev}/100] ${sub.code}: ${sub.title}`,
         link: `${baseUrl}/expediente/${encodeURIComponent(sub.code)}`,
         guid: `${baseUrl}/expediente/${encodeURIComponent(sub.code)}`,
         pubDate: sub.created_at ? new Date(sub.created_at).toUTCString() : nowUtc,
@@ -545,7 +545,7 @@ async function serveRssFeed(req, res) {
     const ev = computeEvidenceScore(d.criteria);
     const st = STATUS_META[d.status]?.shortLabel || d.status;
     items.push({
-      title: `[${st} · ${ev}%] ${d.id}: ${d.title}`,
+      title: `[${st} · ${ev}/100] ${d.id}: ${d.title}`,
       link: `${baseUrl}/expediente/${encodeURIComponent(d.id)}`,
       guid: `${baseUrl}/expediente/${encodeURIComponent(d.id)}`,
       pubDate: new Date('2026-12-31T12:00:00Z').toUTCString(),
@@ -797,8 +797,8 @@ export default async function handler(req, res) {
   const ogLangQs = ssrLang && ssrLang !== 'es' ? `&lang=${encodeURIComponent(ssrLang)}` : '';
   const ogImageUrl = `${baseUrl}/api/og?id=${encodeURIComponent(dossier.id)}${ogLangQs}`;
   const evWord = ssrLang === 'en' ? 'evidence' : ssrLang === 'fr' ? 'preuves' : ssrLang === 'de' ? 'Evidenz' : 'evidencia';
-  const pageTitle = `${dossier.id}: ${dossier.title} (${ev}% ${evWord}) | TinfoilRadar`;
-  const pageDesc = `[${ev}% ${evWord}] ${dossier.subtitle}`;
+  const pageTitle = `${dossier.id}: ${dossier.title} (${ev}/100 ${evWord}) | TinfoilRadar`;
+  const pageDesc = `[${ev}/100 ${evWord}] ${dossier.subtitle}`;
   const jsonLd = JSON.stringify(buildClaimReviewJsonLd(dossier, baseUrl)).replace(/<\//g, '<\\/');
 
   const metaBlock = `

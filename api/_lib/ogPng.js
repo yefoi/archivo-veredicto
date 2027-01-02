@@ -421,7 +421,7 @@ export function renderOgPngBuffer({
   c.fillRect(62, boxY, boxW, boxH, CARD);
   c.strokeRect(62, boxY, boxW, boxH, 2, BORDER);
   c.drawText(L.evLabel, 86, boxY + 24, 15, MUTED, { weight: 0.14, tracking: 0.2 });
-  c.drawText(`${evidenceScore}%`, 86, boxY + 62, 66, ORANGE, { weight: 0.16, tracking: 0.22 });
+  c.drawText(`${evidenceScore}/100`, 86, boxY + 62, 60, ORANGE, { weight: 0.16, tracking: 0.22 });
   c.fillRect(86, boxY + 150, boxW - 48, 16, TRACK);
   c.fillRect(86, boxY + 150, Math.round(((boxW - 48) * Math.max(0, Math.min(100, evidenceScore))) / 100), 16, ORANGE);
 
@@ -501,7 +501,7 @@ export function renderOgSvg({
 
   <rect x="66" y="316" width="522" height="194" fill="#ffffff" stroke="#121110" stroke-width="2.5"/>
   <text x="90" y="352" fill="#696257" font-family="monospace" font-size="16" font-weight="700">${escapeXml(L.evLabel)}</text>
-  <text x="90" y="438" fill="#0f7a4a" font-family="monospace" font-size="72" font-weight="700">${evidenceScore}%</text>
+  <text x="90" y="438" fill="#0f7a4a" font-family="monospace" font-size="68" font-weight="700">${evidenceScore}/100</text>
   <rect x="90" y="466" width="474" height="16" fill="#e8e1d2"/>
   <rect x="90" y="466" width="${Math.round((474 * evidenceScore) / 100)}" height="16" fill="#0f7a4a"/>
 

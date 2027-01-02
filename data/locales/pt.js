@@ -211,9 +211,9 @@ export default {
     },
     'EXP-029': {
       title: 'John Titor, o «Viajante do Tempo» de 2036',
-      subtitle: 'O LARP fundador da internet (2000): previu guerra civil nos EUA em 2008 e guerra nuclear em 2015. Tudo falhou.',
+      subtitle: 'Dizia vir de 2036, mas todas as previsões verificáveis (guerra civil em 2008 e guerra nuclear em 2015) venceram em 2015: desmentida.',
       originPlace: 'Fóruns Time Travel Institute / Art Bell BBS',
-      summary: 'Entre 2000 e 2001 um usuário anônimo chamado John Titor disse ser soldado de 2036 buscando um IBM 5100. Todas as suas previsões testáveis (guerra civil em 2008, fim das Olimpíadas, 3ª Guerra em 2015) falharam completamente.'
+      summary: 'Entre 2000 e 2001 um usuário anônimo chamado John Titor disse ser soldado de 2036 buscando um IBM 5100. Todas as suas previsões testáveis (guerra civil em 2008, fim das Olimpíadas, 3ª Guerra em 2015) falharam completamente até 2015.'
     },
     'EXP-030': {
       title: 'HAARP como Arma Climática e Gerador de Terremotos',
@@ -469,9 +469,9 @@ export default {
     },
     'EXP-072': {
       title: 'Lançamento em janeiro de 2027 da missão lunar comercial Griffin-1 (NASA CLPS)',
-      subtitle: 'Previsão curta (30 dias): a Astrobotic mira a janela jan-fev 2027 em um Falcon Heavy rumo ao Polo Sul lunar.',
+      subtitle: 'Previsão curta (30 dias): a Wikipédia já aponta para fevereiro de 2027 e o Post-Gazette cita apenas 2027 sem data em janeiro.',
       originPlace: 'Cabo Canaveral LC-39A (NASA CLPS / Astrobotic / SpaceX)',
-      summary: 'A missão lunar comercial Griffin-1 da Astrobotic leva o rover FLIP em um SpaceX Falcon Heavy na janela janeiro/fevereiro de 2027. Confirma-se se decolar até 31 de janeiro de 2027 23:59 UTC.'
+      summary: 'A missão lunar Griffin-1 da Astrobotic (NASA CLPS, Falcon Heavy) não tem data confirmada em janeiro: a Wikipédia já aponta fevereiro de 2027 e o Pittsburgh Post-Gazette de fim de dezembro fala apenas em 2027. Confirma-se apenas se decolar até 31 de janeiro de 2027 23:59 UTC.'
     },
     'EXP-073': {
       title: 'Pentágono / AARO publica novo vídeo ou relatório UAP oficial antes de 22 de jan.',
