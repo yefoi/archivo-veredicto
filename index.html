@@ -4,10 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TinfoilRadar | Archivos desclasificados vs. hype de internet</title>
+  <meta name="google-site-verification" content="RfoqKtR3bTYXz4fYFUiVEkcwgwwE6TDibzQQ0y_dZJA" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta
     name="description"
     content="Archivo interactivo de teorías conspirativas, documentos desclasificados y predicciones virales. Compara el Índice de Evidencia frente al voto comunitario y consulta 10 fuentes públicas."
   />
+  <meta property="og:site_name" content="TinfoilRadar" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="TinfoilRadar | Evidencia documental vs. Hype" />
   <meta
     property="og:description"
@@ -19,18 +24,42 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@TinfoilRadar" />
   <meta name="twitter:title" content="TinfoilRadar | Evidencia documental vs. Hype" />
   <meta name="twitter:description" content="Separamos hechos desclasificados del ruido de internet. Reto diario Real o Humo, matriz Evidencia vs. Hype y verificador de 10 fuentes." />
   <meta name="twitter:image" content="https://tinfoilradar.vercel.app/api/og" />
   <link rel="canonical" href="https://tinfoilradar.vercel.app/" />
+  <link rel="alternate" hreflang="es" href="https://tinfoilradar.vercel.app/" />
+  <link rel="alternate" hreflang="en" href="https://tinfoilradar.vercel.app/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://tinfoilradar.vercel.app/" />
   <link rel="alternate" type="application/rss+xml" title="TinfoilRadar RSS" href="/rss.xml" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "TinfoilRadar",
-      "url": "https://tinfoilradar.vercel.app/",
-      "description": "Directorio interactivo de teorías conspirativas, archivos desclasificados y predicciones virales."
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "TinfoilRadar",
+          "url": "https://tinfoilradar.vercel.app/",
+          "inLanguage": ["es", "en", "pt", "fr", "de"],
+          "description": "Directorio interactivo de teorías conspirativas, archivos desclasificados y predicciones virales con cuentas atrás y fuentes primarias.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://tinfoilradar.vercel.app/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "Organization",
+          "name": "TinfoilRadar",
+          "url": "https://tinfoilradar.vercel.app/",
+          "logo": "https://tinfoilradar.vercel.app/assets/logo-radar.png",
+          "sameAs": [
+            "https://x.com/TinfoilRadar",
+            "https://github.com/yefoi/archivo-veredicto"
+          ]
+        }
+      ]
     }
   </script>
   <meta name="theme-color" content="#061320" />
@@ -43,9 +72,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=6.4" />
-  <link rel="stylesheet" href="./styles/main.css?v=6.4" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=6.4" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=6.5" />
+  <link rel="stylesheet" href="./styles/main.css?v=6.5" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=6.5" />
 </head>
 <body>
   <div class="app-shell">
@@ -448,6 +477,17 @@
         <span data-i18n-html="footerBrandHtml"><strong>TinfoilRadar</strong> · Archivo de fuentes primarias, predicciones y cultura de internet · <a href="https://x.com/TinfoilRadar" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">@TinfoilRadar</a> · <a href="#report-error" id="footer-report-link" style="color: inherit; text-decoration: underline;">Reportar error o fuente</a></span>
         <span id="backend-status-foot" data-i18n="footerChecking">Comprobando fuentes...</span>
       </div>
+      <nav class="container site-footer__links" aria-label="Colecciones del archivo">
+        <a href="/coleccion/confirmadas">FOIA confirmadas</a>
+        <a href="/coleccion/cuentas-atras">Cuentas atrás 2027</a>
+        <a href="/coleccion/uap">OVNI / UAP</a>
+        <a href="/coleccion/4chan">4chan &amp; Lore</a>
+        <a href="/coleccion/desmentidas">Bulos desmentidos</a>
+        <a href="/como-funciona">Cómo funciona</a>
+        <a href="/how-it-works">How it works (EN)</a>
+        <a href="/rss.xml">RSS</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
     </footer>
   </div>
 
@@ -585,7 +625,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=6.4"></script>
+  <script type="module" src="./js/app.js?v=6.5"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

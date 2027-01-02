@@ -171,37 +171,111 @@ function mapEvidenceToRatingValue(score) {
   return 1;
 }
 
-function buildClaimReviewJsonLd(dossier, baseUrl) {
+function buildClaimReviewJsonLd(dossier, baseUrl, ssrLang = 'es') {
   const ev = computeEvidenceScore(dossier.criteria);
   const status = STATUS_META[dossier.status] || STATUS_META.abierto;
-  const canonical = `${baseUrl}/expediente/${encodeURIComponent(dossier.id)}`;
+  const isEn = ssrLang === 'en';
+  const enStatusMap = {
+    confirmada: 'Documented / Confirmed',
+    parcial: 'Partially True',
+    abierto: 'Open Case',
+    en_curso: 'Active Prediction',
+    desmentida: 'Debunked / Hoax'
+  };
+  const statusText = isEn ? enStatusMap[dossier.status] || 'Open Case' : status.label;
+  const canonical = `${baseUrl}/expediente/${encodeURIComponent(dossier.id)}${isEn ? '?lang=en' : ''}`;
+  const reviewDate = dossier.lastReviewed || (dossier.updatedAt ? String(dossier.updatedAt).slice(0, 10) : '2027-01-02');
+  const originDate = dossier.originYear ? `${dossier.originYear}-01-01` : reviewDate;
 
   return {
     '@context': 'https://schema.org',
-    '@type': 'ClaimReview',
-    url: canonical,
-    claimReviewed: `${dossier.title}: ${dossier.subtitle}`,
-    datePublished: `${dossier.originYear}-01-01`,
-    author: {
-      '@type': 'Organization',
-      name: 'TinfoilRadar',
-      url: baseUrl
-    },
-    itemReviewed: {
-      '@type': 'Claim',
-      author: {
-        '@type': 'Organization',
-        name: dossier.originPlace || 'Fuentes públicas e internet'
+    '@graph': [
+      {
+        '@type': 'ClaimReview',
+        url: canonical,
+        inLanguage: isEn ? 'en' : 'es',
+        claimReviewed: `${dossier.title}: ${dossier.subtitle}`,
+        datePublished: reviewDate,
+        author: {
+          '@type': 'Organization',
+          name: 'TinfoilRadar',
+          url: baseUrl
+        },
+        itemReviewed: {
+          '@type': 'Claim',
+          datePublished: originDate,
+          author: {
+            '@type': 'Organization',
+            name: dossier.originPlace || (isEn ? 'Public archives and internet sources' : 'Fuentes públicas e internet')
+          }
+        },
+        reviewRating: {
+          '@type': 'Rating',
+          ratingValue: mapEvidenceToRatingValue(ev),
+          bestRating: 5,
+          worstRating: 1,
+          alternateName: isEn
+            ? `${statusText} (Evidence Index ${ev}/100)`
+            : `${statusText} (Índice de Evidencia ${ev}/100)`
+        }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'TinfoilRadar',
+            item: `${baseUrl}/${isEn ? '?lang=en' : ''}`
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: dossier.category || (isEn ? 'Archive' : 'Archivo'),
+            item: `${baseUrl}/?cat=${encodeURIComponent(dossier.category || '')}${isEn ? '&lang=en' : ''}`
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: `${dossier.id}: ${dossier.title}`,
+            item: canonical
+          }
+        ]
       }
-    },
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: mapEvidenceToRatingValue(ev),
-      bestRating: 5,
-      worstRating: 1,
-      alternateName: `${status.label} (Índice de Evidencia ${ev}/100)`
-    }
+    ]
   };
+}
+
+function buildSsrDossierArticle(dossier, baseUrl, ssrLang = 'es') {
+  const isEn = ssrLang === 'en';
+  const ev = computeEvidenceScore(dossier.criteria);
+  const langQs = isEn ? '?lang=en' : '';
+  const related = DOSSIERS.filter((d) => d.id !== dossier.id && d.category === dossier.category).slice(0, 4);
+  const sourcesHtml = (dossier.sources || [])
+    .filter((s) => s && s.url && /^https?:\/\//i.test(s.url))
+    .map((s) => `<li><a href="${escapeAttr(s.url)}" rel="noopener noreferrer">${escapeAttr(s.label || s.url)}</a></li>`)
+    .join('');
+  const trueHtml = (dossier.whatWasTrue || []).map((x) => `<li>${escapeAttr(x)}</li>`).join('');
+  const falseHtml = (dossier.whatWasFalse || []).map((x) => `<li>${escapeAttr(x)}</li>`).join('');
+  const timelineHtml = (dossier.timeline || [])
+    .map((t) => `<li><strong>${escapeAttr(t.year)}:</strong> ${escapeAttr(t.label)}</li>`)
+    .join('');
+  const relatedHtml = related
+    .map((r) => `<li><a href="${escapeAttr(`${baseUrl}/expediente/${encodeURIComponent(r.id)}${langQs}`)}">${escapeAttr(r.id)}: ${escapeAttr(r.title)}</a></li>`)
+    .join('');
+
+  return `
+  <article id="ssr-dossier-content" class="sr-only" lang="${isEn ? 'en' : 'es'}">
+    <h1>${escapeAttr(dossier.id)}: ${escapeAttr(dossier.title)}</h1>
+    <p>${escapeAttr(dossier.subtitle)}</p>
+    <p>${isEn ? 'Documentary Evidence Index' : 'Índice de Evidencia Documental'}: ${ev}/100 · ${escapeAttr(dossier.category || '')} · ${escapeAttr(String(dossier.originYear || ''))} (${escapeAttr(dossier.originPlace || '')})</p>
+    ${dossier.summary ? `<p>${escapeAttr(dossier.summary)}</p>` : ''}
+    ${trueHtml ? `<h2>${isEn ? 'Documented facts' : 'Qué está confirmado'}</h2><ul>${trueHtml}</ul>` : ''}
+    ${falseHtml ? `<h2>${isEn ? 'Unproven or exaggerated claims' : 'Qué es exagerado o sin prueba'}</h2><ul>${falseHtml}</ul>` : ''}
+    ${timelineHtml ? `<h2>${isEn ? 'Timeline' : 'Cronología'}</h2><ul>${timelineHtml}</ul>` : ''}
+    ${sourcesHtml ? `<h2>${isEn ? 'Primary sources' : 'Fuentes primarias'}</h2><ul>${sourcesHtml}</ul>` : ''}
+    ${relatedHtml ? `<nav aria-label="${isEn ? 'Related dossiers' : 'Expedientes relacionados'}"><ul>${relatedHtml}</ul></nav>` : ''}
+  </article>`;
 }
 
 async function resolveDossier(id) {
@@ -599,10 +673,11 @@ function serveCollectionPage(req, res, rawSlug, rawLangParam) {
     return;
   }
 
-  const isEn = rawLangParam === 'en' || slugLower === col.enSlug && slugLower !== col.esSlug;
+  const isEn = rawLangParam === 'en' || (slugLower === col.enSlug && slugLower !== col.esSlug);
   const copy = isEn ? col.en : col.es;
-  const canonicalPath = isEn ? `/collection/${col.enSlug}` : `/coleccion/${col.esSlug}`;
-  const canonicalUrl = `${baseUrl}${canonicalPath}`;
+  const esUrl = `${baseUrl}/coleccion/${col.esSlug}`;
+  const enUrl = `${baseUrl}/collection/${col.enSlug}`;
+  const canonicalUrl = isEn ? enUrl : esUrl;
   const payload = {
     key: col.key,
     slug: isEn ? col.enSlug : col.esSlug,
@@ -612,8 +687,11 @@ function serveCollectionPage(req, res, rawSlug, rawLangParam) {
   };
 
   let html = template
+    .replace(/<html\s+lang="[^"]*"/i, `<html lang="${isEn ? 'en' : 'es'}"`)
     .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
+    .replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\s*/gi, '')
     .replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '')
+    .replace(/<meta\s+property="og:locale"[^>]*>\s*/gi, '')
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttr(copy.seoTitle)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeAttr(copy.desc)}" />`)
     .replace(/<meta\s+property="og:title"[\s\S]*?\/>/i, `<meta property="og:title" content="${escapeAttr(copy.seoTitle)}" />`)
@@ -622,7 +700,7 @@ function serveCollectionPage(req, res, rawSlug, rawLangParam) {
     .replace(/<meta\s+name="twitter:description"[\s\S]*?\/>/i, `<meta name="twitter:description" content="${escapeAttr(copy.desc)}" />`)
     .replace(
       '<head>',
-      `<head>\n  <base href="/" />\n  <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />\n  <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />`
+      `<head>\n  <base href="/" />\n  <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />\n  <link rel="alternate" hreflang="es" href="${escapeAttr(esUrl)}" />\n  <link rel="alternate" hreflang="en" href="${escapeAttr(enUrl)}" />\n  <link rel="alternate" hreflang="x-default" href="${escapeAttr(esUrl)}" />\n  <meta property="og:locale" content="${isEn ? 'en_US' : 'es_ES'}" />\n  <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />`
     )
     .replace(
       '</body>',
@@ -656,39 +734,79 @@ async function serveSitemap(req, res) {
     }
   }
 
-  const collectionUrls = Object.values(COLLECTIONS).flatMap((c) => [
-    { loc: `${baseUrl}/coleccion/${c.esSlug}`, lastmod: today, priority: '0.85', changefreq: 'weekly' },
-    { loc: `${baseUrl}/collection/${c.enSlug}`, lastmod: today, priority: '0.85', changefreq: 'weekly' }
-  ]);
+  const collectionUrls = Object.values(COLLECTIONS).flatMap((c) => {
+    const esLoc = `${baseUrl}/coleccion/${c.esSlug}`;
+    const enLoc = `${baseUrl}/collection/${c.enSlug}`;
+    const alts = [
+      { lang: 'es', href: esLoc },
+      { lang: 'en', href: enLoc },
+      { lang: 'x-default', href: esLoc }
+    ];
+    return [
+      { loc: esLoc, lastmod: today, priority: '0.85', changefreq: 'weekly', alts },
+      { loc: enLoc, lastmod: today, priority: '0.85', changefreq: 'weekly', alts }
+    ];
+  });
+
+  const dossierUrls = DOSSIERS.flatMap((d) => {
+    const esLoc = `${baseUrl}/expediente/${encodeURIComponent(d.id)}`;
+    const enLoc = `${esLoc}?lang=en`;
+    const lastmod = d.lastReviewed || '2027-01-02';
+    const priority = d.featured ? '0.9' : '0.8';
+    const changefreq = d.status === 'en_curso' ? 'daily' : 'weekly';
+    const alts = [
+      { lang: 'es', href: esLoc },
+      { lang: 'en', href: enLoc },
+      { lang: 'x-default', href: esLoc }
+    ];
+    return [
+      { loc: esLoc, lastmod, priority, changefreq, alts },
+      { loc: enLoc, lastmod, priority, changefreq, alts }
+    ];
+  });
+
+  const homeAlts = [
+    { lang: 'es', href: `${baseUrl}/` },
+    { lang: 'en', href: `${baseUrl}/?lang=en` },
+    { lang: 'x-default', href: `${baseUrl}/` }
+  ];
+  const guideAlts = [
+    { lang: 'es', href: `${baseUrl}/como-funciona` },
+    { lang: 'en', href: `${baseUrl}/how-it-works` },
+    { lang: 'x-default', href: `${baseUrl}/como-funciona` }
+  ];
 
   const urls = [
-    { loc: `${baseUrl}/`, lastmod: today, priority: '1.0', changefreq: 'daily' },
-    { loc: `${baseUrl}/como-funciona`, lastmod: today, priority: '0.9', changefreq: 'weekly' },
-    { loc: `${baseUrl}/how-it-works`, lastmod: today, priority: '0.9', changefreq: 'weekly' },
+    { loc: `${baseUrl}/`, lastmod: today, priority: '1.0', changefreq: 'daily', alts: homeAlts },
+    { loc: `${baseUrl}/como-funciona`, lastmod: today, priority: '0.9', changefreq: 'weekly', alts: guideAlts },
+    { loc: `${baseUrl}/how-it-works`, lastmod: today, priority: '0.9', changefreq: 'weekly', alts: guideAlts },
     ...collectionUrls,
-    ...DOSSIERS.map((d) => ({
-      loc: `${baseUrl}/expediente/${encodeURIComponent(d.id)}`,
-      lastmod: today,
-      priority: d.featured ? '0.9' : '0.8',
-      changefreq: d.status === 'en_curso' ? 'daily' : 'weekly'
-    })),
+    ...dossierUrls,
     ...communityCodes.map((c) => ({
       loc: `${baseUrl}/expediente/${encodeURIComponent(c.id)}`,
       lastmod: c.lastmod,
       priority: '0.7',
-      changefreq: 'weekly'
+      changefreq: 'weekly',
+      alts: []
     }))
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls
   .map(
     (u) => `  <url>
-    <loc>${escapeAttr(u.loc)}</loc>
-    <lastmod>${escapeAttr(u.lastmod)}</lastmod>
+    <loc>${escapeXml(u.loc)}</loc>
+    <lastmod>${escapeXml(u.lastmod)}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
+    <priority>${u.priority}</priority>${
+      u.alts && u.alts.length > 0
+        ? '\n' +
+          u.alts
+            .map((a) => `    <xhtml:link rel="alternate" hreflang="${escapeXml(a.lang)}" href="${escapeXml(a.href)}" />`)
+            .join('\n')
+        : ''
+    }
   </url>`
   )
   .join('\n')}
@@ -739,7 +857,12 @@ export default async function handler(req, res) {
     const guideTitle = isEn
       ? 'How TinfoilRadar Works | Scoring & Primary Sources'
       : 'Cómo funciona TinfoilRadar | Criterios y fuentes';
-    const guideCanonical = `${baseUrl}${isEn ? '/how-it-works' : '/como-funciona'}`;
+    const guideDesc = isEn
+      ? 'Learn how TinfoilRadar audits declassified files, viral conspiracy theories, and 2027 countdowns across 5 transparent 0-20 criteria.'
+      : 'Descubre cómo TinfoilRadar evalúa archivos desclasificados, teorías virales y predicciones con 5 criterios públicos de 0 a 20 puntos.';
+    const guideEsUrl = `${baseUrl}/como-funciona`;
+    const guideEnUrl = `${baseUrl}/how-it-works`;
+    const guideCanonical = isEn ? guideEnUrl : guideEsUrl;
     if (!template) {
       res.statusCode = 302;
       res.setHeader('Location', '/?view=guia');
@@ -747,12 +870,18 @@ export default async function handler(req, res) {
       return;
     }
     let html = template
+      .replace(/<html\s+lang="[^"]*"/i, `<html lang="${isEn ? 'en' : 'es'}"`)
       .replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '')
+      .replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\s*/gi, '')
       .replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '')
+      .replace(/<meta\s+property="og:locale"[^>]*>\s*/gi, '')
       .replace(/<title>[^<]*<\/title>/i, `<title>${escapeAttr(guideTitle)}</title>`)
+      .replace(/<meta\s+name="description"[\s\S]*?\/>/i, `<meta name="description" content="${escapeAttr(guideDesc)}" />`)
+      .replace(/<meta\s+property="og:title"[\s\S]*?\/>/i, `<meta property="og:title" content="${escapeAttr(guideTitle)}" />`)
+      .replace(/<meta\s+property="og:description"[\s\S]*?\/>/i, `<meta property="og:description" content="${escapeAttr(guideDesc)}" />`)
       .replace(
         '<head>',
-        `<head>\n  <base href="/" />\n  <link rel="canonical" href="${escapeAttr(guideCanonical)}" />\n  <meta property="og:url" content="${escapeAttr(guideCanonical)}" />`
+        `<head>\n  <base href="/" />\n  <link rel="canonical" href="${escapeAttr(guideCanonical)}" />\n  <link rel="alternate" hreflang="es" href="${escapeAttr(guideEsUrl)}" />\n  <link rel="alternate" hreflang="en" href="${escapeAttr(guideEnUrl)}" />\n  <link rel="alternate" hreflang="x-default" href="${escapeAttr(guideEsUrl)}" />\n  <meta property="og:locale" content="${isEn ? 'en_US' : 'es_ES'}" />\n  <meta property="og:url" content="${escapeAttr(guideCanonical)}" />`
       )
       .replace(
         '</body>',
@@ -767,15 +896,22 @@ export default async function handler(req, res) {
 
   const id = (urlObj.searchParams.get('id') || '').trim().slice(0, 32);
   const rawLangParam = String(urlObj.searchParams.get('lang') || '').slice(0, 2).toLowerCase();
-  const geo = resolveGeoLanguage(req);
-  const ssrLang = VALID_LANGS.has(rawLangParam) ? rawLangParam : geo.recommendedLang;
+  const ssrLang = VALID_LANGS.has(rawLangParam) ? rawLangParam : 'es';
   const baseUrl = getSiteBaseUrl(req);
   const template = readIndexTemplate();
   const rawDossier = await resolveDossier(id);
-  const ssrLocale = rawDossier ? getServerLocale(ssrLang) : null;
+  const ssrLocale = rawDossier && ssrLang !== 'es' ? getServerLocale(ssrLang) : null;
   const tr = rawDossier ? ssrLocale?.dossiers?.[rawDossier.id] : null;
   const dossier = rawDossier
-    ? { ...rawDossier, title: tr?.title || rawDossier.title, subtitle: tr?.subtitle || rawDossier.subtitle }
+    ? {
+        ...rawDossier,
+        title: tr?.title || rawDossier.title,
+        subtitle: tr?.subtitle || rawDossier.subtitle,
+        summary: tr?.summary || rawDossier.summary,
+        originPlace: tr?.originPlace || rawDossier.originPlace,
+        whatWasTrue: tr?.whatWasTrue || rawDossier.whatWasTrue,
+        whatWasFalse: tr?.whatWasFalse || rawDossier.whatWasFalse
+      }
     : null;
 
   if (!template) {
@@ -786,35 +922,49 @@ export default async function handler(req, res) {
   }
 
   if (!dossier) {
-    res.statusCode = 200;
+    res.statusCode = 404;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.end(template.replace('<head>', '<head>\n  <base href="/" />'));
+    res.setHeader('Cache-Control', 'no-store');
+    res.end(
+      template
+        .replace(/<meta\s+name="robots"[^>]*>\s*/gi, '')
+        .replace('<head>', '<head>\n  <base href="/" />\n  <meta name="robots" content="noindex, nofollow" />')
+    );
     return;
   }
 
   const ev = computeEvidenceScore(dossier.criteria);
-  const canonicalUrl = `${baseUrl}/expediente/${encodeURIComponent(dossier.id)}`;
+  const esUrl = `${baseUrl}/expediente/${encodeURIComponent(dossier.id)}`;
+  const enUrl = `${esUrl}?lang=en`;
+  const canonicalUrl = ssrLang === 'en' ? enUrl : esUrl;
   const ogLangQs = ssrLang && ssrLang !== 'es' ? `&lang=${encodeURIComponent(ssrLang)}` : '';
   const ogImageUrl = `${baseUrl}/api/og?id=${encodeURIComponent(dossier.id)}${ogLangQs}`;
   const evWord = ssrLang === 'en' ? 'evidence' : ssrLang === 'fr' ? 'preuves' : ssrLang === 'de' ? 'Evidenz' : 'evidencia';
   const pageTitle = `${dossier.id}: ${dossier.title} (${ev}/100 ${evWord}) | TinfoilRadar`;
   const pageDesc = `[${ev}/100 ${evWord}] ${dossier.subtitle}`;
-  const jsonLd = JSON.stringify(buildClaimReviewJsonLd(dossier, baseUrl)).replace(/<\//g, '<\\/');
+  const jsonLd = JSON.stringify(buildClaimReviewJsonLd(dossier, baseUrl, ssrLang)).replace(/<\//g, '<\\/');
+  const ssrArticle = buildSsrDossierArticle(dossier, baseUrl, ssrLang);
 
   const metaBlock = `
   <base href="/" />
   <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
+  <link rel="alternate" hreflang="es" href="${escapeAttr(esUrl)}" />
+  <link rel="alternate" hreflang="en" href="${escapeAttr(enUrl)}" />
+  <link rel="alternate" hreflang="x-default" href="${escapeAttr(esUrl)}" />
+  <meta property="og:locale" content="${ssrLang === 'en' ? 'en_US' : 'es_ES'}" />
   <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
   <meta property="og:image" content="${escapeAttr(ogImageUrl)}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@TinfoilRadar" />
   <meta name="twitter:title" content="${escapeAttr(pageTitle)}" />
   <meta name="twitter:description" content="${escapeAttr(pageDesc)}" />
   <meta name="twitter:image" content="${escapeAttr(ogImageUrl)}" />
   <script type="application/ld+json">${jsonLd}</script>`;
 
   let html = template
+    .replace(/<html\s+lang="[^"]*"/i, `<html lang="${escapeAttr(ssrLang)}"`)
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeAttr(pageTitle)}</title>`)
     .replace(
       /<meta\s+name="description"[\s\S]*?\/>/i,
@@ -829,14 +979,16 @@ export default async function handler(req, res) {
       `<meta property="og:description" content="${escapeAttr(pageDesc)}" />`
     )
     .replace(/<meta\s+property="og:type"[\s\S]*?\/>/i, '<meta property="og:type" content="article" />')
+    .replace(/<meta\s+property="og:locale"[^>]*>\s*/gi, '')
     .replace(/<meta\s+property="og:url"[\s\S]*?\/>\s*/gi, '')
     .replace(/<meta\s+property="og:image(?::width|:height)?"[\s\S]*?\/>\s*/gi, '')
     .replace(/<meta\s+name="twitter:[^"]+"[\s\S]*?\/>\s*/gi, '')
     .replace(/<link\s+rel="canonical"[\s\S]*?\/>\s*/gi, '')
+    .replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*>\s*/gi, '')
     .replace('<head>', `<head>${metaBlock}`)
     .replace(
       '</body>',
-      `  <script>window.__INITIAL_DOSSIER_ID__ = ${JSON.stringify(dossier.id)};</script>\n</body>`
+      `${ssrArticle}\n  <script>window.__INITIAL_DOSSIER_ID__ = ${JSON.stringify(dossier.id)};${rawLangParam && VALID_LANGS.has(rawLangParam) ? `window.__INITIAL_LANG__ = ${JSON.stringify(rawLangParam)};` : ''}</script>\n</body>`
     );
 
   res.statusCode = 200;

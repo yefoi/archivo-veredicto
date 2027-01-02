@@ -4062,6 +4062,7 @@ async function init() {
   }
 
   const initialId = detectInitialDossierId();
+  document.getElementById('ssr-dossier-content')?.remove();
   if (initialId && getDossierById(initialId)) {
     openDossier(initialId, { pushHistory: false });
   } else if (isTerminalSplitDesktop()) {
