@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=7.0';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=7.0';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=7.0';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=7.0';
-import { getExcerptForDossier } from '../data/excerpts.js?v=7.0';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=7.1';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=7.1';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=7.1';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=7.1';
+import { getExcerptForDossier } from '../data/excerpts.js?v=7.1';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -28,7 +28,7 @@ import {
   computeCriticalEyeStats,
   getEvidenceHistory,
   getRecentMovements
-} from './scoring.js?v=7.0';
+} from './scoring.js?v=7.1';
 import {
   getVotes,
   getVoteMeta,
@@ -53,8 +53,8 @@ import {
   recordSiteVisit,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=7.0';
-import { renderMatrixChart } from './matrix.js?v=7.0';
+} from './storage.js?v=7.1';
+import { renderMatrixChart } from './matrix.js?v=7.1';
 import {
   drawShareCard,
   drawSourceCard,
@@ -68,10 +68,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=7.0';
-import { createQuizController } from './quiz.js?v=7.0';
-import { createCompareController } from './compare.js?v=7.0';
-import { createHigherLowerController } from './higherLower.js?v=7.0';
+} from './shareCard.js?v=7.1';
+import { createQuizController } from './quiz.js?v=7.1';
+import { createCompareController } from './compare.js?v=7.1';
+import { createHigherLowerController } from './higherLower.js?v=7.1';
 import {
   fetchBackendHealth,
   fetchLiveSignals,
@@ -85,13 +85,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=7.0';
+} from './api.js?v=7.1';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=7.0';
+} from './verifier.js?v=7.1';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -107,8 +107,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=7.0';
-import { renderHowItWorksView } from './guide.js?v=7.0';
+} from './i18n.js?v=7.1';
+import { renderHowItWorksView } from './guide.js?v=7.1';
 
 const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];
@@ -219,6 +219,13 @@ const els = {
   installBackdrop: document.getElementById('install-backdrop'),
   closeInstallBtn: document.getElementById('close-install-btn'),
   installModalBody: document.getElementById('install-modal-body'),
+  openNewsletterBtn: document.getElementById('open-newsletter-btn'),
+  newsletterModalBackdrop: document.getElementById('newsletter-modal-backdrop'),
+  closeNewsletterModalBtn: document.getElementById('close-newsletter-modal-btn'),
+  newsletterModalForm: document.getElementById('newsletter-modal-form'),
+  newsletterModalEmail: document.getElementById('newsletter-modal-email'),
+  newsletterModalSubmit: document.getElementById('newsletter-modal-submit'),
+  newsletterModalFeedback: document.getElementById('newsletter-modal-feedback'),
   termTelemetry: document.getElementById('term-telemetry'),
   liveCounterBar: document.getElementById('live-counter-bar'),
   guideContainer: document.getElementById('guide-container'),
@@ -437,6 +444,8 @@ function showWatchAlertToast(dossierId) {
       return;
     }
     saveSubscribedEmail(email);
+    syncNewsletterCtaState();
+    renderEntryGaps();
     showToast(t('watchAlertSynced', { id: dossierId }));
   });
 
@@ -670,6 +679,30 @@ function closeInstallModal() {
   if (!els.installBackdrop) return;
   els.installBackdrop.classList.remove('is-open');
   els.installBackdrop.setAttribute('aria-hidden', 'true');
+}
+
+function openNewsletterModal() {
+  if (!els.newsletterModalBackdrop) return;
+  const existing = getSubscribedEmail();
+  if (els.newsletterModalFeedback) {
+    els.newsletterModalFeedback.textContent = existing ? `✓ ${existing}` : '';
+  }
+  els.newsletterModalBackdrop.classList.add('is-open');
+  els.newsletterModalBackdrop.setAttribute('aria-hidden', 'false');
+  setTimeout(() => els.newsletterModalEmail?.focus(), 60);
+}
+
+function closeNewsletterModal() {
+  if (!els.newsletterModalBackdrop) return;
+  els.newsletterModalBackdrop.classList.remove('is-open');
+  els.newsletterModalBackdrop.setAttribute('aria-hidden', 'true');
+}
+
+function syncNewsletterCtaState() {
+  const isSub = Boolean(getSubscribedEmail());
+  if (els.openNewsletterBtn) {
+    els.openNewsletterBtn.classList.toggle('is-subscribed', isSub);
+  }
 }
 
 async function triggerNativeInstallPrompt() {
@@ -1553,6 +1586,7 @@ function renderEntryGaps() {
           .join('')}
       </div>
       <div class="entry-moves-bar__ctas">
+        <button type="button" class="entry-cta-chip entry-cta-chip--news" id="entry-newsletter-btn">${escapeHtml(getSubscribedEmail() ? t('entryNewsletterDone') : `✉ ${t('entryNewsletterCta')}`)}</button>
         <button type="button" class="entry-cta-chip" id="entry-eye-btn">◎ ${escapeHtml(t('eyeBtnLabel'))}${eyeStats.total > 0 ? ` (${eyeStats.total})` : ''}</button>
         <button type="button" class="entry-cta-chip entry-cta-chip--quiz" id="entry-quiz-btn">🟩 ${escapeHtml(t('entryQuizCta'))} →</button>
         ${
@@ -1574,7 +1608,8 @@ function renderEntryGaps() {
       saveTerminalPrefs({ hideEntryGaps: false });
       renderEntryGaps();
     });
-    els.gapsEntryStrip.querySelector('#entry-eye-btn')?.addEventListener('click', openEyeModal);
+    els.gapsEntryStrip.querySelector('#entry-newsletter-btn')?.addEventListener('click', openNewsletterModal);
+  els.gapsEntryStrip.querySelector('#entry-eye-btn')?.addEventListener('click', openEyeModal);
     els.gapsEntryStrip.querySelector('#entry-quiz-btn')?.addEventListener('click', () => switchView('reto'));
     els.gapsEntryStrip.querySelectorAll('[data-entry-id]').forEach((btn) => {
       btn.addEventListener('click', () => openDossier(btn.dataset.entryId));
@@ -1660,6 +1695,7 @@ function renderEntryGaps() {
     renderEntryGaps();
   });
 
+  els.gapsEntryStrip.querySelector('#entry-newsletter-btn')?.addEventListener('click', openNewsletterModal);
   els.gapsEntryStrip.querySelector('#entry-eye-btn')?.addEventListener('click', openEyeModal);
   els.gapsEntryStrip.querySelector('#entry-quiz-btn')?.addEventListener('click', () => switchView('reto'));
 
@@ -2754,10 +2790,11 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           !getSubscribedEmail()
             ? `
           <div class="inline-digest-box">
+            <span class="inline-digest-box__tag">${escapeHtml(t('digestBadgeTag'))}</span>
             <p>${escapeHtml(t('digestInlinePrompt'))}</p>
             <form data-slot="inline-digest-form" class="inline-digest-form">
               <input type="email" name="email" required placeholder="${escapeHtml(t('newsPlaceholder'))}" aria-label="Email" />
-              <button type="submit" class="btn btn--primary btn--sm">${escapeHtml(t('newsSubmit'))}</button>
+              <button type="submit" class="btn btn--accent btn--sm">${escapeHtml(t('newsSubmit'))}</button>
             </form>
           </div>
         `
@@ -3040,6 +3077,21 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
           </div>
         </div>
       </div>
+
+      ${
+        !getSubscribedEmail() && !(dossier.deadline && dossier.status === 'en_curso')
+          ? `
+        <div class="inline-digest-box">
+          <span class="inline-digest-box__tag">${escapeHtml(t('digestBadgeTag'))}</span>
+          <p>${escapeHtml(t('digestArchivePrompt'))}</p>
+          <form data-slot="inline-digest-form" class="inline-digest-form">
+            <input type="email" name="email" required placeholder="${escapeHtml(t('newsPlaceholder'))}" aria-label="Email" />
+            <button type="submit" class="btn btn--accent btn--sm">${escapeHtml(t('newsSubmit'))}</button>
+          </form>
+        </div>
+      `
+          : ''
+      }
 
       <!-- Auditable 5-criteria Breakdown -->
       <div class="detail-block">
@@ -3382,6 +3434,8 @@ function renderDossierDetailInto(container, dossier, { isInline = false } = {}) 
         return;
       }
       saveSubscribedEmail(email);
+      syncNewsletterCtaState();
+      renderEntryGaps();
       const box = inlineDigestForm.closest('.inline-digest-box');
       const okMsg = res.data?.message || `${t('newsTitle')}: ${email}`;
       if (box) {
@@ -3829,8 +3883,45 @@ function openRandomDossier() {
 
 function initNewsletter() {
   const existing = getSubscribedEmail();
+  syncNewsletterCtaState();
   if (existing && els.newsletterFeedback) {
     els.newsletterFeedback.textContent = `Suscripción activa registrada para ${existing}.`;
+  }
+
+  if (els.newsletterModalForm) {
+    els.newsletterModalForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = String(els.newsletterModalEmail?.value || '').trim();
+      if (!email || !email.includes('@')) return;
+      if (els.newsletterModalSubmit) {
+        els.newsletterModalSubmit.disabled = true;
+        els.newsletterModalSubmit.textContent = '...';
+      }
+      const res = await subscribeNewsletter(email, 'web_modal', { lang: getLang() });
+      if (els.newsletterModalSubmit) {
+        els.newsletterModalSubmit.disabled = false;
+        els.newsletterModalSubmit.textContent = t('newsModalSubmit');
+      }
+      if (!res.unavailable && !res.ok) {
+        if (els.newsletterModalFeedback) {
+          els.newsletterModalFeedback.textContent = res.data?.error || 'Error al suscribirse.';
+        }
+        return;
+      }
+      saveSubscribedEmail(email);
+      syncNewsletterCtaState();
+      renderEntryGaps();
+      if (els.newsletterModalEmail) els.newsletterModalEmail.value = '';
+      if (els.newsletterModalFeedback) {
+        els.newsletterModalFeedback.textContent = res.data?.message || `✓ ${email}`;
+      }
+      showToast(`${t('newsTitle')}: OK`);
+      setTimeout(() => closeNewsletterModal(), 900);
+      if (isTerminalSplitDesktop() && state.selectedDossierId) {
+        const sel = getDossierById(state.selectedDossierId);
+        if (sel) renderTerminalInspector(sel, { skipScrollTop: true });
+      }
+    });
   }
 
   els.newsletterForm.addEventListener('submit', async (e) => {
@@ -3854,6 +3945,8 @@ function initNewsletter() {
     }
 
     saveSubscribedEmail(email);
+    syncNewsletterCtaState();
+    renderEntryGaps();
     els.newsletterEmail.value = '';
     if (res.ok && res.data?.persisted) {
       els.newsletterFeedback.textContent =
@@ -4000,6 +4093,14 @@ function bindEvents() {
     });
   }
 
+  if (els.openNewsletterBtn) els.openNewsletterBtn.addEventListener('click', openNewsletterModal);
+  if (els.closeNewsletterModalBtn) els.closeNewsletterModalBtn.addEventListener('click', closeNewsletterModal);
+  if (els.newsletterModalBackdrop) {
+    els.newsletterModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === els.newsletterModalBackdrop) closeNewsletterModal();
+    });
+  }
+
   els.resetFiltersBtn.addEventListener('click', resetFilters);
 
   if (els.langSelect) {
@@ -4049,6 +4150,7 @@ function bindEvents() {
     if (e.key === 'Escape') {
       if (els.eyeBackdrop?.classList.contains('is-open')) closeEyeModal();
       if (els.installBackdrop?.classList.contains('is-open')) closeInstallModal();
+      if (els.newsletterModalBackdrop?.classList.contains('is-open')) closeNewsletterModal();
       if (els.shortcutsBackdrop?.classList.contains('is-open')) closeShortcutsModal();
       if (state.activeDossierId) closeDossierDrawer();
       if (els.proposeBackdrop.classList.contains('is-open')) closeProposeModal();

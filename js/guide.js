@@ -3,9 +3,9 @@
  * Scores dinámicos desde DOSSIERS + rúbrica pública 0-20 pts y bandas de clasificación.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=7.0';
-import { CRITERIA_META, SCORE_BANDS, computeEvidenceScore } from './scoring.js?v=7.0';
-import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=7.0';
+import { DOSSIERS } from '../data/dossiers.js?v=7.1';
+import { CRITERIA_META, SCORE_BANDS, computeEvidenceScore } from './scoring.js?v=7.1';
+import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=7.1';
 
 const GUIDE_COPY = {
   es: {

@@ -1675,19 +1675,40 @@
 .inline-digest-box {
   margin-top: 12px;
   padding: 12px 14px;
-  background: rgba(254, 167, 54, 0.06);
-  border: 1px solid rgba(254, 167, 54, 0.28);
+  background: rgba(254, 167, 54, 0.11);
+  border: 1px solid rgba(254, 167, 54, 0.5);
+  border-left: 3px solid #fea736;
   border-radius: var(--radius-xs);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
+}
+
+.inline-digest-box__tag {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fea736;
+  text-transform: uppercase;
+}
+
+[data-theme="light"] .inline-digest-box {
+  background: rgba(180, 100, 12, 0.08);
+  border-color: rgba(180, 100, 12, 0.38);
+  border-left-color: #b45309;
+}
+
+[data-theme="light"] .inline-digest-box__tag {
+  color: #9a4708;
 }
 
 .inline-digest-box p {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.83rem;
+  font-weight: 500;
   line-height: 1.45;
-  color: var(--ink-secondary);
+  color: var(--ink-primary);
 }
 
 .inline-digest-form {
@@ -4152,4 +4173,55 @@
   background: var(--accent);
   color: #061320;
   border-color: var(--accent);
+}
+
+/* High-Visibility Newsletter CTAs (Entry Strip, Sidebar & Quick Modal) */
+.entry-cta-chip--news {
+  background: #fea736;
+  color: #061320;
+  border-color: #ffbe63;
+  font-weight: 800;
+}
+
+.entry-cta-chip--news:hover {
+  background: #ffbe63;
+  color: #061320;
+  border-color: #ffd594;
+}
+
+.btn--newsletter {
+  background: #fea736;
+  color: #061320;
+  border: 1px solid #ffbe63;
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.btn--newsletter:hover {
+  background: #ffbe63;
+  color: #061320;
+}
+
+.btn--newsletter.is-subscribed {
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+[data-theme="light"] .btn--newsletter.is-subscribed {
+  color: #156534;
+}
+
+.newsletter-modal__bullets {
+  margin: 0;
+  padding: 10px 12px 10px 26px;
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-default);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ink-primary);
 }

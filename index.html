@@ -67,7 +67,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TinfoilRadar" />
-  <link rel="manifest" href="/manifest.webmanifest?v=7.0" />
+  <link rel="manifest" href="/manifest.webmanifest?v=7.1" />
   <link rel="icon" type="image/svg+xml" href="/assets/logo-radar.svg?v=4.4" />
   <link rel="apple-touch-icon" sizes="192x192" href="/assets/icon-192.png" />
 
@@ -77,9 +77,9 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./styles/tokens.css?v=7.0" />
-  <link rel="stylesheet" href="./styles/main.css?v=7.0" />
-  <link rel="stylesheet" href="./styles/terminal.css?v=7.0" />
+  <link rel="stylesheet" href="./styles/tokens.css?v=7.1" />
+  <link rel="stylesheet" href="./styles/main.css?v=7.1" />
+  <link rel="stylesheet" href="./styles/terminal.css?v=7.1" />
 </head>
 <body>
   <div class="app-shell">
@@ -150,6 +150,7 @@
           </button>
           <button type="button" class="btn btn--subtle btn--sm" id="shortcuts-btn" title="Atajos de teclado (?)" data-i18n="btnShortcuts">? Atajos</button>
           <button type="button" class="btn btn--subtle btn--sm" id="theme-toggle" data-i18n="btnThemePaper">Modo Papel</button>
+          <button type="button" class="btn btn--newsletter btn--sm" id="open-newsletter-btn" title="Suscribirse al boletín dominical">✉ <span data-i18n="btnNewsletterNav">Boletín</span></button>
           <button type="button" class="btn btn--install btn--sm" id="install-app-btn" title="Instalar TinfoilRadar como app">↓ <span data-i18n="btnInstallApp">Instalar app</span></button>
           <button type="button" class="btn btn--primary btn--sm" id="open-propose-btn" data-i18n="btnPropose">+ Proponer</button>
         </div>
@@ -628,6 +629,27 @@
     </div>
   </div>
 
+  <!-- Newsletter Quick-Subscribe Modal -->
+  <div class="modal-backdrop modal-backdrop--center" id="newsletter-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="newsletter-modal-title">
+    <div class="modal-dialog newsletter-modal" style="max-width: 480px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+        <h2 id="newsletter-modal-title" style="font-family: var(--font-mono); font-size: 0.98rem; margin: 0; color: var(--accent);" data-i18n="newsModalTitle">✉ PARTE DOMINICAL DE TINFOILRADAR</h2>
+        <button type="button" class="btn btn--subtle btn--sm" id="close-newsletter-modal-btn" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="install-modal__lead" data-i18n="newsModalLead">Gratis · 1 correo cada domingo (sin spam, baja en 1 clic):</p>
+      <ul class="newsletter-modal__bullets">
+        <li data-i18n="newsModalB1">Cuentas atrás de 2027 que vencen esa semana y su veredicto.</li>
+        <li data-i18n="newsModalB2">Expedientes cuya evidencia acaba de moverse (NOAA, NARA, DOJ, mercados).</li>
+        <li data-i18n="newsModalB3">Un archivo histórico desclasificado explicado en 3 minutos con fuentes primarias.</li>
+      </ul>
+      <form id="newsletter-modal-form" class="form-stack" style="margin-top: 12px;">
+        <input class="field-input" type="email" id="newsletter-modal-email" required placeholder="tu@correo.com" data-i18n-placeholder="newsPlaceholder" aria-label="Email" />
+        <button type="submit" class="btn btn--accent" id="newsletter-modal-submit" data-i18n="newsModalSubmit">Suscribirme gratis →</button>
+        <div id="newsletter-modal-feedback" style="font-size: 0.8rem; color: var(--ink-secondary); min-height: 18px;" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- Install App (PWA) Modal -->
   <div class="modal-backdrop modal-backdrop--center" id="install-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
     <div class="modal-dialog install-modal" style="max-width: 480px;">
@@ -642,7 +664,7 @@
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./js/app.js?v=7.0"></script>
+  <script type="module" src="./js/app.js?v=7.1"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>

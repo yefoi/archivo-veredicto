@@ -801,7 +801,18 @@ const DICT = {
     calRemindLabel: 'Recordar Día del Veredicto:',
     calGoogleBtn: 'Google Calendar',
     calIcsBtn: 'Archivo .ics',
-    calIcsToast: 'Recordatorio .ics de {id} descargado'
+    calIcsToast: 'Recordatorio .ics de {id} descargado',
+    btnNewsletterNav: 'Boletín',
+    entryNewsletterCta: 'Boletín dominical',
+    entryNewsletterDone: '✓ Boletín',
+    newsModalTitle: '✉ PARTE DOMINICAL DE TINFOILRADAR',
+    newsModalLead: 'Gratis · 1 correo cada domingo (sin spam, baja en 1 clic):',
+    newsModalB1: 'Cuentas atrás de 2027 que vencen esa semana y su veredicto.',
+    newsModalB2: 'Expedientes cuya evidencia acaba de moverse (NOAA, NARA, DOJ, mercados).',
+    newsModalB3: 'Un archivo histórico desclasificado explicado en 3 minutos con fuentes primarias.',
+    newsModalSubmit: 'Suscribirme gratis →',
+    digestBadgeTag: '✉ PARTE DOMINICAL GRATIS',
+    digestArchivePrompt: '¿Te gustan estos expedientes con fuentes primarias? Recibe cada domingo 1 archivo desclasificado y las cuentas atrás que caducan.'
   },
 
   en: {
@@ -1234,7 +1245,18 @@ const DICT = {
     calRemindLabel: 'Verdict Day reminder:',
     calGoogleBtn: 'Google Calendar',
     calIcsBtn: '.ics file',
-    calIcsToast: 'Verdict Day .ics reminder for {id} downloaded'
+    calIcsToast: 'Verdict Day .ics reminder for {id} downloaded',
+    btnNewsletterNav: 'Newsletter',
+    entryNewsletterCta: 'Sunday Dispatch',
+    entryNewsletterDone: '✓ Subscribed',
+    newsModalTitle: '✉ TINFOILRADAR SUNDAY DISPATCH',
+    newsModalLead: 'Free · 1 email every Sunday (zero spam, 1-click unsubscribe):',
+    newsModalB1: '2027 countdowns expiring that week and their final Verdict Day outcome.',
+    newsModalB2: 'Dossiers whose evidence just shifted (NOAA, NARA, DOJ, live markets).',
+    newsModalB3: 'One declassified historical file unpacked in 3 minutes with primary sources.',
+    newsModalSubmit: 'Subscribe free →',
+    digestBadgeTag: '✉ FREE SUNDAY DISPATCH',
+    digestArchivePrompt: 'Want more primary-source dossiers like this? Get 1 declassified file and expiring 2027 countdowns every Sunday.'
   },
 
   pt: {
@@ -1667,7 +1689,18 @@ const DICT = {
     calRemindLabel: 'Lembrar Dia do Veredicto:',
     calGoogleBtn: 'Google Agenda',
     calIcsBtn: 'Arquivo .ics',
-    calIcsToast: 'Lembrete .ics de {id} baixado'
+    calIcsToast: 'Lembrete .ics de {id} baixado',
+    btnNewsletterNav: 'Boletim',
+    entryNewsletterCta: 'Boletim dominical',
+    entryNewsletterDone: '✓ Inscrito',
+    newsModalTitle: '✉ BOLETIM DOMINICAL TINFOILRADAR',
+    newsModalLead: 'Grátis · 1 e-mail todo domingo (sem spam, saia em 1 clique):',
+    newsModalB1: 'Contagens regressivas de 2027 que vencem na semana e seu veredicto.',
+    newsModalB2: 'Dossiês cuja evidência mudou (NOAA, NARA, DOJ, mercados).',
+    newsModalB3: 'Um arquivo desclassificado explicado em 3 minutos com fontes primárias.',
+    newsModalSubmit: 'Inscrever-me grátis →',
+    digestBadgeTag: '✉ BOLETIM DOMINICAL GRÁTIS',
+    digestArchivePrompt: 'Curtiu este dossiê? Receba todo domingo 1 arquivo desclassificado e os prazos que vencem.'
   },
 
   fr: {
@@ -2100,7 +2133,18 @@ const DICT = {
     calRemindLabel: 'Rappel Jour du Verdict :',
     calGoogleBtn: 'Google Agenda',
     calIcsBtn: 'Fichier .ics',
-    calIcsToast: 'Rappel .ics pour {id} téléchargé'
+    calIcsToast: 'Rappel .ics pour {id} téléchargé',
+    btnNewsletterNav: 'Bulletin',
+    entryNewsletterCta: 'Bulletin du dimanche',
+    entryNewsletterDone: '✓ Inscrit',
+    newsModalTitle: '✉ BULLETIN DU DIMANCHE TINFOILRADAR',
+    newsModalLead: 'Gratuit · 1 e-mail chaque dimanche (zéro spam, désinscription en 1 clic) :',
+    newsModalB1: 'Les comptes à rebours 2027 arrivant à échéance et leur verdict.',
+    newsModalB2: 'Les dossiers dont le score documentaire vient de bouger.',
+    newsModalB3: 'Une archive déclassifiée résumée en 3 minutes avec sources primaires.',
+    newsModalSubmit: 'S’inscrire gratuitement →',
+    digestBadgeTag: '✉ BULLETIN GRATUIT',
+    digestArchivePrompt: 'Vous aimez ces dossiers sourcés ? Recevez chaque dimanche 1 archive déclassifiée et les échéances à venir.'
   },
 
   de: {
@@ -2533,7 +2577,18 @@ const DICT = {
     calRemindLabel: 'Urteilstag-Erinnerung:',
     calGoogleBtn: 'Google Kalender',
     calIcsBtn: '.ics-Datei',
-    calIcsToast: 'Kalender-Datei (.ics) für {id} geladen'
+    calIcsToast: 'Kalender-Datei (.ics) für {id} geladen',
+    btnNewsletterNav: 'Newsletter',
+    entryNewsletterCta: 'Sonntags-Briefing',
+    entryNewsletterDone: '✓ Abonniert',
+    newsModalTitle: '✉ TINFOILRADAR SONNTAGS-BRIEFING',
+    newsModalLead: 'Kostenlos · 1 E-Mail jeden Sonntag (kein Spam, 1-Klick-Abmeldung):',
+    newsModalB1: 'Countdowns 2027, die in der Woche ablaufen, plus ihr Urteil.',
+    newsModalB2: 'Akten, deren Beweislage sich gerade bewegt hat (NOAA, NARA, Märkte).',
+    newsModalB3: 'Eine freigegebene historische Akte in 3 Minuten mit Primärquellen.',
+    newsModalSubmit: 'Kostenlos abonnieren →',
+    digestBadgeTag: '✉ KOSTENLOSES BRIEFING',
+    digestArchivePrompt: 'Gefällt dir diese Akte? Hol dir jeden Sonntag 1 freigegebene Akte und ablaufende Countdowns.'
   }
 };
 
@@ -2606,7 +2661,7 @@ export async function loadLocaleData(lang = currentLang) {
   if (!SUPPORTED_SET.has(lang) || lang === 'es') return null;
   if (localeCache.has(lang)) return localeCache.get(lang);
   try {
-    const mod = await import(`../data/locales/${lang}.js?v=7.0`);
+    const mod = await import(`../data/locales/${lang}.js?v=7.1`);
     const payload = mod.default || mod;
     localeCache.set(lang, payload);
     return payload;
