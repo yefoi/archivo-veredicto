@@ -616,6 +616,12 @@ export default {
       subtitle: 'Strictly procedural audit: over EUR 7M in tax-documented payments (2001-2018) to firms linked to Spain’s former refereeing VP, vs. an ongoing pre-trial probe with zero convictions.',
       originPlace: 'Barcelona (Spanish Tax Agency / Court of Instruction No. 1 / Provincial Court)',
       summary: 'In February 2023 a Spanish Tax Agency audit revealed FC Barcelona paid over EUR 7 million between 2001 and 2018 to companies tied to former Technical Committee of Referees (CTA) vice president José María Enríquez Negreira, triggering a criminal probe in Barcelona Court of Instruction No. 1. Legally, facts and status must stay separated: the payments are documented in tax and court records, yet the Barcelona Provincial Court dismissed the bribery (cohecho) charge, the case remains in pre-trial investigation with no trial or verdict, and full presumption of innocence applies to all parties.'
+    },
+    'EXP-096': {
+      title: 'The 1947 Twining Memo: "AMC Opinion Concerning Flying Discs" (NARA)',
+      subtitle: 'The September 1947 USAF memo is 100% authentic and archived at NARA, yet viral posts omit its own page 2: "lack of physical evidence in the shape of crash recovered exhibits."',
+      originPlace: 'Wright Field, Dayton, Ohio (USAF Air Materiel Command / NARA id/643416815)',
+      summary: 'On September 23, 1947, Lt. Gen. Nathan F. Twining (Air Materiel Command, Wright Field) signed a SECRET memo to Brig. Gen. George Schulgen assessing "flying discs." The document is genuine, declassified decades ago, and cataloged at the U.S. National Archives (NARA id/643416815). Page 1 (2a) famously states the reported phenomenon is "something real and not visionary or fictitious," prompting formal USAF study (Project Sign and later Blue Book). Viral threads routinely omit page 2: point 2h(2) explicitly cites "the lack of physical evidence in the shape of crash recovered exhibits which would undeniably prove the existence of these objects" (two months after Roswell), while 2f and 2h(1)/(3) note a piloted subsonic craft could be built within existing U.S. knowledge or stem from a secret domestic or foreign project.'
     }
   }
 };

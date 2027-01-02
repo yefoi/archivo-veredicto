@@ -3955,5 +3955,48 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-096',
+    title: 'Memorándum Twining (1947): «AMC Opinion Concerning Flying Discs» (NARA)',
+    subtitle: 'El documento secreto de la USAF de septiembre de 1947 es 100% auténtico y está en NARA, pero omite en los virales su propia página 2: «ausencia de restos físicos de accidentes».',
+    status: 'parcial',
+    category: 'OVNI / UAP',
+    originYear: 1947,
+    originSourceId: 'foia-senado',
+    originPlace: 'Wright Field, Dayton, Ohio (USAF Air Materiel Command / NARA id/643416815)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: false,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 16,
+      falsifiability: 14,
+      empiricalConsistency: 10,
+      sourceTrackRecord: 12
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'El 23 de septiembre de 1947, el teniente general Nathan F. Twining (comandante del Air Materiel Command en Wright Field) firmó un memorándum clasificado como SECRET dirigido al general George Schulgen sobre los «discos volantes». El documento es totalmente real, fue desclasificado hace décadas y figura en el catálogo oficial de los Archivos Nacionales de EE. UU. (NARA id/643416815). En la página 1 (punto 2a) Twining escribió que el fenómeno reportado era «algo real y no visionario ni ficticio» y recomendó abrir una investigación formal (origen del Proyecto Sign y luego Blue Book). Sin embargo, las publicaciones virales suelen omitir la página 2: en el punto 2h(2) Twining deja constancia de «la falta de evidencia física en forma de restos recuperados de accidentes que prueben sin lugar a dudas la existencia de estos objetos» (apenas dos meses después de Roswell), y en los puntos 2f y 2h(1)/(3) señala que podrían construirse con ingeniería terrestre conocida o responder a un proyecto secreto nacional o extranjero.',
+    whatWasTrue: [
+      'El Memorándum Twining del 23 de septiembre de 1947 (ref. U-39552 / NARA id/643416815) es un documento oficial auténtico de la USAF que calificó el fenómeno reportado de «real y no visionario ni ficticio» y dio pie a la investigación militar oficial.'
+    ],
+    whatWasFalse: [
+      'El documento no confirma naves extraterrestres ni restos recuperados: en la página 2 (punto 2h(2)) afirma explícitamente la falta de evidencia física de accidentes y en 2f / 2h plantea aeronaves humanas domésticas o extranjeras.'
+    ],
+    timeline: [
+      { year: '23 Sep 1947', label: 'El teniente general Nathan Twining firma el memo secreto «AMC Opinion Concerning Flying Discs» en Wright Field.', type: 'origen' },
+      { year: 'Dic 1947 - 1969', label: 'La recomendación del punto 3 da origen al Proyecto Sign (1948), Grudge y Proyecto Libro Azul; el texto se desclasifica posteriormente.', type: 'evidencia' },
+      { year: '2026 - 2027', label: 'Su incorporación al catálogo digital de los Archivos Nacionales (NARA id/643416815) reactiva virales en X citando solo la página 1.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'National Archives (NARA): Twining Memo - AMC Opinion Concerning "Flying Discs" (id/643416815)', url: 'https://catalog.archives.gov/id/643416815' },
+      { label: 'National Archives (NARA): Unidentified Anomalous Phenomena (UAP) Records', url: 'https://www.archives.gov/research/topics/uaps' },
+      { label: 'Wikipedia: Nathan Farragut Twining', url: 'https://en.wikipedia.org/wiki/Nathan_Farragut_Twining' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

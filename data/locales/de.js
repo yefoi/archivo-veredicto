@@ -616,6 +616,12 @@ export default {
       subtitle: 'Rein prozessuale Akte: belegte Zahlungen (2001-2018) an Firmen im Umfeld des früheren CTA-Vizepräsidenten, bei laufendem Ermittlungsverfahren ohne Urteil.',
       originPlace: 'Barcelona (Finanzamt AEAT / Ermittlungsgericht Nr. 1 / Audiencia Provincial)',
       summary: 'Im Februar 2023 deckte eine spanische Steuerprüfung Zahlungen des FC Barcelona von über 7 Mio. Euro (2001-2018) an Firmen im Umfeld des ehemaligen CTA-Vizepräsidenten auf. Das Provinzgericht Barcelona wies den Bestechungsvorwurf (cohecho) zurück; das Verfahren befindet sich ohne Hauptverhandlung oder Urteil weiter im Ermittlungsstadium bei voller Unschuldsvermutung.'
+    },
+    'EXP-096': {
+      title: 'Twining-Memo (1947): „AMC Opinion Concerning Flying Discs“ (NARA)',
+      subtitle: 'Das geheime USAF-Memo vom September 1947 ist 100 % authentisch (NARA id/643416815), doch virale Posts lassen Seite 2 weg: „Fehlen physischer Absturz-Beweise“.',
+      originPlace: 'Wright Field, Dayton, Ohio (USAF Air Materiel Command / NARA id/643416815)',
+      summary: 'Am 23. September 1947 unterzeichnete Generalleutnant Nathan F. Twining ein geheimes USAF-Memorandum zu „fliegenden Scheiben“, das heute im US-Nationalarchiv (NARA id/643416815) liegt. Seite 1 (2a) bezeichnet das gemeldete Phänomen als „real und nicht visionär oder fiktiv“ und gab den Anstoß zu Project Sign und Blue Book. Seite 2 (2h(2)) betont jedoch ausdrücklich das Fehlen physischer Wrackteile (zwei Monate nach Roswell) und nennt ein geheimes US- oder Auslandsprojekt als plausible Erklärung.'
     }
   }
 };

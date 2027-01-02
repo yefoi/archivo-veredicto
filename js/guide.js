@@ -3,16 +3,16 @@
  * Scores dinámicos desde DOSSIERS + rúbrica pública 0-20 pts y bandas de clasificación.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=6.1';
-import { CRITERIA_META, SCORE_BANDS, computeEvidenceScore } from './scoring.js?v=6.1';
-import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=6.1';
+import { DOSSIERS } from '../data/dossiers.js?v=6.4';
+import { CRITERIA_META, SCORE_BANDS, computeEvidenceScore } from './scoring.js?v=6.4';
+import { getLang, getStatusText, getCriteriaText, t } from './i18n.js?v=6.4';
 
 const GUIDE_COPY = {
   es: {
     eyebrow: 'GUÍA DE USO Y CRITERIOS',
     title: 'Cómo funciona TinfoilRadar',
     lead: 'Un archivo público y verificador de fuentes diseñado para separar dos datos que internet mezcla constantemente: qué pruebas documentales existen hoy y cuánto revuelo genera una historia.',
-    ctaDir: 'Explorar los 95 expedientes',
+    ctaDir: 'Explorar los 96 expedientes',
     ctaVerify: 'Abrir Verificador',
     ctaQuiz: 'Jugar: ¿Real o Humo?',
     s1Tag: 'DOS INDICADORES INDEPENDIENTES',
@@ -42,7 +42,7 @@ const GUIDE_COPY = {
     ],
     s3Tag: 'ESTADOS Y BANDAS DE PUNTUACIÓN',
     s3Title: 'Cómo se asigna cada veredicto',
-    s3Body: 'Los 95 expedientes del archivo se clasifican en cinco estados según su banda de puntuación o su calendario de revisión:',
+    s3Body: 'Los 96 expedientes del archivo se clasifican en cinco estados según su banda de puntuación o su calendario de revisión:',
     s3FigCap: 'Distribución real de expedientes del archivo en las 5 bandas: Confirmada (85-100 %), Parcial (55-84 %), Abierto (20-54 %), En curso y Desmentida (0-19 %).',
     stateDescs: {
       confirmada: '85-100 % · Respaldada por archivos oficiales desclasificados (FOIA, Senado, NSA/CIA) o sentencias verificables.',
@@ -77,7 +77,7 @@ const GUIDE_COPY = {
     eyebrow: 'USER GUIDE & SCORING CRITERIA',
     title: 'How TinfoilRadar Works',
     lead: 'A public archive and source checker built to separate two things the internet constantly mixes together: what primary evidence exists today, and how much buzz a story generates.',
-    ctaDir: 'Browse all 95 dossiers',
+    ctaDir: 'Browse all 96 dossiers',
     ctaVerify: 'Open Verifier',
     ctaQuiz: 'Play: Real or Smoke?',
     s1Tag: 'TWO INDEPENDENT METERS',
@@ -107,7 +107,7 @@ const GUIDE_COPY = {
     ],
     s3Tag: 'VERDICT STATES & SCORE BANDS',
     s3Title: 'How each status is assigned',
-    s3Body: 'All 95 dossiers follow four explicit evidence bands, plus an active-calendar rule for future-dated predictions:',
+    s3Body: 'All 96 dossiers follow four explicit evidence bands, plus an active-calendar rule for future-dated predictions:',
     s3FigCap: 'Real archive scores across all 5 states: Confirmed (85-100%), Partial (55-84%), Open Case (20-54%), Live Countdown, and Debunked (0-19%).',
     stateDescs: {
       confirmada: '85-100% · Backed by official declassified records (FOIA, Senate hearings, NSA/CIA) or verified court findings.',
@@ -142,7 +142,7 @@ const GUIDE_COPY = {
     eyebrow: 'GUIA DE USO E CRITÉRIOS',
     title: 'Como funciona o TinfoilRadar',
     lead: 'Um arquivo público e verificador de fontes criado para separar duas coisas que a internet sempre mistura: quais provas documentais existem hoje e quanto hype uma história gera.',
-    ctaDir: 'Explorar os 95 dossiês',
+    ctaDir: 'Explorar os 96 dossiês',
     ctaVerify: 'Abrir Verificador',
     ctaQuiz: 'Jogar: Real ou Fumaça?',
     s1Tag: 'DOIS INDICADORES INDEPENDENTES',
@@ -172,7 +172,7 @@ const GUIDE_COPY = {
     ],
     s3Tag: 'ESTADOS E FAIXAS DE NOTA',
     s3Title: 'Como cada veredito é definido',
-    s3Body: 'Os 95 dossiês seguem quatro faixas objetivas de pontuação, além do acompanhamento de prazos futuros:',
+    s3Body: 'Os 96 dossiês seguem quatro faixas objetivas de pontuação, além do acompanhamento de prazos futuros:',
     s3FigCap: 'Cinco estados: Confirmada (85-100%), Parcial (55-84%), Aberto (20-54%), Em curso (prazo futuro) e Desmentida (0-19%).',
     stateDescs: {
       confirmada: '85-100% · Comprovada por arquivos oficiais desclassificados (FOIA, Senado) ou decisões documentadas.',
@@ -207,7 +207,7 @@ const GUIDE_COPY = {
     eyebrow: 'GUIDE D’UTILISATION ET CRITÈRES',
     title: 'Comment fonctionne TinfoilRadar',
     lead: 'Une archive publique et un vérificateur de sources conçus pour séparer deux mesures qu’internet confond : les preuves documentaires réelles et l’ampleur du buzz.',
-    ctaDir: 'Explorer les 95 dossiers',
+    ctaDir: 'Explorer les 96 dossiers',
     ctaVerify: 'Ouvrir le Vérificateur',
     ctaQuiz: 'Jouer : Vrai ou Vent ?',
     s1Tag: 'DEUX INDICATEURS INDÉPENDANTS',
@@ -237,7 +237,7 @@ const GUIDE_COPY = {
     ],
     s3Tag: 'STATUTS ET SEUILS DE SCORE',
     s3Title: 'Comment chaque verdict est attribué',
-    s3Body: 'Les 95 dossiers suivent quatre seuils de score documentaire plus une règle de suivi pour les prédictions datées :',
+    s3Body: 'Les 96 dossiers suivent quatre seuils de score documentaire plus une règle de suivi pour les prédictions datées :',
     s3FigCap: 'Cinq statuts : Confirmée (85-100 %), Partielle (55-84 %), Ouvert (20-54 %), En cours (échéance future) et Démentie (0-19 %).',
     stateDescs: {
       confirmada: '85-100 % · Appuyée par des archives officielles déclassifiées (FOIA, Sénat) ou des décisions établies.',
@@ -272,7 +272,7 @@ const GUIDE_COPY = {
     eyebrow: 'LEITFADEN & BEWERTUNGSKRITERIEN',
     title: 'So funktioniert TinfoilRadar',
     lead: 'Ein öffentliches Archiv und Quellenprüfer, der sauber trennt, was das Internet ständig vermischt: welche Primärbelege vorliegen und wie groß der Hype ist.',
-    ctaDir: 'Alle 95 Akten ansehen',
+    ctaDir: 'Alle 96 Akten ansehen',
     ctaVerify: 'Prüfer öffnen',
     ctaQuiz: 'Spielen: Echt oder Hoax?',
     s1Tag: 'ZWEI UNABHÄNGIGE SKALEN',
@@ -302,7 +302,7 @@ const GUIDE_COPY = {
     ],
     s3Tag: 'STATUS & PUNKTEBEREICHE',
     s3Title: 'So wird jeder Status vergeben',
-    s3Body: 'Die 95 Akten folgen vier klaren Punktebereichen sowie einer Kalenderregel für laufende Zukunftsprognosen:',
+    s3Body: 'Die 96 Akten folgen vier klaren Punktebereichen sowie einer Kalenderregel für laufende Zukunftsprognosen:',
     s3FigCap: 'Fünf Status: Bestätigt (85-100 %), Teilweise (55-84 %), Offen (20-54 %), Laufend (künftige Frist) und Widerlegt (0-19 %).',
     stateDescs: {
       confirmada: '85-100 % · Durch offiziell freigegebene Akten (FOIA, Senat, CIA/NSA) oder Gerichtsurteile belegt.',

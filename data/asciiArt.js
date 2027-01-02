@@ -903,6 +903,15 @@ export const ASCII_ART = {
     |  NO_VERDICT  |   FIXING:UNPROVEN
     +--------------+   INNOCENCE_PRESUMED
      [PARTIAL::SUB_JUDICE]`
+  },
+  'EXP-096': {
+    code: 'USAF//TWINING_47',
+    glyph: '[47]',
+    art: String.raw`    +-[SEP 23 1947]-+  AMC::WRIGHT_FIELD
+    | 2a: REAL_OBJ  |  2h(2):NO_CRASH_DEBRIS
+    | 2f: SUBSONIC  |  3a: LAUNCH_STUDY
+    +---------------+  NARA_ID::643416815
+     [PARTIAL::AUTH_DOC_OMITTED_P2]`
   }
 };
 

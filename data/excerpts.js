@@ -543,6 +543,16 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'Archived original greentext (June 22, 2025): ">Fake alien invasion begins >MJ12 releases synthetic alien soldiers (PLFs) >By 2027, 5 billion dead >One world government under MJ12 and the UN." None of its pre-2027 milestones occurred.',
     url: 'https://archive.4plebs.org/pol/thread/507977706/'
+  },
+  'EXP-096': {
+    ref: 'USAF Air Materiel Command Memo (Ref. TSDIN/HMM/ig/6-4100 / U-39552), signed Lt. Gen. Nathan F. Twining',
+    date: '1947-09-23',
+    archive: 'U.S. National Archives (NARA id/643416815)',
+    quoteEs:
+      'Pág. 1 (2a): «El fenómeno reportado es algo real y no visionario ni ficticio». Pág. 2 (2h(2)): debe ponderarse «la falta de evidencia física en forma de restos recuperados de accidentes que prueben sin lugar a dudas la existencia de estos objetos», así como un posible origen doméstico o extranjero.',
+    quoteEn:
+      'Page 1 (2a): "The phenomenon reported is something real and not visionary or fictitious." Page 2 (2h(2)): due consideration must be given to "the lack of physical evidence in the shape of crash recovered exhibits which would undeniably prove the existence of these objects," alongside domestic or foreign origin.',
+    url: 'https://catalog.archives.gov/id/643416815'
   }
 };
 

@@ -616,6 +616,12 @@ export default {
       subtitle: 'Dossiê estritamente processual: pagamentos fiscais documentados (2001-2018) a empresas ligadas ao ex-vice do CTA, frente a uma investigação sem julgamento nem condenação.',
       originPlace: 'Barcelona (Agência Tributária / Juizado de Instrução nº 1 / Audiência Provincial)',
       summary: 'Em fevereiro de 2023 uma auditoria fiscal espanhola revelou pagamentos superiores a 7 milhões de euros do FC Barcelona (2001-2018) a empresas ligadas ao então vice-presidente do Comitê Técnico de Árbitros (CTA). A Audiência Provincial de Barcelona descartou o crime de suborno (cohecho), o caso segue em instrução sem julgamento ou sentença e vale integralmente a presunção de inocência.'
+    },
+    'EXP-096': {
+      title: 'Memorando Twining (1947): «AMC Opinion Concerning Flying Discs» (NARA)',
+      subtitle: 'O memorando secreto da USAF de setembro de 1947 é 100% autêntico e está no NARA, mas virais omitem a página 2: «falta de evidência física de destroços recuperados».',
+      originPlace: 'Wright Field, Dayton, Ohio (USAF Air Materiel Command / NARA id/643416815)',
+      summary: 'Em 23 de setembro de 1947, o tenente-general Nathan F. Twining assinou um memorando secreto sobre «discos voadores», hoje catalogado nos Arquivos Nacionais dos EUA (NARA id/643416815). Na página 1 (2a) afirma que o fenômeno relatado é «algo real e não visionário nem fictício», originando os projetos Sign e Blue Book. Contudo, na página 2 (2h(2)) registra explicitamente a ausência de restos físicos recuperados de quedas (dois meses após Roswell) e aponta possível origem tecnológica humana doméstica ou estrangeira.'
     }
   }
 };
