@@ -430,7 +430,7 @@ const DICT = {
     rubricTitle: 'Escala de referencia (0 a 20 pts por criterio)',
     rubricBandsTitle: 'Bandas de clasificación',
     rubricDeadlineNote: 'Regla de calendario: toda predicción con fecha futura activa se marca como «En curso» al margen de su puntuación actual y se reevalúa al vencer el plazo.',
-    rubricTechNote: 'Nota sobre el verificador automático: las consultas en vivo cruzan 10 fuentes abiertas con un modelo calibrado de puntuación y filtro legal; los 73 expedientes del archivo se revisan manualmente con enlaces primarios.',
+    rubricTechNote: 'Nota sobre el verificador automático: las consultas en vivo cruzan 10 fuentes abiertas con un modelo calibrado de puntuación y filtro legal; los 85 expedientes del archivo se revisan manualmente con enlaces primarios.',
     redLinesTitle: 'Criterios editoriales y legales',
     redLine1Html: '<strong>Cero difamación contra personas vivas:</strong> Documentamos archivos desclasificados, hechos históricos, fenómenos culturales anónimos y pronósticos públicos verificables; nunca delitos no probados contra particulares.',
     redLine2Html: '<strong>Separación estricta Hechos vs. Hype:</strong> Un caso puede reunir 90 % de voto comunitario y 2 % de prueba documental; ambos datos se muestran separados.',
@@ -656,7 +656,7 @@ const DICT = {
     vHnEmpty: 'Sin hilos relevantes en Hacker News para esta consulta.',
     vHnComments: 'com.',
     collectionTag: 'COLECCIÓN TEMÁTICA',
-    collectionClearBtn: 'Ver todos los 73 expedientes',
+    collectionClearBtn: 'Ver todos los 85 expedientes',
     matrixModeTab: 'Matriz Evidencia vs. Hype',
     compareModeTab: 'Comparador cara a cara (A vs. B)',
     cmpPresetsLabel: 'Duelos rápidos:',
@@ -829,7 +829,7 @@ const DICT = {
     rubricTitle: 'Reference Rubric (0 to 20 pts per criterion)',
     rubricBandsTitle: 'Status Score Bands',
     rubricDeadlineNote: 'Calendar rule: any forecast with an active future deadline is tracked as "Live Prediction" regardless of its current evidence score and re-scored once the deadline passes.',
-    rubricTechNote: 'Technical note: live checks query 10 public sources in parallel and apply a calibrated scoring and legal-screening model; the 73 curated archive dossiers are reviewed manually with primary links.',
+    rubricTechNote: 'Technical note: live checks query 10 public sources in parallel and apply a calibrated scoring and legal-screening model; the 85 curated archive dossiers are reviewed manually with primary links.',
     redLinesTitle: 'Editorial & Legal Standards',
     redLine1Html: '<strong>Zero defamation of living individuals:</strong> We document declassified files, historical events, anonymous internet lore, and public testable forecasts, never unproven crimes against private individuals.',
     redLine2Html: '<strong>Strict Facts vs. Hype separation:</strong> A dossier can show 90% community belief and 2% documentary proof; both metrics are displayed side by side.',
@@ -1055,7 +1055,7 @@ const DICT = {
     vHnEmpty: 'No relevant Hacker News discussions found for this query.',
     vHnComments: 'comments',
     collectionTag: 'CURATED COLLECTION',
-    collectionClearBtn: 'View all 73 dossiers',
+    collectionClearBtn: 'View all 85 dossiers',
     matrixModeTab: 'Evidence vs. Hype Matrix',
     compareModeTab: 'Head-to-Head Comparator (A vs. B)',
     cmpPresetsLabel: 'Quick matchups:',
@@ -1228,7 +1228,7 @@ const DICT = {
     rubricTitle: 'Escala de referência (0 a 20 pts por critério)',
     rubricBandsTitle: 'Faixas de classificação',
     rubricDeadlineNote: 'Regra de calendário: previsões com prazo futuro ativo ficam em «Em curso» e são reavaliadas quando a data vence.',
-    rubricTechNote: 'Nota técnica: o verificador consulta 10 fontes abertas em paralelo com modelo calibrado de pontuação e filtro legal; os 70 dossiês do arquivo são revisados manualmente com links primários.',
+    rubricTechNote: 'Nota técnica: o verificador consulta 10 fontes abertas em paralelo com modelo calibrado de pontuação e filtro legal; os 85 dossiês do arquivo são revisados manualmente com links primários.',
     redLinesTitle: 'Regras editoriais e legais',
     redLine1Html: '<strong>Zero difamação contra pessoas vivas:</strong> Documentamos fatos históricos, arquivos desclassificados, cultura anônima e previsões públicas verificáveis.',
     redLine2Html: '<strong>Separação estrita Fatos vs. Hype:</strong> Um dossiê pode ter 90% de voto comunitário e 2% de prova documental; ambos aparecem lado a lado.',
@@ -1454,7 +1454,7 @@ const DICT = {
     vHnEmpty: 'Nenhum fio relevante no Hacker News.',
     vHnComments: 'com.',
     collectionTag: 'COLEÇÃO TEMÁTICA',
-    collectionClearBtn: 'Ver todos os 73 dossiês',
+    collectionClearBtn: 'Ver todos os 85 dossiês',
     matrixModeTab: 'Matriz Evidência vs. Hype',
     compareModeTab: 'Comparador (A vs. B)',
     cmpPresetsLabel: 'Duelos rápidos:',
@@ -1627,7 +1627,7 @@ const DICT = {
     rubricTitle: 'Barème de référence (0 à 20 pts par critère)',
     rubricBandsTitle: 'Seuils de classement',
     rubricDeadlineNote: 'Règle de calendrier : toute prédiction à échéance future active reste « En cours » quel que soit son score actuel, puis est réévaluée à l’expiration.',
-    rubricTechNote: 'Note technique : le vérificateur croise 10 sources ouvertes avec un modèle calibré de notation et de filtrage légal ; les 70 dossiers de l’archive sont révisés manuellement.',
+    rubricTechNote: 'Note technique : le vérificateur croise 10 sources ouvertes avec un modèle calibré de notation et de filtrage légal ; les 85 dossiers de l’archive sont révisés manuellement.',
     redLinesTitle: 'Règles éditoriales et légales',
     redLine1Html: '<strong>Zéro diffamation de personnes vivantes :</strong> Le radar documente faits historiques, archives déclassifiées, lore anonyme et prédictions publiques vérifiables.',
     redLine2Html: '<strong>Séparation stricte Faits vs. Hype :</strong> Un dossier peut afficher 90 % de vote communautaire et 2 % de preuves ; les deux chiffres restent séparés.',
@@ -1853,7 +1853,7 @@ const DICT = {
     vHnEmpty: 'Aucune discussion pertinente sur Hacker News.',
     vHnComments: 'comm.',
     collectionTag: 'COLLECTION THÉMATIQUE',
-    collectionClearBtn: 'Voir les 73 dossiers',
+    collectionClearBtn: 'Voir les 85 dossiers',
     matrixModeTab: 'Matrice Preuves vs. Hype',
     compareModeTab: 'Comparateur (A vs. B)',
     cmpPresetsLabel: 'Duels rapides :',
@@ -2026,7 +2026,7 @@ const DICT = {
     rubricTitle: 'Referenz-Skala (0 bis 20 Pkt pro Kriterium)',
     rubricBandsTitle: 'Einstufungs-Bereiche',
     rubricDeadlineNote: 'Kalenderregel: Jede datierte Zukunftsprognose bleibt bis zum Fristablauf als «Laufend» markiert und wird danach neu bewertet.',
-    rubricTechNote: 'Technischer Hinweis: Live-Prüfungen fragen 10 offene Quellen parallel ab und nutzen ein kalibriertes Bewertungs- und Prüfmodell; die 70 Archiv-Akten werden manuell mit Primärlinks gepflegt.',
+    rubricTechNote: 'Technischer Hinweis: Live-Prüfungen fragen 10 offene Quellen parallel ab und nutzen ein kalibriertes Bewertungs- und Prüfmodell; die 85 Archiv-Akten werden manuell mit Primärlinks gepflegt.',
     redLinesTitle: 'Redaktionelle & rechtliche Regeln',
     redLine1Html: '<strong>Keine Verleumdung lebender Personen:</strong> Dokumentiert werden historische Fakten, freigegebene Akten, anonyme Internet-Lore und prüfbare öffentliche Prognosen.',
     redLine2Html: '<strong>Strikte Trennung Fakten vs. Hype:</strong> Eine Akte kann 90 % Community-Votum und 2 % Belege haben; beide Werte stehen getrennt nebeneinander.',
@@ -2252,7 +2252,7 @@ const DICT = {
     vHnEmpty: 'Keine relevanten Threads auf Hacker News gefunden.',
     vHnComments: 'Komm.',
     collectionTag: 'THEMEN-SAMMLUNG',
-    collectionClearBtn: 'Alle 73 Akten anzeigen',
+    collectionClearBtn: 'Alle 85 Akten anzeigen',
     matrixModeTab: 'Matrix: Evidenz vs. Hype',
     compareModeTab: 'Direktvergleich (A vs. B)',
     cmpPresetsLabel: 'Schnell-Duelle:',
@@ -2436,7 +2436,7 @@ export async function loadLocaleData(lang = currentLang) {
   if (!SUPPORTED_SET.has(lang) || lang === 'es') return null;
   if (localeCache.has(lang)) return localeCache.get(lang);
   try {
-    const mod = await import(`../data/locales/${lang}.js?v=5.0`);
+    const mod = await import(`../data/locales/${lang}.js?v=5.1`);
     const payload = mod.default || mod;
     localeCache.set(lang, payload);
     return payload;

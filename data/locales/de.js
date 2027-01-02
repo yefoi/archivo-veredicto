@@ -478,6 +478,78 @@ export default {
       subtitle: 'Kurzfrist-Prognose (21 Tage): Live-Test der Neujahrs-Gerüchte um eine „sofortige UAP-Freigabe“ im Januar 2027.',
       originPlace: 'Pentagon (AARO) / Reddit r/UFOs / X',
       summary: '21-Tage-Check: Gilt nur als bestätigt, wenn das US-Verteidigungsministerium oder aaro.mil bis 22. Januar 2027 23:59 UTC offiziell ein neues UAP-Video oder einen neuen Bericht veröffentlicht.'
+    },
+    'EXP-074': {
+      title: 'Projekt Pegasus (NSO Group: «Zero-Click»-Spionagesoftware)',
+      subtitle: 'Spyware, die Smartphones ohne einzigen Klick infiziert, bestätigt durch Forensik-Labore, Gerichte und das Europäische Parlament.',
+      originPlace: 'Tel Aviv / Pegasus-Project-Konsortium / EU-Parlament',
+      summary: 'Von der israelischen Firma NSO Group für Regierungen entwickelt, nutzte Pegasus Zero-Click-Lücken in iOS und Android (wie FORCEDENTRY), um Nachrichten, Mikrofon und Kamera auszulesen. 2021 wiesen das Pegasus-Project-Konsortium, Amnesty Tech, Citizen Lab und der PEGA-Ausschuss des EU-Parlaments (2023) reale Infektionen bei Journalisten und Politikern forensisch nach.'
+    },
+    'EXP-075': {
+      title: 'Dieselgate-Skandal (Volkswagen: versteckte Abgas-Software, 2015)',
+      subtitle: 'Eine gerichtlich bewiesene Konzern-Verschwörung: 11 Millionen Diesel-Pkw enthielten Code zur Erkennung von Abgasprüfständen.',
+      originPlace: 'Wolfsburg (Deutschland) / US-EPA & DOJ',
+      summary: '2014 maßen Forscher der West Virginia University im Straßenbetrieb bis zu 40-fach höhere Stickoxidwerte als auf dem Prüfstand. Im September 2015 rügte die US-EPA den Verstoß und Volkswagen räumte eine Abschalteinrichtung in 11 Millionen Fahrzeugen ein, mit Schuldeingeständnissen in den USA und über 30 Milliarden Dollar an Strafen.'
+    },
+    'EXP-076': {
+      title: 'Operation Snow White (Masseninfiltration von US-Behörden, 1973)',
+      subtitle: 'Die größte dokumentierte Infiltration von US-Bundesbehörden: über 100 Dienststellen betroffen und elf Spitzenfunktionäre verurteilt.',
+      originPlace: 'Washington, D.C. / Los Angeles (FBI / Bundesgerichte)',
+      summary: 'In den 1970ern schleuste das Guardian’s Office von Scientology Agenten bei der Steuerbehörde IRS und dem Justizministerium ein, um unliebsame Akten zu kopieren und zu entwenden. Am 8. Juli 1977 beschlagnahmte das FBI 48.000 Seiten; 1979 folgten rechtskräftige Bundesverurteilungen (United States v. Hubbard).'
+    },
+    'EXP-077': {
+      title: 'Cambridge-Analytica-Skandal (Massenhafte Facebook-Datenernte, 2018)',
+      subtitle: 'Bis zu 87 Millionen Profile ohne klare Zustimmung für politisches Targeting abgegriffen; bestätigt von US-FTC und britischer ICO.',
+      originPlace: 'London / Washington, D.C. (The Observer / NYT / FTC / ICO)',
+      summary: 'Im März 2018 deckten The Observer, NYT und Channel 4 auf, dass Cambridge Analytica über eine Persönlichkeitstest-App Daten von bis zu 87 Millionen Facebook-Nutzern erhielt. Die US-FTC verhängte 2019 eine Rekordstrafe von 5 Milliarden Dollar gegen Facebook, während die britische ICO feststellte, dass die Firma die psychografische Wirkung stark übertrieb.'
+    },
+    'EXP-078': {
+      title: 'Epstein-Akten: Offizielle Behördenfehler & DOJ-Freigaben (2025-2026) vs. virale «Liste»',
+      subtitle: 'Streng auf Urteile, OIG-Bericht und EFTA-Freigaben (~3,5 Mio. DOJ-Seiten) gestützt, klar getrennt von erfundenen Social-Media-Listen.',
+      originPlace: 'US-Bundesgerichte / DOJ Epstein Library / OIG',
+      summary: 'Der Fall Jeffrey Epstein (2008 verurteilt, 2019 bundesrechtlich angeklagt, in Haft gestorben) und die Verurteilung von Ghislaine Maxwell (2021) verbindet gravierende belegte Behördenfehler mit starker Netz-Desinformation. Das DOJ rügte 2020 den Florida-Deal von 2008; der DOJ-Generalinspekteur (2023) bestätigte schwere Wach- und Kameramängel im MCC New York ohne Belege gegen Suizid; und nach dem Epstein Files Transparency Act (H.R. 4405, Nov. 2025) veröffentlichte das DOJ zwischen Dez. 2025 und Jan. 2026 ~3,5 Millionen Seiten. Virale «Kundenlisten» vermischen dagegen Adressbücher und erfundene Namen ohne Beweiswert.'
+    },
+    'EXP-079': {
+      title: 'JFK-Attentat (1963): Warren-Kommission, HSCA & NARA-Freigabe 2025',
+      subtitle: 'Zwei widersprüchliche US-Untersuchungen und ~80.000 im Jahr 2025 ungeschwärzt freigegebene Seiten halten den Fall lebendig.',
+      originPlace: 'Dallas, Texas / National Archives (NARA)',
+      summary: 'Das Attentat auf John F. Kennedy am 22. November 1963 führte zu zwei unterschiedlichen Befunden: Die Warren-Kommission (1964) sah Lee Harvey Oswald als Einzeltäter, während der Kongressausschuss HSCA (1979) eine Verschwörung anhand später angezweifelter Tonspuren für «wahrscheinlich» hielt. Im März/April 2025 veröffentlichte die NARA per Dekret 14176 ~80.000 Seiten, die CIA-Überwachung Oswalds belegen, aber keinen zweiten Schützen beweisen.'
+    },
+    'EXP-080': {
+      title: 'Das Voynich-Manuskript (Unentschlüsselter Kodex des 15. Jahrhunderts)',
+      subtitle: 'Ein echtes Pergamentbuch in Yale, per Radiokarbonmethode auf 1404-1438 datiert und in einer bis heute unlesbaren Schrift verfasst.',
+      originPlace: 'Beinecke Library (Universität Yale, USA)',
+      summary: 'Als MS 408 in Yale verwahrt, umfasst das Voynich-Manuskript rund 240 Pergamentseiten mit unbekannten Pflanzen und einer fremden Schrift. Eine Radiokarbondatierung der Universität Arizona (2009) datierte das Pergament sicher auf 1404-1438 und schloss eine moderne Fälschung von 1912 aus. Eine peer-reviewte Entzifferung fehlt bis heute.'
+    },
+    'EXP-081': {
+      title: 'Varginha-Vorfall (Das «brasilianische Roswell», Minas Gerais 1996)',
+      subtitle: 'Drei junge Frauen meldeten eine unbekannte Kreatur während Militäraktivitäten; das Heer erklärte es mit einem Anwohner im Starkregen.',
+      originPlace: 'Varginha, Minas Gerais (Brasilien)',
+      summary: 'Im Januar 1996 meldeten drei junge Frauen in Varginha eine kauernde humanoide Gestalt, während Anwohner Militärlaster und Feuerwehr beobachteten. Eine Untersuchung des brasilianischen Heeres (IPM, 2010 teils freigegeben) schloss auf eine Verwechslung mit einem geistig behinderten Anwohner («Mudinho») im Regen. Die Zeuginnen widersprechen bis heute, doch physische Belege fehlen.'
+    },
+    'EXP-082': {
+      title: 'Die Georgia Guidestones (Granitmonument & ungelöster Anschlag 2022)',
+      subtitle: 'Ein reales 108-Tonnen-Granitdenkmal mit zehn Leitsätzen in acht Sprachen, finanziert unter Pseudonym und 2022 per Sprengsatz zerstört.',
+      originPlace: 'Elbert County, Georgia (USA)',
+      summary: '1979 unter dem Pseudonym «R. C. Christian» in Auftrag gegeben, nährte das acht-sprachige Granitmonument jahrzehntelang Mythen um eine «Neue Weltordnung». Am 6. Juli 2022 sprengte ein auf Überwachungskameras gefilmter Täter eine Platte, worauf das Denkmal abgerissen wurde; die GBI-Ermittlungen sind weiterhin offen.'
+    },
+    'EXP-083': {
+      title: '«The Bloop» (Tiefsee-Schallsignal der NOAA von 1997)',
+      subtitle: 'Das berühmteste Tiefseegeräusch des Internets war real, doch die NOAA ordnete es akustisch einem riesigen brechenden Eisberg zu.',
+      originPlace: 'Südpazifik (SOSUS-Hydrophone / NOAA PMEL)',
+      summary: '1997 erfassten NOAA-Hydrophone ein über 5.000 km weit hörbares Tieftonsignal, das beschleunigt Gerüchte über ein gigantisches Tiefseemonster befeuerte. Nach antarktischen Messungen (2005-2010) bestätigte das NOAA PMEL 2012, dass das Spektrogramm einem gewaltigen Eisbeben beim Kalben eines Eisbergs entspricht.'
+    },
+    'EXP-084': {
+      title: 'Das Ungeheuer von Loch Ness (Arzt-Foto 1934 & eDNA-Studie 2019)',
+      subtitle: 'Der moderne «Nessie»-Mythos entstand durch ein gestandenes Spielzeug-U-Boot-Foto und wurde 2019 per Umwelt-DNA-Studie widerlegt.',
+      originPlace: 'Loch Ness, Schottisches Hochland (Großbritannien)',
+      summary: 'Die weltweite Nessie-Welle begann 1934 mit dem berühmten «Surgeon’s Photograph», das Christian Spurling 1994 als Fälschung mit einem Spielzeug-U-Boot gestand. 2019 analysierte die Universität Otago 250 Umwelt-DNA-Proben im See: null Spuren prähistorischer Reptilien, nur reichlich Aal-DNA.'
+    },
+    'EXP-085': {
+      title: '«Paul is Dead» (Paul McCartney sei 1966 gestorben und ersetzt worden)',
+      subtitle: 'Die berühmteste Rock-Legende entstand 1969 aus einem Studenten-Scherz auf der Suche nach «versteckten Hinweisen» auf Beatles-Covern.',
+      originPlace: 'Drake University (Iowa) / Radio WKNR Detroit / Großbritannien',
+      summary: 'Im Herbst 1969 entfachten eine satirische Studentenzeitung und ein Radio-DJ in Detroit das Gerücht, Paul McCartney sei 1966 verunglückt und durch einen Doppelgänger ersetzt worden. Das Magazin Life fand McCartney Wochen später lebendig in Schottland, gefolgt von fast sechs weiteren Jahrzehnten Musikgeschichte.'
     }
   }
 };

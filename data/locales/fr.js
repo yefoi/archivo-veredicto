@@ -478,6 +478,78 @@ export default {
       subtitle: 'Prédiction courte (21 jours) : test en direct des promesses virales de « révélation PAN imminente » en ce début janvier 2027.',
       originPlace: 'Pentagone (AARO) / Reddit r/UFOs / X',
       summary: 'Suivi court de 21 jours : confirmé uniquement si le DoD ou aaro.mil publie officiellement une nouvelle vidéo militaire ou un rapport PAN d’ici le 22 janvier 2027 à 23h59 UTC.'
+    },
+    'EXP-074': {
+      title: 'Projet Pegasus (NSO Group : logiciel espion mobile « zéro clic »)',
+      subtitle: 'Un logiciel espion capable d’infecter un téléphone sans aucun clic, confirmé par analyses forensiques, tribunaux et Parlement européen.',
+      originPlace: 'Tel-Aviv / Consortium Pegasus Project / Parlement européen',
+      summary: 'Développé par la société israélienne NSO Group pour des États, Pegasus a exploité des failles « zéro clic » sur iOS et Android (dont FORCEDENTRY) pour aspirer messages, micro et caméra. En 2021 le consortium Pegasus Project, Amnesty Tech, Citizen Lab et la commission PEGA du Parlement européen (2023) ont vérifié forensiquement des infections réelles chez des journalistes et responsables publics.'
+    },
+    'EXP-075': {
+      title: 'Scandale Dieselgate (Volkswagen : logiciel truqueur d’émissions, 2015)',
+      subtitle: 'Une conspiration industrielle prouvée devant la justice : 11 millions de véhicules diesel embarquaient un code détectant les tests en laboratoire.',
+      originPlace: 'Wolfsburg (Allemagne) / EPA et DOJ (États-Unis)',
+      summary: 'En 2014 des chercheurs de l’Université de Virginie-Occidentale mesurèrent des émissions réelles jusqu’à 40 fois supérieures à la norme sur des diesel Volkswagen. En septembre 2015 l’EPA notifia la fraude et Volkswagen reconnut l’installation d’un logiciel truqueur sur 11 millions de véhicules, entraînant des condamnations pénales et plus de 30 milliards de dollars d’amendes.'
+    },
+    'EXP-076': {
+      title: 'Opération Snow White (Infiltration massive d’agences fédérales américaines, 1973)',
+      subtitle: 'La plus vaste infiltration intérieure documentée contre le gouvernement américain : plus de 100 bureaux pénétrés et onze dirigeants condamnés.',
+      originPlace: 'Washington D.C. / Los Angeles (FBI / Tribunaux fédéraux)',
+      summary: 'Dans les années 1970, le Guardian’s Office de l’Église de Scientologie mena l’opération Snow White en infiltrant l’IRS et le ministère de la Justice pour copier et subtiliser des dossiers défavorables. Le 8 juillet 1977 le FBI saisit 48 000 pages lors de perquisitions simultanées, menant aux condamnations fédérales de 1979 (United States v. Hubbard).'
+    },
+    'EXP-077': {
+      title: 'Scandale Cambridge Analytica (Collecte massive sur Facebook, 2018)',
+      subtitle: 'Jusqu’à 87 millions de profils collectés sans consentement éclairé pour ciblage politique ; confirmé par la FTC et l’ICO britannique.',
+      originPlace: 'Londres / Washington D.C. (The Observer / NYT / FTC / ICO)',
+      summary: 'En mars 2018 The Observer, le New York Times et Channel 4 révélèrent que Cambridge Analytica avait récolté les données de jusqu’à 87 millions d’utilisateurs Facebook via un test de personnalité. La FTC infligea une amende record de 5 milliards de dollars à Facebook en 2019, tandis que l’ICO conclut que le cabinet avait exagéré l’efficacité réelle du profilage psychographique.'
+    },
+    'EXP-078': {
+      title: 'Dossiers Epstein : failles officielles et publications DOJ (2025-2026) vs « liste » virale',
+      subtitle: 'Dossier limité aux jugements, rapports de l’Inspecteur général et loi EFTA (~3,5 millions de pages DOJ), séparé des listes virales falsifiées.',
+      originPlace: 'Tribunaux fédéraux US / DOJ Epstein Library / OIG',
+      summary: 'L’affaire Jeffrey Epstein (condamné en 2008, inculpé au fédéral en 2019 et mort en détention) et la condamnation de Ghislaine Maxwell (2021) mêle fautes institutionnelles avérées et désinformation virale. Le DOJ critiqua en 2020 l’accord de Floride de 2008 ; l’Inspecteur général du DOJ (2023) confirma de graves manquements de surveillance et de caméras au MCC New York sans preuve contredisant le suicide ; et sous la loi EFTA (H.R. 4405, nov. 2025), le DOJ publia ~3,5 millions de pages entre déc. 2025 et janv. 2026. Les « listes de clients » virales mélangent carnets d’adresses et faux noms sans valeur judiciaire.'
+    },
+    'EXP-079': {
+      title: 'Assassinat de JFK (1963) : Commission Warren, HSCA et archives NARA 2025',
+      subtitle: 'Deux enquêtes officielles divergentes et ~80 000 pages déclassifiées sans caviardage en 2025 entretiennent la grande énigme du XXe siècle.',
+      originPlace: 'Dallas, Texas / Archives nationales (NARA)',
+      summary: 'L’assassinat de John F. Kennedy le 22 novembre 1963 aboutit à deux conclusions officielles : la Commission Warren (1964) retint un tireur isolé (Lee Harvey Oswald), tandis que le comité HSCA (1979) jugea un complot « probable » sur une analyse acoustique contestée ensuite. En mars-avril 2025 (décret 14176), la NARA publia ~80 000 pages confirmant le suivi antérieur d’Oswald par la CIA sans prouver de second tireur.'
+    },
+    'EXP-080': {
+      title: 'Le Manuscrit de Voynich (Codex illustré du XVe siècle toujours indéchiffré)',
+      subtitle: 'Un parchemin authentique daté au radiocarbone entre 1404 et 1438 à l’université Yale, écrit dans un système encore indéchiffré.',
+      originPlace: 'Bibliothèque Beinecke (Université Yale, États-Unis)',
+      summary: 'Conservé sous la cote MS 408 à Yale, le manuscrit de Voynich est un codex d’environ 240 pages illustré de plantes inconnues et écrit dans un alphabet inconnu. La datation au radiocarbone (Université d’Arizona, 2009) situe le parchemin entre 1404 et 1438, écartant un faux moderne de 1912. Aucune traduction n’a encore été validée par les spécialistes.'
+    },
+    'EXP-081': {
+      title: 'Incident de Varginha (Le « Roswell brésilien », Minas Gerais 1996)',
+      subtitle: 'Trois jeunes femmes dirent avoir vu une créature inconnue lors de manœuvres militaires ; l’armée conclut à une méprise avec un habitant sous la pluie.',
+      originPlace: 'Varginha, Minas Gerais (Brésil)',
+      summary: 'En janvier 1996 trois jeunes femmes de Varginha affirmèrent avoir observé une créature humanoïde accroupie alors que des camions militaires circulaient en ville. L’enquête militaire brésilienne (IPM, partiellement rendue publique en 2010) attribua l’observation à un habitant handicapé (« Mudinho ») abrité de l’orage. Les témoins contestent cette version, mais aucune preuve matérielle n’a jamais émergé.'
+    },
+    'EXP-082': {
+      title: 'Les Georgia Guidestones (Monument de granit et explosion non élucidée de 2022)',
+      subtitle: 'Un monument réel de 108 tonnes financé sous pseudonyme portant dix préceptes en huit langues, détruit par un explosif en 2022 sans arrestation.',
+      originPlace: 'Comté d’Elbert, Géorgie (États-Unis)',
+      summary: 'Commandé en 1979 sous le pseudonyme « R. C. Christian », ce monument astronomique gravé en huit langues alimenta durant quarante ans les théories du « Nouvel Ordre mondial ». Le 6 juillet 2022 une explosion filmée par vidéosurveillance détruisit une dalle, entraînant sa démolition ; l’enquête du GBI reste non élucidée.'
+    },
+    'EXP-083': {
+      title: '« The Bloop » (Son océanique abyssal capté par la NOAA en 1997)',
+      subtitle: 'Le grondement sous-marin le plus viral du web était bien réel, mais la NOAA a prouvé acoustiquement qu’il venait de la fracture d’un iceberg géant.',
+      originPlace: 'Pacifique Sud (Hydrophones SOSUS / NOAA PMEL)',
+      summary: 'En 1997 les hydrophones de la NOAA enregistrèrent un signal sous-marin audible à plus de 5 000 km qui, accéléré, alimenta le mythe d’une créature abyssale géante. Après des relevés antarctiques (2005-2010), le laboratoire PMEL de la NOAA confirma en 2012 une signature acoustique de séisme glaciaire (fracture d’iceberg).'
+    },
+    'EXP-084': {
+      title: 'Le Monstre du Loch Ness (Photo du chirurgien 1934 et étude ADN 2019)',
+      subtitle: 'Le mythe moderne de « Nessie » est né d’un canular avoué avec un sous-marin jouet et fut écarté par une campagne d’ADN environnemental en 2019.',
+      originPlace: 'Loch Ness, Highlands d’Écosse (Royaume-Uni)',
+      summary: 'La célébrité mondiale de Nessie explosa en 1934 avec la « photo du chirurgien », avouée en 1994 par Christian Spurling comme un montage sur sous-marin jouet. En 2019, l’analyse de 250 prélèvements d’ADN environnemental (Université d’Otago) n’a révélé aucun reptile préhistorique, seulement une abondance d’ADN d’anguilles.'
+    },
+    'EXP-085': {
+      title: '« Paul is Dead » (Paul McCartney serait mort et remplacé en 1966)',
+      subtitle: 'La plus célèbre légende urbaine du rock est née d’un canular étudiant de 1969 cherchant des « indices cachés » sur les pochettes des Beatles.',
+      originPlace: 'Drake University (Iowa) / Radio WKNR Detroit / Royaume-Uni',
+      summary: 'À l’automne 1969 un article satirique étudiant et un animateur radio de Detroit lancèrent la rumeur selon laquelle Paul McCartney serait mort en 1966 et remplacé par un sosie. Le magazine Life le retrouva vivant en Écosse quelques semaines plus tard, prélude à près de six décennies supplémentaires de concerts et d’enregistrements.'
     }
   }
 };

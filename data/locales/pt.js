@@ -478,6 +478,78 @@ export default {
       subtitle: 'Previsão curta (21 dias): colocando à prova a onda de rumores de «revelação UAP iminente» no início de janeiro de 2027.',
       originPlace: 'Pentágono (AARO) / Reddit r/UFOs / X',
       summary: 'Auditoria curta de 21 dias: confirma-se apenas se o DoD ou o portal aaro.mil publicarem oficialmente novo vídeo militar ou relatório formal UAP até 22 de janeiro de 2027 23:59 UTC.'
+    },
+    'EXP-074': {
+      title: 'Projeto Pegasus (NSO Group: espionagem móvel «clique zero»)',
+      subtitle: 'Spyware capaz de invadir celulares sem que o alvo clique em nenhum link, confirmado por perícias forenses, tribunais e Parlamento Europeu.',
+      originPlace: 'Tel Aviv / Consórcio Pegasus Project / Parlamento Europeu',
+      summary: 'Criado pela empresa israelense NSO Group para governos, o Pegasus explorou falhas «clique zero» em iOS e Android (como FORCEDENTRY) para extrair mensagens, microfone e câmera. Em 2021 o consórcio Pegasus Project, a Anistia Internacional, o Citizen Lab e a comissão PEGA do Parlamento Europeu (2023) comprovaram infecções reais em jornalistas e autoridades.'
+    },
+    'EXP-075': {
+      title: 'Escândalo Dieselgate (Volkswagen: software oculto de emissões, 2015)',
+      subtitle: 'Conspiração corporativa provada na justiça: 11 milhões de carros a diesel tinham código oculto para detectar testes de laboratório.',
+      originPlace: 'Wolfsburg (Alemanha) / EPA e DOJ (EUA)',
+      summary: 'Em 2014 pesquisadores da Universidade da Virgínia Ocidental mediram emissões reais de carros Volkswagen até 40 vezes acima do limite legal apesar de aprovarem em bancada. Em 2015 a EPA notificou a fraude e a Volkswagen admitiu instalar o dispositivo («defeat device») em 11 milhões de veículos, pagando mais de 30 bilhões de dólares em multas e acordos.'
+    },
+    'EXP-076': {
+      title: 'Operação Snow White (Infiltração em agências federais dos EUA, 1973)',
+      subtitle: 'A maior infiltração doméstica documentada contra o governo federal americano: mais de 100 repartições penetradas e condenações federais.',
+      originPlace: 'Washington D.C. / Los Angeles (FBI / Tribunais federais)',
+      summary: 'Nos anos 1970 o Guardian’s Office da Cientologia executou a Operação Snow White infiltrando agentes no IRS e no Departamento de Justiça para copiar e subtrair arquivos desfavoráveis. Em 8 de julho de 1977 o FBI apreendeu 48.000 páginas em batidas simultâneas, levando à condenação federal de onze dirigentes em 1979.'
+    },
+    'EXP-077': {
+      title: 'Escândalo Cambridge Analytica (Coleta massiva no Facebook, 2018)',
+      subtitle: 'Até 87 milhões de perfis coletados sem consentimento claro para segmentação política; confirmado pela FTC e pela ICO britânica.',
+      originPlace: 'Londres / Washington D.C. (The Observer / NYT / FTC / ICO)',
+      summary: 'Em março de 2018 The Observer, NYT e Channel 4 revelaram que a Cambridge Analytica obteve dados de até 87 milhões de usuários do Facebook via aplicativo de teste de personalidade. A FTC impôs multa recorde de 5 bilhões de dólares ao Facebook em 2019, embora a ICO tenha concluído que a consultoria exagerou o poder real do perfil psicográfico.'
+    },
+    'EXP-078': {
+      title: 'Arquivos Epstein: falhas oficiais e entregas do DOJ (2025-2026) vs. «lista» viral',
+      subtitle: 'Dossiê baseado apenas em sentenças, relatório do OIG e lei EFTA (~3,5 milhões de páginas do DOJ), separado de listas virais falsas.',
+      originPlace: 'Tribunais federais EUA / DOJ Epstein Library / OIG',
+      summary: 'O caso de Jeffrey Epstein (condenado em 2008, acusado federalmente em 2019 e morto na prisão) e a condenação de Ghislaine Maxwell (2021) reúne falhas oficiais gravíssimas e forte desinformação online. O DOJ criticou em 2020 o acordo de 2008 na Flórida; o Inspetor-Geral do DOJ (2023) provou falhas graves de guardas e câmeras no MCC New York sem encontrar indícios contra o suicídio; e sob a Epstein Files Transparency Act (H.R. 4405, nov. 2025), o DOJ liberou ~3,5 milhões de páginas entre dez. 2025 e jan. 2026. Já as «listas de clientes» virais misturam agendas e nomes inventados sem valor judicial.'
+    },
+    'EXP-079': {
+      title: 'Assassinato de JFK (1963): Comissão Warren, HSCA e arquivos NARA 2025',
+      subtitle: 'Dois inquéritos oficiais divergentes e ~80.000 páginas liberadas sem tarjas em 2025 mantêm vivo o maior enigma político do século XX.',
+      originPlace: 'Dallas, Texas / Arquivos Nacionais (NARA)',
+      summary: 'O assassinato de John F. Kennedy em 22 de novembro de 1963 gerou dois pareceres oficiais: a Comissão Warren (1964) apontou Lee Harvey Oswald como autor único, enquanto o comitê HSCA (1979) considerou uma conspiração «provável» com base em áudio depois contestado. Em março-abril de 2025 (Ordem Executiva 14176), a NARA liberou ~80.000 páginas confirmando vigilância prévia da CIA sobre Oswald, sem provar um segundo atirador.'
+    },
+    'EXP-080': {
+      title: 'O Manuscrito Voynich (Códice ilustrado do século XV sem decifração)',
+      subtitle: 'Pergaminho autêntico datado por radiocarbono entre 1404 e 1438 na Universidade de Yale, escrito em um sistema ainda indecifrado.',
+      originPlace: 'Biblioteca Beinecke (Universidade de Yale, EUA)',
+      summary: 'Catalogado como MS 408 em Yale, o Manuscrito Voynich é um códice de ~240 páginas com plantas desconhecidas e um alfabeto enigmático. A datação por radiocarbono da Universidade do Arizona (2009) confirmou o pergamino entre 1404 e 1438, descartando fraude moderna de 1912. Até hoje nenhuma tradução foi validada por pares.'
+    },
+    'EXP-081': {
+      title: 'Incidente de Varginha (O «Roswell brasileiro», Minas Gerais 1996)',
+      subtitle: 'Três jovens relataram ver uma criatura desconhecida em meio a movimentação militar; o inquérito do Exército atribuiu o caso a um morador local sob chuva.',
+      originPlace: 'Varginha, Minas Gerais (Brasil)',
+      summary: 'Em janeiro de 1996 três jovens de Varginha relataram ver uma criatura humanoide agachada perto de um muro enquanto moradores notaram caminhões militares e bombeiros. O Inquérito Policial Militar (parcialmente divulgado em 2010) concluiu que houve confusão com um morador local com deficiência («Mudinho») sob chuva forte. As testemunhas mantêm o relato, mas nunca surgiu prova física ou médica.'
+    },
+    'EXP-082': {
+      title: 'As Pedras Guia da Geórgia (Georgia Guidestones, 1980-2022)',
+      subtitle: 'Monumento real de granito pago sob pseudônimo com dez preceitos em oito idiomas; destruído por explosivo em 2022 sem suspeitos presos.',
+      originPlace: 'Condado de Elbert, Geórgia (EUA)',
+      summary: 'Encomendado em 1979 sob o pseudônimo «R. C. Christian», o monumento de 108 toneladas trazia dez diretrizes em oito idiomas e alimentou teorias sobre uma «Nova Ordem Mundial». Em 6 de julho de 2022 um explosivo gravado em câmeras destruiu parte da obra, levando à demolição completa; a investigação do GBI segue em aberto.'
+    },
+    'EXP-083': {
+      title: '«The Bloop» (Som oceânico abissal captado pela NOAA em 1997)',
+      subtitle: 'O estrondo submarino mais famoso da internet foi real, mas a NOAA confirmou acusticamente tratar-se da fratura de um gigantesco iceberg.',
+      originPlace: 'Pacífico Sul (Hidrofones SOSUS / NOAA PMEL)',
+      summary: 'Em 1997 os hidrofones da NOAA captaram um som submarino audível a mais de 5.000 km que, acelerado, inspirou lendas sobre monstros marinhos gigantes. Após monitorar a Antártida entre 2005 e 2010, o laboratório PMEL da NOAA confirmou em 2012 que o perfil acústico corresponde a um criossismo de ruptura de iceberg.'
+    },
+    'EXP-084': {
+      title: 'O Monstro do Lago Ness (Foto do Cirurgião 1934 e estudo eDNA 2019)',
+      subtitle: 'O mito moderno de «Nessie» nasceu de uma foto forjada com um submarino de brinquedo e foi descartado por análise de DNA ambiental em 2019.',
+      originPlace: 'Lago Ness, Terras Altas da Escócia (Reino Unido)',
+      summary: 'A fama mundial de Nessie explodiu com a «Foto do Cirurgião» de 1934, confessada em 1994 por Christian Spurling como montagem com um submarino de brinquedo. Em 2019, 250 amostras de DNA ambiental analisadas pela Universidade de Otago não encontraram nenhum réptil pré-histórico, apenas DNA abundante de enguias.'
+    },
+    'EXP-085': {
+      title: '«Paul is Dead» (Paul McCartney teria morrido e sido substituído em 1966)',
+      subtitle: 'A lenda urbana mais famosa do rock começou como sátira universitária em 1969 procurando «pistas ocultas» nas capas dos Beatles.',
+      originPlace: 'Drake University (Iowa) / Rádio WKNR Detroit / Reino Unido',
+      summary: 'No outono de 1969 um artigo estudantil e um programa de rádio em Detroit espalharam o boato de que Paul McCartney morrera em 1966 e fora substituído por um sósia. A revista Life entrevistou McCartney vivo na Escócia semanas depois, seguido de quase seis décadas de carreira e identidade incontestável.'
     }
   }
 };

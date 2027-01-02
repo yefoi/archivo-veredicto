@@ -478,6 +478,78 @@ export default {
       subtitle: '21-day short forecast: testing the recurring New Year wave of "imminent Pentagon UAP release" claims across podcasts and Reddit.',
       originPlace: 'Pentagon (AARO) / Reddit r/UFOs / X',
       summary: 'A 21-day live accountability check on recurring claims of an imminent January UAP release. Resolves Confirmed only if the U.S. DoD or AARO (aaro.mil) publishes a newly declassified military sensor video or formal UAP case report before Jan 22, 2027 23:59 UTC. Unverified podcast rumors do not count.'
+    },
+    'EXP-074': {
+      title: 'Project Pegasus (NSO Group "Zero-Click" Mobile Spyware)',
+      subtitle: 'Spyware capable of compromising smartphones without the target clicking a link, confirmed by forensic labs, federal lawsuits, and the European Parliament.',
+      originPlace: 'Tel Aviv / Pegasus Project Consortium / European Parliament',
+      summary: 'Built by Israeli firm NSO Group for government clients, Pegasus exploited zero-click iOS and Android vulnerabilities (such as FORCEDENTRY) to extract messages, microphone audio, and camera feeds silently. In 2021 the Pegasus Project consortium, Amnesty Tech, Citizen Lab, and the European Parliament PEGA committee (2023) forensically verified real infections on devices of journalists, activists, and officials.'
+    },
+    'EXP-075': {
+      title: 'Dieselgate Scandal (Volkswagen Emissions Defeat Software, 2015)',
+      subtitle: 'A documented corporate conspiracy proven in criminal court: 11 million diesel cars carried hidden code designed to detect emissions testing.',
+      originPlace: 'Wolfsburg (Germany) / U.S. EPA & DOJ',
+      summary: 'In 2014 West Virginia University researchers funded by the ICCT measured real-world Volkswagen diesel emissions up to 40 times above legal limits despite clean lab results. In September 2015 the EPA issued a violation notice and Volkswagen admitted installing defeat-device software in 11 million vehicles, resulting in U.S. criminal guilty pleas and over $30 billion in penalties and settlements.'
+    },
+    'EXP-076': {
+      title: 'Operation Snow White (Mass Infiltration of U.S. Federal Agencies, 1973)',
+      subtitle: 'The largest documented domestic infiltration of the U.S. federal government: over 100 government offices penetrated and eleven senior leaders convicted.',
+      originPlace: 'Washington, D.C. / Los Angeles (FBI / Federal Courts)',
+      summary: 'During the 1970s the Guardian’s Office of the Church of Scientology ran Operation Snow White to locate and purge unfavorable government files. Operatives placed inside the IRS, Justice Department, and dozens of agencies copied and stole thousands of records until simultaneous FBI raids on July 8, 1977 seized 48,000 pages and produced federal convictions in United States v. Hubbard (1979).'
+    },
+    'EXP-077': {
+      title: 'Cambridge Analytica Scandal (Mass Facebook Data Harvesting, 2018)',
+      subtitle: 'Up to 87 million Facebook profiles harvested without informed consent for political targeting; verified by the U.S. FTC and UK ICO.',
+      originPlace: 'London / Washington, D.C. (The Observer / NYT / FTC / ICO)',
+      summary: 'In March 2018 The Observer, The New York Times, and Channel 4 exposed how Cambridge Analytica obtained data from up to 87 million Facebook users via an academic personality-quiz app that also scraped users’ friends. Investigations by the U.S. FTC ($5 billion penalty against Facebook in 2019) and UK ICO confirmed the massive privacy breach, while concluding the firm’s psychographic persuasion claims were heavily overstated.'
+    },
+    'EXP-078': {
+      title: 'Epstein Files: Official Failures & DOJ Releases (2025-2026) vs. Viral "Client List"',
+      subtitle: 'Strictly audited from court verdicts, DOJ Inspector General findings, and EFTA releases (~3.5M pages), separated from fabricated viral lists.',
+      originPlace: 'U.S. Federal Courts / DOJ Epstein Library / OIG',
+      summary: 'The case of Jeffrey Epstein (convicted 2008, indicted federally in 2019, found dead in custody) and Ghislaine Maxwell (convicted 2021) combines severe proven institutional failures with heavy social-media misinformation. A 2020 DOJ review faulted the 2008 Florida non-prosecution deal; the June 2023 DOJ OIG report confirmed severe MCC New York guard and camera failures while finding no evidence contradicting suicide; and following the Epstein Files Transparency Act (H.R. 4405, Nov 2025), DOJ released ~3.5 million pages across Dec 2025-Jan 2026 amid ongoing redaction disputes. By contrast, viral "client lists" mix address books and fabricated names with no judicial evidentiary standing.'
+    },
+    'EXP-079': {
+      title: 'JFK Assassination (1963): Warren Commission, HSCA & 2025 NARA Release',
+      subtitle: 'Two conflicting official U.S. inquiries and ~80,000 newly unredacted pages released in 2025 keep the 20th century’s defining case open to debate.',
+      originPlace: 'Dallas, Texas / U.S. National Archives (NARA)',
+      summary: 'The assassination of President John F. Kennedy on November 22, 1963 produced two divergent official findings: the Warren Commission (1964) concluded Lee Harvey Oswald acted alone, whereas the House Select Committee on Assassinations (1979) deemed a conspiracy "probable" based on acoustic evidence later disputed by the National Academy of Sciences. Under Executive Order 14176 in March-April 2025, NARA released ~80,000 previously redacted pages confirming pre-1963 CIA tracking of Oswald and agency secrecy, without proving a second shooter.'
+    },
+    'EXP-080': {
+      title: 'The Voynich Manuscript (Undeciphered 15th-Century Illustrated Codex)',
+      subtitle: 'An authentic vellum manuscript radiocarbon-dated to 1404-1438 at Yale’s Beinecke Library, written in an unknown script still undeciphered.',
+      originPlace: 'Beinecke Library (Yale University, USA)',
+      summary: 'Cataloged as MS 408 at Yale University, the Voynich Manuscript is a ~240-page physical vellum codex filled with unidentified plants, astronomical charts, and an unknown script. University of Arizona radiocarbon testing (2009) dated the parchment with 95% confidence to 1404-1438, ruling out a modern 1912 hoax by Wilfrid Voynich. Despite decades of cryptanalysis and AI attempts, no peer-reviewed decipherment exists.'
+    },
+    'EXP-081': {
+      title: 'Varginha Incident ("Brazil’s Roswell", Minas Gerais 1996)',
+      subtitle: 'Three young women reported seeing an unknown creature amid military activity in Brazil; an Army inquiry blamed a local man with a disability and heavy rain.',
+      originPlace: 'Varginha, Minas Gerais (Brazil)',
+      summary: 'In January 1996 three young women in Varginha, Brazil reported seeing a crouched humanoid creature near a wall as residents noted military trucks and firefighters. An official Brazilian Army inquiry (IPM, partially released in 2010) concluded the witnesses mistook a local resident with an intellectual disability ("Mudinho") sheltering from rain and that troop movements were routine maintenance. The witnesses still reject that explanation, though zero physical or medical proof has surfaced.'
+    },
+    'EXP-082': {
+      title: 'The Georgia Guidestones (Granite Monument & Unsolved 2022 Bombing)',
+      subtitle: 'A real 108-ton granite monument funded under a pseudonym with ten maxims in eight languages; destroyed by an unsolved 2022 explosive attack.',
+      originPlace: 'Elbert County, Georgia (USA)',
+      summary: 'In 1979 a man using the pseudonym "R. C. Christian" commissioned a 108-ton astronomical granite monument engraved with ten guidelines in eight languages, including keeping humanity below 500 million in balance with nature. For decades it fueled "New World Order" lore until an attacker caught on security cameras detonated an explosive on July 6, 2022, forcing full demolition. The GBI investigation into the bomber remains unsolved.'
+    },
+    'EXP-083': {
+      title: '"The Bloop" (Ultra-Low-Frequency Ocean Sound Recorded by NOAA, 1997)',
+      subtitle: 'Internet’s most famous deep-sea sound was real, but NOAA acoustically matched it to a massive fracturing Antarctic iceberg, not a giant monster.',
+      originPlace: 'South Pacific (SOSUS Hydrophones / NOAA PMEL)',
+      summary: 'In summer 1997 NOAA’s equatorial SOSUS hydrophone array recorded an ultra-low-frequency underwater signal audible over 5,000 km away. Sped up 16x it sounded faintly organic and triangulated near H. P. Lovecraft’s fictional R’lyeh, sparking giant-creature lore. After deploying Antarctic hydrophones in 2005-2010, NOAA PMEL confirmed in 2012 that its acoustic signature matches a giant glacial icequake.'
+    },
+    'EXP-084': {
+      title: 'The Loch Ness Monster (1934 Surgeon’s Photo & 2019 eDNA Survey)',
+      subtitle: 'The modern "Nessie" myth was launched by a confessed toy-submarine hoax photo and ruled out by a lake-wide environmental DNA survey in 2019.',
+      originPlace: 'Loch Ness, Scottish Highlands (UK)',
+      summary: 'While older local folklore existed, global Loch Ness Monster fame exploded with the 1934 "Surgeon’s Photograph" in the Daily Mail. In 1994 Christian Spurling confessed on his deathbed how he and Marmaduke Wetherell staged it using putty mounted on a toy submarine. In 2019 University of Otago geneticist Neil Gemmell’s team sampled 250 environmental DNA (eDNA) sites across the loch: zero prehistoric reptile or giant-fish DNA, only abundant European eel DNA.'
+    },
+    'EXP-085': {
+      title: '"Paul is Dead" (Paul McCartney Died and Was Replaced in 1966)',
+      subtitle: 'Rock history’s most famous urban legend started as a 1969 college-paper joke hunting for "hidden clues" on Beatles album covers.',
+      originPlace: 'Drake University (Iowa) / WKNR Detroit / UK',
+      summary: 'In autumn 1969 a satirical Drake University student article and a call to Detroit DJ Russ Gibb ignited claims that Paul McCartney died in a 1966 car crash and was replaced by a look-alike ("Billy Shears") hinted at on Sgt. Pepper and Abbey Road. Life magazine found McCartney alive on his Scottish farm in November 1969, followed by nearly six further decades of live performances, recordings, and verified identity.'
     }
   }
 };

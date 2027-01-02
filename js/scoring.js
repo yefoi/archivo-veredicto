@@ -2,7 +2,7 @@
  * TinfoilRadar | Motor del Índice de Evidencia, quórum comunitario, ruido viral y tipos (Navegador + Node)
  */
 
-export const ARCHIVE_LAST_REVIEWED = '2027-01-01';
+export const ARCHIVE_LAST_REVIEWED = '2027-01-02';
 export const MIN_COMMUNITY_VOTES = 10;
 
 export const SCORE_BANDS = [
@@ -23,7 +23,9 @@ const HISTORICAL_PARTIAL_IDS = new Set([
   'EXP-023', // Área 51
   'EXP-038', // Project Blue Book
   'EXP-058', // Stuxnet
-  'EXP-059'  // De Beers
+  'EXP-059', // De Beers
+  'EXP-078', // Archivos Epstein (fallos oficiales y EFTA)
+  'EXP-079'  // Asesinato de JFK (Warren / HSCA / NARA 2025)
 ]);
 
 /**
@@ -46,7 +48,9 @@ export const VIRAL_BUZZ_BY_ID = {
   'EXP-056': 86, 'EXP-057': 76, 'EXP-058': 63, 'EXP-059': 58, 'EXP-060': 72,
   'EXP-061': 57, 'EXP-062': 60, 'EXP-063': 52, 'EXP-064': 61, 'EXP-065': 65,
   'EXP-066': 70, 'EXP-067': 78, 'EXP-068': 78, 'EXP-069': 85, 'EXP-070': 76,
-  'EXP-071': 66, 'EXP-072': 64, 'EXP-073': 75
+  'EXP-071': 66, 'EXP-072': 64, 'EXP-073': 75, 'EXP-074': 74, 'EXP-075': 78,
+  'EXP-076': 43, 'EXP-077': 83, 'EXP-078': 96, 'EXP-079': 94, 'EXP-080': 68,
+  'EXP-081': 72, 'EXP-082': 73, 'EXP-083': 76, 'EXP-084': 85, 'EXP-085': 79
 };
 
 /**
@@ -132,6 +136,49 @@ export const EVIDENCE_HISTORY_BY_ID = {
   'EXP-073': [
     { label: '2026', score: 28, note: 'Ritmo lento aaro.mil' },
     { label: '1 Ene', score: 24, note: 'Seguimiento 21 días' }
+  ],
+  'EXP-074': [
+    { label: '2016', score: 42, note: 'Aviso Citizen Lab' },
+    { label: '2021', score: 84, note: 'Pegasus Project' },
+    { label: '2023', score: 93, note: 'Informe PEGA UE' }
+  ],
+  'EXP-075': [
+    { label: '2014', score: 44, note: 'Estudio WVU / ICCT' },
+    { label: '2015', score: 86, note: 'Aviso EPA + admisión' },
+    { label: '2017', score: 98, note: 'Condena penal DOJ' }
+  ],
+  'EXP-076': [
+    { label: '1973', score: 10, note: 'Infiltración oculta' },
+    { label: '1977', score: 78, note: 'Redadas FBI 48k p.' },
+    { label: '1979', score: 95, note: 'Condenas EE. UU.' }
+  ],
+  'EXP-077': [
+    { label: '2015', score: 16, note: 'App test Facebook' },
+    { label: '2018', score: 76, note: 'Observer / NYT' },
+    { label: '2019', score: 91, note: 'Multa FTC $5B' }
+  ],
+  'EXP-078': [
+    { label: '2008', score: 34, note: 'Acuerdo Florida' },
+    { label: '2023', score: 64, note: 'Informe DOJ OIG' },
+    { label: '2026', score: 74, note: 'EFTA 3,5M págs' }
+  ],
+  'EXP-079': [
+    { label: '1964', score: 44, note: 'Comisión Warren' },
+    { label: '1979', score: 52, note: 'Comité HSCA' },
+    { label: '2025', score: 56, note: 'NARA 80.000 págs' }
+  ],
+  'EXP-080': [
+    { label: '1912', score: 28, note: 'Hallazgo Voynich' },
+    { label: '2009', score: 51, note: 'C-14 Arizona / Yale' }
+  ],
+  'EXP-083': [
+    { label: '1997', score: 40, note: 'Hidrófonos SOSUS' },
+    { label: '2012', score: 16, note: 'Criosismo NOAA' }
+  ],
+  'EXP-084': [
+    { label: '1934', score: 22, note: 'Foto Cirujano' },
+    { label: '1994', score: 8, note: 'Confesión fraude' },
+    { label: '2019', score: 4, note: 'eDNA Univ. Otago' }
   ]
 };
 

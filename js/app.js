@@ -4,11 +4,11 @@
  * arte ASCII, radar 3 modos, Watchlist, URL bidireccional y 5 idiomas.
  */
 
-import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.0';
-import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.0';
-import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.0';
-import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.0';
-import { getExcerptForDossier } from '../data/excerpts.js?v=5.0';
+import { DOSSIERS, STATUS_META, CATEGORIES } from '../data/dossiers.js?v=5.1';
+import { SOURCES, getSourceById, computeSourceAccuracy } from '../data/sources.js?v=5.1';
+import { getAsciiArtForDossier } from '../data/asciiArt.js?v=5.1';
+import { getBooksForDossier, buildBookLinks } from '../data/books.js?v=5.1';
+import { getExcerptForDossier } from '../data/excerpts.js?v=5.1';
 import {
   ARCHIVE_LAST_REVIEWED,
   MIN_COMMUNITY_VOTES,
@@ -28,7 +28,7 @@ import {
   computeCriticalEyeStats,
   getEvidenceHistory,
   getRecentMovements
-} from './scoring.js?v=5.0';
+} from './scoring.js?v=5.1';
 import {
   getVotes,
   getVoteMeta,
@@ -52,8 +52,8 @@ import {
   markDossierVisited,
   getTerminalPrefs,
   saveTerminalPrefs
-} from './storage.js?v=5.0';
-import { renderMatrixChart } from './matrix.js?v=5.0';
+} from './storage.js?v=5.1';
+import { renderMatrixChart } from './matrix.js?v=5.1';
 import {
   drawShareCard,
   drawSourceCard,
@@ -67,10 +67,10 @@ import {
   downloadShareCard,
   buildSocialShareLinks,
   getDossierShareUrl
-} from './shareCard.js?v=5.0';
-import { createQuizController } from './quiz.js?v=5.0';
-import { createCompareController } from './compare.js?v=5.0';
-import { createHigherLowerController } from './higherLower.js?v=5.0';
+} from './shareCard.js?v=5.1';
+import { createQuizController } from './quiz.js?v=5.1';
+import { createCompareController } from './compare.js?v=5.1';
+import { createHigherLowerController } from './higherLower.js?v=5.1';
 import {
   fetchBackendHealth,
   sendVisitorHeartbeat,
@@ -83,13 +83,13 @@ import {
   fetchPublicSubmissions,
   submitNewDossier,
   subscribeNewsletter
-} from './api.js?v=5.0';
+} from './api.js?v=5.1';
 import {
   renderEngineBadges,
   renderVerificationReportMarkup,
   bindReportInteractiveActions,
   initVerifierPanel
-} from './verifier.js?v=5.0';
+} from './verifier.js?v=5.1';
 import {
   SUPPORTED_LANGS,
   getLang,
@@ -105,8 +105,8 @@ import {
   localizeDossier,
   localizeSource,
   applyStaticTranslations
-} from './i18n.js?v=5.0';
-import { renderHowItWorksView } from './guide.js?v=5.0';
+} from './i18n.js?v=5.1';
+import { renderHowItWorksView } from './guide.js?v=5.1';
 
 const SPOTLIGHT_IDS = ['EXP-071', 'EXP-073', 'EXP-072', 'EXP-013', 'EXP-014', 'EXP-015', 'EXP-027', 'EXP-028', 'EXP-044', 'EXP-045', 'EXP-046', 'EXP-065', 'EXP-066', 'EXP-067'];
 const THEME_CYCLE = ['terminal', 'light', 'dark'];

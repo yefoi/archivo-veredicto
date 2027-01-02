@@ -3023,5 +3023,501 @@ export const DOSSIERS = [
     ],
     books: [],
     communityNotes: []
+  },
+  {
+    id: 'EXP-074',
+    title: 'Proyecto Pegasus (NSO Group: espionaje móvil «cero clic»)',
+    subtitle: 'El spyware capaz de infectar teléfonos sin que la víctima pulse un enlace fue confirmado por peritajes forenses, tribunales y el Parlamento Europeo.',
+    status: 'confirmada',
+    category: 'Tecnología y Economía',
+    originYear: 2016,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Tel Aviv / Consorcio Pegasus Project / Parlamento Europeo',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: true,
+    criteria: {
+      primaryDocs: 18,
+      independentCorroboration: 19,
+      falsifiability: 19,
+      empiricalConsistency: 19,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Desarrollado por la firma israelí NSO Group para venta a gobiernos, el software espía Pegasus aprovechó vulnerabilidades «cero clic» en iOS y Android (como ForcedEntry) para extraer mensajes, micrófono y cámara sin interacción del usuario. En 2021 el consorcio periodístico Pegasus Project (17 medios junto a Forbidden Stories y el Security Lab de Amnistía Internacional), junto a Citizen Lab y la comisión PEGA del Parlamento Europeo (2023), verificaron forensemente infecciones en periodistas, activistas y cargos públicos.',
+    whatWasTrue: [
+      'Análisis forenses independientes de Citizen Lab y Amnistía Internacional confirmaron rastros reales de Pegasus en decenas de dispositivos, y Apple y WhatsApp presentaron demandas federales por intrusión.'
+    ],
+    whatWasFalse: [
+      'No se trató de vigilancia indiscriminada al alcance de cualquiera sobre millones de ciudadanos comunes, sino de licencias gubernamentales selectivas de altísimo coste.'
+    ],
+    timeline: [
+      { year: 'Ago 2016', label: 'Citizen Lab y Lookout documentan por primera vez la cadena de exploits Trident de Pegasus.', type: 'origen' },
+      { year: 'Jul 2021', label: 'El consorcio Pegasus Project publica la investigación global basada en peritajes forenses.', type: 'evidencia' },
+      { year: 'May 2023', label: 'La comisión PEGA del Parlamento Europeo aprueba su informe oficial sobre abusos con Pegasus.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Parlamento Europeo: Informe final de la Comisión PEGA (2023)', url: 'https://www.europarl.europa.eu/committees/en/pega/home/highlights' },
+      { label: 'Citizen Lab (Univ. of Toronto): FORCEDENTRY & Pegasus Research', url: 'https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/' },
+      { label: 'Wikipedia: Pegasus (spyware)', url: 'https://es.wikipedia.org/wiki/Pegasus_(software_esp%C3%ADa)' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-075',
+    title: 'Escándalo Dieselgate (Volkswagen: software oculto de emisiones, 2015)',
+    subtitle: 'Una conspiración corporativa real demostrada en tribunales: 11 millones de coches diésel llevaban código para detectar pruebas de laboratorio.',
+    status: 'confirmada',
+    category: 'Tecnología y Economía',
+    originYear: 2015,
+    originSourceId: 'foia-senado',
+    originPlace: 'Wolfsburgo (Alemania) / EPA y DOJ (EE. UU.)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: true,
+    criteria: {
+      primaryDocs: 20,
+      independentCorroboration: 20,
+      falsifiability: 20,
+      empiricalConsistency: 20,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En 2014 investigadores independientes de la Universidad de Virginia Occidental (financiados por el ICCT) midieron emisiones en carretera de vehículos diésel Volkswagen hasta 40 veces superiores al límite legal, pese a aprobar sin fallos en banco de pruebas. En septiembre de 2015 la EPA emitió una notificación oficial y Volkswagen admitió haber instalado un dispositivo de desactivación («defeat device») en 11 millones de vehículos, derivando en declaraciones de culpabilidad penal en EE. UU. y más de 30.000 millones de dólares en multas y acuerdos.',
+    whatWasTrue: [
+      'El software de detección de ciclo de homologación existía realmente en la centralita del motor, fue reconocido ante tribunales por la compañía y provocó condenas penales y multas históricas.'
+    ],
+    whatWasFalse: [
+      'No fue un mero «error de calibración involuntario» ni un problema exclusivo de un único modelo aislado; investigaciones posteriores hallaron irregularidades también en otros fabricantes.'
+    ],
+    timeline: [
+      { year: 'May 2014', label: 'Estudio de West Virginia University detecta emisiones reales hasta 40x superiores al laboratorio.', type: 'origen' },
+      { year: 'Sep 2015', label: 'La EPA notifica la violación de la Clean Air Act y Volkswagen admite el software fraudulento.', type: 'evidencia' },
+      { year: '2017 - 2023', label: 'Declaración de culpabilidad penal ante el DOJ de EE. UU. y sentencias firmes en Alemania.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'U.S. DOJ: Volkswagen AG Pleads Guilty in Emissions Scheme (2017)', url: 'https://www.justice.gov/opa/pr/volkswagen-ag-agrees-plead-guilty-and-pay-43-billion-criminal-and-civil-penalties-six' },
+      { label: 'U.S. EPA: Learn About Volkswagen Violations', url: 'https://www.epa.gov/vw' },
+      { label: 'Wikipedia: Escándalo de emisiones contaminantes de Volkswagen', url: 'https://es.wikipedia.org/wiki/Esc%C3%A1ndalo_de_emisiones_contaminantes_de_veh%C3%ADculos_Volkswagen' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-076',
+    title: 'Operación Snow White (Infiltración masiva contra agencias de EE. UU., 1973)',
+    subtitle: 'La mayor operación documentada de infiltración doméstica contra el Gobierno federal estadounidense: más de 100 oficinas penetradas y condenas firmes.',
+    status: 'confirmada',
+    category: 'Inteligencia y Estado',
+    originYear: 1973,
+    originSourceId: 'foia-senado',
+    originPlace: 'Washington D. C. / Los Ángeles (FBI / Tribunales federales)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: true,
+    criteria: {
+      primaryDocs: 19,
+      independentCorroboration: 19,
+      falsifiability: 19,
+      empiricalConsistency: 19,
+      sourceTrackRecord: 19
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Durante la década de 1970, la Oficina del Guardián (Guardian’s Office) de la Iglesia de la Cienciología ejecutó la denominada Operación Snow White para localizar y sustraer expedientes gubernamentales desfavorables sobre la organización. Operativos infiltrados como empleados en el IRS, el Departamento de Justicia y decenas de oficinas federales copiaron y robaron miles de documentos hasta que el FBI ejecutó redadas simultáneas el 8 de julio de 1977, incautando 48.000 páginas y logrando la condena federal de once altos responsables en 1979.',
+    whatWasTrue: [
+      'Las redadas del FBI (julio 1977), los manuales operativos incautados y las sentencias federales firmes (United States v. Hubbard et al., 1979) probaron la conspiración de robo, escuchas y falsificación de credenciales.'
+    ],
+    whatWasFalse: [
+      'Los hechos afectaron a la cúpula de la Guardian’s Office en los años 70 (disuelta posteriormente), y no a una toma de control permanente de las agencias de inteligencia estadounidenses.'
+    ],
+    timeline: [
+      { year: '1973 - 1976', label: 'Infiltración coordinada de empleados en el IRS, el DOJ y otras oficinas gubernamentales.', type: 'origen' },
+      { year: '8 Jul 1977', label: 'El FBI ejecuta una de las mayores redadas de su historia en Los Ángeles y Washington D. C.', type: 'evidencia' },
+      { year: 'Oct 1979', label: 'Condenas federales por conspiración, robo de documentos y obstrucción a la justicia.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia: Operation Snow White', url: 'https://en.wikipedia.org/wiki/Operation_Snow_White' },
+      { label: 'U.S. District Court Stipulation of Evidence (United States v. Mary Sue Hubbard et al., 1979)', url: 'https://law.justia.com/cases/federal/district-courts/FSupp/474/64/1964526/' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-077',
+    title: 'Escándalo Cambridge Analytica (Recolección masiva en Facebook, 2018)',
+    subtitle: 'Datos de hasta 87 millones de perfiles fueron captados sin consentimiento informado para perfilado político; probado por la FTC y el Parlamento británico.',
+    status: 'confirmada',
+    category: 'Tecnología y Economía',
+    originYear: 2018,
+    originSourceId: 'periodismo-investigacion',
+    originPlace: 'Londres / Washington D. C. (The Observer / NYT / FTC / ICO)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: false,
+    criteria: {
+      primaryDocs: 18,
+      independentCorroboration: 19,
+      falsifiability: 18,
+      empiricalConsistency: 18,
+      sourceTrackRecord: 18
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En marzo de 2018 The Observer, The New York Times y Channel 4 revelaron que la consultora Cambridge Analytica había adquirido datos de hasta 87 millones de usuarios de Facebook recopilados mediante una app académica de test de personalidad (thisisyourdigitallife) que también absorbía información de los amigos del usuario. Las investigaciones oficiales de la FTC estadounidense (multa histórica de 5.000 millones de dólares a Facebook en 2019) y la ICO británica confirmaron la brecha masiva de privacidad, aunque auditorías posteriores señalaron que la eficacia real del «perfilado psicográfico» fue muy exagerada por la propia consultora.',
+    whatWasTrue: [
+      'La extracción masiva de hasta 87 millones de perfiles sin consentimiento explícito fue confirmada por la FTC, la ICO británica y las propias audiencias parlamentarias, forzando el cierre de Cambridge Analytica.'
+    ],
+    whatWasFalse: [
+      'La investigación de la ICO británica concluyó en 2020 que las herramientas psicográficas de la consultora no tenían la capacidad casi mágica de «control mental electoral» que vendían en sus presentaciones comerciales.'
+    ],
+    timeline: [
+      { year: '2014 - 2015', label: 'La app de test de personalidad recopila perfiles de millones de usuarios y sus redes de amigos.', type: 'origen' },
+      { year: 'Mar 2018', label: 'El denunciante Christopher Wylie expone el caso en The Observer y The New York Times.', type: 'evidencia' },
+      { year: 'Jul 2019', label: 'La FTC impone a Facebook una sanción récord de 5.000 millones de dólares por violaciones de privacidad.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'U.S. FTC: Record $5 Billion Penalty Against Facebook (2019)', url: 'https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook' },
+      { label: 'UK ICO: Investigation into Data Analytics in Political Campaigns', url: 'https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2020/10/statement-on-cambridge-analytica-investigation/' },
+      { label: 'Wikipedia: Escándalo de datos de Facebook-Cambridge Analytica', url: 'https://es.wikipedia.org/wiki/Esc%C3%A1ndalo_de_datos_de_Facebook-Cambridge_Analytica' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-078',
+    title: 'Archivos Epstein: fallos oficiales y entregas del DOJ (2025-2026) vs. «lista de clientes» viral',
+    subtitle: 'Expediente basado únicamente en sentencias, informes del Inspector General y la ley EFTA (3,5 millones de páginas del DOJ), separado de listas virales falsas.',
+    status: 'parcial',
+    category: 'Inteligencia y Estado',
+    originYear: 2008,
+    originSourceId: 'foia-senado',
+    originPlace: 'Tribunales federales EE. UU. / DOJ Epstein Library / OIG',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: true,
+    criteria: {
+      primaryDocs: 17,
+      independentCorroboration: 17,
+      falsifiability: 13,
+      empiricalConsistency: 13,
+      sourceTrackRecord: 14
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'El caso de Jeffrey Epstein (condenado en 2008, arrestado por tráfico sexual federal en 2019 y hallado muerto en prisión) y la condena firme de Ghislaine Maxwell (2021) reúne hechos institucionales gravísimos probados junto a una oleada de desinformación en redes. Un informe del Departamento de Justicia (2020) censuró el polémico acuerdo de no procesamiento de Florida de 2008; el informe del Inspector General del DOJ (junio 2023) probó negligencias graves en MCC New York (guardias falsificando rondas y cámaras averiadas) sin hallar pruebas contra el dictamen de suicidio; y tras aprobarse la Epstein Files Transparency Act (H.R. 4405, nov 2025), el DOJ publicó ~3,5 millones de páginas entre diciembre de 2025 y enero de 2026, mientras persisten disputas sobre tachaduras. En cambio, las «listas de clientes» virales en redes mezclan agendas de contactos o nombres fabricados sin valor probatorio judicial.',
+    whatWasTrue: [
+      'Están documentados oficialmente el irregular acuerdo de 2008 (revisado por el DOJ OPR), la condena federal de Ghislaine Maxwell (2021), las negligencias graves de vigilancia en MCC New York (informe DOJ OIG 2023) y la liberación de ~3,5 millones de páginas bajo la ley EFTA (2025-2026).'
+    ],
+    whatWasFalse: [
+      'Aparecer en registros de vuelo, agendas de contactos o deposiciones civiles no equivale a una acusación ni a una condena; circulan listas manipuladas en redes y no existe prueba judicial de asesinato estatal en prisión.'
+    ],
+    timeline: [
+      { year: '2008', label: 'Acuerdo federal de no procesamiento en Florida, criticado años después por el informe interno del DOJ (2020).', type: 'origen' },
+      { year: 'Ago 2019 - Dic 2021', label: 'Muerte de Epstein en MCC New York y condena federal firme contra Ghislaine Maxwell por tráfico sexual.', type: 'evidencia' },
+      { year: 'Jun 2023', label: 'El Inspector General del DOJ confirma fallos graves de personal y cámaras en MCC, sin evidencias de homicidio.', type: 'evidencia' },
+      { year: 'Nov 2025 - Ene 2026', label: 'Firma de la Epstein Files Transparency Act (H.R. 4405) y publicación por el DOJ de ~3,5 millones de páginas con disputa abierta por tachaduras.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'U.S. DOJ Office of the Inspector General: Review of Custody and Care of Jeffrey Epstein (2023)', url: 'https://oig.justice.gov/reports/investigation-and-review-federal-bureau-prisons-custody-care-and-supervision-jeffrey' },
+      { label: 'U.S. DOJ: Epstein Library & EFTA Public Releases', url: 'https://www.justice.gov/' },
+      { label: 'Wikipedia: Jeffrey Epstein', url: 'https://es.wikipedia.org/wiki/Jeffrey_Epstein' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-079',
+    title: 'Asesinato de JFK (1963): Comisión Warren, Comité HSCA y desclasificación NARA 2025',
+    subtitle: 'Dos investigaciones oficiales contradictorias y ~80.000 páginas recién liberadas sin tachaduras en 2025 mantienen viva la gran incógnita del siglo XX.',
+    status: 'parcial',
+    category: 'Inteligencia y Estado',
+    originYear: 1963,
+    originSourceId: 'foia-senado',
+    originPlace: 'Dallas, Texas / National Archives (NARA)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    dossierType: 'historia',
+    featured: true,
+    criteria: {
+      primaryDocs: 15,
+      independentCorroboration: 13,
+      falsifiability: 9,
+      empiricalConsistency: 9,
+      sourceTrackRecord: 10
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'El asesinato del presidente John F. Kennedy el 22 de noviembre de 1963 en Dallas dio lugar a dos dictámenes oficiales distintos: la Comisión Warren (1964) concluyó que Lee Harvey Oswald actuó solo, mientras el Comité Selecto de la Cámara sobre Asesinatos (HSCA, 1979) estimó «probable» una conspiración basada en evidencia acústica posteriormente cuestionada por la Academia Nacional de Ciencias. En marzo-abril de 2025, tras la Orden Ejecutiva 14176, los Archivos Nacionales (NARA) publicaron ~80.000 páginas previamente reservadas o tachadas; los documentos confirman vigilancia de la CIA sobre Oswald en Ciudad de México y fallos graves de intercambio de información, sin aportar prueba definitiva de un segundo tirador.',
+    whatWasTrue: [
+      'Existen archivos primarios desclasificados (incluyendo las tandas sin tachaduras de NARA de 2025) que confirman vigilancia previa de la CIA sobre Oswald, operaciones encubiertas contra Cuba y ocultación de información a la Comisión Warren.'
+    ],
+    whatWasFalse: [
+      'Ninguna de las entregas de archivos (ni en 2017 ni en marzo-abril de 2025) ha aportado una prueba documental concluyente de un segundo tirador ni de una orden directa de la CIA, la Mafia o el Gobierno.'
+    ],
+    timeline: [
+      { year: '22 Nov 1963', label: 'Asesinato de John F. Kennedy en la plaza Dealey (Dallas) y muerte de Oswald dos días después.', type: 'origen' },
+      { year: '1964 / 1979', label: 'La Comisión Warren concluye autor único; el comité HSCA plantea probable conspiración (luego discutida acústicamente).', type: 'evidencia' },
+      { year: 'Mar - Abr 2025', label: 'NARA publica ~80.000 páginas sin tachaduras bajo la Orden Ejecutiva 14176 (archives.gov/jfk).', type: 'viral' }
+    ],
+    sources: [
+      { label: 'National Archives (NARA): JFK Assassination Records Collection (2025 Release)', url: 'https://www.archives.gov/research/jfk' },
+      { label: 'Wikipedia: Asesinato de John F. Kennedy', url: 'https://es.wikipedia.org/wiki/Asesinato_de_John_F._Kennedy' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-080',
+    title: 'El Manuscrito Voynich (Códice ilustrado del siglo XV sin descifrar)',
+    subtitle: 'Un pergamino auténtico datado por radiocarbono entre 1404 y 1438 en la Universidad de Yale, escrito en un sistema aún indescifrado.',
+    status: 'abierto',
+    category: 'Salud y Ciencia',
+    originYear: 1420,
+    originSourceId: 'foia-senado',
+    originPlace: 'Biblioteca Beinecke (Universidad de Yale, EE. UU.)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: false,
+    criteria: {
+      primaryDocs: 15,
+      independentCorroboration: 14,
+      falsifiability: 7,
+      empiricalConsistency: 8,
+      sourceTrackRecord: 7
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Catalogado como MS 408 en la Biblioteca Beinecke de Yale, el Manuscrito Voynich es un códice físico de unas 240 páginas de vitela ilustradas con plantas no identificadas, diagramas astronómicos y baños femeninos, redactado en un alfabeto desconocido. La datación por radiocarbono de la Universidad de Arizona (2009) situó el pergamino con 95 % de confianza entre 1404 y 1438, descartando que fuera una falsificación moderna de Wilfrid Voynich en 1912. Pese a décadas de análisis criptográficos (incluido William Friedman) e IA moderna, nadie ha logrado una traducción validada por pares.',
+    whatWasTrue: [
+      'El manuscrito es 100 % auténtico del siglo XV según pruebas físicas de radiocarbono y análisis de pigmentos de época, y muestra propiedades estadísticas (ley de Zipf) propias de un texto estructurado.'
+    ],
+    whatWasFalse: [
+      'Todos los anuncios mediáticos de «desciframiento definitivo» publicados hasta hoy han sido refutados por paleógrafos y criptógrafos; tampoco existe prueba alguna de origen extraterrestre o alquimia prohibida.'
+    ],
+    timeline: [
+      { year: '1404 - 1438', label: 'Horquilla datada por radiocarbono para el pergamino de vitela del códice.', type: 'origen' },
+      { year: '1912', label: 'El librero Wilfrid Voynich adquiere el manuscrito en Villa Mondragone (Italia).', type: 'viral' },
+      { year: '2009', label: 'La Universidad de Arizona y McCrone Research confirman pergamino y pigmentos del siglo XV.', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'Yale Beinecke Library: Digital Facsimile of Voynich Manuscript (MS 408)', url: 'https://collections.library.yale.edu/catalog/2002046' },
+      { label: 'Wikipedia: Manuscrito Voynich', url: 'https://es.wikipedia.org/wiki/Manuscrito_Voynich' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-081',
+    title: 'Incidente de Varginha (El «Roswell brasileño», Minas Gerais 1996)',
+    subtitle: 'Tres jóvenes afirmaron ver una criatura desconocida tras maniobras militares en Brasil; la pesquisa oficial lo atribuyó a un vecino con discapacidad y una lluvia.',
+    status: 'abierto',
+    category: 'OVNI / UAP',
+    originYear: 1996,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Varginha, Minas Gerais (Brasil)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: false,
+    criteria: {
+      primaryDocs: 4,
+      independentCorroboration: 7,
+      falsifiability: 6,
+      empiricalConsistency: 5,
+      sourceTrackRecord: 6
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En enero de 1996 tres jóvenes de Varginha (Brasil) declararon haber visto a una criatura humanoide agachada junto a un muro, mientras vecinos reportaron fuerte presencia de camiones militares, bomberos y un supuesto ingreso urgente en el hospital local. Un expediente oficial del Ejército brasileño (IPM, desclasificado parcialmente en 2010) concluyó que las chicas confundieron a un hombre local con discapacidad mental conocido como «Mudinho» agachado bajo la lluvia y que los camiones militares realizaban mantenimiento rutinario. Los testigos principales rechazan esa explicación hasta hoy.',
+    whatWasTrue: [
+      'Existen testimonios consistentes de las tres testigos desde 1996 y un procedimiento oficial de investigación militar (IPM) del Ejército brasileño que abordó el caso.'
+    ],
+    whatWasFalse: [
+      'Nunca ha aparecido ninguna fotografía, radiografía, muestra biológica ni documento oficial que demuestre la captura o autopsia de un ser no humano.'
+    ],
+    timeline: [
+      { year: '20 Ene 1996', label: 'Tres jóvenes reportan el avistamiento de una criatura en el barrio Jardim Andere de Varginha.', type: 'origen' },
+      { year: '1997 / 2010', label: 'El Ejército brasileño concluye confusión con un vecino local y lluvia; se divulgan partes del IPM.', type: 'evidencia' },
+      { year: '2022', label: 'El documental «Moment of Contact» reactiva la fama internacional del caso.', type: 'viral' }
+    ],
+    sources: [
+      { label: 'Wikipedia: Incidente de Varginha', url: 'https://es.wikipedia.org/wiki/Incidente_de_Varginha' },
+      { label: 'Skeptoid: The Varginha UFO Incident', url: 'https://skeptoid.com/episodes/4853' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-082',
+    title: 'Las Piedras Guía de Georgia (Georgia Guidestones, 1980-2022)',
+    subtitle: 'Monumento real de granito pagado bajo seudónimo con diez preceptos en ocho idiomas; un atentado con explosivos lo destruyó en 2022 sin detenidos.',
+    status: 'abierto',
+    category: 'Internet Lore & 4chan',
+    originYear: 1980,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Condado de Elbert, Georgia (EE. UU.)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: false,
+    criteria: {
+      primaryDocs: 11,
+      independentCorroboration: 10,
+      falsifiability: 5,
+      empiricalConsistency: 5,
+      sourceTrackRecord: 5
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En 1979 un hombre que usó el seudónimo «R. C. Christian» encargó a la empresa Elberton Granite Finishing Company un monumento astronómico de 108 toneladas con diez principios grabados en ocho lenguas modernas (incluyendo mantener la población humana por debajo de 500 millones en equilibrio con la naturaleza). Durante décadas la obra alimentó teorías sobre un «Nuevo Orden Mundial», hasta que el 6 de julio de 2022 un individuo grabando en cámaras de seguridad colocó un explosivo que derribó una losa, forzando la demolición completa sin que el GBI haya resuelto aún la autoría del ataque ni confirmado oficialmente al mecenas original.',
+    whatWasTrue: [
+      'El monumento existió físicamente desde 1980, fue financiado de forma anónima a través de un banco local y fue destruido por una explosión real documentada por el Georgia Bureau of Investigation (GBI) en julio de 2022.'
+    ],
+    whatWasFalse: [
+      'No existe prueba alguna de que las piedras fueran un manifiesto oficial de la ONU ni un plan gubernamental secreto de despoblación; investigaciones periodísticas apuntan a un benefactor privado excéntrico de la Guerra Fría.'
+    ],
+    timeline: [
+      { year: 'Mar 1980', label: 'Inauguración del monumento de granito encargado bajo el seudónimo R. C. Christian.', type: 'origen' },
+      { year: '6 Jul 2022', label: 'Explosión de madrugada registrada en cámara destruye parte del monumento; el condado lo derriba por seguridad.', type: 'evidencia' }
+    ],
+    sources: [
+      { label: 'Georgia Bureau of Investigation (GBI): Georgia Guidestones Explosion Investigation', url: 'https://gbi.georgia.gov/press-releases/2022-07-06/gbi-investigates-explosion-georgia-guidestones' },
+      { label: 'Wikipedia: Piedras Guía de Georgia', url: 'https://es.wikipedia.org/wiki/Piedras_Gu%C3%ADa_de_Georgia' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-083',
+    title: '«The Bloop» (Sonido oceánico abisal captado por la NOAA en 1997)',
+    subtitle: 'El estruendo submarino más viral de internet fue real, pero la NOAA confirmó acústicamente que provenía de un gigantesco iceberg rompiéndose, no de un monstruo.',
+    status: 'desmentida',
+    category: 'Salud y Ciencia',
+    originYear: 1997,
+    originSourceId: 'divulgacion-misterio',
+    originPlace: 'Pacífico Sur (Hidrófonos SOSUS / NOAA PMEL)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: false,
+    criteria: {
+      primaryDocs: 5,
+      independentCorroboration: 3,
+      falsifiability: 2,
+      empiricalConsistency: 2,
+      sourceTrackRecord: 4
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En el verano de 1997 la red de hidrófonos ecuatoriales heredada de la Guerra Fría (SOSUS) operada por la NOAA registró una señal submarina de frecuencia ultra baja audible a más de 5.000 kilómetros. Al acelerarse 16 veces sonaba vagamente orgánico y su triangulación cayó cerca de las coordenadas ficticias de R’lyeh (H. P. Lovecraft), disparando la leyenda de una criatura abisal colosal. Tras desplegar hidrófonos cerca de la Antártida entre 2005 y 2010, el laboratorio PMEL de la NOAA confirmó en 2012 que el espectrograma coincide exactamente con un «criosismo» (fractura y desprendimiento de un gran iceberg antártico).',
+    whatWasTrue: [
+      'La grabación de 1997 de la NOAA es 100 % real y fue detectada a miles de kilómetros por sensores acústicos submarinos.'
+    ],
+    whatWasFalse: [
+      'No fue producido por ningún animal gigante desconocido; la NOAA resolvió oficialmente el caso en 2012 como un evento criosísmico de ruptura glacial.'
+    ],
+    timeline: [
+      { year: 'Verano 1997', label: 'Los hidrófonos autónomos de la NOAA graban la señal de ultra baja frecuencia en el Pacífico Sur.', type: 'origen' },
+      { year: '2005 - 2012', label: 'El NOAA Pacific Marine Environmental Laboratory confirma la firma acústica de ruptura de icebergs.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'NOAA PMEL Acoustics Program: What is the Bloop?', url: 'https://www.pmel.noaa.gov/acoustics/sounds/bloop.html' },
+      { label: 'Wikipedia: Bloop', url: 'https://es.wikipedia.org/wiki/Bloop' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-084',
+    title: 'El Monstruo del Lago Ness (Foto del cirujano 1934 y estudio eDNA 2019)',
+    subtitle: 'El mito moderno de «Nessie» nació de una foto trucada con un submarino de juguete y fue descartado por un muestreo completo de ADN ambiental en 2019.',
+    status: 'desmentida',
+    category: 'Salud y Ciencia',
+    originYear: 1934,
+    originSourceId: 'profecias-virales',
+    originPlace: 'Lago Ness, Tierras Altas de Escocia (Reino Unido)',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: false,
+    criteria: {
+      primaryDocs: 1,
+      independentCorroboration: 1,
+      falsifiability: 1,
+      empiricalConsistency: 0,
+      sourceTrackRecord: 1
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'Aunque existía folclore local previo, el fenómeno global del Monstruo del Lago Ness explotó tras la célebre «Foto del Cirujano» publicada por el Daily Mail en abril de 1934. En 1994 Christian Spurling confesó antes de morir cómo él y Marmaduke Wetherell fabricaron la escena colocando una cabeza de masilla sobre un submarino de juguete. En 2019 un equipo liderado por el genetista Neil Gemmell (Universidad de Otago) analizó 250 muestras de ADN ambiental (eDNA) en todo el lago: cero rastros de reptiles marinos, plesiosaurios o peces gigantes, solo abundante ADN de anguilas europeas.',
+    whatWasTrue: [
+      'El Lago Ness alberga anguilas, truchas, olas estacionarias (seiches) y troncos sumergidos que generan ilusiones ópticas frecuentes en superficie.'
+    ],
+    whatWasFalse: [
+      'La fotografía icónica de 1934 fue un montaje confesado y las barridas con sonar (Operación Deepscan) y ADN ambiental de 2019 descartaron la existencia de un gran reptil prehistórico.'
+    ],
+    timeline: [
+      { year: 'Abr 1934', label: 'El Daily Mail publica la «Foto del Cirujano», disparando la fama mundial de Nessie.', type: 'origen' },
+      { year: '1994', label: 'Confesión documentada de Christian Spurling revelando el submarino de juguete usado en la foto.', type: 'evidencia' },
+      { year: 'Sep 2019', label: 'Estudio de ADN ambiental de la Universidad de Otago descarta cualquier reptil gigante en el lago.', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'University of Otago: Loch Ness Environmental DNA Study (2019)', url: 'https://www.otago.ac.nz/news/newsroom/loch-ness-dna-study' },
+      { label: 'Wikipedia: Monstruo del lago Ness', url: 'https://es.wikipedia.org/wiki/Monstruo_del_lago_Ness' }
+    ],
+    books: [],
+    communityNotes: []
+  },
+  {
+    id: 'EXP-085',
+    title: '«Paul is Dead» (Paul McCartney murió y fue sustituido en 1966)',
+    subtitle: 'La leyenda urbana más famosa de la historia del rock: nació de una broma universitaria en 1969 buscando «pistas ocultas» en discos de The Beatles.',
+    status: 'desmentida',
+    category: 'Internet Lore & 4chan',
+    originYear: 1969,
+    originSourceId: 'profecias-virales',
+    originPlace: 'Drake University (Iowa) / Radio WKNR Detroit / Reino Unido',
+    deadline: null,
+    lastReviewed: '2027-01-02',
+    featured: false,
+    criteria: {
+      primaryDocs: 0,
+      independentCorroboration: 0,
+      falsifiability: 1,
+      empiricalConsistency: 0,
+      sourceTrackRecord: 1
+    },
+    communityYes: 0,
+    communityNo: 0,
+    summary:
+      'En otoño de 1969 un artículo satírico en el periódico estudiantil de Drake University y una llamada al locutor Russ Gibb en Detroit desataron la teoría de que Paul McCartney habría muerto en un accidente de tráfico en noviembre de 1966 y había sido reemplazado por un doble llamado «Billy Shears», dejando supuestas pistas cifradas en las portadas de Sgt. Pepper y Abbey Road. La revista Life encontró en noviembre de 1969 a McCartney vivo en su granja de Escocia, quien lleva casi seis décadas más de conciertos, grabaciones e identidad biométrica y legal indiscutible.',
+    whatWasTrue: [
+      'El rumor de 1969 fue un fenómeno cultural real que multiplicó las ventas de discos de The Beatles y convirtió la búsqueda de pareidolias sonoras en un género propio.'
+    ],
+    whatWasFalse: [
+      'Paul McCartney nunca murió en 1966 ni fue sustituido por un impostor; las «pistas» son ejemplos clásicos de sesgo de confirmación y apofenia.'
+    ],
+    timeline: [
+      { year: 'Oct 1969', label: 'El rumor explota desde un periódico universitario de Iowa y la radio WKNR-FM de Detroit.', type: 'origen' },
+      { year: 'Nov 1969', label: 'La revista Life publica portada con Paul McCartney en Escocia: «Paul is still with us».', type: 'veredicto' }
+    ],
+    sources: [
+      { label: 'Wikipedia: Paul está muerto', url: 'https://es.wikipedia.org/wiki/Paul_est%C3%A1_muerto' },
+      { label: 'Snopes: Was Paul McCartney Replaced by a Look-Alike?', url: 'https://www.snopes.com/fact-check/paul-is-dead/' }
+    ],
+    books: [],
+    communityNotes: []
   }
 ];

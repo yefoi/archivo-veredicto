@@ -497,6 +497,102 @@ export const EXTRA_BOOKS_BY_DOSSIER = {
       note: 'Contexto sobre el salto de los informes militares UAP al debate oficial en el Pentágono y AARO.',
       noteEn: 'Background on how military UAP reports moved into official Pentagon and AARO channels.'
     }
+  ],
+  'EXP-074': [
+    {
+      title: 'Pegasus: How a Spy in Your Pocket Threatens the End of Privacy, Dignity, and Democracy',
+      author: 'Laurent Richard & Sandrine Rigaud',
+      note: 'Crónica de los directores de Forbidden Stories sobre cómo destaparon el espionaje cero-clic de Pegasus.',
+      noteEn: 'Inside account by Forbidden Stories leaders on how the global Pegasus spyware investigation unfolded.'
+    }
+  ],
+  'EXP-075': [
+    {
+      title: 'Faster, Higher, Farther: The Volkswagen Scandal',
+      author: 'Jack Ewing',
+      note: 'Investigación periodística detallada sobre la creación y encubrimiento del software ilegal de Dieselgate.',
+      noteEn: 'Detailed investigative history of how the Dieselgate defeat device was built and exposed.'
+    }
+  ],
+  'EXP-076': [
+    {
+      title: 'Going Clear: Scientology, Hollywood, and the Prison of Belief',
+      author: 'Lawrence Wright',
+      note: 'Premio Pulitzer y referencia documentada que cubre las redadas del FBI y la Operación Snow White.',
+      noteEn: 'Pulitzer-winning reporting covering the 1977 FBI raids and Operation Snow White court records.'
+    }
+  ],
+  'EXP-077': [
+    {
+      title: 'Mindf*ck: Cambridge Analytica and the Plot to Break America',
+      author: 'Christopher Wylie',
+      note: 'Testimonio directo del denunciante sobre la recolección masiva de perfiles de Facebook y sus límites reales.',
+      noteEn: 'Firsthand whistleblower account of the Facebook data harvest and its real-world political limits.'
+    }
+  ],
+  'EXP-078': [
+    {
+      title: 'Perversion of Justice: The Jeffrey Epstein Story',
+      author: 'Julie K. Brown',
+      note: 'La investigación del Miami Herald que reabrió el caso documentando el acuerdo de 2008 con actas judiciales.',
+      noteEn: 'The Miami Herald investigation that exposed the 2008 non-prosecution agreement using court records.'
+    }
+  ],
+  'EXP-079': [
+    {
+      title: 'Case Closed: Lee Harvey Oswald and the Assassination of JFK',
+      author: 'Gerald Posner',
+      note: 'Análisis forense de los archivos de la Comisión Warren y el HSCA frente a las principales hipótesis alternativas.',
+      noteEn: 'Forensic examination of the Warren Commission and HSCA records alongside competing theories.'
+    }
+  ],
+  'EXP-080': [
+    {
+      title: 'The Voynich Manuscript',
+      author: 'Raymond Clemens (ed., Yale University Press)',
+      note: 'Edición académica oficial de la Biblioteca Beinecke con ensayos científicos sobre el códice MS 408.',
+      noteEn: 'Official Beinecke Library scholarly edition with scientific essays on codex MS 408.'
+    }
+  ],
+  'EXP-081': [
+    {
+      title: 'UFO Crash in Brazil: A Genuine UFO Crash with Surviving ETs',
+      author: 'Roger K. Leir',
+      note: 'Compilación clásica de testimonios de Varginha útil para contrastar frente al expediente oficial del Ejército brasileño.',
+      noteEn: 'Classic collection of Varginha witness accounts useful to compare against the Brazilian Army IPM inquiry.'
+    }
+  ],
+  'EXP-082': [
+    {
+      title: 'American Cosmic / Mysteries of the Georgia Guidestones (Randall Sullivan / Wired)',
+      author: 'Randall Sullivan',
+      note: 'Reportaje de investigación sobre el origen real del monumento de Elbert County y el misterio de R. C. Christian.',
+      noteEn: 'Investigative reporting into Elbert County’s monument and the mystery behind R. C. Christian.'
+    }
+  ],
+  'EXP-083': [
+    {
+      title: 'Sounds Wild and Broken: Sonic Marvels, Evolution’s Creativity, and the Crisis of Sensory Extinction',
+      author: 'David George Haskell',
+      note: 'Divulgación científica sobre acústica marina, hidrófonos y cómo la ciencia distingue vida de fenómenos geofísicos.',
+      noteEn: 'Science writing on ocean acoustics, hydrophones, and distinguishing wildlife from geophysical events.'
+    }
+  ],
+  'EXP-084': [
+    {
+      title: 'Abominable Science!: Origins of the Yeti, Nessie, and Other Famous Cryptids',
+      author: 'Daniel Loxton & Donald R. Prothero',
+      note: 'Revisión rigurosa del mito de Nessie, la confesión de la foto de 1934 y la evidencia zoológica real.',
+      noteEn: 'Rigorous history of the Nessie myth, the 1934 hoax confession, and real zoological evidence.'
+    }
+  ],
+  'EXP-085': [
+    {
+      title: 'Turn Me On, Dead Man: The Beatles and the "Paul Is Dead" Hoax',
+      author: 'Andru J. Reeve',
+      note: 'Historia documentada de cómo una broma estudiantil de 1969 se convirtió en el primer bulo pop viral masivo.',
+      noteEn: 'Documented history of how a 1969 college hoax became rock’s first viral conspiracy legend.'
+    }
   ]
 };
 

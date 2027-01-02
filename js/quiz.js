@@ -3,9 +3,9 @@
  * Todos los jugadores reciben exactamente las mismas 6 rondas cada día UTC, con modo práctica extra.
  */
 
-import { DOSSIERS } from '../data/dossiers.js?v=5.0';
-import { computeEvidenceScore } from './scoring.js?v=5.0';
-import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=5.0';
+import { DOSSIERS } from '../data/dossiers.js?v=5.1';
+import { computeEvidenceScore } from './scoring.js?v=5.1';
+import { drawQuizDiploma, downloadShareCard } from './shareCard.js?v=5.1';
 import {
   getDailyQuizRecord,
   saveDailyQuizRecord,
@@ -13,9 +13,9 @@ import {
   recordQuizStreak,
   getSubscribedEmail,
   saveSubscribedEmail
-} from './storage.js?v=5.0';
-import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=5.0';
-import { t, getLang, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=5.0';
+} from './storage.js?v=5.1';
+import { fetchDailyQuizStats, submitDailyQuizAttempt, subscribeNewsletter } from './api.js?v=5.1';
+import { t, getLang, getStatusText, getCategoryLabel, localizeDossier } from './i18n.js?v=5.1';
 
 const QUIZ_POOL_IDS = [
   'EXP-001', // MKUltra — real
@@ -52,6 +52,12 @@ const QUIZ_POOL_IDS = [
   'EXP-058', // Stuxnet — base real parcial
   'EXP-059', // De Beers — base real parcial
   'EXP-060', // Tratado Antártico — base real parcial
+  'EXP-074', // Proyecto Pegasus: real
+  'EXP-075', // Dieselgate Volkswagen: real
+  'EXP-076', // Operación Snow White: real
+  'EXP-077', // Cambridge Analytica: real
+  'EXP-078', // Archivos Epstein (fallos DOJ / EFTA): base real parcial
+  'EXP-079', // Asesinato JFK (Warren / HSCA / NARA 2025): base real parcial
   'EXP-013', // 4chan Trantaloids — humo
   'EXP-016', // Alien 4chan 2017 — humo
   'EXP-017', // Blue Beam — humo
@@ -66,7 +72,10 @@ const QUIZ_POOL_IDS = [
   'EXP-067', // 4chan fábrica submarina UAP — humo
   'EXP-068', // Birds Aren't Real — sátira/humo
   'EXP-069', // 5G grafeno/enfermedades — humo
-  'EXP-070'  // Tartaria mud flood — humo
+  'EXP-070', // Tartaria mud flood: humo
+  'EXP-083', // The Bloop monstruo abisal: humo (iceberg)
+  'EXP-084', // Monstruo del Lago Ness: humo
+  'EXP-085'  // Paul is Dead: humo
 ];
 
 const EPOCH_MS = Date.UTC(2026, 11, 1); // 1 dic 2026 -> Edición #001

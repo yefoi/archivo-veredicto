@@ -383,6 +383,86 @@ export const PRIMARY_EXCERPTS = {
     quoteEn:
       'Continuous 4625 kHz upper-sideband shortwave log: ~25 buzzer tones per minute interrupted periodically by Russian voice code messages under military callsigns.',
     url: 'https://priyom.org/military-stations/russia/the-buzzer'
+  },
+  'EXP-074': {
+    ref: 'European Parliament PEGA Committee Report (A9-0189/2023) & Citizen Lab FORCEDENTRY Advisory',
+    date: '2023-05-08',
+    archive: 'European Parliament / Citizen Lab (University of Toronto)',
+    quoteEs:
+      'El informe final PEGA y los peritajes de Citizen Lab y Amnistía Internacional confirmaron infecciones reales con el spyware Pegasus mediante exploits «cero clic» (FORCEDENTRY) contra dispositivos de periodistas y cargos públicos.',
+    quoteEn:
+      'The final PEGA parliamentary report and independent forensics by Citizen Lab and Amnesty Tech confirmed real Pegasus spyware infections via zero-click exploits (FORCEDENTRY) against journalists and public officials.',
+    url: 'https://www.europarl.europa.eu/committees/en/pega/home/highlights'
+  },
+  'EXP-075': {
+    ref: 'U.S. Department of Justice Plea Agreement: United States v. Volkswagen AG (No. 16-CR-20394)',
+    date: '2017-01-11',
+    archive: 'U.S. Department of Justice / EPA Enforcement Archive',
+    quoteEs:
+      'Volkswagen AG admitió ante un tribunal federal haber instalado de forma deliberada software de desactivación («defeat device») en vehículos diésel para superar pruebas de emisiones de laboratorio.',
+    quoteEn:
+      'Volkswagen AG pleaded guilty in federal court to intentionally installing emissions defeat-device software across diesel vehicles to detect and pass laboratory compliance testing.',
+    url: 'https://www.justice.gov/opa/pr/volkswagen-ag-agrees-plead-guilty-and-pay-43-billion-criminal-and-civil-penalties-six'
+  },
+  'EXP-076': {
+    ref: 'U.S. District Court for D.C.: United States v. Mary Sue Hubbard et al. (474 F. Supp. 64)',
+    date: '1979-10-26',
+    archive: 'Federal District Court Public Record / FBI Vault',
+    quoteEs:
+      'La estipulación de pruebas aceptada en juicio federal documentó la infiltración sistemática en el IRS y el Departamento de Justicia, así como la sustracción y copia masiva de archivos oficiales.',
+    quoteEn:
+      'The federal Stipulation of Evidence documented coordinated infiltration of the IRS and Department of Justice, along with systematic theft and photocopying of government files.',
+    url: 'https://law.justia.com/cases/federal/district-courts/FSupp/474/64/1964526/'
+  },
+  'EXP-077': {
+    ref: 'Federal Trade Commission Order: United States v. Facebook, Inc. ($5 Billion Civil Penalty)',
+    date: '2019-07-24',
+    archive: 'U.S. Federal Trade Commission / UK Information Commissioner’s Office',
+    quoteEs:
+      'La FTC impuso una sanción civil récord de 5.000 millones de dólares tras comprobar que aplicaciones de terceros recolectaron datos de decenas de millones de usuarios y de sus contactos sin consentimiento claro.',
+    quoteEn:
+      'The FTC imposed a record $5 billion civil penalty after confirming third-party apps harvested data from tens of millions of users and their friends without clear informed consent.',
+    url: 'https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook'
+  },
+  'EXP-078': {
+    ref: 'DOJ Office of the Inspector General Report (23-085) & Epstein Files Transparency Act (H.R. 4405)',
+    date: '2026-01-30',
+    archive: 'U.S. Department of Justice OIG / DOJ Epstein Library',
+    quoteEs:
+      'El informe del OIG (2023) probó negligencias graves de vigilancia y cámaras en MCC New York sin hallar pruebas de homicidio; bajo la ley EFTA (H.R. 4405), el DOJ liberó ~3,5 millones de páginas entre dic. 2025 y ene. 2026.',
+    quoteEn:
+      'The June 2023 DOJ OIG report confirmed serious guard and camera failures at MCC New York while finding no evidence contradicting suicide; under EFTA (H.R. 4405), DOJ released ~3.5 million pages across Dec 2025-Jan 2026.',
+    url: 'https://oig.justice.gov/reports/investigation-and-review-federal-bureau-prisons-custody-care-and-supervision-jeffrey'
+  },
+  'EXP-079': {
+    ref: 'National Archives (NARA): JFK Assassination Records Collection | Executive Order 14176 Release',
+    date: '2025-03-18',
+    archive: 'U.S. National Archives and Records Administration (NARA)',
+    quoteEs:
+      'Tras la Orden Ejecutiva 14176 de enero de 2025, NARA publicó ~80.000 páginas previamente reservadas o tachadas sobre vigilancia previa a Oswald y operaciones de la Guerra Fría, sin acreditar un segundo tirador.',
+    quoteEn:
+      'Under Executive Order 14176 (Jan 2025), NARA released ~80,000 previously withheld or redacted pages documenting pre-assassination intelligence handling and Cold War operations, without establishing a second gunman.',
+    url: 'https://www.archives.gov/research/jfk'
+  },
+  'EXP-080': {
+    ref: 'Yale Beinecke Rare Book & Manuscript Library: MS 408 / Univ. of Arizona Radiocarbon Report',
+    date: '2009-02-09',
+    archive: 'Yale University Beinecke Library / NSF-Arizona AMS Laboratory',
+    quoteEs:
+      'La datación por radiocarbono situó el pergamino de vitela del códice MS 408 entre 1404 y 1438 (95 % de confianza), confirmando su autenticidad medieval mientras el texto sigue sin descifrar.',
+    quoteEn:
+      'Radiocarbon analysis dated the vellum parchment of MS 408 to 1404-1438 (95% confidence), confirming medieval authenticity while its script remains undeciphered.',
+    url: 'https://collections.library.yale.edu/catalog/2002046'
+  },
+  'EXP-083': {
+    ref: 'NOAA Pacific Marine Environmental Laboratory (PMEL): Acoustics Program "Bloop" Icequake Match',
+    date: '2012-11-29',
+    archive: 'National Oceanic and Atmospheric Administration (NOAA PMEL)',
+    quoteEs:
+      'Los registros acústicos antárticos del PMEL confirmaron que la frecuencia y envolvente de «The Bloop» coinciden con un criosismo generado por la fractura de un gran iceberg.',
+    quoteEn:
+      'PMEL Antarctic hydrophone recordings confirmed that the frequency profile and duration of the 1997 Bloop match a large cryogenic icequake caused by a fracturing iceberg.',
+    url: 'https://www.pmel.noaa.gov/acoustics/sounds/bloop.html'
   }
 };
 

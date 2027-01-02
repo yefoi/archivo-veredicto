@@ -705,6 +705,114 @@ export const ASCII_ART = {
      '--------'        VIDEO/REPORT?
      [FLASH::21_DAYS]  NO_RUMORS
       [VERDICT::2027-01-22]`
+  },
+  'EXP-074': {
+    code: 'SPY//PEGASUS',
+    glyph: '[☎!]',
+    art: String.raw`      .--------.       NSO_GROUP_2016
+      |  [0-CK]|       FORCEDENTRY
+      |  /\/\  |       CITIZEN_LAB:OK
+      '--------'       PEGA_EU_2023
+     [ZERO_CLICK::CONFIRMED]`
+  },
+  'EXP-075': {
+    code: 'CORP//DIESEL',
+    glyph: '≈🚗≈',
+    art: String.raw`       ______          WVU_TEST:40x
+      /|_||_\`.__      DEFEAT_DEVICE
+     (   _    _ _\     11M_VEHICLES
+     =` + '`' + `-(_)--(_)-'     DOJ_GUILTY
+     [EMISSIONS::PROVEN]`
+  },
+  'EXP-076': {
+    code: 'FED//SNOW_W',
+    glyph: '[📁!]',
+    art: String.raw`      +--------+       IRS+DOJ_INFILT
+      | GUARD  | --->  48,000_PAGES
+      | OFFICE |       FBI_RAID_1977
+      +--------+       11_CONVICTIONS
+     [SNOW_WHITE::PROVEN]`
+  },
+  'EXP-077': {
+    code: 'DATA//CAMB_A',
+    glyph: '{87M}',
+    art: String.raw`      [PROFILE]        87M_ACCOUNTS
+        |  |           FTC_$5B_FINE
+       / \/ \          ICO_UK_AUDIT
+      (DATA_HRV)       PSYCH_HYPE!=MAGIC
+     [DATA_BREACH::PROVEN]`
+  },
+  'EXP-078': {
+    code: 'DOJ//EFTA_26',
+    glyph: '[█▓█]',
+    art: String.raw`     +-[DOJ_LIB]-+     OIG_2023:MCC
+     | ████████  |     EFTA_H.R.4405
+     | 3.5M_PGS  |     2025-26_DUMPS
+     +-----------+     FAKE_LISTS!=LAW
+     [PARTIAL::COURT_RECORDS]`
+  },
+  'EXP-079': {
+    code: 'NARA//JFK_63',
+    glyph: '[◎63]',
+    art: String.raw`     +-[DEALEY]-+      WARREN_1964
+     |  11/22/63|      HSCA_1979
+     |  RIF_FILE|      EO_14176_2025
+     +----------+      80K_PAGES_NARA
+     [ARCHIVE::OPEN_DEBATE]`
+  },
+  'EXP-080': {
+    code: 'MS//VOYNICH',
+    glyph: '{§?}',
+    art: String.raw`      .--------.       YALE_MS_408
+      | * ~ @  |       C14:1404-1438
+      |  \()/  |       ZIPF_LAW:OK
+      '--------'       CIPHER:UNSOLVED
+     [CODEX::AUTHENTIC_OPEN]`
+  },
+  'EXP-081': {
+    code: 'BR//VARGINHA',
+    glyph: '(••)',
+    art: String.raw`        .---.          MINAS_GERAIS_96
+       ( o o )         3_WITNESSES
+        \ - /          EXERCITO_IPM
+       _/   \_         NO_BIOLOGICAL
+     [VARGINHA::OPEN_FILE]`
+  },
+  'EXP-082': {
+    code: 'GA//STONES80',
+    glyph: '[|||]',
+    art: String.raw`      | | | | |        ELBERT_CO_1980
+      |8_LANGS|        R.C._CHRISTIAN
+      |  ///  |        BLAST:JUL_2022
+      +-------+        GBI:UNSOLVED
+     [GUIDESTONES::DEMOLISHED]`
+  },
+  'EXP-083': {
+    code: 'SEA//BLOOP97',
+    glyph: '≈)))',
+    art: String.raw`    ~~~~~~~~~~~~~      SOSUS_1997
+      (( (o) ))        5000KM_RANGE
+    ~~~~~~~~~~~~~      NOAA_2012:
+     / ICEQUAKE \      GLACIAL_FRACTURE
+     [MONSTER::DEBUNKED]`
+  },
+  'EXP-084': {
+    code: 'UK//NESSIE34',
+    glyph: '≈S≈',
+    art: String.raw`         __            SURGEON_1934:
+       _/  \           TOY_SUB_HOAX
+    ~~/~~~~~\~~~~      OTAGO_eDNA_2019:
+     ~~~~~~~~~~~~      EELS_ONLY:0_DNA
+     [NESSIE::DEBUNKED]`
+  },
+  'EXP-085': {
+    code: 'POP//PAUL66',
+    glyph: '♪✕♪',
+    art: String.raw`      .-------.        ABBEY_RD_1969
+     (  45RPM  )       BACKMASK_MYTH
+      '-------'        LIFE_MAG_1969:
+      BILLY_WHO?       ALIVE_&_TOURING
+     [PAUL_DEAD::HOAX]`
   }
 };
 
